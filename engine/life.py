@@ -11,7 +11,8 @@ HAND=dict(
  clasp=dict(aL=(-.22,-1.30,4.85),aR=(.22,-1.36,4.85),kL='relax',kR='relax',dL=(.6,-.6,-.2),dR=(-.6,-.6,-.2)))
 TALK=dict(warm=('low','openR','both','self','low','openL'),shy=('clasp','self','clasp','openR','clasp'),lively=('openR','both','openL','low','both'),table=('clasp','openR','clasp','both'))
 def mixh(p,A,B,f):
-    for k in('aL','aR','dL','dR'): p[k]=tuple(a+(b-a)*f for a,b in zip(A[k],B[k]))
+    dz=min(0,p.get('pz',0))*(.9 if p.get('pz',0)<-.4 else 0)      # sitting: the hands come down with the body
+    for k in('aL','aR','dL','dR'): p[k]=tuple(a+(b-a)*f+(dz if k[0]=='a' and n==2 else 0) for n,(a,b) in enumerate(zip(A[k],B[k])))
     for k in('kL','kR'): p[k]=B[k] if f>.45 else A[k]
     p['eL']=(-.8,.5,-.5); p['eR']=(.8,.5,-.5)
 def segs(seed,D,speaker,start):

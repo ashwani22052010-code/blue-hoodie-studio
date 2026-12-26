@@ -476,7 +476,7 @@ class Person(Char):
     def grip(c,i): p,M=c.wr[i]; r=c.root.matrix_world; return r@(Matrix.Translation(Vector(p+M@(np.array([0,-.10,-.42])*c.b.hand)))@Matrix(M).to_4x4())
     def top(c,i,x,y,r=.20):
         """height of the skin of a hand at a place: what stands there touches it"""
-        me=c.hand[i].o.data; V=np.empty(len(me.vertices)*3,'f4'); me.vertices.foreach_get('co',V); M=np.array(c.root.matrix_world); V=V.reshape(-1,3)@M[:3,:3].T+M[:3,3]; d=np.hypot(V[:,0]-x,V[:,1]-y); V=V[d<max(r,np.sort(d)[12])]; return float(V[:,2].max())-toon.LW[0]*.72*c.lk*c.sc
+        me=c.hand[i].o.data; V=np.empty(len(me.vertices)*3,'f4'); me.vertices.foreach_get('co',V); M=np.array(c.root.matrix_world@c.hand[i].o.matrix_basis); V=V.reshape(-1,3)@M[:3,:3].T+M[:3,3]; d=np.hypot(V[:,0]-x,V[:,1]-y); V=V[d<max(r,np.sort(d)[12])]; return float(V[:,2].max())-toon.LW[0]*.72*c.lk*c.sc
     def mount(c,v,x=0,y=0): return c.root.matrix_world@(Matrix.Translation(Vector(c.at(v,x,y)))@Matrix(c.F[int(np.clip(v,0,1)*18)]).to_4x4())
 def _box(s,M,c,b=.10,ex=4.5): z=s[2]/2; f=np.linspace(0,math.pi/2,6); h=np.concatenate([-z+b*(1-np.cos(f)),[0],(z-b*(1-np.cos(f)))[::-1]]); q=np.concatenate([np.sin(f),[1],np.sin(f)[::-1]]); P=np.stack([h*0,h*0,h],1); k=1-(1-q)*min(.9,2*b/s[0]); k2=1-(1-q)*min(.9,2*b/s[1]); return sweep(P,s[0]/2*k,s[1]/2*k2,48,cap=(.04,.04),ex=ex)@np.asarray(M).T+np.asarray(c)
 def _ribs(base):

@@ -1,4 +1,4 @@
-film=ep3
-n=20
+film=test1
+n=10
 width=1920
-run=2
+run=1
