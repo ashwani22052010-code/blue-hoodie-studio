@@ -24,7 +24,7 @@ def props():
     K=['ball','balloon','cyc','spec','truck','shoes','coins','pen']; Z=dict(ball=(2.2,.6),balloon=(6,1.6),cyc=(11,2),spec=(3,.6),truck=(38,5),shoes=(4.5,.6),coins=(3,.4),pen=(4,.9)); L=[]
     for i,k in enumerate(K):
         r,z=Z[k]
-        L.append(shot(i,'str',ab((22,-11,6.5),(-1,3,4.6),26) if k=='truck' else ab((r*.55,-3-r*1.15,z+r*.45),(0,-3,z*.8),34),{},props=[lambda T,s,u,q,t,k=k,z=z: T.P.put(getattr(T.P,k),(0,4 if k=='truck' else -3,{'ball':.42,'balloon':2.2,'spec':.7,'pen':.1}.get(k,.05)),(0,0,-.5 if k=='cyc' else 0))]))
+        L.append(shot(i,'str',ab((14,-5.5,5.6),(-3,3,5.0),20) if k=='truck' else ab((r*.55,-3-r*1.15,z+r*.45),(0,-3,z*.8),34),{},props=[lambda T,s,u,q,t,k=k,z=z: T.P.put(getattr(T.P,k),(0,4 if k=='truck' else -3,{'ball':.42,'balloon':2.2,'spec':.7,'pen':.1}.get(k,.05)),(0,0,-.5 if k=='cyc' else 0))]))
     sheet('props',L,['ball','balloon','cyc (cycle)','spec (glasses)','truck','shoes','coins','pen'],4,420,280)
 def place(st): L=[(m,v) for m in MOODS[st] for v in VIEWS[st]]; sheet('place_'+st,[shot(i,st,ab(*v),{},m) for i,(m,v) in enumerate(L)],[f'{st} / {m}' for m,_ in L],len(VIEWS[st]),640,360)
 for x in want or ['people','faces','gestures','props','cls','cor','bed','str']: globals()[x]() if x in('people','faces','gestures','props') else place(x)
