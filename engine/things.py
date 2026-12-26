@@ -149,7 +149,7 @@ def _chat(L):
         W.append(l); h=len(W)*62+44; x0=140 if r else 30; d.rounded_rectangle((x0,y,x0+470,y+h),30,fill=(206,244,198) if r else (255,255,255)); [d.text((x0+26,y+16+i*62),q,font=f,fill=(24,30,40)) for i,q in enumerate(W)]; y+=h+36
     return im
 def _pil(im): a=np.asarray(im.convert('RGBA'))[...,[2,1,0,3]].copy(); return cairo.ImageSurface.create_for_data(bytearray(a.tobytes()),cairo.FORMAT_ARGB32,*im.size)
-CH=['आज शाम मेरा शो है। तू आएगा ना?','सॉरी भाई मैं बीमार हूँ','कोई बात नहीं भाई। तू ठीक हो जा।','शो मैं तेरे लिए दोबारा कर दूँगा।']
+CH=['आज शाम मेरा शो है। तू आएगा ना','सॉरी भाई मैं बीमार हूँ','कोई बात नहीं भाई। तू ठीक हो जा।','शो मैं तेरे लिए दोबारा कर दूँगा।']
 def _sheet(n):
     """the letter, written by somebody one inch tall who runs: n words are there"""
     from PIL import Image as PI,ImageDraw,ImageFont; import os

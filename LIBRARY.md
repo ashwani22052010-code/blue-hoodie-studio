@@ -50,10 +50,20 @@ Also `letter=` (a paper on which words write themselves), a wall clock that can 
 ### `mela` fair in a field: stage, four stalls, gate, strings of bulbs. Moods `day` (bulbs off), `dusk` (all lit)
 ![mela](library/place_mela.jpg)
 
-These three are in `engine/places.py`. A turning big wheel for the fair: `big_wheel()` in `ep2/shots.py`.
+### `kit` mother's kitchen: a table with everything on it, detailed enough for somebody one inch tall; height marks on the door post. Moods `day`, `lamp`
+![kitchen](library/place_kit.jpg)
+
+New moods: `bed` also has `day` (morning), `hall` also has `night`.
+
+These are in `engine/places.py`. A turning big wheel for the fair: `big_wheel()` in `ep2/shots.py`.
 
 ## More things (`hold=`), since episode 2
 `toffee toffee2 toffee3 toffees` (heap), `toffeeC` (for close-ups), `dholak`, `lights` (coil of bulbs), `ladder`, `wheel wheelstand cabin cabin2 cabin3`.
 
 ## Movement that runs by itself (`loop=`), `engine/acting.py`
 `wave strum drum dhol knit stir laugh dance roll sob talk toss`. `toss` with `hold=[('football','T',...)]`: the hand really throws and catches the ball. People also shift their weight, look about, and their feet do not slide when they walk.
+
+## Since episode 3
+Things: `bigplant`, `chappal`, `sock`, `pencil`, `coin`, `photo`, `milk`, `kheer` (a big bowl), `phone1 phone2 phone4` (chat on the screen), `letter0`..`letter5` (a note being written).
+Acting: `grow=(when,new size[,seconds])` or a list: a person pops smaller or bigger; `yak=(from,to)`: lips move while the narrator speaks for them; `ride=('mother','R',(dx,dy,dz))`: stands on a hand; `zto=` with `z=`: moves up or down; `hop=1`; `loop='snore'`, `'climb'`. A person faced with a point, `P(at,(x,y),...)`, turns a little to the camera by itself.
+Pictures over the film: `hud=(inches before, after[, when])`, a tailor's tape in the corner.

@@ -216,7 +216,7 @@ class Stage:
         look(T.W['cam'],loc,tgt,lens,roll=o.get('roll',0)); cd=(loc-tgt).normalized(); side=s.get('L',{'cls':(-.42,.0,.62),'cor':(-.42,.0,.62),'bed':(-.55,-.15,.45),'str':(-.35,-.30,.70),**LIGHTS}[T.set]); set_light(cd*.80+Vector(side)); m=s.get('mood','day'); set_tint(s.get('tint',(.62,.70,.98) if m=='dark' else (.20,.22,.34) if m=='black' else (.80,.84,.98) if m in DIM else (.98,.92,.86) if m=='lamp' else (1,.95,.88) if m=='gold' else (1.,.90,.88) if m=='dusk' else (.92,.92,.97) if m=='sad' else (.78,.84,1.) if m=='night' else (1,1,1)))
         P=T.P; P.hide(); D_=s['t1']-s['t0']; j=0
         if 'clock' in T.W: P.clock(T.W,*s.get('clock',(10,14)),int(t*1.0)%60)   # a clock in the room always has its hands
-        for k,c in T.C.items():
+        for k,c in sorted(T.C.items(),key=lambda x:bool(s['cast'].get(x[0],{}).get('ride'))):   # who stands on a hand comes after the hand
             on=k in s['cast'] and not T.blocks(s,k,loc,q); c.vis(on)
             if not on: continue
             a=s['cast'][k]; p=e.acting(s,k,u,q,t); p0=e.acting(s,k,max(0,u-.07),q,t-.07) if not plate else p; p['sw']=max(-.6,min(.6,-(p.get('cl',0)-p0.get('cl',0)+.5*(p.get('ct',0)-p0.get('ct',0)))*6+.05*math.sin(t*2.1))); p['swy']=max(-.5,min(.8,(p.get('cp',0)-p0.get('cp',0))*4)); x,y,z,r=e.root(s,k,u,q); p['z']=p.get('z',0)+z

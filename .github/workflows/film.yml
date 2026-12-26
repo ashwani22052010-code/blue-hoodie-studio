@@ -4,19 +4,18 @@ on:
   push:
     paths: ['go/render.txt']
 permissions: { contents: write, actions: read }
-env: { WIDTH: '2560' }
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: { m: '${{ steps.p.outputs.m }}', n: '${{ steps.p.outputs.n }}', from: '${{ steps.p.outputs.from }}', name: '${{ steps.p.outputs.name }}', film: '${{ steps.p.outputs.film }}', part: '${{ steps.p.outputs.part }}', also: '${{ steps.p.outputs.also }}' }
+    outputs: { m: '${{ steps.p.outputs.m }}', n: '${{ steps.p.outputs.n }}', from: '${{ steps.p.outputs.from }}', name: '${{ steps.p.outputs.name }}', film: '${{ steps.p.outputs.film }}', part: '${{ steps.p.outputs.part }}', also: '${{ steps.p.outputs.also }}', photos: '${{ steps.p.outputs.photos }}', width: '${{ steps.p.outputs.width }}' }
     steps:
       - uses: actions/checkout@v4
       - id: p
         run: |
           g() { grep "^$1=" go/render.txt | cut -d= -f2; }
-          n=$(g n); only=$(g only); for k in n from name film part also; do echo "$k=$(g $k)" >> $GITHUB_OUTPUT; done
+          w=$(g width); echo "width=${w:-2560}" >> $GITHUB_OUTPUT; n=$(g n); only=$(g only); for k in n from name film part also photos; do echo "$k=$(g $k)" >> $GITHUB_OUTPUT; done
           if [ "$only" = none ]; then echo "m=[]"; elif [ -n "$only" ]; then echo "m=[$only]"; else echo "m=[$(seq -s, 0 $((n-1)))]"; fi >> $GITHUB_OUTPUT
-          test -f "$(g film)/cams.json"; if [ "$(g part)" != silent ]; then test -f "$(g film)/track.m4a"; fi
+          if [ "$(g part)" != silent ] && [ "$(g part)" != voiced ]; then test -f "$(g film)/track.m4a"; fi
   r:
     needs: plan
     if: needs.plan.outputs.m != '[]'
@@ -29,18 +28,24 @@ jobs:
         with: { python-version: '3.11' }
       - name: install
         run: bash .github/install.sh
+      - name: photographs of the rooms
+        if: needs.plan.outputs.photos != ''
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir -p ${{ needs.plan.outputs.film }}/photos; for id in $(echo ${{ needs.plan.outputs.photos }} | tr ',' ' '); do until [ "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$id --jq .status)" = completed ]; do sleep 10; done; for t in 1 2 3; do gh run download $id -D pp && break; sleep 15; done; find pp -name '*.jpg' -exec cp {} ${{ needs.plan.outputs.film }}/photos/ \;; rm -rf pp; done; ls ${{ needs.plan.outputs.film }}/photos | wc -l
       - name: render
+        env: { WIDTH: '${{ needs.plan.outputs.width }}' }
         run: |
           set -o pipefail
-          PART=${{ needs.plan.outputs.part }} ALSO=${{ needs.plan.outputs.also }} FILM=${{ needs.plan.outputs.film }} python studio/render.py job ${{ matrix.i }}/${{ needs.plan.outputs.n }} 2>&1 | grep -E '^(PL|SHOT|REDO|JOB|Trace|  File|[A-Za-z]*Error)'
+          PART=${{ needs.plan.outputs.part }} ALSO=${{ needs.plan.outputs.also }} FILM=${{ needs.plan.outputs.film }} python studio/render.py job ${{ matrix.i }}/${{ needs.plan.outputs.n }} 2>&1 | grep -E '^(PL|SHOT|STAGE|REDO|JOB|Trace|  File|[A-Za-z]*Error)'
       - uses: actions/upload-artifact@v4
         with: { name: 'seg-${{ matrix.i }}', path: '${{ needs.plan.outputs.film }}/seg/*.mp4', if-no-files-found: error, retention-days: 7, compression-level: 0, overwrite: true }
   film:
     needs: [plan, r]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.part != 'silent' && needs.r.result != 'failure' }}
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.part != 'silent' && needs.plan.outputs.part != 'voiced' && needs.r.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env: { GH_TOKEN: '${{ github.token }}', N: '${{ needs.plan.outputs.name }}', FROM: '${{ needs.plan.outputs.from }}' }
+    env: { GH_TOKEN: '${{ github.token }}', N: '${{ needs.plan.outputs.name }}', FROM: '${{ needs.plan.outputs.from }}', WIDTH: '${{ needs.plan.outputs.width }}' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -62,7 +67,7 @@ jobs:
           FILM=${{ needs.plan.outputs.film }} python studio/join.py clips "$N.mp4"
       - name: put it under Releases
         run: |
-          gh release view "$N" >/dev/null 2>&1 || gh release create "$N" --target "$GITHUB_SHA" --title "$N" --notes "Full film, 2560x1440. Download the .mp4 below."
+          gh release view "$N" >/dev/null 2>&1 || gh release create "$N" --target "$GITHUB_SHA" --title "$N" --notes "Full film. Download the .mp4 below."
           gh release upload "$N" "$N.mp4" --clobber
       - name: small check copy
         run: |

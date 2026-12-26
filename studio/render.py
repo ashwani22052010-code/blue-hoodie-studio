@@ -2,8 +2,9 @@
 import os,sys,time,subprocess,numpy as np; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import film,shots; from shots import SHOTS,V
 import ep; from ep import *
 F=film.F; HERE=os.path.dirname(os.path.abspath(__file__)); ep.PAPERS.update(getattr(shots,'PAP',{})); E=Ep(SHOTS,V,F+'/audio',F+'/cams.json'); RW=int(os.environ.get('WIDTH','2560')); RH=RW*9//16; SEG=F+'/seg'; J_=f'/tmp/j_{os.path.basename(F)}'
-PART=os.environ.get('PART') or 'all'; MINE=[s for s in SHOTS if PART=='all' or PART!='list' and (PART=='silent')==(not s['line']) or str(s['i']) in os.environ.get('ALSO','').split(',')]   # silent shots have a fixed length: they can be made before the voices exist
-miss=[] if PART=='silent' else [l['id'] for l in film.LINES if not os.path.exists(f"{F}/audio/{l['id']}.wav")]
+PART=os.environ.get('PART') or 'all'; HAVE=lambda s: not s['line'] or os.path.exists(f"{F}/audio/{s['line']}.wav")   # part=voiced: every shot whose sentence is already spoken
+MINE=[s for s in SHOTS if HAVE(s)] if PART=='voiced' else [s for s in SHOTS if PART=='all' or PART!='list' and (PART=='silent')==(not s['line']) or str(s['i']) in os.environ.get('ALSO','').split(',')]   # silent shots have a fixed length: they can be made before the voices exist
+miss=[] if PART in('silent','voiced') else [l['id'] for l in film.LINES if not os.path.exists(f"{F}/audio/{l['id']}.wav")]
 def quick(sets,q,only):
     for st in sets:
         T=Stage(E,st)
@@ -49,6 +50,23 @@ def job(k,n,ids=None):
         print('SHOT',s['i'],s['line'],b-a,round(time.time()-t0),flush=True)
     for p in enc: assert p.wait()==0,'encoding failed'
     print('JOBDONE',k,flush=True)
+def job_lib(k,n,ids=None):
+    """a film with a photo library (setups.py): only the live picture is made here, with the fast renderer. Photos: <film>/photos"""
+    import fast,photos,shots; E.C=shots.CAMS; cost=lambda s: 14+round((s['t1']-s['t0'])*24); L=[s for s in MINE if not ids or s['i'] in ids]
+    if not ids:
+        L.sort(key=lambda s:(s['set'],s['mood'],s['i'])); tot=sum(map(cost,L)); acc=0; mine=[]
+        for s in L:
+            if k*tot/n<=acc+cost(s)/2<(k+1)*tot/n: mine.append(s)
+            acc+=cost(s)
+        L=mine
+    os.makedirs(SEG,exist_ok=True); t0=time.time()
+    for st in dict.fromkeys(s['set'] for s in L):
+        T=Stage(E,st); R=fast.Fast(T,RW,RH); SETS[st][1](T.W,'day'); print('STAGE',st,round(time.time()-t0),flush=True)
+        for s in L:
+            if s['set']!=st: continue
+            R.shot(s,[photos.name(st,s['su'],s['mood'],j) for j in range(len(T.qs(s)))]); fast_shot(R,s,f"{SEG}/{s['i']:03d}.mp4"); print('SHOT',s['i'],s['line'],round((s['t1']-s['t0'])*24),round(time.time()-t0),flush=True)
+        R.c.release()
+    print('JOBDONE',k,flush=True)
 def fast_shot(R,s,out):
     """the live frames of one shot with the fast renderer; grading and encoding run beside it"""
     import post,queue,threading; a,b=round(s['t0']*24),round(s['t1']*24); Q=queue.Queue(6); err=[]
@@ -67,7 +85,7 @@ def encode(i):
         except OSError: pass
 if __name__=='__main__':
     m=sys.argv[1]
-    if m=='job': job(*map(int,sys.argv[2].split('/')),[int(x) for x in sys.argv[3].split(',')] if len(sys.argv)>3 else None)
+    if m=='job': (job_lib if hasattr(shots,'CAMS') else job)(*map(int,sys.argv[2].split('/')),[int(x) for x in sys.argv[3].split(',')] if len(sys.argv)>3 else None)
     if m=='enc': encode(int(sys.argv[2]))
     if m=='jobs': J=jobs(int(sys.argv[2])); print(len(J),[c for c,_ in J])
     if m=='quick': os.makedirs('/tmp/q',exist_ok=True); quick(list(dict.fromkeys(s['set'] for s in SHOTS if s['set']!='card')) if sys.argv[2]=='all' else sys.argv[2].split(','),[float(x) for x in (sys.argv[3] if len(sys.argv)>3 else '.6').split(',')],[int(x) for x in sys.argv[4].split(',')] if len(sys.argv)>4 else None)

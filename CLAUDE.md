@@ -71,6 +71,12 @@ Go through the shots in order and write down, for each person: shoes and clothes
 - **Do not touch `ep1/render.go`, `voice.go`, `go/voice.txt` or `go/render.txt`** unless a film is to be rendered: pushing them starts 20 machines.
 - Do not change people, places or things that exist. Look at a still of what you built before you push it.
 
+## The fast way (since episode 3, example `ep3/`): a 12 minute film in about an hour and a half
+- `script.py` with one narrator -> `go/voice.txt` (20 machines). `setups.py`: every camera has a name and is used again and again; `shots.py` names a camera, never a position.
+- **Draft everything here, in minutes, before any big render:** `WIDTH=640 SPP=4 PHOTOS=/tmp/ph3 FILM=ep3 python studio/photos.py 0/1` (small photographs, once), then `DRAFT=1 PHOTOS=/tmp/ph3 FILM=ep3 python studio/draft.py kit .1,.5,.9 /tmp/d` for every place and `studio/sheet.py`. Look at EVERY shot: faces turned away, heads cut off, people out of the picture, things in front.
+- `go/photos.txt`: the farm takes the real photographs (once per camera, without people). `go/render.txt` with `photos=<run number>` and `width=1920`: live pictures with the fast renderer (`engine/fast.py`), sound, Releases.
+- 1080p is the owner's choice for long films (2026-12-26), because of the time.
+
 ## Making a new film (tools in `studio/`, example `ep2/`)
 `ep1/` and `demo/` are finished: leave them. Every tool takes the folder of the film: `FILM=ep3 python studio/...`
 1. New folder with `script.py` (lines, voices, speeds) and the old voices `ep2/audio/ref_?.wav`. Tell the owner the story in a few lines.
