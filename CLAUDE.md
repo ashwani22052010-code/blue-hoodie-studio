@@ -60,6 +60,8 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
 - 2026-12-26, after watching episode 1: a clock must always have hands; clothes and shoes must follow the story (Kabir still had shoes on after they were stolen); a hand must move with the ball it throws. Everything else was liked. Faster rendering must not bring faults.
 - 2026-12-26: a film should use several different places and both family and friends.
 
+- 2026-12-26: long films (12-13 min) in the manner of the two reference recordings: **one narrator speaks everything**, a cut about every 2 seconds, every sentence has its own visual joke, a strange rule -> its fun -> its price -> a turn that touches the heart, original topics. **No written cards or notebook pages** (no title card, no end card, no report card). Use only the characters the story really needs, not all 13.
+
 ## Continuity: check before rendering
 Go through the shots in order and write down, for each person: shoes and clothes, what is in which hand, tears or injuries, where they stand. After something is lost, given or stolen it must be so in every later shot. Clock time (`clock=(h,m)` in a shot) must fit the scene. Anything thrown, played or held moves together with the hand (`loop=`). Look at three moments of every shot, not one.
 
