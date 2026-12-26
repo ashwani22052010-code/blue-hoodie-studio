@@ -12,6 +12,18 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
 
 **Read `QUALITY.md` first: the owner's full list of what must be right in every film.**
 
+**The main language is English (owner, 2026-12-27); Hindi films are on the side. Example of a whole film in the newest way: `touch/`.**
+
+## The newest way (since `touch/`, 2026-12-27): read this before writing shots
+- **`studio/cine.py`** is the director. `from cine import *`; `B('line',('',shot),('a spoken word',shot),…)` cuts on words (`studio/align.py` finds when each word is spoken); `K('mcu','boy',az=20,h=.3,move='push')` frames people by itself (sizes xcu cu mcu ms mws ws xws; moves push pull orbit truck crane rise follow hand). Every shot has its own camera and its own room photographs.
+- **Holding**: `hold=[(thing,'R'|'L'|'LR',grip,(turn),size)]` the thing stays in the hand; `take=[dict(th=,hand=,grip=,world=1,keys=[(q,(x,y,z),(turn))],on=(q0,q1))]` it is reached for, gripped, moved, put down; `touch=[dict(hand=,who=,at='cheek|forehead|head|shoulder|back|hand|arm')]`. The fingers close on the real surface by themselves (`engine/hands.py`); a new thing needs one line in `GRIPS`.
+- **Bodies** (`engine/walk.py`): `mv='walk'|'run'` with `walk=` a style, `start=1 stop=1 via=[…]`; `seat=height` (with `sit=(q0,q1)`, `rise=`, `legs='cross|tuck|bed'`); `lie=1`. Feet never slide.
+- **Places**: `engine/land.py` (home den town yard klas coach cell site depot hamlet bureau ward), built with `engine/kitbox.py`. **Things that move**: `engine/moving.py` (traffic, drive, train, dog, cow, birds, kite, rain, dust, leaves).
+- **Crowds**: `crowd(names,area,…)`; people of a crowd carry `bg=1` and step out of the way of the camera. See `touch/people_here.py` for a street, a school yard, a class, a bus, a platform.
+- **Look at everything** with `FILM=x python studio/look.py a01-b03 out.jpg .3,.9`, then **`studio/check.py`** (hands that miss, heads that overlap, faces hidden, empty places, wrong clocks). `check=1` in `go/render.txt` stops the release when a fault is left.
+- Order: script -> `go/voice.txt` -> places and shots while the voices bake -> `cut.py`, `align.py` -> `check.py` -> `go/photos.txt` -> `sound.py` -> `go/render.txt`.
+- A hung voice machine: run its lines again with `ids=` on another branch at once.
+
 ## Map
 | file | what it is |
 |---|---|

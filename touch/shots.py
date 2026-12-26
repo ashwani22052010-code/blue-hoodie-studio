@@ -40,7 +40,7 @@ crook=lambda x: home(K('ms',(-8.0,1.2,5.0),az=-90+x,h=.5,move='still',lens=34),d
 B('b03',('',home(K('ms',(-8.0,1.2,5.0),az=-90,h=.5,move='push',lens=34),dict(boy=P((-6.7,1.2),BR,'determined',take=[dict(th='jar',hand='LR',grip=('main','other'),world=1,keys=[(0,(*JR,3.98),(0,0,-90)),(.3,(*JR,3.98),(0,0,-90)),(.8,(-8.4,1.2,4.9),(0,0,-90))],on=(.3,1))])),**HM)),
  ('Your little sister',crook(0)),('And the night before. And',crook(9)),('And the night before that',crook(-12)),post=.3)
 SHB=(12.2,-9.2)
-B('b04',('',home(K('ms',(12.8,-8.2,4.0),az=162,h=1.3,move='push',lens=34),dict(boy=P((12.9,-10.5),PI_-.5,'curious',b='stand',take=[dict(th='shoe1',hand='R',world=1,keys=[(0,(*SHB,0.02),(0,0,40)),(.40,(*SHB,0.02),(0,0,40)),(.85,(12.6,-8.6,5.0),(0,0,40))],on=(.40,1),t=.6)])),livefx=[put('shoe1',(11.0,-9.0),0,(0,0,20))],**HM)),
+B('b04',('',home(K('ms',(12.8,-8.2,4.0),az=162,h=1.3,move='push',lens=34),dict(boy=P((12.5,-10.6),PI_-.2,'curious',b='stand',take=[dict(th='shoe1',hand='R',world=1,keys=[(0,(*SHB,0.02),(0,0,40)),(.40,(*SHB,0.02),(0,0,40)),(.85,(12.6,-8.6,5.0),(0,0,40))],on=(.40,1),t=.6)])),livefx=[put('shoe1',(11.0,-9.0),0,(0,0,20))],**HM)),
  ('The dog',home(K('mcu',(12.3,-9.4,1.8),az=168,h=1.0,move='push',lens=34),{},livefx=[moving.still('dogsit',(12.4,-9.8),1.75),put('shoe1',(12.15,-8.7),1.05,(24,0,20),.95)],mood='night',**mem)),
  ("You really didn't",home(K('mcu','boy',az=8,h=.1,move='pull',amt=.35),dict(boy=P((13.4,-10.6),PI_-.3,'embarrassed',hold=[('shoe1','R','main',(0,0,30),1.)],p=dict(aR=(1.0,-1.5,4.6),_arms=1),k=[(.3,.2,'f:shocked')])),**HM)),post=.35)
 B('b05',("",home(K('mws','boy',az=-18,h=.5,move='orbit',amt=20),dict(boy=P((4.6,-2.4),0,'thinking',talk='lively',yak=(0,.0),look=(4,-10,7.4)),grandpa=P((12.0,7.9),0,'gentle',seat=2.55,look='boy'),sister=P((7.0,7.9),.1,'curious',seat=2.55,look='boy')),**HM)),
@@ -53,11 +53,11 @@ B('b07',('',home(K('mws','boy',az=0,h=-1.2,move='push',amt=.3),dict(boy=P((4.6,-
 # ================================================================ c: the way to school
 def pair(x,y,x1,fa='happy',fb='smile',z=G,**k): d=1.9 if x1>x else -1.9; return dict(boy=W((x,y),(x1,y),fa,z=z,look='close',**k),close=W((x+d*.15,y+2.1),(x1+d*.15,y+2.1),fb,z=z,look='boy'))
 B('c01',('',town(K('xws',(-2,11,5),az=-38,h=5.5,move='crane',lens=24),{**street(3,av=[(x,10.6) for x in range(-14,6,2)]+[(x,12.6) for x in range(-14,6,2)]),**pair(-9,9.9,-1.5)},livefx=[traffic(2),moving.birds((-6,24),h=27)])),
- ('to school',town(K('ms',('boy','close'),az=72,h=.5,move='follow',lens=34),{**street(5,av=[(x,10.6) for x in range(-14,14,2)]+[(x,12.6) for x in range(-14,14,2)],n=7),**pair(-2,9.9,4.5,'excited')},livefx=[traffic(2)])),post=.25)
+ ('you test',town(K('ms',('boy','close'),az=72,h=.5,move='follow',lens=34),{**street(5,av=[(x,10.6) for x in range(-14,14,2)]+[(x,12.6) for x in range(-14,14,2)],n=7),**pair(-2,9.9,4.5,'excited')},livefx=[traffic(2)])),post=.25)
 KYP=(1.6,10.6)
 B('c02',('',town(K('cu',(1.6,10.6,1.6),az=-28,h=.7,move='push',lens=44),{'stiff':W((1.2,11.0),(5.6,11.4),'neutral',z=G),**street(7,av=[(1.6,10.6),(3,11),(5,11)],n=6)},livefx=[traffic(3),lambda T,sh_,u,q,t:put('key',(1.6,10.6),G+.05+2.6*max(0,1-(q/.45)**2),(80*min(1,q/.45),0,200*q),1.3)(T,sh_,u,q,t)])),
- ('You pick them',town(K('ms',(0.6,10.8,3.6),az=-30,h=1.0,move='push',lens=36),{'boy':P((.0,11.4),(1.6,10.2),'curious',z=G,take=[dict(th='key',hand='R',s=1.3,world=1,keys=[(0,(*KYP,G+.1),(80,0,200)),(.42,(*KYP,G+.1),(80,0,200)),(.9,(1.2,10.4,5.6),(0,0,30))],on=(.42,1),t=.5)]),'close':P((-2.6,11.8),(1,10.6),'curious',z=G,look='boy'),**street(7,av=[(0,11),(1.6,10.6),(-2.6,11.8)],n=6)},livefx=[traffic(3)])),
- ('exactly where',town(K('ws',(-17,8.5,4.4),az=-26,h=2.6,move='truck',lens=26),{'stiff':W((-14,7.2),(-10.5,10.4),'content',z=.1),'chai':P((-17.5,20.1),0,'smile',z=.35),**street(9,av=[(-14,8),(-11,10),(-17,9)],n=6,keep=False)},livefx=[moving.drive('car5',(-18,5.6),(-17.95,5.6))],**mem)),
+ ('You pick them',town(K('ms',(0.6,10.8,3.6),az=-30,h=1.0,move='push',lens=36),{'boy':P((1.2,11.9),(1.6,10.2),'curious',z=G,take=[dict(th='key',hand='R',s=1.3,world=1,keys=[(0,(*KYP,G+.1),(80,0,200)),(.42,(*KYP,G+.1),(80,0,200)),(.9,(1.2,10.4,5.6),(0,0,30))],on=(.42,1),t=.5)]),'close':P((-2.6,11.8),(1,10.6),'curious',z=G,look='boy'),**street(7,av=[(0,11),(1.6,10.6),(-2.6,11.8)],n=6)},livefx=[traffic(3)])),
+ ('exactly where',town(K('ws',(-17,8.5,4.4),az=-26,h=2.6,move='truck',lens=26),{'stiff':W((-14,7.2),(-10.5,10.4),'content',z=.1),'chai':P((-17.5,20.1),0,'smile',z=.35,bg=1),**street(9,av=[(-14,8),(-11,10),(-17,9)],n=6,keep=False)},livefx=[moving.drive('car5',(-18,5.6),(-17.95,5.6))],**mem)),
  ("He thinks you're",town(K('ms',('boy','stiff'),az=-8,h=.3,move='push',lens=36),{'boy':P((.2,11.0),(3,10.8),'proud',z=G,look='stiff',take=[dict(th='key',hand='R',s=1.3,world=1,keys=[(0,(1.55,10.4,5.6),(0,0,30)),(1,(1.75,10.4,5.6),(0,0,30))])]),'stiff':P((3.4,11.2),(0,10.8),'amazed',z=G,look='boy',p=dict(aL=(-1.2,-1.1,6.6),aR=(1.2,-1.1,6.6),kL='open',kR='open',_arms=1)),**street(7,av=[(0,11),(3.4,11.2)],n=7)},livefx=[traffic(4)])),post=.35)
 # the match: he bats at the north end of the pitch (4,-2), the bowler comes from the south
 BT=(2.9,-3.0); batup=[(0,(.95,-.55,5.9),(28,0,-20)),(1,(.95,-.55,5.9),(28,0,-20))]
@@ -200,6 +200,40 @@ B('e09',('',hamlet(K('xws',(-1,4,7.4),az=-16,h=-3.4,move='push',lens=26,amt=.2),
 B('e10',('',town(K('cu',(-50.1,14.2,5.3),az=-6,h=.7,move='push',lens=52,amt=.35),{'boy':P((-50,16.0),.1,'tearful',z=G,look=(-50.1,14.2,5.3),take=[dict(th='money',hand='R',world=1,s=1.25,keys=[(0,(-50.1,14.3,5.3),(-10,6,0)),(1,(-50.1,14.3,5.35),(-10,0,0))])])})),
  ("It's worth",town(K('mcu','boy',az=-12,h=.1,move='push',lens=44),{'boy':P((-50,16.0),.1,'gentle',z=G,look=(-50.1,14.2,5.3),hold=[('money','R','main',(0,0,0),1.)],p=dict(aR=(.4,-1.7,5.3),_arms=1)),**street(33,av=[(-50,16),(-50,14)],z0=(-66,-34),n=7)},livefx=[traffic(7)])),
  ("And it's the most",town(K('xws',(-48,13,6),az=-30,h=6,move='pull',lens=24,amt=.4),{'boy':P((-50,14.8),.1,'gentle',z=G,look=(-50,12,5),hold=[('money','R','main',(0,0,0),1.)],p=dict(aR=(.4,-1.6,5.2),_arms=1)),**street(34,av=[(-50,15),(-50,13)],z0=(-70,-28),n=9)},livefx=[traffic(7),moving.birds((-50,30),h=30)])),post=.6)
+# ================================================================ s: the bear
+SAT=dict(clock=None); BE=(12.4,10.6); bear=lambda at=BE,z=G+.30,e=(-78,0,30): put('teddy',at,z,e,.85)
+B('s01',('',town(K('xws',(4,11,5),az=-24,h=6,move='crane',lens=24),{**street(101,av=[(12.4,10.6)],n=11,z0=(-14,22))},livefx=[traffic(21),bear(),moving.birds((4,26),h=28)])),
+ ('in the middle',town(K('ws',(12.4,10.6,2.0),az=-14,h=.2,move='push',lens=30),{**street(102,av=[(12.4,10.6),(12.4,9)],n=10,z0=(4,22),walk=.9)},livefx=[traffic(21),bear()])),
+ ("there's a teddy",town(K('cu',(12.4,10.5,1.0),az=-10,h=.9,move='push',lens=46),{**street(103,av=[(12.4,10.6)],n=5,z0=(6,20),walk=.9)},livefx=[bear()])),post=.3)
+bearup=lambda f,**k: P((12.2,11.8),0,f,z=G,**k)
+low=dict(**mem)
+B('s02',('',town(K('ms',(12.3,10.9,4.4),az=-16,h=.6,move='push',lens=36),{'boy':bearup('curious',take=[dict(th='teddy',hand='LR',grip=('main','other'),s=.85,world=1,keys=[(0,(*BE,G+.6),(-60,0,20)),(.4,(*BE,G+.6),(-60,0,20)),(.95,(12.2,10.2,5.2),(0,0,0))],on=(.4,1))])},livefx=[traffic(21)])),
+ ("you're very small",town(K('mws',(2,10.6,2.4),az=-60,h=.2,move='push',lens=26),{'tiny':W((-2,10.8),(3.0,10.8),'smile',z=G,look='aunty1'),'aunty1':W((-1.6,12.4),(3.4,12.4),'neutral',z=G),**{k:{**v,'bg':1} for k,v in dict(uncle0=W((9,9.8),(0,9.9),'neutral',z=G),worker=W((-6,13.6),(4,13.6),'neutral',z=G),aunty0=W((10,12.6),(5,13.4),'neutral',z=G)).items()}},livefx=[traffic(22)],**low)),
+ ('Legs, and bags',town(K('ms',(3.4,10.4,2.7),az=-20,h=-.5,move='hand',lens=26),{'tiny':P((3.4,11.2),.2,'worried',z=G,look=(9,6,7),look0=(-4,6,7),turn=.5),'uncle1':W((0,9.4),(7,9.5),'neutral',z=G),'late':W((8,13.0),(1,12.8),'neutral',z=G),'aunty2':W((-1,12.9),(3,13.0),'neutral',z=G,hold=[('paperbag','R','main',(0,0,90),1.)]),'stiff':W((9.6,9.7),(4.4,9.6),'neutral',z=G)},livefx=[traffic(22)],**low)),
+ ('And the hand',town(K('cu',(3.2,10.9,3.3),az=-14,h=.3,move='push',lens=46),{'tiny':P((3.4,11.6),.1,'scared',z=G,look=(1.6,9.6,6),k=[(.3,.3,'f:tearful')],p=dict(aL=(-.9,-1.0,6.2),kL='open',_arms=1))},**low)),post=.6)
+B('s03',('',town(K('cu','boy',az=-8,h=.05,move='push',lens=48,amt=.4),{'boy':bearup('worried',look=(2,8,7),look0=(12,10,5),turn=.35,take=[dict(th='teddy',hand='LR',grip=('main','other'),s=.85,world=1,keys=[(0,(12.2,10.2,5.0),(0,0,0)),(1,(12.2,10.2,5.1),(0,0,0))])])},livefx=[traffic(21)])),
+ ('a little girl',town(K('xws',(0,11,6),az=-20,h=9,move='push',lens=24),{'boy':P((12.2,11.8),-.6,'worried',z=G),**street(104,av=[(12,11.6),(12,10)],n=12,z0=(-24,24))},livefx=[traffic(21)])),post=.35)
+B('s04',('',town(K('cu','boy',az=10,h=.05,move='push',lens=50,amt=.5),{'boy':bearup('focused',look=(8,4,8),k=[(.3,.3,'f:surprised')])},livefx=[traffic(21)])),
+ ('Yellow',town(K('ms',(-17.5,13.6,9.4),az=-30,h=-3.0,move='push',lens=34),{},**low)),
+ ('Red shoes',town(K('cu',(-34,17.8,3.9),az=10,h=.5,move='push',lens=44),{},livefx=[put('redshoe',(-34.7,18.1),3.42,(0,0,20),1.2),put('redshoe',(-33.5,18.2),3.42,(0,0,20),1.2)],**low)),
+ ('And a cow',town(K('ms',(-26.6,11.6,4.6),az=-34,h=.2,move='push',lens=34),{},livefx=[moving.still('cow',(-27.6,11.6),0,G)],**low)),
+ ('So you run',town(K('ws','boy',az=14,h=.3,move='follow',lens=28),{'boy':W((12,9.4),(2,9.4),'determined','run',z=G,hold=[('teddy','L','main',(0,0,0),.8)],p=dict(aL=(-.7,-1.2,5.0),_arms=1)),**street(105,av=[(x,11) for x in range(-2,14,2)],n=9,z0=(-10,20))},livefx=[traffic(21)])),post=.15)
+rb=lambda x0,x1,f='determined': W((x0,9.4),(x1,9.4),f,'run',z=G,hold=[('teddy','L','main',(0,0,0),.8)],p=dict(aL=(-.7,-1.2,5.0),_arms=1))
+B('s05',('',town(K('ms','boy',az=62,h=.3,move='follow',lens=34),{'boy':rb(4,-3),**street(106,av=[(x,11) for x in range(-6,8,2)],n=7,z0=(-10,14))},livefx=[traffic(21)])),
+ ('Past the fruit',town(K('ws',(-6,9.6,5),az=-10,h=.4,move='truck',lens=28),{'boy':rb(1,-12),**street(107,av=[(x,11) for x in range(-14,4,2)],n=8,z0=(-16,8))},livefx=[traffic(21)])),
+ ('Past a man',town(K('ms',(-13.6,10.6,5.6),az=-24,h=.3,move='push',lens=32),{'boy':rb(-10,-18,'nervous'),'chef':P((-13.4,12.8),.3,'friendly',z=G,look='boy',talk='lively',yak=(0,1),hold=[('fish','R','main',(180,0,0),1.1)],p=dict(aR=(.9,-1.9,5.8),_arms=1))},livefx=[traffic(21)])),
+ ('Yellow stripes. Red',town(K('ws','boy',az=16,h=-.6,move='follow',lens=26),{'boy':rb(-16,-23,'hyped')},livefx=[traffic(21)])),post=.1)
+CW_=moving.still('cow',(-27.6,11.2),0,G); TN=(-28.4,13.9)
+B('s06',('',town(K('ws',(-26,11.4,4.6),az=-20,h=.8,move='push',lens=26),{'boy':W((-14,9.3),(-19.6,9.4),'surprised','run',z=G,stop=1)},livefx=[CW_,traffic(21)])),
+ ('And there',town(K('ms',(-28.2,13.6,2.9),az=-24,h=.4,move='push',lens=32),{'tiny':P(TN,.5,'tearful',z=G,look=(-26,10,5),p=dict(aL=(-.35,-1.3,4.9),aR=(.35,-1.3,4.9),kL='fist',kR='fist',_arms=1))},livefx=[moving.still('cow',(-24.2,14.6),3.0,G)])),
+ ('trying so hard',town(K('cu','tiny',az=-44,h=.1,move='push',lens=46,amt=.35),{'tiny':P(TN,.5,'tearful',z=G,look=(-26,10,5),loop='sob')})),post=.45)
+B('s07',('',town(K('ms',('boy','tiny'),az=-10,h=.2,move='push',lens=34,rel=0,drop=.6),{'boy':P((-25.6,13.0),(-28.4,13.9),'gentle',z=G,look='tiny',seat=1.15,legs='tuck',knee=.5,take=[dict(th='teddy',hand='R',grip='other',s=.85,world=1,keys=[(0,(-26.8,12.6,3.4),(0,0,20)),(.8,(-27.4,13.0,3.4),(0,0,20)),(1,(-27.4,13.0,3.4),(0,0,20))])]),'tiny':P(TN,(-25.6,13),'surprised',z=G,look='boy',k=[(.55,.3,'f:happy')])},livefx=[moving.still('cow',(-33.6,11.4),0,G)])),
+ ('And she looks',town(K('mcu','tiny',az=10,h=.1,move='push',lens=44),{'tiny':P(TN,(-25.6,13),'amazed',z=G,look=(-25.8,12,5),hold=[('teddy','LR',('main','other'),(0,0,0),.8)],p=dict(aL=(-.4,-1.2,4.4),aR=(.4,-1.2,4.4),_arms=1))},livefx=[traffic(21)])),
+ ('And this time',town(K('mcu','boy',az=-14,h=.1,move='push',lens=44),{'boy':P((-25.6,13.0),(-28.4,13.9),'proud',z=G,look=(-27.4,11.6,4),seat=1.15,legs='tuck',knee=.5,p=dict(aR=(.85,-1.4,3.6),aL=(-.85,-1.4,3.6),kL='open',kR='open',dL=(-.1,-.2,1),dR=(.1,-.2,1),_arms=1))},livefx=[traffic(21)])),post=.5)
+B('s08',('',town(K('ws',(-26,12.2,4.6),az=-16,h=.8,move='push',lens=26),{'aunty1':W((-13,14.0),(-25.0,13.6),'worried','run',z=G,look='tiny',stop=1),'tiny':P(TN,.9,'surprised',z=G,look='aunty1',hold=[('teddy','R','other',(0,0,0),.8)],p=dict(aR=(.5,-1.1,4.2),_arms=1)),'boy':P((-30.8,12.6),.9,'happy',z=G,look='aunty1')},livefx=[traffic(21)])),
+ ('and holds her',town(K('ms',('aunty1','tiny'),az=-14,h=.1,move='push',lens=36,rel=0,drop=.7,amt=.3),{'aunty1':P((-26.4,13.0),(-28.4,13.9),'loving',z=G,look='tiny',seat=1.15,legs='tuck',knee=.5,p=dict(cp=.3),touch=[dict(hand='R',who='tiny',at='back',on=(0,1)),dict(hand='L',who='tiny',at='head',on=(.1,1))]),'tiny':P(TN,(-26.4,13),'gentle',z=G,look='aunty1',k=[(.4,.4,'f:tearful')])},livefx=[moving.still('cow',(-33.6,11.4),0,G)])),
+ ('And you think',town(K('mcu','boy',az=-12,h=.1,move='push',lens=44),{'boy':P((-30.8,12.6),.9,'gentle',z=G,look=(-27,12.6,4))},livefx=[traffic(21)])),
+ ('is going to feel',town(K('cu',(-27.9,12.8,3.3),az=-20,h=.5,move='push',lens=46),{'tiny':P(TN,.3,'loving',z=G,hold=[('teddy','LR',('main','other'),(0,0,0),.8)],p=dict(aL=(-.4,-1.2,4.4),aR=(.4,-1.2,4.4),_arms=1))})),post=.8)
 # ================================================================ f: the umbrella
 RN=dict(mood='rain'); rn=lambda x,y,n=260: moving.rain((x-24,x+24,y-13,y+20),n)
 UM=lambda at,rot,q0=0,**k: dict(th='umbrella',hand=k.pop('hand','R'),world=1,keys=[(0,at,rot),(1,at,rot)],**k)
@@ -228,6 +262,35 @@ B('f09',('',town(K('ws',('boy','close'),az=236,h=.6,move='follow',lens=28,rel=0)
  ('You both get',town(K('ms',('boy','close'),az=250,h=.3,move='follow',lens=36,rel=0),{'boy':W((5,-11.4),(0,-11.4),'laughing',z=G,look='close',walk='happy',hold=[('umbrella','R','main',(0,26,0),1.)],p=dict(aR=(.6,-1.3,6.0),_arms=1)),'close':W((5.4,-13.4),(.4,-13.4),'laughing',z=G,look='boy',walk='happy')},livefx=[rn(2,-10)],free=1,**RN)),
  ("And it's the best",town(K('xws',(-6,-6,6),az=212,h=7,move='pull',lens=24,amt=.45),{'boy':W((0,-11.4),(-8,-11.4),'laughing',z=G,look='close',walk='happy',hold=[('umbrella','R','main',(0,-4,0),1.)],p=dict(aR=(.2,-1.3,6.4),_arms=1)),'close':W((.4,-13.4),(-7.6,-13.4),'laughing',z=G,look='boy',walk='happy'),**street(56,n=5,south=0)},livefx=[rn(-6,-6,320),traffic(11)],free=1,**RN)),post=1.0)
 
+# ================================================================ k: the guitar
+GS=(17.4,10.7); guitarup=put('guitar',GS,9.85,(0,90,8),.95); DAYH=dict(clock=(17,10))
+B('k01',('',home(K('ws',(15,8.6,7.0),az=-30,h=.8,move='push',lens=26),{'boy':W((6,0),(12.4,4.6),'curious',stop=1,look=(17.4,10.7,10)),'grandpa':P((7.4,7.9),.1,'sleepy',seat=2.55)},livefx=[guitarup],**DAYH)),
+ ('Nobody ever plays',home(K('ms',(17.0,10.7,10.0),az=-26,h=-.6,move='push',lens=36),{},livefx=[guitarup],**DAYH)),post=.4)
+B('k02',('',home(K('ms',(16.6,8.8,9.0),az=-40,h=.3,move='push',lens=34),{'boy':P((17.0,8.9),PI_,'mischievous',z=2.6,look=GS+(9.6,),take=[dict(th='guitar',hand='R',grip='low',s=.95,world=1,keys=[(0,(*GS,9.85),(0,90,8)),(.5,(*GS,9.85),(0,90,8)),(1,(16.9,9.4,8.6),(0,60,20))],on=(.5,1),t=.6)])},**DAYH)),post=.7)
+SG=(0,23.6); FAIR=dict(mood='dusk',**mem); gtr=lambda dy=0.,s=1.: dict(th='guitar',hand='L',grip='neck',s=s,keys=[(0,(.42,-1.02,3.95),(0,-64,0)),(1,(.42,-1.02,3.97),(0,-64,0))])
+band_=lambda f='singing',**k: P(SG,0,f,z=2.2,take=[gtr()],loop='strum',p=dict(aR=(.62,-1.65,4.35),kR='relax',dR=(-.7,-.5,-.4),_arms=1),**k)
+seats_=[(-6.6,12),(-3.4,12.4),(3.2,12.2),(6.4,12),(-5,8.6),(5,8.4)]
+aud=lambda ks: {k:P(seats_[i],PI_,('bored','unimpressed','sleepy','annoyed')[i%4],bg=1,look=(0,23,9)) for i,k in enumerate(ks)}
+mela=sh('mela')
+B('k03',('',mela(K('xws',(0,18,7),az=-14,h=2.4,move='push',lens=24),{'youngpa':band_('happy',look=(0,8,7)),**aud(['uncle0','aunty0','worker','uncle1','aunty2','stiff']),'gran':P((0,12.6),PI_,'smile',look='youngpa')},**FAIR)),
+ ("He's on a tiny",mela(K('ms','youngpa',az=-14,h=-.6,move='push',lens=34),{'youngpa':band_('excited',look=(0,8,7))},**FAIR)),
+ ('And he is',mela(K('mcu','youngpa',az=12,h=.1,move='hand',lens=42),{'youngpa':band_('singing',look=(1,8,9),k=[(.3,.2,dict(hl=.2))])},**FAIR)),post=.45)
+B('k04',('',mela(K('ws',(0,13,5),az=166,h=1.0,move='push',lens=26),{'gran':P((0,12.6),PI_,'smile',look='youngpa'),**{k:W(seats_[i],(seats_[i][0]*2.6,seats_[i][1]-6),'annoyed') for i,k in enumerate(['uncle0','aunty0','worker','uncle1'])},'youngpa':band_('happy',look='gran')},**FAIR)),
+ ('Except one',mela(K('mcu','gran',az=-12,h=.1,move='push',lens=44),{'gran':P((0,12.6),PI_,'smile',look='youngpa',k=[(.55,.3,'f:laughing')])},**FAIR)),
+ ("And she's clapping",mela(K('ms',('gran',),az=150,h=.3,move='push',lens=34,rel=0),{'gran':P((0,12.6),PI_,'laughing',look='youngpa',loop='clap'),'youngpa':band_('loving',look='gran')},**FAIR)),post=.4)
+B('k05',('',mela(K('ws',(0,18,6.4),az=62,h=1.0,move='orbit',lens=28,amt=20),{'youngpa':P((0,21.4),0,'loving',z=.9,seat=1.3,look='gran',take=[gtr()],loop='strum',p=dict(aR=(.62,-1.65,4.35),kR='relax',dR=(-.7,-.5,-.4),_arms=1)),'gran':P((0,15.6),PI_,'loving',look='youngpa')},**FAIR)),
+ ('Until they',mela(K('xws',(0,18,6),az=-26,h=5,move='pull',lens=24,amt=.4),{'youngpa':band_('loving',look='gran'),'gran':P((0,14.6),PI_,'loving',look='youngpa')},**FAIR)),post=.6)
+PF=(1.5,11.5,8.6)
+B('k06',('',home(K('cu',PF,az=-12,h=-.2,move='push',lens=44,amt=.4),{},**DAYH)),
+ ('You never got',home(K('mcu','boy',az=-150,h=.1,move='push',lens=40),{'boy':P((2.4,7.4),PI_,'gentle',look=PF,k=[(.5,.4,'f:nostalgic')])},**DAYH) if 0 else home(K('ms','boy',az=150,h=.3,move='push',lens=34),{'boy':P((2.6,6.6),PI_+.15,'nostalgic',look=PF)},**DAYH)),post=.6)
+GP=(9.6,7.9); lapg=lambda **k: dict(th='guitar',world=1,s=1.,**k)
+B('k07',('',home(K('ms',('grandpa','boy'),az=-64,h=.3,move='push',lens=32,rel=0,drop=1.4),{'grandpa':P(GP,.1,'surprised',seat=2.55,look=(9.6,6.2,4.4)),'boy':P((9.7,3.7),(9.6,7.9),'gentle',look='grandpa',take=[lapg(hand='LR',grip=('low','neck'),keys=[(0,(9.4,5.2,4.8),(0,-70,4)),(.8,(9.7,6.2,4.4),(0,-68,4)),(1,(9.7,6.2,4.4),(0,-68,4))])])},**DAYH)),
+ ('And he looks',home(K('mcu','grandpa',az=-12,h=.1,move='push',lens=44,amt=.35),{'grandpa':P(GP,.1,'nostalgic',seat=2.55,look=(9.8,6.4,4.3),take=[lapg(hand='L',grip='neck',keys=[(0,(9.95,6.75,4.05),(0,-64,6)),(1,(9.95,6.75,4.05),(0,-64,6))])],p=dict(aR=(.5,-1.5,4.1),kR='flat',_arms=1),k=[(.6,.5,'f:tearful')])},**DAYH)),post=.8)
+pl=lambda f: P(GP,.1,f,seat=2.55,take=[lapg(hand='L',grip='neck',keys=[(0,(9.95,6.75,4.05),(0,-64,6)),(1,(9.95,6.75,4.05),(0,-64,6))])],loop='strum',p=dict(aR=(.62,-1.62,3.55),kR='relax',dR=(-.7,-.5,-.4),_arms=1))
+B('k08',('',home(K('ms','grandpa',az=14,h=.2,move='push',lens=36),{'grandpa':pl('laughing')},**DAYH)),
+ ("He's still",home(K('ws',(9.6,5,4.8),az=-18,h=1.0,move='push',lens=26),{'grandpa':pl('singing'),'sister':P((6.4,7.9),-.4,'giggling',seat=2.55,look='grandpa',loop='clap'),'boy':P((13.0,7.9),.5,'laughing',seat=2.55,look='grandpa'),'mother':P((3.4,3.4),(9.6,7.9),'loving',look='grandpa')},**DAYH)),
+ ("And it's the most",home(K('cu',PF,az=10,h=-.1,move='pull',lens=44,amt=.3),{},**DAYH)),
+ ("song you've",home(K('mcu','grandpa',az=-10,h=.1,move='push',lens=44),{'grandpa':pl('loving')},**DAYH)),post=1.4)
 # ================================================================ g: the bag by the door
 BG=(18.7,-12.6); BZ=1.86; bagon=put('briefbag',BG,BZ,(0,0,90),1.1); NH=dict(mood='night',clock=(9,40))
 B('g01',('',home(K('ws',(15.8,-10.2,4.8),az=-128,h=1.2,move='push',lens=26),{'boy':W((11.5,-1.0),(15.2,-7.4),'neutral',look=(18.7,-12.6,3),stop=1)},livefx=[bagon],**NH)),

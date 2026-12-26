@@ -27,6 +27,8 @@ add('gopi',b=K_(leg=.54,tor=.46,w=.72),sc=1.10,top='#F2B23C',cloth='tee',sleeve=
 add('tiny',b=K_(leg=.44,tor=.40),sc=1.06,top='#E8A0B8',cloth='tee',sleeve='short',skirt=dict(col='#B05A80',top=.92,hem=1.12,drop=.30,line='#7A3A58'),shoe='#7A4A2C',feet='flat',hair='sister',hairc='#4A2E22',cols=dict(tie='#F2D489',clip='#F2D489'),lay=dict(ey=-.13,by=.17,my=-.50,lash=1,cx=.60,cy=-.38,bl=1.))
 lady('oldie','#C98A5A','#8A5A3A','#E8D8B8','grandma','#D8D8DA',1.0,'round',1.10); lady('nurse','#F4F6F8','#F4F6F8',None,'grandma',DBR,.88,None,1.16); lady('lass','#E2705A','#3A5A8A',None,'mother',BLK,.84,None,1.14); lady('rider','#6A8CC4','#2C3C66',None,'mother',BRN,.86,'thin',1.15)
 man('mason','#E8C060','tee','#5A5048','cap','#F2B21E',sc=1.20,tache='handle',cols=dict(strap='#F2B21E',bill='#D99A16')); man('late','#EAF1F8','shirt','#3A4256','side',BLK,collar='shirt',shirt='#EAF1F8',scarf='#C8303C'); man('lover','#D9486E','sweater','#3E4A5C','curly',DBR,sc=1.18); man('stiff','#6A8A5A','sweatervest','#5A4A3E','short',BRN,sc=1.18,collar='shirt',shirt='#F2EFE6',slc='#F2EFE6',w=1.02)
+add('youngpa',b=dict(leg=.78,tor=.86,w=.90,d=.92),sc=1.24,top='#F2EFE6',cloth='shirt',slv='band',pants='#6A4A34',legs='straight',legt='trouser',shoe='#4A3428',feet='leather',hair='side',hairc=BLK,collar='shirt',shirt='#F2EFE6',glass='round',tache='handle',tachec=BLK,lay=dict(ey=-.04,by=.32,my=-.62,tz=-.42,er=.90,brow=.95))
+lady('gran','#E77FA0','#8E3A5E',None,'close',BLK,.82,None,1.14,'#F2D489')
 PEOPLE['boyg']=dict(PEOPLE['boy'],glove='#D9486E')
 for v in PEOPLE.values():
     for k in [k for k,x in v.items() if x is None]: del v[k]

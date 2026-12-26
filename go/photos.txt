@@ -1,4 +1,4 @@
-film=test1
-n=10
+film=touch
+n=20
 width=1920
-run=1
+run=3

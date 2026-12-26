@@ -71,3 +71,9 @@ Pictures over the film: `hud=(inches before, after[, when])`, a tailor's tape in
 ## Added with test1
 - People: engine/extras.py (26 townspeople). Hair: short, side, curly.
 - Things: `bus` (school bus, 21 long, +x forward), `cup`, `cupbroken`.
+
+## Since the film `touch` (2026-12-27)
+- Places: home (kitchen + living room; day dawn night lamp), den (bedroom), town (market street, bus stop, park; day rain gold), yard (school, three floors, cricket), klas (classroom; day night), coach (city bus / night train; day night), cell (poor room), site (building site), depot (railway platform), hamlet (village), bureau (office at night), ward (hospital room).
+- People: tot (hero as a small child) gopi tiny oldie nurse lass rider mason late lover stiff youngpa gran boyg (gloves).
+- Things with a grip: cup glass plate rope bat cricketball pen pencil book openbook phone money note4 ticket key paperbag umbrella umbrellac tiffin tiffinc remote jar cookie shoe1 redshoe chalk satchel satchel2 briefbag brick stack kettle spool nib guitar teddy fish spoon football polep momhand.
+- Moving: car1-5 auto bike1-2 cycle cart bus railcoach, dog (sits, runs), cow, birds, kite, rain, dust, leaves.

@@ -42,6 +42,20 @@ drone(S_('d01'),X('d02'),[33,45,52],30); sneaky(S_('d01'),X('d02'),84,.8); drone
 band(S_('t01'),X('t01')-.3,126,BSN,.85,1,-3); tune(S_('t02'),X('t03')-.1,66,CEL,42,0,PNO,26); pad(S_('t02'),X('t03'),F1,22); sneaky(S_('t04'),X('t04')-.6,92,.75)
 # e the note: grows from one instrument to all
 pad(S_('e01'),X('e02'),C1,24); tune(S_('e01'),X('e02'),76,GTR,44); q=S_('e03'); tune(q,X('e08'),80,GTR,46,0,GTR,34); tune(S_('e05'),X('e08'),80,FLU,44); pad(S_('e06'),X('e09'),C1,28); tune(S_('e08'),X('e09'),80,STR,50); band(S_('e09'),X('e09'),112,FLU,.8,1,0,'uku'); tune(S_('e10'),X('e10'),66,PNO,44,0,HARP,28)
+# s the bear
+band(S_('s01'),X('s01')-.1,116,FLU,.8,1,0,'uku'); drone(S_('s02')+.8,X('s02'),[45,51,57],32); tune(S_('s02')+1.5,X('s02'),50,CEL,34,-3); drone(S_('s03'),X('s03'),[33,45],30); [note(PIZ,S_('s04')+.17*i,.12,45+(0,7,12,7,0,8,12,8)[i%8],44+min(22,i*.6)) for i in range(int((X('s05')-S_('s04'))/.17))]; [hit(S_('s04')+.34*i,36 if i%2==0 else 42,34) for i in range(int((X('s05')-S_('s04'))/.34))]; tune(S_('s05'),X('s05'),150,FLU,46); pad(S_('s06'),X('s08'),C1,28); tune(S_('s06')+.6,X('s07'),72,PNO,42,0,HARP,28); tune(S_('s08'),X('s08'),72,STR,50,0,HARP,32)
+# k the guitar itself is the music
+pad(S_('k01'),X('k02'),F1,20); note(24,S_('k02')+1.3,2,52,50); 
+def twang(a,b,bpm,v=52,wrong=.10):
+    t=a; bt=60/bpm; r_=np.random.default_rng(int(a)); n=0
+    while t<b-.3:
+        for o,p,d in MEL:
+            if t+o*bt<b-.2: note(24,t+o*bt+r_.uniform(-.03,.05),d*bt*1.2,p-12+(1 if r_.random()<wrong else 0),v)
+        for c in range(4): 
+            r,ch=CH[c]; x=t+c*4*bt
+            for q in(0,2): x+q*bt<b-.3 and chord(24,x+q*bt+r_.uniform(0,.04),1.6*bt,[y-12 for y in ch],v-14)
+        t+=16*bt
+twang(S_('k03'),X('k04'),92,54,.22); twang(S_('k05'),X('k05'),76,50,.05); pad(S_('k05'),X('k06'),C1,24); tune(S_('k06'),X('k07'),60,CEL,34); twang(S_('k08')+.2,X('k08')-.2,88,56,.10); tune(S_('k08')+2.,X('k08')-.2,88,STR,40)
 # f rain
 band(S_('f01'),X('f01')-.1,124,CLAR,.7,1,0); tune(S_('f02'),X('f02'),84,CEL,42,0,UKU,30); pad(S_('f03')+.4,X('f07'),A1,28); tune(S_('f04')+.2,X('f07'),54,PNO,46,-3); tune(S_('f05'),X('f06'),54,CELLO,36,-15); pad(S_('f08'),X('f09'),C1,32); tune(S_('f08'),X('f09'),92,STR,50,0,GTR,42); band(S_('f09'),X('f09'),112,FLU,.8,1,0,'uku')
 # g father

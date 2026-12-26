@@ -148,3 +148,4 @@ G('momhand',p=(-.068*0+.0,.0,.0),n=X_,th=Z_,z=-.34); G('pillbox',p=(-.2,0,.2),n=
 GRIPS['cricketball']['tips']=dict(GRIPS['cricketball']['main'],z=-.50); G('stack',p=(0,0,-.26),n=Z_,th=(0,1,0),z=-.24); G('stack','other',p=(0,0,-.26),n=Z_,th=(0,-1,0),z=-.24)
 G('quilt','a',p=(1.0,-.30,.10),n=(0,.25,-1),th=(-1,0,0),z=-.42,spread=(.05,0,0,-.05)); G('quilt','b',p=(-.6,-.30,.10),n=(0,.25,-1),th=X_,z=-.42)
 GRIPS['satchel2']=GRIPS['satchel']; GRIPS['tiffine']=GRIPS['tiffin']; GRIPS['umbrella']['low']=dict(GRIPS['umbrella']['main'],p=(0,.085,-.42))
+G('guitar','neck',p=(0,-.065,1.75),n=(0,-1,0),th=Z_,z=-.36); G('guitar','low',p=(0,-.065,.75),n=(0,-1,0),th=Z_,z=-.36); G('teddy',p=(-.42,0,-.05),n=X_,th=Z_,z=-.30); G('teddy','other',p=(.42,0,-.05),n=(-1,0,0),th=Z_,z=-.30); G('fish',p=(0,.16,.5),n=(0,-1,0),th=Z_,z=-.34)
