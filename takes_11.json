@@ -1,0 +1,30 @@
+{
+"b06": {
+"score": 0.95,
+"match": 1.0,
+"f0": 116,
+"dur": 4.0,
+"heard": " And your first thought is not, wow, that's beautiful.  Your first thought is."
+},
+"d09": {
+"score": 1.0,
+"match": 1.0,
+"f0": 144,
+"dur": 3.52,
+"heard": " And you're back.  He's right in front of you.  What are you staring at?"
+},
+"f02": {
+"score": 0.99,
+"match": 1.0,
+"f0": 130,
+"dur": 8.48,
+"heard": " Everybody runs, and your best friend is standing at the bus stop, holding out her umbrella.  Take it, she says.  I like the rain."
+},
+"h05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 145,
+"dur": 5.92,
+"heard": " Not really. Not since you were small. Not since you decided you were too big for that."
+}
+}
