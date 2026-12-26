@@ -73,7 +73,7 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
 8. Set `name=` in `render.go`, push. The film appears under Releases by itself; a small copy goes to the `check` branch, look at it before telling the owner it is done.
 
 ## render.go
-`n` parts (use 20), `only` part numbers to redo (blank = all, `none` = no part), `opening` 0-7 (blank = all, `none`), `from` run number whose finished clips are reused, `name` of the release.
+`n` parts (use 20), `only` part numbers to redo (blank = all, `none` = no part), `opening` 0-7 (blank = all, `none`), `from` run numbers (comma between them, oldest first) whose finished clips are reused; with `only=none` and `opening=none` it only joins, `name` of the release.
 If a part fails: fix it, then push `only=<that part>`, `opening=none`, `from=<id of the first run>`.
 
 ## Local setup

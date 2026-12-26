@@ -1,5 +1,5 @@
 """opening + 199 clips + end card, one sound track.   join.py audio | end | join <folder with clips> <out.mp4>"""
-import os,sys,subprocess,glob,re,math,shutil; HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
+import os,sys,subprocess,glob,re,math,shutil; HERE=os.path.dirname(os.path.abspath(__file__)); CWD=os.getcwd(); os.chdir(HERE)   # paths given by the caller belong to CWD
 import post,numpy as np; from post import *; from shots import SHOTS,V,START,END0,END; from PIL import ImageDraw,ImageFont
 K=W/1920; FT=lambda f,s:ImageFont.truetype(f'../engine/fonts/{f}.ttf',round(s*K)); ENC=['-c:v','libx264','-crf','15','-preset','medium','-bf','0','-g','48','-pix_fmt','yuv420p','-video_track_timescale','12288','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709']; NO=25
 def card(t):
@@ -21,9 +21,9 @@ if __name__=='__main__':
     m=sys.argv[1]
     if m=='card': enc_card(None,END-1.0)
     if m=='audio':   # opening sound + episode sound -> track.m4a, kept in the repository
-        subprocess.run(f"ffmpeg -y -loglevel error -i {sys.argv[2]} -i /tmp/ep_mix.wav -filter_complex '[0]atrim=0:{round(START*24)/24},asetpts=N/SR/TB,aformat=channel_layouts=stereo[a];[1]aformat=channel_layouts=stereo[b];[a][b]concat=n=2:v=0:a=1' -c:a aac -b:a 320k track.m4a",shell=True,check=True)
+        subprocess.run(f"ffmpeg -y -loglevel error -i {os.path.join(CWD,sys.argv[2])} -i /tmp/ep_mix.wav -filter_complex '[0]atrim=0:{round(START*24)/24},asetpts=N/SR/TB,aformat=channel_layouts=stereo[a];[1]aformat=channel_layouts=stereo[b];[a][b]concat=n=2:v=0:a=1' -c:a aac -b:a 320k track.m4a",shell=True,check=True)
     if m=='join':
-        import score_len as sl; D,out=os.path.abspath(sys.argv[2]),os.path.abspath(sys.argv[3]); enc_card(D+'/end.mp4')
+        import score_len as sl; D,out=[os.path.join(CWD,x) for x in sys.argv[2:4]]; enc_card(D+'/end.mp4')
         want=[(f'o{i:02d}',n) for i,n in enumerate(sl.opening())]+[(f"{s['i']:03d}",round(s['t1']*24)-round(s['t0']*24)) for s in SHOTS]+[('end',round(END*24)-round(END0*24))]
         bad=[]
         for f,n in want:

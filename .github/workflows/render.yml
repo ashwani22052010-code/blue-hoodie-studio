@@ -65,11 +65,14 @@ jobs:
         with: { python-version: '3.11' }
       - name: install
         run: bash .github/install.sh
-      - name: clips of an earlier run
+      - name: clips of earlier runs
         if: needs.plan.outputs.from != ''
-        uses: actions/download-artifact@v4
-        with: { path: old, merge-multiple: true, run-id: '${{ needs.plan.outputs.from }}', github-token: '${{ github.token }}' }
+        env: { GH_TOKEN: '${{ github.token }}', FROM: '${{ needs.plan.outputs.from }}' }
+        run: |
+          mkdir -p old
+          for id in ${FROM//,/ }; do gh run download "$id" -D "dl-$id"; find "dl-$id" -name '*.mp4' -exec cp {} old/ \;; rm -rf "dl-$id"; done; ls old | wc -l
       - name: clips of this run
+        if: needs.plan.outputs.m != '[]' || needs.plan.outputs.o != '[]'
         uses: actions/download-artifact@v4
         with: { path: new, merge-multiple: true }
       - name: join
