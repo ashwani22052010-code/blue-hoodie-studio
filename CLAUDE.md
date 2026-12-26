@@ -10,6 +10,8 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
 - All heavy rendering on **GitHub Actions** in many parts, never in the chat's own machine.
 - New places, people and props are added to `engine/` as stories need them. The owner can send sketches: match them exactly.
 
+**Read `QUALITY.md` first: the owner's full list of what must be right in every film.**
+
 ## Map
 | file | what it is |
 |---|---|
