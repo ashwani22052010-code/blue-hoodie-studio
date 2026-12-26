@@ -75,7 +75,7 @@ def hall():
     _lamp(W,'sun','SUN',(0,0,30),Vector((.80,.30,-.50)).to_track_quat('-Z','Y').to_euler(),6.5,(1,.80,.56)); _lamp(W,'win0','AREA',(X0+.5,-2.5,8),(0,-math.pi/2,0),700,(.90,.94,1.),(9,7)); _lamp(W,'fill','AREA',(3,-9,13.4),(0,0,0),1050,(1,.90,.76),(22,12)); _lamp(W,'kit','AREA',(9.8,Y1+4,13.6),(0,0,0),420,(1,.88,.70),(8,5)); return _finish(W,(.62,.62,.66),.30)
 def light_hall(W,mood):
     g=mood=='sad'; W['sun'].data.energy=2.2 if g else 6.5; W['sun'].data.color=(.86,.84,.92) if g else (1,.80,.56); W['win0'].data.energy=520 if g else 700; W['win0'].data.color=(.78,.86,1.) if g else (.90,.94,1.); W['fill'].data.energy=560 if g else 1050; W['fill'].data.color=(.92,.90,.96) if g else (1,.90,.76); n=mood=='night'; D.materials['hsky'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.05 if n else 1.1; W['kit'].data.energy=900 if n else 420
-    if n: W['sun'].data.energy=.9; W['sun'].data.color=(.50,.64,1.); W['win0'].data.energy=260; W['win0'].data.color=(.40,.56,1.); W['fill'].data.energy=300; W['fill'].data.color=(.50,.58,1.)
+    if n: W['sun'].data.energy=2.6; W['sun'].data.color=(.50,.64,1.); W['win0'].data.energy=900; W['win0'].data.color=(.40,.56,1.); W['fill'].data.energy=1050; W['fill'].data.color=(.50,.58,1.)
 def house(x,y,w,d,h,c,r,lit=.4):
     m=M('hs%.2f%.2f'%c[:2],paint,tuple(v*.9 for v in c),c,.85); box('h',(w,d,h),m,(x,y,h/2-22),bev=.1); box('hc',(w+.6,d+.6,.6),M('hcap',flat,(.40,.38,.46)),(x,y,h-22),bev=.08); on=M('wlit',flat,(1.,.70,.32),.5,3.2); off=M('woff',flat,(.08,.10,.18),.2)
     sy=-1 if y>0 else 1; [box('hw',(1.7,.3,2.2),on if r.random()<lit else off,(x-w/2+2+i*3.4,y+sy*(d/2+.02),h-26-j*4.6),bev=.03) for i in range(int((w-2)//3.4)) for j in range(3)]

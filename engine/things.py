@@ -140,7 +140,7 @@ COL.update(candy='#E0336A',candyl='#F78CAE',candyd='#A81B48',white_='#FFF3F6',ca
 def _chat(L):
     """a telephone screen: [(right side?, text)]"""
     from PIL import Image as PI,ImageDraw,ImageFont; import os
-    im=PI.new('RGB',(640,1240),(228,238,232)); d=ImageDraw.Draw(im); F=lambda s: ImageFont.truetype(os.path.dirname(os.path.abspath(__file__))+'/fonts/deva.ttf',s); d.rectangle((0,0,640,150),fill=(20,120,104)); d.ellipse((30,34,112,116),fill=(250,250,250)); d.text((140,44),'मेरा भाई',font=F(52),fill=(255,255,255)); y=210
+    im=PI.new('RGB',(640,1240),(228,238,232)); d=ImageDraw.Draw(im); F=lambda s: ImageFont.truetype(os.path.dirname(os.path.abspath(__file__))+'/fonts/deva.ttf',s); d.rectangle((0,0,640,150),fill=(20,120,104)); d.ellipse((30,34,112,116),fill=(250,250,250)); d.text((140,44),'मेरा भाई',font=F(52),fill=(255,255,255)); y={1:640,2:480,4:200}[len(L)]
     for r,t in L:
         f=F(46); W=[]; l=''
         for w in t.split():
@@ -149,11 +149,11 @@ def _chat(L):
         W.append(l); h=len(W)*62+44; x0=140 if r else 30; d.rounded_rectangle((x0,y,x0+470,y+h),30,fill=(206,244,198) if r else (255,255,255)); [d.text((x0+26,y+16+i*62),q,font=f,fill=(24,30,40)) for i,q in enumerate(W)]; y+=h+36
     return im
 def _pil(im): a=np.asarray(im.convert('RGBA'))[...,[2,1,0,3]].copy(); return cairo.ImageSurface.create_for_data(bytearray(a.tobytes()),cairo.FORMAT_ARGB32,*im.size)
-CH=['आज शाम मेरा शो है। तू आएगा ना?','सॉरी भाई, मैं बीमार हूँ','कोई बात नहीं भाई। तू ठीक हो जा।','शो मैं तेरे लिए दोबारा कर दूँगा।']
+CH=['आज शाम मेरा शो है। तू आएगा ना?','सॉरी भाई मैं बीमार हूँ','कोई बात नहीं भाई। तू ठीक हो जा।','शो मैं तेरे लिए दोबारा कर दूँगा।']
 def _sheet(n):
     """the letter, written by somebody one inch tall who runs: n words are there"""
     from PIL import Image as PI,ImageDraw,ImageFont; import os
-    im=PI.new('RGB',(1200,860),(252,248,236)); d=ImageDraw.Draw(im); [d.line((0,y,1200,y),fill=(196,214,232),width=4) for y in range(130,860,110)]; f=ImageFont.truetype(os.path.dirname(os.path.abspath(__file__))+'/fonts/kalam-devanagari-700.ttf',190); P=[('मम्मी,',90,60),('मैंने',90,300),('झूठ',480,310),('बोला',780,290),('था।',420,560)]; [d.text((x,y),t,font=f,fill=(40,42,60)) for t,x,y in P[:n]]; return im
+    im=PI.new('RGB',(1200,860),(252,248,236)); d=ImageDraw.Draw(im); [d.line((0,y,1200,y),fill=(196,214,232),width=4) for y in range(130,860,110)]; f=ImageFont.truetype(os.path.dirname(os.path.abspath(__file__))+'/fonts/kalam-devanagari-700.ttf',190); P=[('मम्मी,',90,60),('मैंने',90,300),('झूठ',440,310),('बोला',800,290),('था।',420,560)]; [d.text((x,y),t,font=f,fill=(40,42,60)) for t,x,y in P[:n]]; return im
 def _memory():
     """an old photograph: mother with a small boy on her shoulders"""
     from PIL import Image as PI,ImageDraw
@@ -165,10 +165,10 @@ TEX.update({f'chat{i}':(lambda i:lambda:_pil(_chat([(j==1,CH[j]) for j in range(
 TEX.update(photo1=lambda:_pil(__import__('places').photo(0) if 0 else _memory())); COL.update({k:'#FFFFFF' for k in TEX if k[:4]=='chat' or k[:3]=='let' or k=='photo1'}); BUILD.update(photo=lambda:[page(1.7,1.3,'photo1','paper',.04,th=.012)]); COL.update(rubber='#2F7FD0',strap='#F2C230',sockm='#F0685A',sockw='#F6F0E4',penc='#F2B21E',penw='#EBC79A',pink='#F08AA0',coinm='#D9A93A',leaf='#3E9A3A',leaf2='#57B84A',terra='#B8542B',milk='#FBFBF6',glassy='#CFE6EE')
 def bigplant():
     r=np.random.default_rng(8); g=[lathe([(.02,0),(1.0,0),(1.35,2.0),(1.5,2.1),(1.5,2.4),(1.2,2.4),(.02,2.1)],'terra')]; P=np.array([[.25*math.sin(i*.8),.2*math.cos(i*.6),2.0+i*.92] for i in range(12)]); g.append((sweep(P,np.linspace(.30,.12,12),m=12),'leaf',None,1))
-    for i in range(26): a=i*2.4; z=3.4+i*.36; L=2.3-.030*i; c=np.array([.25*math.sin((z-2)/.92*.8),.2*math.cos((z-2)/.92*.6),z]); q=np.array([math.cos(a),math.sin(a),.35]); g.append((sweep(np.stack([c+q*t*L-np.array([0,0,1])*(t*t*.9) for t in np.linspace(0,1,7)]),[.05,.26,.42,.46,.36,.18,.03],[.05,.06,.07,.07,.06,.05,.02],12,side=(-math.sin(a),math.cos(a),0)),'leaf2' if i%3 else 'leaf',None,.9))
+    for i in range(26): a=i*2.4; z=3.4+i*.36; L=3.1-.045*i; c=np.array([.25*math.sin((z-2)/.92*.8),.2*math.cos((z-2)/.92*.6),z]); q=np.array([math.cos(a),math.sin(a),.35]); g.append((sweep(np.stack([c+q*t*L-np.array([0,0,1])*(t*t*.9) for t in np.linspace(0,1,7)]),[.06,.40,.66,.72,.56,.28,.04],[.05,.06,.07,.07,.06,.05,.02],12,side=(-math.sin(a),math.cos(a),0)),'leaf2' if i%3 else 'leaf',None,.9))
     return g
 BUILD.update(phone1=lambda:phone('chat1'),phone2=lambda:phone('chat2'),phone4=lambda:phone('chat4'),bigplant=bigplant,
- chappal=lambda:[(sweep(np.array([[0,-1.5,.12],[0,-.9,.12],[0,0,.12],[0,.9,.12],[0,1.5,.12]]),[.42,.62,.52,.50,.36],[.12]*5,28,side=(1,0,0),cap=(.5,.5)),'rubber',None,1)]+[(sweep(spl([(0,-.95,.24),(s*.30,-.55,.52),(s*.52,.25,.24)]),.075,m=10,side=(0,1,0)),'strap',None,.7) for s in(-1,1)],
+ chappal=lambda:[(sweep(np.array([[0,-1.5,.12],[0,-.9,.12],[0,0,.12],[0,.9,.12],[0,1.5,.12]]),[.42,.62,.52,.50,.36],[.12]*5,28,side=(1,0,0),cap=(.5,.5)),'rubber',None,1)]+[(sweep(np.array([(0,-.95,.24),(s*.18,-.75,.44),(s*.34,-.35,.50),(s*.52,.25,.24)]),.075,m=10,side=(0,1,0)),'strap',None,.7) for s in(-1,1)],
  sock=lambda:[(sweep(spl([(0,1.3,.34),(0,.6,.30),(0,-.1,.30),(.15,-.7,.32),(.55,-1.1,.30),(.95,-1.2,.26)],24),np.interp(np.linspace(0,1,24),[0,.1,.6,1],[.36,.34,.36,.24]),np.interp(np.linspace(0,1,24),[0,.6,1],[.28,.26,.20]),20,side=(1,0,0),cap=(.4,.8)),'sockm',None,1),(ring(0,.38,.30,.07,28,8)@rot(R(90),0,0).T+[0,1.26,.34],'sockw',None,.8)],
  pencil=lambda:[rod([(0,0,.35),(0,0,2.6)],.075,'penc',.6,8),(sweep(np.array([[0,0,0],[0,0,.36]]),[.012,.075],m=10,cap=(0,0)),'penw',None,.6),(sweep(np.array([[0,0,-.02],[0,0,.10]]),[.008,.024],m=8),'black',None,.3),rod([(0,0,2.6),(0,0,2.8)],.085,'pink',.6)],
  coin=lambda:[disc((0,0,.03),.18,.05,'coinm',.7)],milk=lambda:[lathe([(.02,0),(.20,0),(.25,.62),(.23,.62),(.02,.50)],'glassy',ol=.6),lathe([(.02,.02),(.19,.02),(.236,.50),(.02,.51)],'milk',ol=.1)],

@@ -22,7 +22,7 @@ def beat(line,shots,pre=.16,post=.40,d=None,mark=None):
         SHOTS.append(s); t=t1
     T[0]=t
 def yaw(a,b): return math.atan2(b[0]-a[0],-(b[1]-a[1]))
-def P(at,rot=0,f=None,**k): r=dict(at=at,rot=rot if not isinstance(rot,tuple) else yaw(at,rot),b='stand',k=[]); r.update({'f':f} if f else {}); r.update(k); return r
+def P(at,rot=0,f=None,**k): r=dict(at=at,rot=rot if not isinstance(rot,tuple) else yaw(at,rot),b='stand',k=[]); r.update({'f':f} if f else {}); r.update({'cheat':1} if isinstance(rot,tuple) else {}); r.update(k); return r
 def go(at,v,mv='walk',**k): r=dict(at=at,v=v,rot=None,mv=mv,b='stand',k=[]); r.update(k); return r
 def X(st,mood,cam,cast,c=None,**kw): return dict(set=st,mood=mood,cam=cam if isinstance(cam,tuple) else (cam,20,5,0,40),cast=cast,cx=c or {},**kw)
 def card(lines): return dict(set='card',card=lines,cam=('abs',),cast={},mood='day')
