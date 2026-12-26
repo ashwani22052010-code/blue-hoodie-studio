@@ -6,7 +6,7 @@ from people import Person,PEOPLE,EXPR
 from things import Things,place,MX
 from places import EXPO,OUTDOOR,LIGHTS
 import land
-import life,extras,hands,grasp,walk
+import life,extras,hands,grasp,walk,moving
 from acting import LOOPS,alive,tread,grown,yak
 from poses import POSES
 HERE=os.path.dirname(os.path.abspath(__file__))
@@ -195,7 +195,7 @@ class Props:
         P.pen=P.mk('pen',[T('penm',lin('#1C3FA8'),lin('#0E2262')),T('pent',(.05,.05,.07),(.03,.03,.04))],[(sweep(np.array([[0,0,.2],[0,0,1.5]]),.06,m=12),0,None,.5),(sweep(np.array([[0,0,0],[0,0,.22]]),[.012,.055],m=12),1,None,.5)])
         ckm=T('ckh',(.012,.014,.03),(.012,.014,.03)); cr=T('ckr',lin('#D6322B'),lin('#D6322B')); P.hands=Part('ckhands',empty('ck'),[ckm,cr]); P.clock(dict(clock=(0,0,0),cr=1.),10,14,0)
         m=toon.new('shadowm'); t=[n for n in m.t.nodes if n.bl_idname=='ShaderNodeOutputMaterial'][0]; tr=m.n('BsdfTransparent'); tc=m.n('TexCoord'); gr=m.n('TexGradient',gradient_type='SPHERICAL'); m.l(tc.outputs['Object'],gr.inputs[0]); rp=m.ramp(gr.outputs[0],[(.0,(1,1,1)),(.55,(.52,.50,.60)),(1.,(.38,.36,.48))]); m.l(rp,tr.inputs[0]); m.l(tr.outputs[0],t.inputs[0]); P.sh=[]
-        for i in range(16): o=mesh('bs%d'%i,[(math.cos(b)*1.,math.sin(b)*1.,0) for b in np.arange(32)/32*math.tau],[tuple(range(32))],m.m); P.sh.append(o)
+        for i in range(48): o=mesh('bs%d'%i,[(math.cos(b)*1.,math.sin(b)*1.,0) for b in np.arange(32)/32*math.tau],[tuple(range(32))],m.m); P.sh.append(o)
         pm=toon.new('paneg'); t=[n for n in pm.t.nodes if n.bl_idname=='ShaderNodeOutputMaterial'][0]; em=pm.n('Emission'); em.inputs[0].default_value=(.75,.90,1.,1); tr=pm.n('BsdfTransparent'); mx=pm.n('MixShader'); uv=pm.n('UVMap'); sp=pm.n('SeparateXYZ'); pm.l(uv.outputs[0],sp.inputs[0]); ad=pm.n('Math',operation='ADD'); pm.l(sp.outputs[0],ad.inputs[0]); pm.l(sp.outputs[1],ad.inputs[1]); pp=pm.n('Math',operation='PINGPONG'); pm.l(ad.outputs[0],pp.inputs[0]); pp.inputs[1].default_value=.5; mu=pm.n('Math',operation='MULTIPLY'); pm.l(pp.outputs[0],mu.inputs[0]); mu.inputs[1].default_value=2.
         st=pm.ramp(mu.outputs[0],[(.0,(.10,)*3),(.40,(.10,)*3),(.42,(.34,)*3),(.62,(.34,)*3),(.64,(.10,)*3),(.70,(.10,)*3),(.72,(.26,)*3),(.78,(.26,)*3),(.80,(.10,)*3)]); pm.l(st,mx.inputs[0]); pm.l(tr.outputs[0],mx.inputs[1]); pm.l(em.outputs[0],mx.inputs[2]); pm.l(mx.outputs[0],t.inputs[0]); P.pane=quad('pane',[(-1,0,-1),(1,0,-1),(1,0,1),(-1,0,1)],pm.m)
     def mk(P,n,mats,g): e=empty(n); p=Part(n,e,mats); p.set(g); p.root=e; P.o[n]=p; return p
@@ -237,6 +237,7 @@ class Stage:
             if k in PEOPLE:   # what they wear today and what their pose holds
                 ps=look_up(a['pose'],k) if a.get('pose') else None; c.on=set(PEOPLE[k].get('wear',[]))|({'glass'} if PEOPLE[k].get('glass') else set())|set(a.get('on',[]))|set(ps['on'] if ps else []); c.on-=set(a.get('off',[]))|({'neckphones'} if 'phones' in c.on else set()); p['rot']=r+(ps['p'].get('rot',0) if ps else 0); p['z']+=(ps['p'].get('z',0)*c.sc*zz if ps else 0)
             if k in PEOPLE:
+                if a.get('lie'): p['pitch']=-math.pi/2+a.get('prop',0); p['z']+=.60*p['sc']*c.sc      # on the back; at= the feet, the head lies in the direction opposite to rot
                 c.aim,TH=grasp.plan(T,s,k,c,a,p,q,D_) if a.get('take') or a.get('hold') or a.get('touch') else ({},[])
                 if s.get('life') and a.get('mv')!='run':
                     for h_,w_ in(('kL',0),('kR',1)):    # empty fingers are never quite still

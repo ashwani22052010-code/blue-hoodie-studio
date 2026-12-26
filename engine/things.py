@@ -174,9 +174,10 @@ BUILD.update(phone1=lambda:phone('chat1'),phone2=lambda:phone('chat2'),phone4=la
  coin=lambda:[disc((0,0,.03),.18,.05,'coinm',.7)],milk=lambda:[lathe([(.02,0),(.20,0),(.25,.62),(.23,.62),(.02,.50)],'glassy',ol=.6),lathe([(.02,.02),(.19,.02),(.236,.50),(.02,.51)],'milk',ol=.1)],
  kheer=lambda:[lathe([(.02,0),(.9,0),(1.6,.75),(1.72,.80),(1.60,.86),(1.45,.76),(.02,.70)],'blue',ol=.8),disc((0,0,.72),1.50,.05,'milk',.1)]+[(blob((1.0*math.cos(i*2.4)*(.4+.6*(i%3)/2),1.0*math.sin(i*2.4)*(.4+.6*(i%3)/2),.78),(.14,.09,.05),None,8,12),'penc' if i%2 else 'leaf2',None,.4) for i in range(9)],
  **{f'letter{i}':(lambda i:lambda:[page(2.4,1.72,f'let{i}','paper',0,th=.004)])(i) for i in range(6)})
+BUSNAME=['आदर्श विद्यालय']
 def _busside():
     from PIL import Image as PI,ImageDraw,ImageFont; import os
-    im=PI.new('RGB',(2048,640),(247,190,38)); d=ImageDraw.Draw(im); d.rectangle((0,392,2048,424),fill=(30,30,38)); d.rectangle((0,470,2048,484),fill=(30,30,38)); f=ImageFont.truetype(os.path.dirname(os.path.abspath(__file__))+'/fonts/deva.ttf',96); t='आदर्श विद्यालय'; w=d.textlength(t,font=f); d.text(((2048-w)/2,492),t,font=f,fill=(120,24,24))
+    im=PI.new('RGB',(2048,640),(247,190,38)); d=ImageDraw.Draw(im); d.rectangle((0,392,2048,424),fill=(30,30,38)); d.rectangle((0,470,2048,484),fill=(30,30,38)); f=ImageFont.truetype(os.path.dirname(os.path.abspath(__file__))+'/fonts/deva.ttf',96); t=BUSNAME[0]; f=f if ord(t[0])>200 else ImageFont.truetype(os.path.dirname(os.path.abspath(__file__))+'/fonts/latin.ttf',92); w=d.textlength(t,font=f); d.text(((2048-w)/2,492),t,font=f,fill=(120,24,24))
     for i in range(6):
         x=70+i*322; d.rounded_rectangle((x,70,x+270,340),26,fill=(30,30,38)); d.rounded_rectangle((x+16,86,x+254,324),18,fill=(168,214,232)); d.polygon([(x+30,324),(x+110,86),(x+150,86),(x+70,324)],fill=(205,234,244)); d.line((x+16,205,x+254,205),fill=(30,30,38),width=8)
         if i in(0,1,3,4):  # children look out
@@ -235,6 +236,52 @@ def _money():
     im=PI.new('RGB',(560,280),(214,170,196)); d=ImageDraw.Draw(im); d.rectangle((10,10,549,269),outline=(120,70,110),width=6); d.ellipse((210,50,350,230),fill=(232,204,220),outline=(120,70,110),width=5); [d.line((30+i*18,30,30+i*18,90),fill=(150,96,136),width=5) for i in range(8)]; [d.rectangle((x,y,x+90,y+44),fill=(150,96,136)) for x,y in((30,200),(440,30))]; return im
 TEX.update(money=lambda:_pil(_money())); COL['money']='#FFFFFF'
 BUILD.update(rope=ropeline,bat=bat,cricketball=lambda:seamball('cball'),tennisball=lambda:seamball('tball'),plate=plate,platefood=lambda:plate(True),pen=pen,glass=glass_tea,paperbag=paperbag,umbrella=umbrella,umbrellac=lambda:umbrella(False),tiffin=tiffin,money=note_,key=key)
+COL.update(jarg='#D9E8EC',cook='#C98238',choc='#5A3320',chalkw='#FBFBF6',bagb='#8A5A34',bagb2='#6B4426',satch='#3A3A48',satch2='#8E939F',brick='#B8583A',brick2='#C96A46',foil='#D8DCE4',ricew='#FBF7EA',veg='#6FAE4A',tick='#F2E6C4',thr='#D9383A',shirtb='#3F86C4',ktl='#D9483A',mskin='#FBFAFC',msl='#F05454')
+def cookie(): return [(blob((0,0,0),(.24,.24,.07),None,10,24),'cook',None,.6)]+[(blob((.12*math.cos(a),.12*math.sin(a),.06),(.035,.035,.025),None,6,8),'choc',None,.05) for a in(0,1.3,2.5,3.9,5.1)]
+def jar(lid=True):
+    g=[lathe([(.02,0),(.56,0),(.62,.08),(.62,.95),(.50,1.12),(.50,1.20),(.46,1.20),(.46,1.10),(.57,.93),(.57,.10),(.02,.06)],'jarg',m=36,ol=.8)]+[(q[0]@rot(.5*math.sin(i*2.1),.4*math.cos(i*1.7),0).T+np.array([.26*math.cos(i*2.4),.26*math.sin(i*2.4),.16+.11*i]),*q[1:]) for i in range(7) for q in cookie()[:1]]
+    return g+([lathe([(.02,1.36),(.10,1.36),(.12,1.26),(.54,1.26),(.56,1.20),(.02,1.18)],'red',m=30)] if lid else [])
+def remote(): return [box((.42,.20,1.5),(0,0,0),'black',b=.07,ex=5)]+[(blob((x,-.105,z),(.055,.03,.055),None,6,10),c,None,.1) for z,row in((.52,('red','white','green2')),(.25,('grey','grey','grey')),(.02,('grey','grey','grey')),(-.22,('grey','grey','grey'))) for x,c in zip((-.12,0,.12),row)]
+def shoe1(): 
+    import people; ks=['white','blue','blue','white','white','white']; g=[]
+    from toon import shoe_grids
+    for q in shoe_grids(): g.append((q[0],('white','blue')[1 if q[1] in(1,2) else 0] if q[1] is not None else 'white',None,.8))
+    return g
+def chalk(): return [rod([(0,0,-.10),(0,0,.24)],.05,'chalkw',.6,12)]
+def satchel(open_=False):
+    g=[(blob((0,0,.72),(.92,.46,.86),None,22,34),'satch',None,1.),box((1.2,.22,.62),(0,-.42,.46),'satch',b=.12),rod([(-.5,-.55,.62),(.5,-.55,.62)],.03,'satch2',.3),rod([(-.32,0,1.42),(-.26,0,1.62),(.26,0,1.62),(.32,0,1.42)],.065,'satch2',.7),rod([(-.62,-.30,1.18),(0,-.42,1.42),(.62,-.30,1.18)],.03,'satch2',.3)]
+    return g+[rod([(q*.5,.36,1.25),(q*.62,.72,.80),(q*.5,.40,.16)],.075,'satch2',.7) for q in(-1,1)]
+def briefbag(): return [box((2.5,.62,1.55),(0,0,.80),'bagb',b=.14,ex=6),box((2.52,.66,.62),(0,-.02,1.26),'bagb2',b=.12,ex=6),rod([(-.42,0,1.55),(-.36,0,1.76),(.36,0,1.76),(.42,0,1.55)],.07,'bagb2',.8)]+[box((.18,.10,.30),(q*.7,-.36,.98),'gold' if 'gold' in COL else 'keyc',b=.03,ol=.5) for q in(-1,1)]
+def tiffinopen(): return [box((1.0,.62,.42),(0,0,.21),'teal2',b=.12,ex=5),(blob((-.24,0,.40),(.22,.24,.13),None,10,16),'ricew',None,.4),(blob((.20,.08,.40),(.20,.18,.11),None,10,16),'veg',None,.4),(blob((.22,-.14,.41),(.18,.12,.10),None,10,16),'orange',None,.4)]
+def tiffinempty(): return [lathe([(.02,.05),(.40,.05),(.44,.40),(.50,.42),(.50,.36),(.48,0),(.02,0)],'foil',m=4,ol=.8)] if 0 else [box((1.0,.62,.42),(0,0,.21),'steel2',b=.12,ex=5),box((.86,.48,.05),(0,0,.41),'iron',b=.10,ex=5,ol=.05)]
+def brickt(): return [box((.98,.50,.46),(0,0,0),'brick',b=.05,ex=9)]
+def bricks4(): return [box((.98,.50,.44),(q*.5*0+.03*((i%2)*2-1),((i%2)-.5)*.0,-.02+.46*i),('brick','brick2')[i%2],b=.05,ex=9) for i in range(4) for q in(0,)]+[box((.98,.50,.44),(.02,.52,-.02+.46*i),('brick2','brick')[i%2],b=.05,ex=9) for i in range(3)]
+def ticket_(): return [page(.80,.40,'tick','paper',.02,th=.012)]
+def note4(): return [box((.42,.05,.34),(0,0,0),'money',b=.02,ex=8,ol=.7)]
+def spool(): return [rod([(-.42,0,0),(.42,0,0)],.05,'wood',.6,10),(sweep(np.array([[-.24,0,0],[.24,0,0]]),.15,m=20,side=(0,0,1),cap=(.1,.1)),'thr',None,.7)]
+def kettle(): return [lathe([(.02,0),(.60,0),(.74,.35),(.62,.85),(.30,1.05),(.08,1.12),(.02,1.22)],'ktl',m=34),rod([(.6,0,.35),(.95,0,.6),(1.12,0,.98)],.10,'ktl'),rod([(-.42,0,.95),(-.34,0,1.50),(0,0,1.64),(.34,0,1.50),(.42,0,.95)],.065,'black',.8)]
+def momhand():
+    import hands; F=hands.shape('point').copy(); g=[(a[0]*1.25-np.array([.068*1.25,0,-.62*1.25]),'mskin',None,(a[3] if len(a)>3 else 1.)*.8) for a in hands.grids(F,False)]; return g+[(sweep(np.array([[-.06,0,.80],[-.06,.02,1.6],[-.06,.06,3.0]]),[.30,.36,.42],[.27,.33,.38],22),'msl',None,.9),(sweep(np.array([[-.06,0,.76],[-.06,0,1.06]]),[.29,.31],[.26,.28],20),'msl',None,.8)]
+def shirtx(): return [(blob((0,0,0),(.74,.44,.17),None,16,26),'shirtb',None,.9),(blob((-.42,-.30,.05),(.42,.24,.13),rot(0,.2,.4),12,20),'shirtb',None,.8),(blob((.45,-.26,.03),(.40,.22,.12),rot(0,-.2,-.5),12,20),'shirtb',None,.8),box((.26,.16,.03),(.05,-.05,.17),'white',b=.02,ol=.4)]
+def nib(): return [rod([(0,0,0),(0,0,.42)],.018,'steel2',.4,6),rod([(0,0,.40),(.10,-.10,.50),(.30,-.16,.36),(.5,-.1,.05)],.012,'white',.2,5)]
+def quilt():
+    x=np.linspace(-1.9,1.9,21); y=np.linspace(-.4,3.6,17); X,Y=np.meshgrid(x,y); Z=.10*np.sin(X*3.1+.6*np.sin(Y*2))*np.exp(-((Y+.2)/1.8)**2)+.05*np.cos(X*5+Y)-.55*np.clip(-(Y+.0)/.4,0,1)**1.5; return [(sheet(np.stack([X,Y,Z],-1),.16),'quiltb',None,.9),(sheet(np.stack([X[:,2:5],Y[:,2:5],Z[:,2:5]+.03],-1),.17),'quilty',None,.2),(sheet(np.stack([X[:,9:12],Y[:,9:12],Z[:,9:12]+.03],-1),.17),'quilty',None,.2),(sheet(np.stack([X[:,16:19],Y[:,16:19],Z[:,16:19]+.03],-1),.17),'quilty',None,.2)]
+def wisp(f):
+    z=np.linspace(0,1.7,22); k=np.clip(z/.5,0,1)*np.clip((1.7-z)/.8,0,1); g=[]
+    for j,x0 in enumerate((-.13,.02,.15)): x=x0+(.05+.10*z)*np.sin(z*4.2-f*2*math.pi+j*2.1); g.append((sweep(np.stack([x,.06*np.cos(z*3-f*2*math.pi+j),z+.05*j],1),.004+.030*k,m=6),'steamw',None,.0))
+    return g
+def cover():
+    """a quilt over somebody who lies along x: feet at -3.6, chest at 2.4"""
+    x=np.linspace(-3.7,2.5,30); y=np.linspace(-2.75,2.75,27); X,Y=np.meshgrid(x,y); b=np.interp(X,[-3.7,-3.2,-2.6,-1,1,2.2,2.5],[.6,1.85,1.62,1.36,1.48,1.62,1.45]); Z=b*np.exp(-(np.abs(Y)/1.22)**2.8)+.07*np.sin(X*2.3+Y*1.4)+.05*np.sin(Y*4-X); Z=np.where(np.abs(Y)>2.35,Z-(np.abs(Y)-2.35)*2.6,Z); S_=lambda a,c,d,t,k,o:(sheet(np.stack([X[:,a:c],Y[:,a:c],Z[:,a:c]+d],-1),t),k,None,o)
+    return [S_(0,30,0,.18,'quiltb',.9),S_(4,7,.03,.19,'quilty',.15),S_(13,16,.03,.19,'quilty',.15),S_(22,25,.03,.19,'quilty',.15)]
+COL.update(steamw='#FFFFFF')
+def _vid():
+    from PIL import Image as PI,ImageDraw
+    im=PI.new('RGB',(512,1024),(120,190,240)); d=ImageDraw.Draw(im); ink=(34,22,66); d.rectangle((0,560,512,1024),fill=(226,188,136)); d.rectangle((0,360,512,570),fill=(240,216,164)); [d.rectangle((x,400,x+60,480),fill=(140,196,220),outline=ink,width=5) for x in(40,150,300,410)]; d.rounded_rectangle((180,560,330,790),40,fill=(28,102,223),outline=ink,width=9); d.rounded_rectangle((190,770,245,930),14,fill=(34,42,66),outline=ink,width=8); d.rounded_rectangle((265,770,320,930),14,fill=(34,42,66),outline=ink,width=8); d.ellipse((160,360,350,570),fill=(255,255,255),outline=ink,width=9); [d.ellipse((x,440,x+22,480),fill=ink) for x in(215,275)]; d.chord((215,480,300,540),0,180,fill=(150,40,50),outline=ink,width=6); d.line((320,640,470,470),fill=(217,168,102),width=40); d.ellipse((400,250,450,300),fill=(180,40,44),outline=ink,width=6); d.polygon([(236,960),(236,1006),(280,983)],fill=(255,255,255)); return im
+TEX['vid1']=lambda:_pil(_vid()); COL['vid1']='#FFFFFF'
+COL.update(quiltb='#3F6FB5',quilty='#F0B13C'); BUILD['swad']=lambda:[(sweep(np.array([[-.55,0,0],[-.2,0,.06],[.5,0,.10],[1.15,0,.12]]),[.22,.42,.52,.40],[.20,.36,.42,.34],24),'blue' if 'blue' in COL else 'teal',None,.8),(blob((1.45,-.04,.22),(.42,.42,.42),None,18,26),'white',None,.8),(sweep(np.stack([1.32+0*np.linspace(0,TAU,25),np.sin(np.linspace(0,TAU,25))*.44,.18+np.cos(np.linspace(0,TAU,25))*.44],1),.10,m=8,cap=(0,0)),'blue' if 'blue' in COL else 'teal',None,.6)]+[(sweep(np.array([[1.52+.0,-.14+q*.17-.06,.62],[1.54,-.14+q*.17,.60],[1.52,-.14+q*.17+.06,.62]]),.016,m=5),'black',None,.05) for q in(0,1)];
+BUILD['quilt']=quilt; BUILD.update(polep=lambda:[rod([(0,0,-1.1),(0,0,1.1)],.118,'autoy' if 'autoy' in COL else 'orange',.5,16)],satchel2=lambda:[(q[0],{'satch':'pink','satch2':'cream'}.get(q[1],q[1]),*q[2:]) for q in satchel()],phonev=lambda:phone('vid1'),glassw=glass_tea)
+BUILD.update(remote=remote,jar=jar,jaropen=lambda:jar(False),cookie=cookie,shoe1=shoe1,chalk=chalk,satchel=satchel,briefbag=briefbag,tiffinc=tiffinopen,tiffine=tiffinempty,brick=brickt,stack=bricks4,ticket=ticket_,note4=note4,spool=spool,kettle=kettle,momhand=momhand,shirtx=shirtx,nib=nib,steam_=lambda:[(blob((0,0,0),(.16,.16,.20),None,8,12),'white',None,.02)],cover=cover,**{'wisp%d'%i:(lambda i=i:wisp(i/10)) for i in range(10)},heart_=lambda:[(blob((q*.11,0,.06),(.16,.08,.17),rot(0,q*.5,0),10,14),'red',None,.5) for q in(-1,1)])
 class Things:
     """builds a thing the first time it is asked for"""
     def __init__(t): t.o={}; t.mk={}; t.i={}

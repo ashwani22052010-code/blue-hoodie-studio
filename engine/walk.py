@@ -68,6 +68,7 @@ def seat(p,k,a,q,D):
     lean=S(math.pi*f)*.62*(1 if (a.get('sit') or a.get('rise')) else 0); st=a.get('legs')
     L,R_=(-w_,-y,fz),(w_,-y,fz)
     if st=='cross': R_=(-.05,-y-.35,fz+.55); 
+    if st=='bed': fz_=(h+.42)/leg; L,R_=(-w_*.75,-3.35,fz_),(w_*.75,-3.35,fz_)      # in bed, half sitting against the pillow: legs straight out on the mattress
     if st=='tuck': L,R_=(-w_*.8,-y*.45,fz),(w_*.8,-y*.55,fz)
     p.update(pz=go(p.get('pz',0),pz),fL=(L[0],L[1],go(0,L[2])),fR=(go(w_,R_[0]),go(-y,R_[1]),go(0,R_[2])),nL=(-.14,-1.,.55*f),nR=(.14,-1.,.55*f)); p['py']=p.get('py',0)-(1-f)*y*leg; p['cp']=p.get('cp',0)+.05*f+lean; p['hp']=p.get('hp',0)-lean*.7
     p['_sit']=f

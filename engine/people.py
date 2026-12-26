@@ -315,7 +315,7 @@ class Person(Char):
         if o.get('hair')=='beanie': tn('cuff',hc,img=tex('cuff',_cuff(_s(hc))))
         tn('hat','#FFFFFF'); tn('ink2','#14141A'); tn('tache',o.get('tachec','#999999'),.72,img=tex('tache',hair_tex(_s(o.get('tachec','#999999')),20,5))); tn('frame','#3A3648' if o.get('glass')=='thick' else '#15151B'); tn('dark','#2B2B32'); tn('metal','#9A9CA6',.6); tn('lens','#26262C',img=tex('lens',lens_tex()))
         sh=o['shoe']; tn('shoe',sh,.55,-.1); tn('sole','#EFEFF3' if not o.get('feet') else '#4A2E1E' if o['feet']!='flat' else sh,.6,-.1); tn('lace',o.get('lace','#F4F4F7'),.7,-.1)
-        c.K=list(M); ms=list(M.values()); r=c.root; c.head=Part('head_'+n,r,[c.headm]); c.head.set([(blob((0,0,0),1.,n=40,m=64),0)]); c.torso=Part('torso_'+n,r,ms); c.arms=Part('arms_'+n,r,ms); c.legs=Part('legs_'+n,r,ms); c.hand=[Part('hand%d_%s'%(i,n),r,[M['skin']]) for i in(0,1)]; [c.hand[i].set(hands.grids('relax',i==0),.55) for i in(0,1)]; c.kh=['relax','relax']; c.aim={}; c.short=[np.zeros(3)]*2
+        gl_=toon.toon('glv_'+n,h(o['glove']),toon.mul(h(o['glove']),(.62,.60,.74)) if hasattr(toon,'mul') else h('#8A2A4A'),.0,.05) if o.get('glove') else None; c.K=list(M); ms=list(M.values()); r=c.root; c.head=Part('head_'+n,r,[c.headm]); c.head.set([(blob((0,0,0),1.,n=40,m=64),0)]); c.torso=Part('torso_'+n,r,ms); c.arms=Part('arms_'+n,r,ms); c.legs=Part('legs_'+n,r,ms); c.hand=[Part('hand%d_%s'%(i,n),r,[M['skin'] if not o.get('glove') else gl_]) for i in(0,1)]; [c.hand[i].set(hands.grids('relax',i==0),.55) for i in(0,1)]; c.kh=['relax','relax']; c.aim={}; c.short=[np.zeros(3)]*2
         ft=o.get('feet','sneaker'); sg=dict(sneaker=shoe_grids,leather=leather_grids,flat=flat_grids,low=lambda:flat_grids(False))[ft](); c.shoes=[Part('shoe%d_%s'%(i,n),r,[M['sole'] if ft=='sneaker' else M['skin'],M['shoe'],M['sole'],M['ink2'],M['lace']]) for i in(0,1)]
         if ft=='sneaker': sg=[(g[0],4 if 3<=i<=5 else g[1],*g[2:]) for i,g in enumerate(sg)]
         [s.set(sg,.9) for s in c.shoes]
@@ -340,7 +340,7 @@ class Person(Char):
         b=c.b; t=np.array(t,float); s=1 if t[0]>=0 else -1; x=abs(t[0]); z=t[2]; near=np.clip((z-5.9)/.9,0,1); H=c.H; z1=float(np.interp(z,[0,3.82,5.92,6.75,7.75,8.75,9.75],[0,H,H+2.10*b.tor,c.hz0-1,c.hz0,c.hz0+1,c.hz0+1+b.arm])); xb=x*b.w if x<.72 else .72*b.w+(x-.72)*b.arm; belly=(b.d-1)*.66+max(b.belly,b.bust*.8); yb=t[1]*b.arm-belly*(1 if t[1]<-.3 else 0); return np.array([s*(xb*(1-near)+x*near),yb*(1-near)+t[1]*near,z1])
     def pose(c,**kw):
         p=dict(POSE); p.update({k:v for k,v in kw.items() if k in POSE}); P=type('P',(),p); r=c.root; c.P=P; b=c.b; o=c.o; K=c.K.index; sc=P.sc*c.sc; c.lk=lk=1.06/c.sc*(.82 if b.form=='kid' else 1)
-        r.location=(P.x,P.y,P.z); r.rotation_euler=(0,0,P.rot); r.scale=(sc*(1+P.sq*.45),sc*(1+P.sq*.45),sc*(1-P.sq)); bpy.context.view_layer.update()
+        r.location=(P.x,P.y,P.z); r.rotation_euler=(P.pitch,0,P.rot); r.scale=(sc*(1+P.sq*.45),sc*(1+P.sq*.45),sc*(1-P.sq)); bpy.context.view_layer.update()
         H=c.H=3.82*b.leg; TL=2.62*b.tor; c.hz0=H+2.45*b.tor+b.neck; n=19; v=np.linspace(0,1,n); Rp=rot(P.pp,P.pl,P.pt); pos=np.array([P.px,P.py,H+P.pz*b.leg]); Q=[];F=[]
         for i in range(n): w=v[i]*v[i]*(3-2*v[i]); M=Rp@rot((P.cp+b.cp)*w,P.cl*w,P.ct*w); F.append(M); Q.append(pos.copy()); pos=pos+M@np.array([0,0,TL/(n-1)])
         Q=np.array(Q); F=np.array(F); c.Q,c.F,c.TL=Q,F,TL

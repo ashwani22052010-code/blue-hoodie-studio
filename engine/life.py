@@ -22,6 +22,7 @@ def segs(seed,D,speaker,start):
         a=r.uniform(.45,.85); L.append((t,0,r.uniform(-.75,.75),r.choice((-.30,-.26,.16)))); L.append((t+a,1,0,0)); t+=a+(r.uniform(1.1,2.2) if speaker else r.uniform(2.0,3.4))
     return L
 def live(e,s,k,p,a,u,q,D,t):
+    if a.get('lie'): return
     tg=a.get('look'); i=sum(map(ord,k)); x,y,z,r=e.root(s,k,u,q); h,_=e.head(s,k,q); sp=bool(a.get('talk')) and (not a.get('yak') or a['yak'][0]<=q<=a['yak'][1])
     if a.get('talk'):    # the hands
         W=TALK[a['talk'] if isinstance(a['talk'],str) else 'warm']; y0=(a['yak'][0] if a.get('yak') else 0)*D; y1=(a['yak'][1] if a.get('yak') else 1)*D; n=(u-y0)/1.05; rest=HAND[W[0]]; g=lambda j: rest if j<0 or y0+j*1.05>y1-.2 else HAND[W[(j+i)%len(W)]]
@@ -34,6 +35,7 @@ def live(e,s,k,p,a,u,q,D,t):
         if not LK: return
         tg=(x+6*S(r),y-6*math.cos(r),h.z-.4)
     def ang(g):
+        if isinstance(g,str) and g not in s['cast']: return 0.,-.05
         if isinstance(g,str): H=e.head(s,g,q)[0]; G=(H.x,H.y,H.z-.12)
         else: G=g
         dx,dy,dz=G[0]-h.x,G[1]-h.y,G[2]-h.z; return cl(wrap(math.atan2(dx,-dy)-r),-1.65,1.65),cl(math.atan2(dz,math.hypot(dx,dy)),-1.0,1.0)

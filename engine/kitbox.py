@@ -36,6 +36,8 @@ def room(X0,X1,Y0,Y1,H,up,low=None,dado=4.6,floor=None,holes=(),trim='#EADFC8',c
         e=a0
         for (_,c,w,z0,z1,k,cu) in sorted([h for h in holes if h[0]==sd],key=lambda h:h[1]):
             a,b=c-w/2,c+w/2; wall(e,a,0,H); wall(a,b,0,z0); wall(a,b,z1,H); e=b
+            if k=='door':      # there is a hallway behind every door
+                n=s_*-5.; bx('hw_',a-4,b+4,0,H,pt('#D9C39A'),.3,n); box('hf_',(b-a+8,5.6,.2) if hz else (5.6,b-a+8,.2),pt('#A8784A'),((a+b)/2,c0+n/2,-.12) if hz else (c0+n/2,(a+b)/2,-.12),bev=0); [box('hs_',(.3,5.4,H) if hz else (5.4,.3,H),pt('#CDB68C'),(g,c0+n/2,H/2) if hz else (c0+n/2,g,H/2),bev=0) for g in(a-4,b+4)]; box('hc_',(b-a+8,5.6,.2) if hz else (5.6,b-a+8,.2),pt('#D9CDB4'),((a+b)/2,c0+n/2,H) if hz else (c0+n/2,(a+b)/2,H),bev=0)
             for q in(a,b): bx('fr',q-.18,q+.18,z0,z1+.18,tr,th+.3,bev=.04)
             bx('fr',a-.18,b+.18,z1-.05,z1+.31,tr,th+.34,bev=.04)
             if k=='win':
