@@ -7,3 +7,4 @@ ep1/audio/*_raw.wav
 ep1/*.log
 ep1/seg/
 demo/seg/
+ep*/seg/

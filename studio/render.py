@@ -2,7 +2,8 @@
 import os,sys,time,subprocess,numpy as np; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import film,shots; from shots import SHOTS,V
 import ep; from ep import *
 F=film.F; HERE=os.path.dirname(os.path.abspath(__file__)); ep.PAPERS.update(getattr(shots,'PAP',{})); E=Ep(SHOTS,V,F+'/audio',F+'/cams.json'); RW=int(os.environ.get('WIDTH','2560')); RH=RW*9//16; SEG=F+'/seg'; J_=f'/tmp/j_{os.path.basename(F)}'
-miss=[l['id'] for l in film.LINES if not os.path.exists(f"{F}/audio/{l['id']}.wav")]
+PART=os.environ.get('PART') or 'all'; MINE=[s for s in SHOTS if PART=='all' or (PART=='silent')==(not s['line'])]   # silent shots have a fixed length: they can be made before the voices exist
+miss=[] if PART=='silent' else [l['id'] for l in film.LINES if not os.path.exists(f"{F}/audio/{l['id']}.wav")]
 def quick(sets,q,only):
     for st in sets:
         T=Stage(E,st)
@@ -14,14 +15,14 @@ def quick(sets,q,only):
         print('QDONE',st,flush=True)
 def jobs(n):
     """whole shots, one place per job, balanced by what they cost"""
-    cost=lambda s: 0 if s.get('card') else 24+round((s['t1']-s['t0'])*24); LV=[s for s in SHOTS if not s.get('card')]; tot=sum(map(cost,LV)); st_=list(dict.fromkeys(s['set'] for s in LV)); share={st:n*sum(cost(s) for s in LV if s['set']==st)/tot for st in st_}; k={st:max(1,int(v)) for st,v in share.items()}
+    cost=lambda s: 0 if s.get('card') else 24+round((s['t1']-s['t0'])*24); LV=[s for s in MINE if not s.get('card')]; tot=sum(map(cost,LV)); st_=list(dict.fromkeys(s['set'] for s in LV)); share={st:n*sum(cost(s) for s in LV if s['set']==st)/tot for st in st_}; k={st:max(1,int(v)) for st,v in share.items()}
     while sum(k.values())<n: st=max(st_,key=lambda q:share[q]/k[q]); k[st]+=1
     out=[]
     for st in st_:
         b=[[0,[]] for _ in range(k[st])]
         for s in sorted([s for s in LV if s['set']==st],key=cost,reverse=True): m=min(b,key=lambda q:q[0]); m[0]+=cost(s); m[1].append(s)
         out+=[(c,sorted(x,key=lambda s:s['i'])) for c,x in b if x]
-    out[0][1].extend(s for s in SHOTS if s.get('card')); return out
+    out[0][1].extend(s for s in MINE if s.get('card')); return out
 px=lambda p: np.asarray(PI.open(p).convert('RGB')).astype('f4')
 def job(k,n,ids=None):
     assert not miss,('voices missing',miss); J=jobs(n)
