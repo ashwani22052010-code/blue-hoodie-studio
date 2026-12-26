@@ -314,7 +314,7 @@ if __name__=='__main__':
         plate_setup(640,360,6); os.makedirs('/tmp/oq',exist_ok=True)
         for a in sys.argv[2:]: n,x=a.split(':'); t=frame_of(n,float(x)); lights(n); apply(t,live=False); s.render.filepath=f'/tmp/oq/{ORDER.index(n):02d}{n}_{x}.png'; bpy.ops.render.render(write_still=True)
     if m=='job':     # job k/n: final clips of a share of the opening
-        k,n_=map(int,sys.argv[2].split('/')); todo=sys.argv[3:] or shares(n_)[k]; q=time.time(); plate_setup(WD*11//10,HT*11//10,10)
+        k,n_=map(int,sys.argv[2].split('/')); todo=sys.argv[3:] or shares(n_)[k]; q=time.time(); plate_setup(WD*11//10,HT*11//10,7)
         for n in todo:
             for nm in names(n):
                 for j,vq in enumerate(views(n)): do_plate(nm,f'{d}/{nm}_{j}.png',vq)

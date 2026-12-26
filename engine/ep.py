@@ -179,7 +179,8 @@ def grow(im,j,px=9):
     """near things are made a little fatter in the depth map, so their soft edges never get painted on the wall behind"""
     from scipy.ndimage import minimum_filter
     w,h=im.size; a=np.empty(w*h*4,'f4'); im.pixels.foreach_get(a); d=a.reshape(h,w,4)[...,0]; d=np.where(d<.02,1e4,d); m=minimum_filter(d,px); d=np.where(d-m>.05*d+.12,m,d); D.images.remove(im)
-    o=D.images.new('z%d_%d'%(j,int(time.time()*1e3)%10**7),w,h,float_buffer=True,is_data=True); o.pixels.foreach_set(np.repeat(d[...,None],4,2).astype('f4').ravel()); o.update(); return o
+    v=np.where(d>9e3,1e-7,1/(d*1.015+.10)).astype('f4'); v[:4]=v[-4:]=1e6; v[:,:4]=v[:,-4:]=1e6; a=np.ones((h,w,4),'f4'); a[...,3]=v
+    o=D.images.new('z%d_%d'%(j,int(time.time()*1e3)%10**7),w,h,alpha=True,float_buffer=True,is_data=True); o.alpha_mode='CHANNEL_PACKED'; o.pixels.foreach_set(a.ravel()); o.update(); return o
 class Stage:
     def __init__(T,ep,setname):
         [x.clear() for x in(toon.LN,toon.TN,toon.USERS,toon.IMG,toon.OLD)]; reset(); T.ep=ep; T.set=setname; T.W=SETS[setname][0](); T.P=Props(); T.C={}; T.live_=False
@@ -232,26 +233,27 @@ class Stage:
         if c[0] in('abs','pov'): return tgt
         h,_=T.ep.head(s,c[0]); return h+(loc-h).normalized()*.9
     def go_live(T,w=1920,h=1080,spp=8):
-        W=T.W; m=toon.new('proj'); t=[x for x in m.t.nodes if x.bl_idname=='ShaderNodeOutputMaterial'][0]; T.pr=[]; sumc=sumw=None
-        def ma(op,a,b=None,c=None):
+        """the room now shows its own photographs. Two of them (before and after this moment of the move) are mixed; the third
+        only fills what neither saw. Kept to few nodes on purpose: this shader runs 30 million times a frame"""
+        W=T.W; m=toon.new('proj'); t=[x for x in m.t.nodes if x.bl_idname=='ShaderNodeOutputMaterial'][0]; T.pr=[]
+        def ma(op,a,b=None):
             q=m.n('Math',operation=op)
-            for i,v in enumerate((a,b,c)):
+            for i,v in enumerate((a,b)):
                 if v is None: continue
                 if isinstance(v,(int,float)): q.inputs[i].default_value=v
                 else: m.l(v,q.inputs[i])
             return q
-        blank=D.images.new('blank',4,4)
-        for j in range(3):   # up to three photographs of the room; each wall point asks which of them really saw it
-            P=empty('PROJ%d'%j); tc=m.n('TexCoord'); tc.object=P; sp=m.n('SeparateXYZ'); m.l(tc.outputs['Object'],sp.inputs[0]); z=ma('MULTIPLY',sp.outputs[2],-1.).outputs[0]; zz=ma('MAXIMUM',z,.01).outputs[0]
-            fx=ma('MULTIPLY',ma('DIVIDE',sp.outputs[0],zz).outputs[0],1.); fy=ma('MULTIPLY',ma('DIVIDE',sp.outputs[1],zz).outputs[0],1.); u=ma('ADD',fx.outputs[0],.5).outputs[0]; v=ma('ADD',fy.outputs[0],.5).outputs[0]; cb=m.n('CombineXYZ'); m.l(u,cb.inputs[0]); m.l(v,cb.inputs[1])
-            im=m.n('TexImage',extension='EXTEND'); im.image=blank; m.l(cb.outputs[0],im.inputs[0]); de=m.n('TexImage',extension='EXTEND',interpolation='Closest'); de.image=blank; m.l(cb.outputs[0],de.inputs[0]); dz=m.n('SeparateColor'); m.l(de.outputs[0],dz.inputs[0]); dz=dz.outputs[0]
-            seen=ma('MAXIMUM',ma('LESS_THAN',z,ma('MULTIPLY_ADD',dz,1.015,.10).outputs[0]).outputs[0],ma('LESS_THAN',dz,.02).outputs[0]).outputs[0]
-            ins=ma('MULTIPLY',ma('LESS_THAN',ma('ABSOLUTE',fx.outputs[0]).outputs[0],.498).outputs[0],ma('LESS_THAN',ma('ABSOLUTE',fy.outputs[0]).outputs[0],.498).outputs[0]).outputs[0]; ins=ma('MULTIPLY',ins,ma('GREATER_THAN',z,.05).outputs[0]).outputs[0]
-            wt=ma('MULTIPLY',ma('MULTIPLY_ADD',ma('MULTIPLY',seen,ins).outputs[0],1.,.0008).outputs[0],0.); sc_=m.n('VectorMath',operation='SCALE'); m.l(im.outputs[0],sc_.inputs[0]); m.l(wt.outputs[0],sc_.inputs['Scale'])
-            if sumc is None: sumc,sumw=sc_.outputs[0],wt.outputs[0]
-            else: ad=m.n('VectorMath',operation='ADD'); m.l(sumc,ad.inputs[0]); m.l(sc_.outputs[0],ad.inputs[1]); sumc=ad.outputs[0]; sumw=ma('ADD',sumw,wt.outputs[0]).outputs[0]
-            T.pr.append(dict(P=P,fx=fx,fy=fy,im=im,de=de,w=wt))
-        dv=m.n('VectorMath',operation='SCALE'); m.l(sumc,dv.inputs[0]); m.l(ma('DIVIDE',1.,ma('MAXIMUM',sumw,1e-7).outputs[0]).outputs[0],dv.inputs['Scale']); cd=m.n('CameraData'); T.mode=m.n('MixRGB'); T.mode.inputs[0].default_value=0; m.l(dv.outputs[0],T.mode.inputs[1]); cz=m.n('CombineXYZ'); [m.l(cd.outputs['View Z Depth'],cz.inputs[i]) for i in(0,1,2)]; m.l(cz.outputs[0],T.mode.inputs[2]); e=m.n('Emission'); m.l(T.mode.outputs[0],e.inputs[0]); m.l(e.outputs[0],t.inputs[0])
+        def emit(tex): e=m.n('Emission'); m.l(tex.outputs[0],e.inputs[0]); return e.outputs[0]
+        def mix(f,a,b): x=m.n('MixShader'); m.l(f,x.inputs[0]); m.l(a,x.inputs[1]); m.l(b,x.inputs[2]); return x.outputs[0]
+        blank=D.images.new('blank',4,4); root=empty('PROOT')
+        for j in range(3):
+            P=empty('PROJ%d'%j); P.parent=root; tc=m.n('TexCoord'); tc.object=P; sp=m.n('SeparateXYZ'); m.l(tc.outputs['Object'],sp.inputs[0]); iz=ma('DIVIDE',1.,sp.outputs[2]).outputs[0]; uv=m.n('VectorMath',operation='SCALE'); m.l(tc.outputs['Object'],uv.inputs[0]); m.l(iz,uv.inputs['Scale'])
+            tx=lambda ip: (lambda n:(setattr(n,'image',blank),m.l(uv.outputs[0],n.inputs[0]),n)[2])(m.n('TexImage',extension='EXTEND',interpolation=ip))
+            im=tx('Linear'); de=tx('Closest'); seen=ma('GREATER_THAN',iz,de.outputs[1]).outputs[0]; T.pr.append(dict(P=P,im=[im]+([tx('Cubic')] if j<2 else []),de=de,seen=seen,w=ma('MULTIPLY',seen,0.)))
+        A,B_,F_=T.pr; su=ma('ADD',A['w'].outputs[0],B_['w'].outputs[0]).outputs[0]; T.avg=m.n('Value'); T.avg.outputs[0].default_value=0
+        main=mix(ma('DIVIDE',B_['w'].outputs[0],su).outputs[0],emit(A['im'][0]),emit(B_['im'][0])); rest=mix(F_['seen'],mix(T.avg.outputs[0],emit(A['im'][1]),emit(B_['im'][1])),emit(F_['im'][0]))
+        m.l(mix(ma('LESS_THAN',su,1e-6).outputs[0],main,rest),t.inputs[0])
+        z=toon.new('zed'); t2=[x for x in z.t.nodes if x.bl_idname=='ShaderNodeOutputMaterial'][0]; cd=z.n('CameraData'); cz=z.n('CombineXYZ'); [z.l(cd.outputs['View Z Depth'],cz.inputs[i]) for i in(0,1,2)]; e=z.n('Emission'); z.l(cz.outputs[0],e.inputs[0]); z.l(e.outputs[0],t2.inputs[0]); T.zed=z.m
         for o in W['world_objs']:
             for i in range(len(o.data.materials)): o.data.materials[i]=m.m
         for o in D.objects:
@@ -261,20 +263,24 @@ class Stage:
         if isinstance(paths,str): paths=[paths]
         T.qq=T.qs(s) if len(paths)>1 else [T.qs(s)[0]]; sc=bpy.context.scene; r=sc.render; old=(r.resolution_x,r.resolution_y,sc.cycles.samples,r.filepath); hid=[(o,o.hide_render) for c in T.C.values() for o in c.objs()]+[(o,o.hide_render) for o in T.P.all()]
         for o,_ in hid: o.hide_render=True
-        T.mode.inputs[0].default_value=1; r.image_settings.file_format='OPEN_EXR'; r.image_settings.color_depth='32'; sc.cycles.samples=1; sc.cycles.filter_width=.01; r.resolution_x,r.resolution_y=1920,1080; ims=[]
+        vl=bpy.context.view_layer; vl.material_override=T.zed; r.image_settings.file_format='OPEN_EXR'; r.image_settings.color_depth='32'; sc.cycles.samples=1; sc.cycles.filter_width=.01; r.resolution_x,r.resolution_y=1920,1080; ims=[]
         for j,(q,p) in enumerate(zip(T.qq,paths)):   # how far the photograph saw, pixel by pixel
             loc,tgt,l,o=T.pcam(s,q); look(T.W['cam'],loc,tgt,l/OV,roll=o.get('roll',0)); r.filepath=p[:-4]+'_z.exr'; bpy.ops.render.render(write_still=True); ims.append(grow(D.images.load(r.filepath),j))
-        T.mode.inputs[0].default_value=0; r.image_settings.file_format='PNG'; r.image_settings.color_depth='8'; r.image_settings.compression=15; r.resolution_x,r.resolution_y,sc.cycles.samples,r.filepath=old; sc.cycles.filter_width=1.5
+        vl.material_override=None; r.image_settings.file_format='PNG'; r.image_settings.color_depth='8'; r.image_settings.compression=15; r.resolution_x,r.resolution_y,sc.cycles.samples,r.filepath=old; sc.cycles.filter_width=1.5
         for o,h in hid: o.hide_render=h
-        for j,d in enumerate(T.pr):
-            d['on']=j<len(T.qq); d['w'].inputs[1].default_value=0.
-            if not d['on']: continue
-            loc,tgt,l,o=T.pcam(s,T.qq[j]); l/=OV; d['im'].image=D.images.load(paths[j]); d['de'].image=ims[j]; P=d['P']; P.location=loc; P.rotation_mode='QUATERNION'; P.rotation_quaternion=(Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y')@Euler((0,0,o.get('roll',0))).to_quaternion(); d['fx'].inputs[1].default_value=l/36; d['fy'].inputs[1].default_value=l/36*16/9
+        T.vw=[]; T.role=None
+        for j,q in enumerate(T.qq):
+            loc,tgt,l,o=T.pcam(s,q); l/=OV; C=Matrix.Translation(loc)@((Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y')@Euler((0,0,o.get('roll',0))).to_quaternion()).to_matrix().to_4x4()
+            T.vw.append((C@Matrix(((l/36,0,-.5,0),(0,l/36*16/9,-.5,0),(0,0,-1,0),(0,0,0,1))).inverted(),D.images.load(paths[j],check_existing=True),ims[j]))
     def weigh(T,q):
-        Q=T.qq
-        for j,d in enumerate(T.pr):
-            if not d['on']: d['w'].inputs[1].default_value=0.; continue
-            d['w'].inputs[1].default_value=1. if len(Q)==1 else .02+max(0.,1-abs(q-Q[j])/(Q[1]-Q[0]))**1.5 if Q[0]<=q<=Q[-1] else .02+(1. if (j==0 and q<Q[0]) or (j==len(Q)-1 and q>Q[-1]) else 0)
+        Q=T.qq; n=len(Q); k=0 if n<3 or q<Q[1] else 1; ro=(k,k+1,2 if k==0 else 0) if n==3 else (0,0,0)
+        if ro!=T.role:
+            T.role=ro
+            for j,d in zip(ro,T.pr):
+                M,im,de=T.vw[j]; d['P'].matrix_parent_inverse=M; d['de'].image=de
+                for x in d['im']: x.image=im
+        w=[.02+max(0.,1-abs(q-Q[j])/(Q[1]-Q[0]))**1.5 if Q[0]<=q<=Q[-1] else .02+(1. if (j==0 and q<Q[0]) or (j==n-1 and q>Q[-1]) else 0) for j in ro[:2]] if n==3 else [1.,0.]
+        T.pr[0]['w'].inputs[1].default_value,T.pr[1]['w'].inputs[1].default_value=w; T.avg.outputs[0].default_value=w[1]/sum(w)
     def frame(T,s,t,path):
         T.apply(s,t)
         if T.live_: T.weigh((t-s['t0'])/(s['t1']-s['t0']))

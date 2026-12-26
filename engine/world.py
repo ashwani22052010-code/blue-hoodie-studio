@@ -157,7 +157,7 @@ def look(co,loc,tgt,lens=35,roll=0,f=None,focus=None):
     co.data.dof.use_dof=bool(f)
     if f: co.data.dof.aperture_fstop=f/6; co.data.dof.focus_distance=(Vector(focus)-loc).length if focus is not None else (tgt-loc).length
 def plate_setup(w,h,spp):
-    s=bpy.context.scene; s.render.engine='CYCLES'; c=s.cycles; c.device='CPU'; c.samples=spp; c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.max_bounces=5; c.diffuse_bounces=3; c.glossy_bounces=2; c.transparent_max_bounces=12; c.caustics_reflective=c.caustics_refractive=False; c.sample_clamp_indirect=6; c.use_light_tree=False
+    s=bpy.context.scene; s.render.engine='CYCLES'; c=s.cycles; c.device='CPU'; c.samples=spp; c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_prefilter='FAST'; c.max_bounces=5; c.diffuse_bounces=3; c.glossy_bounces=2; c.transparent_max_bounces=12; c.caustics_reflective=c.caustics_refractive=False; c.sample_clamp_indirect=6; c.use_light_tree=False
     s.render.use_persistent_data=True; s.render.resolution_x=w; s.render.resolution_y=h; s.view_settings.view_transform='Khronos PBR Neutral'; s.view_settings.exposure=.42; s.render.image_settings.file_format='PNG'
 KIDS=[('ria',1,1,0,dict(hair='pony',hairc='#2B1A14',top='#D9534F',cloth='plain',hood=False,pants='#3B4A6B',shoe='#C94C4C'),dict(lash=1)),
 ('sam',2,1,0,dict(hair='neat',hairc='#17171F',top='#F0E3C0',cloth='shirt',hood=False,pants='#5A4636',shoe='#6B4A33'),dict(glass=1)),

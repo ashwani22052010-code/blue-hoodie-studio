@@ -23,25 +23,30 @@ def jobs(n):
         out+=[(c,sorted(x,key=lambda s:s['i'])) for c,x in b if x]
     return out
 def job(k,n):
-    import post; J=jobs(n); 
+    J=jobs(n)
     if k>=len(J): return
     todo=[s for s in J[k][1]]; os.makedirs('/tmp/j',exist_ok=True); os.makedirs(HERE+'/seg',exist_ok=True); st=todo[0]['set']; T=Stage(E,st); t0=time.time()
     for s in todo:
-        if not s.get('white'): [T.plate(s,f'/tmp/j/p{s["i"]}_{j}.png',res=(RW*11//10,RH*11//10),spp=10,q=q) for j,q in enumerate(T.qs(s))]; print('PL',s['i'],s['line'],round(time.time()-t0),flush=True)
-    T.go_live(RW,RH)
+        if not s.get('white'): [T.plate(s,f'/tmp/j/p{s["i"]}_{j}.png',res=(RW*11//10,RH*11//10),spp=7,q=q) for j,q in enumerate(T.qs(s))]; print('PL',s['i'],s['line'],round(time.time()-t0),flush=True)
+    T.go_live(RW,RH); enc=[]
     for s in todo:
         a,b=round(s['t0']*24),round(s['t1']*24)
         if not s.get('white'):
             T.use(s,[f'/tmp/j/p{s["i"]}_{j}.png' for j in range(len(T.qs(s)))])
             for f in range(a,b): T.frame(s,f/24,f'/tmp/j/f{f:05d}.png')
-        post.encode(s,a,b,'/tmp/j',f'{HERE}/seg/{s["i"]:03d}.mp4')
-        for f in range(a,b):
-            try: os.remove(f'/tmp/j/f{f:05d}.png')
-            except OSError: pass
+        enc.append(subprocess.Popen([sys.executable,os.path.abspath(__file__),'enc',str(s['i'])]))   # graded and packed while the next shot renders
+        if len(enc)>1: assert enc.pop(0).wait()==0,'encoding failed'
         print('SHOT',s['i'],s['line'],b-a,round(time.time()-t0),flush=True)
+    for p in enc: assert p.wait()==0,'encoding failed'
     print('JOBDONE',k,flush=True)
+def encode(i):
+    import post; s=SHOTS[i]; a,b=round(s['t0']*24),round(s['t1']*24); post.encode(s,a,b,'/tmp/j',f'{HERE}/seg/{i:03d}.mp4')
+    for f in range(a,b):
+        try: os.remove(f'/tmp/j/f{f:05d}.png')
+        except OSError: pass
 if __name__=='__main__':
     m=sys.argv[1]
     if m=='job': job(*map(int,sys.argv[2].split('/')))
+    if m=='enc': encode(int(sys.argv[2]))
     if m=='jobs': J=jobs(int(sys.argv[2])); print(len(J),[c for c,_ in J])
     if m=='quick': os.makedirs('/tmp/q',exist_ok=True); quick(['cor','bed','cls','str'] if sys.argv[2]=='all' else sys.argv[2].split(','),[float(x) for x in (sys.argv[3] if len(sys.argv)>3 else '.6').split(',')],[int(x) for x in sys.argv[4].split(',')] if len(sys.argv)>4 else None)
