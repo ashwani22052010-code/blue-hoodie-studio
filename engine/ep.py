@@ -279,10 +279,11 @@ class Stage:
         if isinstance(paths,str): paths=[paths]
         T.qq=T.qs(s) if len(paths)>1 else [T.qs(s)[0]]; sc=bpy.context.scene; r=sc.render; old=(r.resolution_x,r.resolution_y,sc.cycles.samples,r.filepath); hid=[(o,o.hide_render) for c in T.C.values() for o in c.objs()]+[(o,o.hide_render) for o in T.P.all()]
         for o,_ in hid: o.hide_render=True
-        vl=bpy.context.view_layer; vl.material_override=T.zed; r.image_settings.file_format='OPEN_EXR'; r.image_settings.color_depth='32'; sc.cycles.samples=1; sc.cycles.filter_width=.01; r.resolution_x,r.resolution_y=1920,1080; ims=[]
+        vl=bpy.context.view_layer; vl.material_override=T.zed; r.use_persistent_data=False   # every shot starts with a clean renderer: twice in 199 shots a thing stayed black from a stale one
+        r.image_settings.file_format='OPEN_EXR'; r.image_settings.color_depth='32'; sc.cycles.samples=1; sc.cycles.filter_width=.01; r.resolution_x,r.resolution_y=1920,1080; ims=[]
         for j,(q,p) in enumerate(zip(T.qq,paths)):   # how far the photograph saw, pixel by pixel
             loc,tgt,l,o=T.pcam(s,q); look(T.W['cam'],loc,tgt,l/OV,roll=o.get('roll',0)); r.filepath=p[:-4]+'_z.exr'; bpy.ops.render.render(write_still=True); ims.append(grow(D.images.load(r.filepath),j))
-        vl.material_override=None; r.image_settings.file_format='PNG'; r.image_settings.color_depth='8'; r.image_settings.compression=15; r.resolution_x,r.resolution_y,sc.cycles.samples,r.filepath=old; sc.cycles.filter_width=1.5
+        vl.material_override=None; r.use_persistent_data=True; r.image_settings.file_format='PNG'; r.image_settings.color_depth='8'; r.image_settings.compression=15; r.resolution_x,r.resolution_y,sc.cycles.samples,r.filepath=old; sc.cycles.filter_width=1.5
         for o,h in hid: o.hide_render=h
         T.vw=[]; T.role=None
         for j,q in enumerate(T.qq):

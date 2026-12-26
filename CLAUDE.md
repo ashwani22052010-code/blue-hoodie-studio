@@ -70,7 +70,7 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
 5. `direct.py`, then look at stills of the start and end of every shot (`q.sh`), and fix what is hidden or cut off in `force.json`.
 6. `sound.py`, then `join.py audio`.
 7. **Run one whole part locally at `WIDTH=640` before the farm** (`WIDTH=640 python ep1/render.py job 0/20`): a wrong folder once cost a full run.
-8. Set `name=` in `render.go`, push. The film appears under Releases by itself; a small copy goes to the `check` branch, look at it before telling the owner it is done.
+8. Set `name=` in `render.go`, push. The film appears under Releases by itself; a small copy goes to the `check` branch, look at it before telling the owner it is done: a contact sheet of the whole film, and `python ep1/look.py check.mp4` for things that turned black.
 
 ## render.go
 `n` parts (use 20), `only` part numbers to redo (blank = all, `none` = no part), `opening` 0-7 (blank = all, `none`), `from` run numbers (comma between them, oldest first) whose finished clips are reused; with `only=none` and `opening=none` it only joins, `name` of the release.
