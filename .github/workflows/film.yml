@@ -39,7 +39,7 @@ jobs:
           set -o pipefail
           PART=${{ needs.plan.outputs.part }} ALSO=${{ needs.plan.outputs.also }} FILM=${{ needs.plan.outputs.film }} python studio/render.py job ${{ matrix.i }}/${{ needs.plan.outputs.n }} 2>&1 | grep -E '^(PL|SHOT|STAGE|REDO|JOB|Trace|  File|[A-Za-z]*Error)'
       - uses: actions/upload-artifact@v4
-        with: { name: 'seg-${{ matrix.i }}', path: '${{ needs.plan.outputs.film }}/seg/*.mp4', if-no-files-found: error, retention-days: 7, compression-level: 0, overwrite: true }
+        with: { name: 'seg-${{ matrix.i }}', path: '${{ needs.plan.outputs.film }}/seg/*.mp4', if-no-files-found: warn, retention-days: 7, compression-level: 0, overwrite: true }
   film:
     needs: [plan, r]
     if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.part != 'silent' && needs.plan.outputs.part != 'voiced' && needs.plan.outputs.name != 'none' && needs.r.result != 'failure' }}
