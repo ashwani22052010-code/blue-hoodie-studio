@@ -15,7 +15,7 @@ jobs:
           g() { grep "^$1=" go/render.txt | cut -d= -f2; }
           w=$(g width); echo "width=${w:-2560}" >> $GITHUB_OUTPUT; n=$(g n); only=$(g only); for k in n from name film part also photos; do echo "$k=$(g $k)" >> $GITHUB_OUTPUT; done
           if [ "$only" = none ]; then echo "m=[]"; elif [ -n "$only" ]; then echo "m=[$only]"; else echo "m=[$(seq -s, 0 $((n-1)))]"; fi >> $GITHUB_OUTPUT
-          if [ "$(g part)" != silent ] && [ "$(g part)" != voiced ]; then test -f "$(g film)/track.m4a"; fi
+          if [ "$(g part)" != silent ] && [ "$(g part)" != voiced ] && [ "$(g name)" != none ]; then test -f "$(g film)/track.m4a"; fi
   r:
     needs: plan
     if: needs.plan.outputs.m != '[]'
@@ -42,7 +42,7 @@ jobs:
         with: { name: 'seg-${{ matrix.i }}', path: '${{ needs.plan.outputs.film }}/seg/*.mp4', if-no-files-found: error, retention-days: 7, compression-level: 0, overwrite: true }
   film:
     needs: [plan, r]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.part != 'silent' && needs.plan.outputs.part != 'voiced' && needs.r.result != 'failure' }}
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.part != 'silent' && needs.plan.outputs.part != 'voiced' && needs.plan.outputs.name != 'none' && needs.r.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env: { GH_TOKEN: '${{ github.token }}', N: '${{ needs.plan.outputs.name }}', FROM: '${{ needs.plan.outputs.from }}', WIDTH: '${{ needs.plan.outputs.width }}' }
