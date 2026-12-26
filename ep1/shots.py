@@ -72,6 +72,15 @@ beat('c06',[(1,cl(('hero',28,4.6,-.1,46),dict(f='sad',g='grab',p=dict(cp=.12)),d
 beat('c07',[(1,cl(('kab',-22,4.3,0,48,dict(push=.08)),dict(f='sad'),dict(f='confused',k=[(.1,.25,'f:grin g:shrug'),(.65,.2,'f:laugh g:hips')])))])
 beat('c08',[(1.,cl(('hero',14,3.8,.05,52,dict(push=.10)),dict(f='think',k=[(.45,.3,'f:sad g:pocket')]),dict(f='happy'))),(1.,cl(('hero',-152,4.4,.6,36,dict(at2='kab',mix=.45)),dict(f='sad'),dict(f='happy',k=[(.3,.3,'g:wave f:laugh')])))])
 beat('c09',[(1.1,X('cls',('abs',(-3.4,.4,7.2),(-3.4,-.8,7.4),(-4.2,8.8,6.4),(-4.0,8.8,6.5),34,dict(e='l')),dict(hero=P(H,0,f='sad',p=dict(hp=.22))),'day')),(1.,cl(('hero',10,3.3,.1,60,dict(push=.14)),dict(f='sad',p=dict(hp=.1)),dict(f='neutral'),hd=1))],post=.5)
+# ------------------------------------------------------------- how it began
+LH=(6.2,11.2); LK=(3.2,10.2)
+def lil(cam,h,k=None,**kw):
+    c=dict(hero=P(LH,-.45,sc=.74,b='fallen',**h)); 
+    if k is not None: c['kab']=dict(P(LK,yaw(LK,LH),sc=.74),**k)
+    return X('cls',cam,c,'day',grade='memory',**kw)
+beat('m01',[(1.2,lil(('abs',(-2.2,-1.4,7.0),(-1.0,-.2,6.4),(5.6,11,2.6),(5.8,11,2.6),32,dict(e='l',fs=7.)),dict(f='sad',p=dict(hp=.25)))),(1.,lil(('hero',14,4.2,.3,46,dict(push=.10,tz=-.1)),dict(f='sad',p=dict(hp=.15,gy=-.5))))],pre=.4)
+beat('m02',[(1.,lil(('abs',(4.9,.2,5.4),(4.8,.8,5.2),(4.8,10.8,4.0),(4.7,10.8,4.1),32,dict(fs=6.)),dict(f='shock',p=dict(ht=-.6,hp=-.2)),dict(f='grin',say='m02',k=[(.35,.3,'g:grab'),(.0,.2,'g:wave')]))),(.8,lil(('kab',-32,4.0,-.1,46,dict(push=.08,tz=-.2)),dict(f='shock'),dict(f='grin',say='m02',k=[(0,.01,'g:grab')])))],post=.1)
+beat('m03',[(.9,lil(('hero',16,3.6,.2,52,dict(push=.12,tz=0.)),dict(f='shock',k=[(.35,.5,'f:happy')],p=dict(ht=-.3,hp=-.15)))),(1.1,X('cls',('abs',(-3,-1.2,7.2),(-3,-.6,7.1),(-3,9,6.7),(-3,9,6.8),36),dict(hero=P((-4.3,8.6),.25,f='grin',g='pat',k=[(.4,.3,'f:laugh')]),kab=P((-1.7,8.6),-.25,f='laugh',k=[(.3,.3,'g:up')])),'day',grade='memory'))],post=.6)
 # ============================================================= D. night
 BD=(1.75,1.2); bR=-1.57+.25; MM=(-3.2,-1.6)
 def bd(cam,h,mood='lamp',m=None,**kw):
@@ -111,6 +120,13 @@ beat('x08',[(1.,X('cls',('hero',6,3.9,0,52,dict(push=.05)),dict(hero=P((-3.4,8.6
 beat('x09',[(1.,X('cls',('hero',20,4.6,-.6,44,dict(tz=-.8)),dict(hero=P((-3.4,8.6),.1,f='confused',g='pocket',k=[(.5,.3,'g:hold f:worried')])),'day')),(1.,X('cls',('pov','hero',dict(d=(3.0,2.6),u=.1)),dict(hero=P((-3.4,8.6),.1,g='hold')),'day',letter=dict(by='hero',tx='nice',ink=(.2,.7))))],pre=.2)
 beat('x10',[(1.,X('cls',('pov','hero',dict(d=(2.5,2.2),u=.1,e='l')),dict(hero=P((-3.4,8.6),.1,g='hold')),'day',letter=dict(by='hero',tx='nice',ink=(-1,.1))))],post=.35)
 beat('x11',[(.9,X('cls',('hero',8,3.4,.1,60,dict(push=.14)),dict(hero=P((-3.4,8.6),.1,f='worried',k=[(.2,.2,'f:scared'),(.5,.1,dict(gx=.9)),(.75,.1,dict(gx=-.9))])),'day',hd=1)),(1.,X('cls',('abs',(-11.0,-1.0,12.6),(-10.8,-.6,12.4),(-3.4,8.6,5.4),(-3.4,8.6,5.4),40,dict(e='l')),dict(hero=P((-3.4,8.6),.1,f='scared',g='hold',k=[(.4,.4,dict(ht=-.8,hp=-.3))])),'dim'))],post=.7)
+# ------------------------------------------------------------- plan number two: the truth
+def co(cam,h,k,**kw): return X('cor',cam,dict(hero=P(A,hA,**h),kabc=P(Z,hZ,**k)),'day',**kw)
+beat('w01',[(1.,X('cor',('hero',16,4.4,0,46,dict(push=.10)),dict(hero=P((-1.6,-6),.15,f='resolve',k=[(.5,.3,'g:fists')])),'day'))],pre=.35)
+beat('w02',[(1.,co(('hero',22,4.6,-.1,46,dict(push=.08)),dict(f='worried',g='plead'),dict(f='confused'))),(1.,co(('hero',34,6.0,.2,38,dict(at2='kabc',mix=.45,push=.08)),dict(f='worried',g='chest',k=[(.4,.3,'g:shrug')]),dict(f='confused')))])
+beat('w03',[(.9,co(('kabc',-22,4.4,0,48,dict(push=.06)),dict(f='worried'),dict(f='confused',k=[(.3,.25,'f:laugh g:hips')]))),(.8,co(('abs',(0,-17,7.2),(0,-16,7.2),(0,-8,6.8),(0,-8,6.8),38),dict(f='annoyed'),dict(f='laugh',g='pat')))])
+beat('w04',[(1.,co(('hero',6,3.9,0,52,dict(push=.05)),dict(f='annoyed',k=[(.5,.12,'f:closed')]),dict(f='laugh'),hd=1))],pre=.2,post=.4)
+beat('w05',[(1.,X('cor',('abs',(5.4,-1,3.2),(5.2,-2,3.2),(-3,-8,5.6),(-3,-8,5.8),32,dict(e='l')),dict(hero=P((-3.2,-8.4),.95,f='think',k=[(.5,.3,'f:resolve')])),'day')),(1.1,X('cor',('hero',4,3.4,.1,60,dict(push=.14)),dict(hero=P((-3.2,-8.4),-.2,f='worried',k=[(.45,.4,'f:resolve')])),'day',hd=1))],pre=.25,post=.7)
 # ============================================================= E. the street
 z=.3; h0=(2.0,-9.6); k0=(6.0,-9.6)
 def st(cam,cast,mood='day',**kw): return X('str',cam,cast,mood,**kw)
@@ -212,10 +228,13 @@ beat('h03',[(1.1,X('cls',('abs',(1.5,13.0,8.6),(-1.6,10.6,7.8),(-7.2,2.6,4.6),(-
 beat('h04',[(1,X('cls',('fut',6,3.2,.1,62,dict(push=.10)),dict(fut=P((-1.6,8.0),yaw((-1.6,8.),DS),f='shock')),'dim',hd=1))],pre=.25,post=.5)
 KE=dict(b='sit',g='desk',rot=None)
 beat('h05',[(1.,X('cls',('kab2',14,5.0,-.1,44,dict(push=.12)),dict(kab2=P(DS,1.1,f='sad',b='sit',g='lap',k=[(.4,.4,'f:cry')])),'dim')),(1.1,X('cls',('kab2',4,3.3,.1,60,dict(push=.12)),dict(kab2=P(DS,1.1,f='cry',b='sit',g='lap')),'dim',hd=1))],pre=.35,post=.6)
+KQ=(-5.3,4.6); HQ=(-1.8,7.2)
+beat('h07',[(1.,X('cls',('kab2',16,4.6,0,46,dict(push=.10)),dict(kab2=P(KQ,yaw(KQ,HQ),f='cry',g='chest'),fut=P(HQ,yaw(HQ,KQ),f='shock')),'dim')),(1.,X('cls',('fut',-14,3.6,.05,54,dict(push=.12)),dict(kab2=P(KQ,yaw(KQ,HQ),f='cry'),fut=P(HQ,yaw(HQ,KQ),f='shock',k=[(.4,.5,'f:sad')])),'dim',hd=1))],pre=.25,post=.3)
+beat('h08',[(1.,X('cor',('pov','hero',dict(d=(2.9,2.5),u=.35)),dict(hero=P(A,hA,g='hold')),'dim',letter=dict(by='hero',tx='trust',ink=(-1,.1)),grade='memory')),(.6,X('cls',('fut',2,3.2,.1,62,dict(push=.10)),dict(fut=P(HQ,yaw(HQ,KQ),f='shock',k=[(.4,.3,'f:cry')])),'dim',hd=1)),(1.,X('bed',('pov','hero',dict(d=(3.0,2.7),u=-.1)),dict(hero=P(BD,bR,b='bed',g='hold')),'dark',letter=dict(by='hero',tx='s4',ink=(-1,.1)),grade='memory',glow=1))],pre=.3,post=.5)
 beat('h06',[(1.,X('cls',('abs',(4.6,-2.6,7.),(3.8,-2.0,7.),(-4,5.6,6.2),(-4.4,5.6,6.3),34,dict(fs=6.)),dict(kab2=P((-5.3,4.6),yaw((-5.3,4.6),(-1.8,7.2)),f='sad'),fut=P((-1.8,7.2),yaw((-1.8,7.2),(-5.3,4.6)),f='shock')),'dim')),(1.2,X('cls',('kab2',4,3.2,.1,62,dict(push=.18)),dict(kab2=P((-5.3,4.6),yaw((-5.3,4.6),(-1.8,7.2)),f='sad',k=[(.45,.3,'f:resolve')])),'dim',hd=1))],pre=.3,post=.7)
 for a_,b_ in zip(SHOTS,SHOTS[1:]):
     if a_.get('white') and not b_.get('white'): b_['after_white']=1
-END0=T[0]; END=Q(END0+5.0)
+END0=T[0]; V['z01']=Q(END0+1.7); END=Q(V['z01']+dur('z01')+2.2)
 def desk_paper(T,q):
     import ep; P_=T.P; k=('wr',round(.55+.45*q,2)); x,y=DS
     if P_.lk!=k: P_.li=ep.put_image(P_.li,ep.pil_surf(ep.paper_img(PAP['wr'][1],k[1],head=PAP['wr'][0]))); P_.lk=k

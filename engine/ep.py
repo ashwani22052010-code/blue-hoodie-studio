@@ -97,7 +97,7 @@ class Ep:
             x+=(X-x)*f; y+=(Y-y)*f
         return x,y,z,r
     def head(e,s,k,q=.5):
-        a=s['cast'][k]; x,y,z,r=e.root(s,k,0,q); b=B.get(a.get('b','stand'),{}); h=7.75+b.get('pz',0); sc=SC.get(k,1); return Vector((x+math.sin(r)*.2*0,y,z+h*sc)),r
+        a=s['cast'][k]; x,y,z,r=e.root(s,k,0,q); b=B.get(a.get('b','stand'),{}); h=7.75+b.get('pz',0); sc=a.get('sc',SC.get(k,1)); return Vector((x+math.sin(r)*.2*0,y,z+h*sc)),r
     def cam(e,s,q,t=0):
         c=s['cam']; 
         if c[0]=='abs':
@@ -185,7 +185,7 @@ class Stage:
             on=k in s['cast'] and not T.blocks(s,k,loc,q); c.vis(on)
             if not on: continue
             a=s['cast'][k]; p=e.acting(s,k,u,q,t); p0=e.acting(s,k,max(0,u-.07),q,t-.07) if not plate else p; p['sw']=max(-.6,min(.6,-(p.get('cl',0)-p0.get('cl',0)+.5*(p.get('ct',0)-p0.get('ct',0)))*6+.05*math.sin(t*2.1))); p['swy']=max(-.5,min(.8,(p.get('cp',0)-p0.get('cp',0))*4)); x,y,z,r=e.root(s,k,u,q); p['z']=p.get('z',0)+z
-            p.update(x=x,y=y,rot=r,sc=SC.get(k,1)); c.res=2048 if s.get('hd') else 1024; c.pose(**p); c.face(**p)
+            p.update(x=x,y=y,rot=r,sc=a.get('sc',SC.get(k,1))); c.res=2048 if s.get('hd') else 1024; c.pose(**p); c.face(**p)
             if s['cam'][0]=='pov' and s['cam'][1]==k: c.vis(True,head=False); c.torso.o.hide_render=True
             if T.set=='str' and not plate or a.get('mv') and not plate:
                 b=P.sh[j]; j+=1; b.hide_render=False; b.location=(x,y,z+(.34 if T.set=='str' and (y<-5.2 or y>13.2) and not z else .05)); b.scale=(1.75*SC.get(k,1),1.25*SC.get(k,1),1)

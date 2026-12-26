@@ -54,7 +54,7 @@ chase(START,B['b03']-.1); sting(V['b03'],v=60) if 0 else None
 drone(B['b03'],B['b16'],[38,45,50],34,STR); [motif(B[x]+.2,v=44,tr=t) for x,t in(('b04',0),('b07',-2),('b13',-5))]; pulse(B['b08'],E_['b09'],.6,.5,34,50); note(CELLO,B['b10'],3.4,57,56); note(CELLO,B['b10']+3.3,3.0,53,54); note(CELLO,B['b12'],2.6,52,58); note(CELLO,B['b12']+2.5,3.4,50,60)
 drone(B['b16'],E_['b20'],[38,39,45],46); drone(B['b17'],E_['b20'],[57,58],40); motif(B['b18']+.1,v=58,tr=-1); motif(B['b19'],v=60,tr=-6); note(TKO,nth('b20',1)['t0'],1,30,112); chord(CHO,nth('b20',1)['t0'],2.4,[50,51,57],58)
 # C classroom
-comic(B['c01'],B['c05'],104,.85); note(BASS,V['c05'],2.,34,70); drone(B['c05'],E_['c05'],[38,45,46],44); tender(B['c06'],E_['c09'],.9)
+comic(B['c01'],B['c05'],104,.85); note(BASS,V['c05'],2.,34,70); drone(B['c05'],E_['c05'],[38,45,46],44); tender(B['c06'],E_['c09'],.9); tender(B['m01'],E_['m03'],1.05,76)
 # D night
 tender(B['d01'],B['d02'],.75,64,False); drone(B['d02'],E_['d03'],[38,45,51],36); motif(B['d03'],v=46); tender(B['d04'],B['d07'],1.,68)
 drone(B['d07'],E_['d12'],[33,40,45],50); drone(B['d08'],E_['d12'],[57,58],30); motif(B['d08'],v=56)
@@ -64,6 +64,9 @@ motif(B['d12'],v=60,tr=-6,g=.5); chord(STR,B['d13'],E_['d13']-B['d13'],[38,45,53
 x8=V['x08']+dur('x08')*.62; comic(B['x01'],x8,118,1.); 
 for i,p in enumerate((65,64,63,57)): note(BSN,x8+.05+i*.26,.24 if i<3 else .9,p-12,72)
 drone(B['x09'],E_['x11'],[38,39,45],42); motif(B['x10']-.1,v=58); chord(CHO,B['x11'],E_['x11']-B['x11'],[50,57,58],44)
+w4=V['w04']+dur('w04')*.62; comic(B['w01'],B['w02'],118,.9); tender(B['w02'],B['w03'],.6,72,False); comic(B['w03'],w4,118,.95)
+for i,p in enumerate((65,64,63,57)): note(BSN,w4+.05+i*.26,.24 if i<3 else .9,p-12,70)
+drone(B['w05'],E_['w05'],[38,45,50,53],46,STR); pulse(B['w05'],E_['w05'],.6,.5,34,52)
 # E the street
 drone(B['e01'],B['e04'],[38,45,50],36,STR); pulse(B['e02'],B['e04'],.62,.58,28,36,PIZ,50); motif(B['e01']+.4,v=48,tr=-12)
 for x,v in(('e05',86),('e10',98),('e18',112)): t=V[x]-.04; note(TKO,t,1.,30,v); chord(BRASS,t,.8,[26,38],v*.62); note(CEL,t,2.,81,60); note(PNO,t,2.4,26,v*.8)
@@ -183,7 +186,7 @@ b1=sf.read('audio/b1_cut.wav')[0]
 def speak(x,t,who,rev=None,g=1.):
     x=hp(x,80 if who=='n' else 130); x=x*g; x=x+.25*bp(x,2500,6000,1); x=np.tanh(x*1.5)/1.5; st=np.stack([x,x],1); imp,w=rev or ((room,.03) if who=='n' else (hall,.12)); wet=np.stack([fftconvolve(x,imp[:,c]) for c in(0,1)],1); wet*=w*np.sqrt((x**2).mean())/np.sqrt((wet**2).mean()+1e-9)*2; i=int(t*SR); n=min(len(wet),NN-i); vo[i:i+n]+=wet[:n]; n=min(len(st),NN-i); vo[i:i+n]+=st[:n]; act[i:i+n]=1
 for id,t in V.items():
-    x,_=sf.read(f'audio/{id}.wav'); w=WHO[id]; spec={'b19':(hall,.18),'d12':(hall,.18),'f10':(hall,.2),'x10':(hall,.15),'e24':(dream,.35),'h03':(hall,.15)}.get(id); speak(x,t,w,spec,dict(e20=1.25,e26=1.08).get(id,1.02 if w=='n' else 1.08))
+    x,_=sf.read(f'audio/{id}.wav'); w=WHO[id]; spec={'b19':(hall,.18),'d12':(hall,.18),'f10':(hall,.2),'x10':(hall,.15),'e24':(dream,.35),'h03':(hall,.15),'m02':(dream,.25)}.get(id); speak(x,t,w,spec,dict(e20=1.25,e26=1.08).get(id,1.02 if w=='n' else 1.08))
 speak(b1,bh+.52,'f',None,1.45)
 s_=int(.16*SR); smv=np.clip(fftconvolve(act,np.ones(s_)/s_,'same'),0,1); duck=1-.56*smv; a_,b_=int(B['c01']*SR),int(B['c05']*SR); rm=np.sqrt((music[a_:b_]**2).mean()); music*=.034/rm; T_=np.arange(NN)/SR
 pts=[(0,1),(sc-.05,1.),(sc,.0),(MARK['SLOW']-.02,.0),(MARK['SLOW'],1.3),(MARK['RUN'],1.3),(w0-.02,1.5),(w0,.0),(B['f01']+.8,.0),(B['f01']+1.0,1.1),(END,1.2)]; lv=np.interp(T_,[p[0] for p in pts],[p[1] for p in pts]); mus=music*(duck*lv)[:,None]; fxm=fx*.40*(1-.32*smv)[:,None]; am=amb*2.2
