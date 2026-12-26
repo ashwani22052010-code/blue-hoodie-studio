@@ -1,0 +1,37 @@
+{
+"b01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 157,
+"dur": 3.2,
+"heard": " So you do what any normal person would do.  You touch everything."
+},
+"d04": {
+"score": 0.91,
+"match": 1.0,
+"f0": 104,
+"dur": 1.92,
+"heard": " and the whole school goes silent."
+},
+"e07": {
+"score": 0.89,
+"match": 1.0,
+"f0": 99,
+"dur": 6.08,
+"heard": " The old woman folded it four times, and she held it in her hand all night long."
+},
+"g08": {
+"score": 0.95,
+"match": 1.0,
+"f0": 115,
+"dur": 5.92,
+"heard": " You pick up his bag and you carry it in for him.  It's heavy.  You never knew it was this heavy."
+},
+"i04": {
+"score": 0.97,
+"match": 1.0,
+"f0": 122,
+"dur": 3.68,
+"heard": " And in the morning, you reach for your cup and nothing happens."
+}
+}
