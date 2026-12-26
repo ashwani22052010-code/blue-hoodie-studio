@@ -26,3 +26,4 @@ jobs:
           mkdir r && cp out/* r/ ; cp /tmp/smoke*.png r/ || true
           cd r && git init -q -b smoke && git config user.name bot && git config user.email actions@users.noreply.github.com && git add . && git commit -qm smoke
           git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} smoke
+# run 2
