@@ -1,0 +1,37 @@
+{
+"a01": {
+"score": 0.97,
+"match": 1.0,
+"f0": 179,
+"dur": 4.8,
+"heard": " What if, one morning, everything you touched remembered who held it last?"
+},
+"p02": {
+"score": 0.93,
+"match": 0.94,
+"f0": 126,
+"dur": 8.16,
+"heard": " fix 40 people held it this morning. a man who's late, a girl who's in love, a man  who's late, and in love, and someone who really really needs a bathroom."
+},
+"e01": {
+"score": 0.98,
+"match": 1.0,
+"f0": 174,
+"dur": 4.64,
+"heard": " After that, you stop trying to win, because every single thing is somebody's story."
+},
+"g02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 132,
+"dur": 1.6,
+"heard": " You don't want to touch it."
+},
+"h14": {
+"score": 1.0,
+"match": 1.0,
+"f0": 135,
+"dur": 6.08,
+"heard": " You look for the rest. The tired days, the hard days, the days you were mean to her."
+}
+}
