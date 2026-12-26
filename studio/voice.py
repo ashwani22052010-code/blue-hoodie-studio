@@ -2,7 +2,7 @@
 import os,sys; F=os.path.abspath(os.environ["FILM"]); sys.path.insert(0,F); os.chdir(F)
 import os,sys,time,re,json,difflib,numpy as np,soundfile as sf,torch,librosa
 import script; from script import L,VOICES,PITCH; LG=getattr(script,'LANG','hi'); from voxcpm import VoxCPM; from faster_whisper import WhisperModel
-m=VoxCPM.from_pretrained("openbmb/VoxCPM2",load_denoiser=False,optimize=False,device='cpu'); sr=m.tts_model.sample_rate; w=WhisperModel('medium',device='cpu',compute_type='int8',cpu_threads=4)
+os.makedirs("audio",exist_ok=True); m=VoxCPM.from_pretrained("openbmb/VoxCPM2",load_denoiser=False,optimize=False,device='cpu'); sr=m.tts_model.sample_rate; w=WhisperModel('medium',device='cpu',compute_type='int8',cpu_threads=4)
 norm=(lambda s: re.sub(r'[^a-z]','',s.lower())) if LG=='en' else lambda s: re.sub(r'[^\u0904-\u0939\u0958-\u0961]','',s.replace('ँ','').replace('ं',''))
 def hear(a):
     y=librosa.resample(a.astype('f4'),orig_sr=sr,target_sr=16000); s,_=w.transcribe(y,language=LG,beam_size=1); return ' '.join(x.text for x in s),y
