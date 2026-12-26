@@ -132,6 +132,7 @@ def rain(area=(-22,22,-26,16),n=230,h=17,seed=1):
     def f(T,sh,u,q,t):
         for x,y,p in D:
             k=(t*2.3+p)%1; z=h*(1-k/.86)
+            if toon.CAM[0] is not None and (toon.CAM[0][0]-x)**2+(toon.CAM[0][1]-y)**2<36: continue      # no giant drop on the lens
             if k<.86: T.P.t.put('drop_',Matrix.Translation((x+.10*z,y,z))@Matrix.Rotation(.10,4,'Y'),1.)
             else: g=(k-.86)/.14; T.P.t.put('ring_',Matrix.Translation((x,y,.34 if abs(y)>8.6 else .03)),.3+1.1*g)
     return f
