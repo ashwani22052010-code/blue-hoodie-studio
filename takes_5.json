@@ -1,0 +1,37 @@
+{
+"a06": {
+"score": 0.98,
+"match": 1.0,
+"f0": 172,
+"dur": 5.12,
+"heard": " and then snap, you're back.  The cup is still warm  and you have no idea what just happened."
+},
+"d03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 144,
+"dur": 6.88,
+"heard": " But today, he throws his bag at you.  Carry it, he says, and you catch it with your bare hands."
+},
+"e06": {
+"score": 0.95,
+"match": 0.98,
+"f0": 123,
+"dur": 5.76,
+"heard": " she gave it to an old woman at the station, who had lost her ticket and was too ashamed to ask."
+},
+"g07": {
+"score": 0.92,
+"match": 1.0,
+"f0": 105,
+"dur": 3.04,
+"heard": " and then he sits down and he goes back to work."
+},
+"i03": {
+"score": 0.96,
+"match": 1.0,
+"f0": 182,
+"dur": 2.56,
+"heard": " It's terrible tea.  She drinks all of it."
+}
+}
