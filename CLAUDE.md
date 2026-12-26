@@ -26,6 +26,9 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
 | `engine/library.py`, `library/` | makes and holds the picture catalogue |
 | `demo/` | the first 41 seconds of episode 1 (older script format, same engine) |
 
+## The cast
+**[CHARACTERS.md](CHARACTERS.md): read it before writing any story.** 13 people from the owner's own sheets, with looks, expressions, poses and things, and how to use them in a shot. New films use only these people unless the owner says otherwise. `engine/people.py` builds them, `faces.py` draws the faces, `poses.py` and `things.py` hold the poses and things, `model_sheet.py` makes the check sheets.
+
 ## The library: look here before building anything
 [LIBRARY.md](LIBRARY.md) shows pictures of every person, expression, gesture, thing and place already built, with the name to use in `shots.py`. They are 3D, so they can be shown again from any new angle, in any light, doing anything.
 - **Use what exists.** Build only what the story needs and the library lacks.
@@ -45,7 +48,8 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
 - 2026-12-26: whole bodies and a moving, cinematic camera, not only faces. 2K. Files on GitHub.
 - 2026-12-26: faster rendering, but never by lowering the picture quality.
 - 2026-12-26: save every scene, object, person and place so that later films reuse them and nothing is built twice.
-- 2026-12-26: sketches are coming for school, college, hospital, streets, family members and dogs.
+- 2026-12-26: the owner sent 11 character sheets (kept in `sheets/`): from the next film on use exactly these people, in full detail.
+- 2026-12-26: more sheets are coming: places (school, college, hospital, streets), dogs and other things. Keep each in `sheets/`, build it in `engine/`, show it in the library.
 
 ## Making a new episode
 1. Copy `ep1/` to `ep2/` without `audio/`, `cams.json`, `force.json`, `track.m4a`. Point the paths in `.github/workflows/*.yml` at the new folder. `join.py` and `START` in `shots.py` expect the `demo/` opening: a new episode has none, so set `START=0` and take the opening out of `join.py` and out of `render.go` (`opening=none`).

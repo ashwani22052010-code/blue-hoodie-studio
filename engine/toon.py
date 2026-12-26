@@ -289,7 +289,7 @@ def face(p,res=1024,ink_=(.008,.008,.014)):
             y-=.10*((P.t*.45+i*.31)%1); r*=f; c.move_to(x,y+r*1.9); c.curve_to(x+r*.5,y+r*.9,x+r,y+r*.4,x+r,y-r*.1); c.arc_negative(x,y-r*.1,r,0,math.pi); c.curve_to(x-r,y+r*.4,x-r*.5,y+r*.9,x,y+r*1.9); c.close_path(); c.set_source_rgb(.62,.83,.98); c.fill_preserve(); c.set_source_rgb(.16,.36,.62); c.set_line_width(.018); c.stroke(); c.arc(x-r*.3,y,r*.25,0,7); c.set_source_rgb(1,1,1); c.fill()
     return s
 
-HANDS=dict(relax=dict(c=(.30,.34,.38,.42),s=.10,th=.25),open=dict(c=(.03,.0,.0,.05),s=.42,th=-.15),fist=dict(c=(1.35,1.38,1.38,1.35),s=.0,th=1.05),point=dict(c=(.02,1.35,1.38,1.38),s=.0,th=1.0),grip=dict(c=(.72,.72,.74,.76),s=.05,th=.55),flat=dict(c=(.12,.10,.10,.12),s=.10,th=.10),claw=dict(c=(.45,.45,.45,.45),s=.38,th=.2))
+HANDS=dict(relax=dict(c=(.30,.34,.38,.42),s=.10,th=.25),open=dict(c=(.03,.0,.0,.05),s=.42,th=-.15),fist=dict(c=(1.35,1.38,1.38,1.35),s=.0,th=1.05),point=dict(c=(.02,1.35,1.38,1.38),s=.0,th=1.0),grip=dict(c=(.72,.72,.74,.76),s=.05,th=.55),flat=dict(c=(.12,.10,.10,.12),s=.10,th=.10),claw=dict(c=(.45,.45,.45,.45),s=.38,th=.2),thumb=dict(c=(1.35,1.38,1.38,1.35),s=.0,th=-.75),ok=dict(c=(1.0,.10,.03,.02),s=.40,th=.95),pinch=dict(c=(.80,1.2,1.3,1.35),s=.05,th=.80),wrap=dict(c=(1.12,1.12,1.12,1.10),s=.02,th=.95))
 def hand_grids(kind,flip):
     k=HANDS[kind] if isinstance(kind,str) else kind; g=[]
     z=np.array([.10,.0,-.12,-.25,-.36,-.42]); P=np.stack([z*0,z*0,z],1)[::-1]; g.append((sweep(P,np.array([.21,.245,.255,.235,.18,.14]),np.array([.10,.115,.13,.13,.125,.12]),16,ex=2.4),0))

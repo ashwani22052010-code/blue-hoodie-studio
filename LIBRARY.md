@@ -2,7 +2,12 @@
 
 Use these names in `shots.py`. How to add to it: see [CLAUDE.md](CLAUDE.md). Pictures are made by `python engine/library.py`.
 
-## People (`cast`)
+## The main cast
+**[CHARACTERS.md](CHARACTERS.md)**: 13 people from the owner's sheets, 103 poses, 38 things. Use these in new films.
+
+![everyone](library/family.jpg)
+
+## People of episode 1 (`cast`)
 ![people](library/people.jpg)
 
 | name | who |

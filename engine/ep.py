@@ -2,6 +2,9 @@
 import sys,os,time,json,math
 from sets import *
 import toon, sets
+from people import Person,PEOPLE,EXPR
+from things import Things,place
+from poses import POSES
 HERE=os.path.dirname(os.path.abspath(__file__))
 def ez(x,k='s'):
     x=max(0,min(1,x))
@@ -31,23 +34,27 @@ CAST=dict(hero=dict(),fut=dict(hurt=1.,top='#1A58BE',cloth='torn'),kab=dict(hair
  dev=dict(hair='messy',hairc='#6B3F1D',top='#E0A326',cloth='plain',hood=False,pants='#3F4F3A',shoe='#8A5A2B'),sam=dict(hair='neat',hairc='#17171F',top='#F0E3C0',cloth='shirt',hood=False,pants='#5A4636',shoe='#6B4A33'),ria=dict(hair='pony',hairc='#2B1A14',top='#D9534F',cloth='plain',hood=False,pants='#3B4A6B',shoe='#C94C4C'),zoya=dict(hair='bob',hairc='#1B1420',top='#7A4FA3',cloth='plain',hood=False,pants='#2E2A3F',shoe='#D8D3E8'))
 FX=dict(sam=dict(glass=1),dev=dict(freckle=1),ria=dict(lash=1),zoya=dict(lash=1),mom=dict(lash=1),gud=dict(lash=1)); SC=dict(mom=1.13,gud=.66)
 DIM={'dim','black','dark','door'}
-def words(spec,sit):
+PH={}
+def look_up(name,k):
+    """a pose by name: this person's own, else anybody's who has one"""
+    return POSES.get(k,{}).get(name) or next(v[name] for v in POSES.values() if name in v)
+def words(spec,sit,fd=None):
     """'g:plead f:sad' or a dict -> pose numbers; arms given for standing people drop with the hips"""
     out={}
     for w in (spec if isinstance(spec,(list,tuple)) else [spec]):
         if isinstance(w,dict): out.update(w); continue
         for x in w.split():
-            k,v=x.split(':'); out.update({'g':G,'f':F,'b':B}[k][v])
+            k,v=x.split(':'); out.update({'g':G,'f':fd or F,'b':B}[k][v])
     if sit:
         for a in('aL','aR'):
             if a in out: out[a]=(out[a][0],out[a][1],out[a][2]+sit)
     return out
 FACEKEYS=[k for k in FACE if k not in('gx','gy','t','hurt','fx','fy')]
-def track(base,K,t,sit):
+def track(base,K,t,sit,fd=None):
     cur=dict(base)
     for t0,d,to,*e in K:
         if t<t0: break
-        f=ez((t-t0)/d if d>0 else 1,e[0] if e else 's'); isf=isinstance(to,str) and 'f:' in to; to=words(to,sit)
+        f=ez((t-t0)/d if d>0 else 1,e[0] if e else 's'); isf=isinstance(to,str) and 'f:' in to; to=words(to,sit,fd)
         if isf:   # a new expression replaces the whole old one
             for k in FACEKEYS:
                 if k not in to and k not in('freckle','lash','glass'): to[k]=FACE[k]
@@ -71,10 +78,12 @@ class Ep:
             a,sr=sf.read(fn); h=sr//24; v=np.array([np.sqrt((a[i*h:(i+1)*h]**2).mean()) for i in range(len(a)//h+1)]); v/=np.percentile(v,90)+1e-6; e.env[id]=np.convolve(v,[.2,.6,.2],'same')
         i=int((t-e.V[id])*24+.01); v=e.env[id]; return float(min(1.,v[i])) if t>=e.V[id]-1e-6 and i<len(v) else 0.
     def acting(e,s,k,u,q,t):
-        a=s['cast'][k]; b=a.get('b','stand'); base=dict(FX.get(k,{})); base.update(B.get(b,{})); sit=B.get(b,{}).get('pz',0) if b in('sit','bed','crouch','fallen') else 0
-        base.update(words('g:rest',sit)); base.update(words(a.get('g',{}) if not isinstance(a.get('g'),str) else ' '.join('g:'+x for x in a['g'].split()),sit)); base.update(F[a.get('f','neutral')]); base.update(a.get('p',{})); 
+        a=s['cast'][k]; b=a.get('b','stand'); new=k in PEOPLE; fd=EXPR if new else F; base=dict(FX.get(k,{})); base.update(B.get(b,{})); sit=B.get(b,{}).get('pz',0) if b in('sit','bed','crouch','fallen') else 0
+        base.update(words('g:rest',sit)); base.update(words(a.get('g',{}) if not isinstance(a.get('g'),str) else ' '.join('g:'+x for x in a['g'].split()),sit)); ps=look_up(a['pose'],k) if a.get('pose') else None
+        if ps: base.update({x:v for x,v in ps['p'].items() if x not in('rot','z')}); base['_arms']=1
+        base.update(fd[a.get('f',ps['f'] if ps else 'neutral')]); base.update(a.get('p',{})); 
         if a.get('g'): base['_arms']=1
-        D_=s['t1']-s['t0']; K=[(x[0]*D_ if x[0]<=1 and not a.get('sec') else x[0],*x[1:]) for x in a.get('k',[])]; p=track(base,K,u,sit); i=sum(map(ord,k))
+        D_=s['t1']-s['t0']; K=[(x[0]*D_ if x[0]<=1 and not a.get('sec') else x[0],*x[1:]) for x in a.get('k',[])]; p=track(base,K,u,sit,fd); i=sum(map(ord,k))
         if a.get('mv'):   # walks or runs from `at` to `to`
             gait(p,t if not s.get('slow') else s['t0']+u*s['slow'],a['mv']=='run',i%6)
         for w in range(6):   # blinks, irregular
@@ -83,7 +92,7 @@ class Ep:
         if a.get('say'):
             for id in a['say'].split():
                 m=e.mouth(id,t)
-                if m>.06: p['mo']=max(.08,m*a.get('loud',.7)); p['cp']=p.get('cp',0)+.03*m; p['hp']=p.get('hp',0)-.05*m; p['mw']=p.get('mw',.3)*(.85+.25*((int(t*24)*5)%4)/3); p['wob']=0
+                if m>.06: p['mo']=max(.08,m*a.get('loud',.7)); p['cp']=p.get('cp',0)+.03*m; p['hp']=p.get('hp',0)-.05*m; p['mw']=p.get('mw',.3)*(.85+.25*((int(t*24)*5)%4)/3); p['wob']=0; p['mk']=None
         sh=a.get('shake',0)
         if sh: p['hx']=p.get('hx',0)+.014*sh*math.sin(t*50); p['cp']=p.get('cp',0)+.006*sh*math.sin(t*43)
         if not a.get('mv') and a.get('b','stand')=='stand': w=math.sin(t*.55+i*1.7); p['px']=p.get('px',0)+.13*w; p['cl']=p.get('cl',0)-.035*w; p['ct']=p.get('ct',0)+.05*math.sin(t*.4+i); p['pz']=p.get('pz',0)-.05*abs(w)
@@ -100,7 +109,9 @@ class Ep:
             x+=(X-x)*f; y+=(Y-y)*f
         return x,y,z,r
     def head(e,s,k,q=.5):
-        a=s['cast'][k]; x,y,z,r=e.root(s,k,0,q); b=B.get(a.get('b','stand'),{}); h=7.75+b.get('pz',0); sc=a.get('sc',SC.get(k,1)); return Vector((x+math.sin(r)*.2*0,y,z+h*sc)),r
+        a=s['cast'][k]; x,y,z,r=e.root(s,k,0,q); b=B.get(a.get('b','stand'),{}); h=7.75+b.get('pz',0); sc=a.get('sc',SC.get(k,1))
+        if k in PEOPLE: o=PEOPLE[k]; q_=o['b']; h=3.82*q_['leg']+2.45*q_['tor']+q_.get('neck',1.30)+(b.get('pz',0) or (look_up(a['pose'],k)['p'].get('pz',0) if a.get('pose') else 0))*q_['leg']; sc=o['sc']*a.get('sc',1)
+        return Vector((x+math.sin(r)*.2*0,y,z+h*sc)),r
     def cam(e,s,q,t=0):
         c=s['cam']; k=e.C.get(s['i'])
         if k:   # the director's move: a curve, the point looked at, and the lens, never quite at rest
@@ -163,12 +174,13 @@ class Props:
         P.pen=P.mk('pen',[T('penm',lin('#1C3FA8'),lin('#0E2262')),T('pent',(.05,.05,.07),(.03,.03,.04))],[(sweep(np.array([[0,0,.2],[0,0,1.5]]),.06,m=12),0,None,.5),(sweep(np.array([[0,0,0],[0,0,.22]]),[.012,.055],m=12),1,None,.5)])
         ckm=T('ckh',(.012,.014,.03),(.012,.014,.03)); cr=T('ckr',lin('#D6322B'),lin('#D6322B')); P.hands=Part('ckhands',empty('ck'),[ckm,cr]); P.clock(dict(clock=(0,0,0),cr=1.),10,14,0)
         m=toon.new('shadowm'); t=[n for n in m.t.nodes if n.bl_idname=='ShaderNodeOutputMaterial'][0]; tr=m.n('BsdfTransparent'); tc=m.n('TexCoord'); gr=m.n('TexGradient',gradient_type='SPHERICAL'); m.l(tc.outputs['Object'],gr.inputs[0]); rp=m.ramp(gr.outputs[0],[(.0,(1,1,1)),(.55,(.52,.50,.60)),(1.,(.38,.36,.48))]); m.l(rp,tr.inputs[0]); m.l(tr.outputs[0],t.inputs[0]); P.sh=[]
-        for i in range(8): o=mesh('bs%d'%i,[(math.cos(b)*1.,math.sin(b)*1.,0) for b in np.arange(32)/32*math.tau],[tuple(range(32))],m.m); P.sh.append(o)
+        for i in range(16): o=mesh('bs%d'%i,[(math.cos(b)*1.,math.sin(b)*1.,0) for b in np.arange(32)/32*math.tau],[tuple(range(32))],m.m); P.sh.append(o)
         pm=toon.new('paneg'); t=[n for n in pm.t.nodes if n.bl_idname=='ShaderNodeOutputMaterial'][0]; em=pm.n('Emission'); em.inputs[0].default_value=(.75,.90,1.,1); tr=pm.n('BsdfTransparent'); mx=pm.n('MixShader'); uv=pm.n('UVMap'); sp=pm.n('SeparateXYZ'); pm.l(uv.outputs[0],sp.inputs[0]); ad=pm.n('Math',operation='ADD'); pm.l(sp.outputs[0],ad.inputs[0]); pm.l(sp.outputs[1],ad.inputs[1]); pp=pm.n('Math',operation='PINGPONG'); pm.l(ad.outputs[0],pp.inputs[0]); pp.inputs[1].default_value=.5; mu=pm.n('Math',operation='MULTIPLY'); pm.l(pp.outputs[0],mu.inputs[0]); mu.inputs[1].default_value=2.
         st=pm.ramp(mu.outputs[0],[(.0,(.10,)*3),(.40,(.10,)*3),(.42,(.34,)*3),(.62,(.34,)*3),(.64,(.10,)*3),(.70,(.10,)*3),(.72,(.26,)*3),(.78,(.26,)*3),(.80,(.10,)*3)]); pm.l(st,mx.inputs[0]); pm.l(tr.outputs[0],mx.inputs[1]); pm.l(em.outputs[0],mx.inputs[2]); pm.l(mx.outputs[0],t.inputs[0]); P.pane=quad('pane',[(-1,0,-1),(1,0,-1),(1,0,1),(-1,0,1)],pm.m)
     def mk(P,n,mats,g): e=empty(n); p=Part(n,e,mats); p.set(g); p.root=e; P.o[n]=p; return p
-    def all(P): return [P.letp.o,P.hands.o,P.pane,*P.sh]+[p.o for p in P.o.values()]
+    def all(P): return P.t.all()+[P.letp.o,P.hands.o,P.pane,*P.sh]+[p.o for p in P.o.values()]
     def hide(P):
+        P.t.hide()
         for o in P.all(): o.hide_render=True
     def put(P,p,loc,rot=(0,0,0),s=1.): p.o.hide_render=False; p.root.location=loc; p.root.rotation_mode='XYZ'; p.root.rotation_euler=rot; p.root.scale=(s,)*3 if not hasattr(s,'__len__') else s
     def clock(P,W,h,mi,s):
@@ -183,11 +195,11 @@ def grow(im,j,px=9):
     o=D.images.new('z%d_%d'%(j,int(time.time()*1e3)%10**7),w,h,alpha=True,float_buffer=True,is_data=True); o.alpha_mode='CHANNEL_PACKED'; o.pixels.foreach_set(a.ravel()); o.update(); return o
 class Stage:
     def __init__(T,ep,setname):
-        [x.clear() for x in(toon.LN,toon.TN,toon.USERS,toon.IMG,toon.OLD)]; reset(); T.ep=ep; T.set=setname; T.W=SETS[setname][0](); T.P=Props(); T.C={}; T.live_=False
+        [x.clear() for x in(toon.LN,toon.TN,toon.USERS,toon.IMG,toon.OLD)]; reset(); T.ep=ep; T.set=setname; T.W=SETS[setname][0](); T.P=Props(); T.P.t=Things(); T.C={}; T.live_=False
         for s in ep.S:
             if s.get('set')==setname:
                 for k in s['cast']:
-                    if k not in T.C: T.C[k]=Char(k,**CAST[k])
+                    if k not in T.C: T.C[k]=Person(k) if k in PEOPLE else Char(k,**CAST[k])
     def apply(T,s,t,plate=False):
         e=T.ep; u=t-s['t0']; q=u/(s['t1']-s['t0']); loc,tgt,lens,o=e.cam(s,q,t); sh=s.get('hand',.012); loc=loc+Vector((sh*math.sin(t*1.9),sh*math.sin(t*1.3+1),sh*math.sin(t*1.6+2))); toon.CAM[0]=tuple(loc); toon.LW[0]=.055
         look(T.W['cam'],loc,tgt,lens,roll=o.get('roll',0)); cd=(loc-tgt).normalized(); side=s.get('L',{'cls':(-.42,.0,.62),'cor':(-.42,.0,.62),'bed':(-.55,-.15,.45),'str':(-.35,-.30,.70)}[T.set]); set_light(cd*.80+Vector(side)); m=s.get('mood','day'); set_tint(s.get('tint',(.62,.70,.98) if m=='dark' else (.20,.22,.34) if m=='black' else (.80,.84,.98) if m in DIM else (.98,.92,.86) if m=='lamp' else (1,.95,.88) if m=='gold' else (1,1,1)))
@@ -196,7 +208,11 @@ class Stage:
             on=k in s['cast'] and not T.blocks(s,k,loc,q); c.vis(on)
             if not on: continue
             a=s['cast'][k]; p=e.acting(s,k,u,q,t); p0=e.acting(s,k,max(0,u-.07),q,t-.07) if not plate else p; p['sw']=max(-.6,min(.6,-(p.get('cl',0)-p0.get('cl',0)+.5*(p.get('ct',0)-p0.get('ct',0)))*6+.05*math.sin(t*2.1))); p['swy']=max(-.5,min(.8,(p.get('cp',0)-p0.get('cp',0))*4)); x,y,z,r=e.root(s,k,u,q); p['z']=p.get('z',0)+z
-            p.update(x=x,y=y,rot=r,sc=a.get('sc',SC.get(k,1))); c.res=2048 if s.get('hd') else 1024; c.pose(**p); c.face(**p)
+            p.update(x=x,y=y,rot=r,sc=a.get('sc',SC.get(k,1))); c.res=2048 if s.get('hd') else 1024
+            if k in PEOPLE:   # what they wear today and what their pose holds
+                ps=look_up(a['pose'],k) if a.get('pose') else None; c.on=set(PEOPLE[k].get('wear',[]))|({'glass'} if PEOPLE[k].get('glass') else set())|set(a.get('on',[]))|set(ps['on'] if ps else []); c.on-=set(a.get('off',[]))|({'neckphones'} if 'phones' in c.on else set()); p['rot']=r+(ps['p'].get('rot',0) if ps else 0); p['z']+=(ps['p'].get('z',0)*c.sc if ps else 0)
+            c.pose(**p); c.face(**p)
+            if k in PEOPLE: c.vis(True); place(P.t,c,list(ps['th'] if ps and not a.get('empty') else [])+list(a.get('hold',[])))
             if s['cam'][0]=='pov' and s['cam'][1]==k: c.vis(True,head=False); c.torso.o.hide_render=True
             if T.set=='str' and not plate or a.get('mv') and not plate:
                 b=P.sh[j]; j+=1; b.hide_render=False; b.location=(x,y,z+(.34 if T.set=='str' and (y<-5.2 or y>13.2) and not z else .05)); b.scale=(1.75*SC.get(k,1),1.25*SC.get(k,1),1)
