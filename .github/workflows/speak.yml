@@ -15,15 +15,19 @@ jobs:
         run: for k in film branch ids; do echo "$k=$(grep "^$k=" go/voice.txt | cut -d= -f2)" >> $GITHUB_OUTPUT; done
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: bash .github/voice.sh
-      - run: FILM=${{ steps.g.outputs.film }} ONLYREF=1 python studio/voice.py 2>&1 | grep -E '^(REF|PITCH|Trace|  File|[A-Za-z]*Error)'
+      - id: q
+        run: python -c "import sys;sys.path.insert(0,'${{ steps.g.outputs.film }}');from script import VOICES;print('new='+('1' if VOICES else '0'))" >> $GITHUB_OUTPUT
+      - if: steps.q.outputs.new == '1'
+        run: |
+          bash .github/voice.sh
+          FILM=${{ steps.g.outputs.film }} ONLYREF=1 python studio/voice.py 2>&1 | grep -E '^(REF|PITCH|Trace|  File|[A-Za-z]*Error)'
       - uses: actions/upload-artifact@v4
         with: { name: refs, path: '${{ steps.g.outputs.film }}/audio/ref_?.wav', if-no-files-found: error }
   v:
     needs: ref
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, matrix: { i: [0,1,2,3,4,5,6,7] } }
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,7 +35,7 @@ jobs:
       - run: bash .github/voice.sh
       - uses: actions/download-artifact@v4
         with: { name: refs, path: '${{ needs.ref.outputs.film }}/audio' }
-      - run: FILM=${{ needs.ref.outputs.film }} IDS="${{ needs.ref.outputs.ids }}" SHARD=${{ matrix.i }}/8 python studio/voice.py 2>&1 | grep -E '^(V|PITCH|VOICE|Trace|  File|[A-Za-z]*Error)'
+      - run: FILM=${{ needs.ref.outputs.film }} IDS="${{ needs.ref.outputs.ids }}" SHARD=${{ matrix.i }}/20 QUICK=1 python studio/voice.py 2>&1 | grep -E '^(V|PITCH|VOICE|Trace|  File|[A-Za-z]*Error)'
       - run: |
           cd ${{ needs.ref.outputs.film }}; mkdir r; cp audio/*_raw.wav audio/ref_?.wav r/; cp takes.json r/takes_${{ matrix.i }}.json; cd r; B=${{ needs.ref.outputs.branch }}-${{ matrix.i }}
           git init -q -b $B; git config user.name bot; git config user.email actions@users.noreply.github.com; git add .; git commit -qm voice; git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} $B

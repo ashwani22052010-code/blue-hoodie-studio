@@ -28,6 +28,6 @@ for l in L:
     for k in range(5):
         a=gen(l['tx'],how,REF[l['who']],hash_:=(sum(map(ord,l['id']))*7+k*131+(900 if only else 0))); h,y=hear(a); r=difflib.SequenceMatcher(None,norm(h),norm(l['tx'])).ratio(); p=f0(y); d=abs(np.log2(max(p,50)/P[l['who']])) if p else .5; dur=len(a)/sr; sc=r-.25*max(0,d-.15)-.15*max(0,dur-mx)
         if best is None or sc>best[0]: best=(sc,r,p,dur,h); sf.write(f"audio/{l['id']}_raw.wav",a,sr)
-        if k>=2 and best[0]>.80 or k>=1 and best[0]>.92: break
+        if k>=2 and best[0]>.80 or k>=1 and best[0]>.92 or os.environ.get('QUICK') and best[0]>.84: break
     info[l['id']]=dict(score=round(best[0],2),match=round(best[1],2),f0=round(best[2]),dur=round(best[3],2),heard=best[4]); json.dump(info,open('takes.json','w'),ensure_ascii=False,indent=0); print('V',l['id'],k+1,info[l['id']],flush=True)
 print('VOICEDONE',flush=True)
