@@ -1,0 +1,37 @@
+{
+"a02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 134,
+"dur": 3.04,
+"heard": " You reach out, half asleep, and you grab your cup."
+},
+"p03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 156,
+"dur": 2.72,
+"heard": " You get off two stops early. You walk."
+},
+"e02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 132,
+"dur": 6.88,
+"heard": " A shopkeeper gives you your change.  One old, soft note.  And this one has been everywhere."
+},
+"g03": {
+"score": 0.91,
+"match": 1.0,
+"f0": 0,
+"dur": 1.12,
+"heard": " You touch it."
+},
+"h15": {
+"score": 0.95,
+"match": 1.0,
+"f0": 116,
+"dur": 3.84,
+"heard": " They're not here. She didn't keep them."
+}
+}
