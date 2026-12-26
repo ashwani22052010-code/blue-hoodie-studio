@@ -51,6 +51,14 @@ e07|slow, tender|The old woman folded it four times. And she held it in her hand
 e08|soft, loving|And in the morning, she put it into her grandson's hand. It was the only thing she had to give him.
 e09|smiling|He bought a kite.
 e10|quiet wonder|You look at the note. It's worth almost nothing. And it's the most expensive thing you've ever held.
+s01|bright, busy|On Saturday, the market is full. And in the middle of all those feet, there's a teddy bear, lying on the ground.
+s02|small, frightened, quiet|You pick it up. And suddenly, you're very small. And everything is legs. Legs, and bags, and noise. And the hand you were holding... isn't there anymore.
+s03|urgent, serious|Somewhere in this market, a little girl is lost.
+s04|fast, breathless|You saw what she saw. Yellow stripes. Red shoes. And a cow. So you run.
+s05|fast, exciting|Past the books. Past the fruit. Past a man who is trying to sell you a fish. Yellow stripes. Red shoes.
+s06|relieved, soft|Cow. And there she is, right behind it, trying so hard not to cry.
+s07|warm, playful|You give her the bear. And she looks at you like you're a superhero. And this time, you're not even wearing the gloves.
+s08|tender, moved|Then her mother comes running, and picks her up, and holds her so tight. And you think, whoever touches that bear next, is going to feel this.
 f01|bright, sudden|Then, it rains.
 f02|warm, light|Everybody runs. And your best friend is standing at the bus stop, holding out her umbrella. Take it, she says. I like the rain.
 f03|falling, quiet|You take it. And you wish you hadn't.
@@ -60,6 +68,14 @@ f06|ashamed, quiet|And you left through the other gate. Every single day. You ne
 f07|small smile through sadness|She doesn't like the rain. Nobody likes the rain.
 f08|gentle, decided|So you do the only thing that makes sense. You hold it over both of you.
 f09|happy, laughing|It's a very small umbrella. You both get completely wet. And it's the best day of the whole year.
+k01|curious, gentle|There's an old guitar at home, on top of the shelf. Nobody ever plays it. Nobody ever talks about it.
+k02|quiet|So, of course, you touch it.
+k03|amused, warm|And Grandpa is twenty two. He's on a tiny stage, at a summer fair. And he is terrible.
+k04|tender, smiling|Everybody leaves. Except one girl, in the front row. She's laughing. And she's clapping. And she isn't going anywhere.
+k05|soft|So he plays the whole night, just for her. Until they turn off the lights.
+k06|very soft, realising|You know her face. It's in the frame, on the wall. You never got to meet your grandma.
+k07|gentle|You put the guitar in his lap. You don't say why. And he looks at it, for a long, long time.
+k08|warm, laughing a little|And then, he plays. He's still terrible. And it's the most beautiful song you've ever heard.
 g01|cooler, a little bitter|At home, your dad's bag is by the door. He came home late. He always comes home late. And he missed your match.
 g02|stubborn, short|You don't want to touch it.
 g03|quiet|You touch it.
@@ -94,6 +110,6 @@ i07|tender, sincere|Because one day, somebody might pick it up after you. And yo
 i08|direct, warm, to the listener|So... look at your hand. What are you holding right now? And who held it last?
 '''
 L=[dict(zip(('id','who','how','tx'),(lambda a:(a[0],'e',a[1],a[2]))(r.split('|')))) for r in RAW.strip().split('\n')]
-VOICES=dict(e=('a young man, warm and natural English storyteller with a clear neutral American accent, friendly, intimate, expressive, medium low voice, relaxed pace','Hey. Let me tell you a story. It starts on a normal morning, with a normal cup of tea, and it ends with the most important thing I ever held in my hand.')); PITCH=dict(e=(85,150)); SPEED=dict(e=1.0)
+VOICES=dict(e=('a young man, warm and natural English storyteller with a clear neutral American accent, friendly, intimate, expressive, medium low voice, relaxed pace','Hey. Let me tell you a story. It starts on a normal morning, with a normal cup of tea, and it ends with the most important thing I ever held in my hand.')); PITCH=dict(e=(85,150)); SPEED=dict(e=.95)
 PAUSE={}
 if __name__=='__main__': print(len(L),'lines',sum(len(l['tx'].split()) for l in L),'words')
