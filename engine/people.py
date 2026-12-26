@@ -400,7 +400,7 @@ class Person(Char):
         if co in('flap','shirt'):
             g_=g0[0]-.06 if g0 and co=='flap' else .10; n=34; A=np.linspace(g_,TAU-g_,n); af=np.minimum(A,TAU-A); dr=np.interp(af,[g_,g_+.28,g_+.70,2.2,math.pi],[.10,.25,.17,.13,.13] if co=='flap' else [.10,.185,.11,.10,.10]); sp=np.interp(af,[g_,g_+.4,math.pi],[.08,.11,.11] if co=='flap' else [.03,.055,.08]); top=np.interp(af,[g_,1.2,math.pi],[.965,1.045,1.09]) if co=='shirt' else np.interp(af,[g_,1.2,math.pi],[.97,1.05,1.09]); base=.42 if co=='flap' else .36
             S=[]
-            for t in np.linspace(0,1,5): vv=top-dr*t; Rr=np.maximum(base*(.7+.3*w)+.05*t,0); so=surf(np.minimum(vv,1.),A,sp*t+(.12 if co=='flap' else .175 if g0 else .125)); ne=at(np.maximum(vv,.9),Rr*np.sin(A),-Rr*.95*np.cos(A)); m_=np.clip((t-.12)/.5,0,1); S.append(ne*(1-m_)+so*m_ if t<1 else so)
+            for t in np.linspace(0,1,5): vv=top-dr*t; Rr=np.maximum(base*(.7+.3*w)+.05*t,0); so=surf(np.minimum(vv,1.),A,sp*t+(.12 if co=='flap' else .225 if g0 else .125)); ne=at(np.maximum(vv,.9),Rr*np.sin(A),-Rr*.95*np.cos(A)); m_=np.clip((t-.12)/.5,0,1); S.append(ne*(1-m_)+so*m_ if t<1 else so)
             add(sheet(np.array(S).transpose(1,0,2),.05),'jkt2' if co=='flap' else 'shirt')
         if co=='stand':
             n=30; A=np.linspace(.42,TAU-.42,n); af=np.minimum(A,TAU-A); S=np.array([at(t0+np.interp(af,[.4,1.2,math.pi],[-.05,0,.02]),(.44+x_)*np.sin(A)*(.6+.4*w),-(.42+x_)*np.cos(A)*(.6+.4*w)) for t0,x_ in((.88,.04),(.96,.05),(1.03,.09),(1.09,.15))]).transpose(1,0,2); add(sheet(S,.055),'top2'); add(sweep(at(np.array([.84,.93,1.0]),0,-.03),.33,m=20),'under')
@@ -422,7 +422,8 @@ class Person(Char):
         if o.get('shawl'): c._shawl(P,at,surf,add)
         if o.get('bag'):
             c._strap([(-.02,1.75),(.30,1.0),(.62,.18),(.90,-.42),(1.02,-1.1),(.96,-2.3),(.62,-2.75),(.25,-3.5),(-.02,-4.2)],.13,.09,surf,add,'bag2'); q=surf(-.20,1.95,.26); M=c.F[0]@rot(0,.10,.0)@rot(0,0,math.pi/2+.35); add(_box((.74,.34,.72),M,q),'bag'); add(_box((.78,.08,.42),M,q+M@np.array([0,-.19,.17])),'bag'); add(_box((.13,.06,.20),M,q+M@np.array([0,-.25,-.02])),'bagl',None,.8)
-        if o.get('pack') and 'nopack' not in c.on:
+        if o.get('pack'):
+            add0=add; z0=at(.5,0,0); off='nopack' in c.on; add=(lambda G,k,uv=None,ol=1.: add0(np.asarray(G)*1e-4+z0,k,uv,.01)) if off else add0   # taken off = shrunk to nothing, the mesh stays the same
             M=c.F[9]; q=at(.50,0,c.ry(.5)+.40); add(_box((1.36,.66,2.05*b.tor),M,q,.30,3.4),'pack'); add(_box((1.05,.26,.80*b.tor),M,q+M@np.array([0,.40,-.48*b.tor]),.14,3.4),'pack2'); add(_box((.40,.05,.16),M,q+M@np.array([0,.34,.52*b.tor]),.03,4),'pack3',None,.7); [add(_box((.22,.42,.62*b.tor),M,q+M@np.array([s*.74,0,-.52*b.tor]),.1,3),'pack3') for s in(-1,1)]; add(sweep(np.array([q+M@np.array([x,y,z_]) for x,y,z_ in((-.60*.62,.385+.14,-.36*b.tor),(.60*.62,.385+.14,-.36*b.tor))]),.028,m=6),'pack3',None,.3)
             add(sweep(spl([q+M@np.array([x,-.05,z_]) for x,z_ in((-.16,1.0*b.tor),(-.14,1.20*b.tor),(.14,1.20*b.tor),(.16,1.0*b.tor))],12),.045,m=8),'pack3')
             for s in(-1,1): c._strap([(1.0,s*2.55),(1.0,s*1.6),(.94,s*.78),(.70,s*.72),(.46,s*.95),(.32,s*1.55),(.26,s*2.3)],.20,.075,surf,add,'pack3')

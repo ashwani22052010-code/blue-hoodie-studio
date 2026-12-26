@@ -1,0 +1,6 @@
+"""FILM=ep2 python studio/join.py <folder with clips> <out.mp4>: every clip is checked for size and length, then joined with <film>/track.m4a"""
+import os,sys,subprocess; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); D,out=[os.path.abspath(x) for x in sys.argv[1:3]]; import film; from shots import SHOTS; W=int(os.environ.get('WIDTH','2560')); H=W*9//16
+def probe(f): w,h,n=subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height,nb_frames','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip().strip(',').split(',')[:3]; return int(w),int(h),int(n)
+want=[(f"{s['i']:03d}",round(s['t1']*24)-round(s['t0']*24)) for s in SHOTS]; bad=[(f,n,'missing' if not os.path.exists(f'{D}/{f}.mp4') else probe(f'{D}/{f}.mp4')) for f,n in want if not os.path.exists(f'{D}/{f}.mp4') or probe(f'{D}/{f}.mp4')!=(W,H,n)]
+print('clips',len(want),'BAD',bad); sys.exit(1) if bad else None
+open(D+'/l.txt','w').write(''.join(f"file '{D}/{f}.mp4'\n" for f,_ in want)); subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',D+'/l.txt','-i',film.F+'/track.m4a','-map','0:v','-map','1:a','-c','copy','-movflags','+faststart',out],check=True); print('FILM',probe(out),'expected',sum(n for _,n in want),'frames',round(os.path.getsize(out)/1e6),'MB')

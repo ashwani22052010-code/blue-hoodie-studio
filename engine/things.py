@@ -93,7 +93,23 @@ def bag():
     for x in(-.42,.42):
         for i in range(3): g.append((tip([(x,.1,-.5),(x*1.05+.08*(i-1),.08,-.2),(x*1.25+.2*(i-1),.05,.10)],(.08,.15,.02),10,10,.4),'green',None,.8))
     return g
+def toffee(c=0): k=('candy','candy2','candy3')[c]; return [(blob((0,0,0),(.24,.15,.15),None,12,18),k,None,.8)]+[(sweep(np.array([[s*.20,0,0],[s*.32,0,0],[s*.44,0,0]]),[.05,.12,.17],[.04,.05,.05],12,side=(0,1,0)),k,None,.8) for s in(-1,1)]
+def heap():
+    r=np.random.default_rng(3); g=[]
+    for i in range(16): M=rot(r.uniform(-.5,.5),r.uniform(-.5,.5),r.uniform(0,6)); g+=[(q[0]*.82@M.T+np.array([r.uniform(-.34,.34),r.uniform(-.26,.26),.10+.026*i]),*q[1:]) for q in toffee(i%3)]
+    return g
+def wheel():
+    "a big fair wheel standing in the xz plane; cabins are put on separately so that they hang straight"
+    g=[]; a=np.linspace(0,TAU,65)
+    for y in(-.9,.9): g+=[(sweep(np.stack([q*np.cos(a),a*0+y,q*np.sin(a)],1),.20,m=8,side=(0,1,0),cap=(0,0)),k,None,1.6) for q,k in((11,'red'),(6.5,'gold'))]+[rod([(0,y,0),(11*math.cos(b),y,11*math.sin(b))],.12,'cream',1.4,8,(0,1,0)) for b in np.arange(12)/12*TAU]
+    return g+[(sweep(np.array([[0,-1.6,0],[0,0,0],[0,1.6,0]]),1.0,m=24,side=(1,0,0),cap=(.2,.2)),'gold',None,1.4)]+[(blob((11*math.cos(b),s*1.0,11*math.sin(b)),.32,None,8,12),'lit',None,.4) for b in np.arange(24)/24*TAU for s in(-1,1)]
+def stand(): return [rod([(s*7,y*2.4,-14),(0,y*1.7,0)],.38,'teal',1.5,12,(0,1,0)) for s in(-1,1) for y in(-1,1)]+[box((16,6,.8),(0,0,-14.2),'wood2',b=.1)]
+def cabin(c='blue'): return [box((2.3,1.9,.9),(0,0,-1.9),c,b=.2),box((2.5,2.1,.2),(0,0,0.0),c,b=.06)]+[rod([(x,y,-1.6),(x,y,0)],.07,'cream') for x in(-.95,.95) for y in(-.75,.75)]
 BUILD=dict(
+ toffee=lambda:toffee(0),toffee2=lambda:toffee(1),toffee3=lambda:toffee(2),toffees=heap,wheel=wheel,wheelstand=stand,cabin=lambda:cabin('blue'),cabin2=lambda:cabin('yellow'),cabin3=lambda:cabin('red'),
+ dholak=lambda:[(sweep(np.array([[-1.0,0,0],[-.5,0,0],[0,0,0],[.5,0,0],[1.0,0,0]]),[.52,.62,.68,.62,.50],m=30,side=(0,1,0),cap=(.05,.05)),'wood2',None,1)]+[(sweep(np.array([[s*.98,0,0],[s*1.04,0,0]]),.54,m=30,side=(0,1,0),cap=(.05,.05)),'cream',None,.8) for s in(-1,1)]+[rod([(-.98,.56*math.cos(b),.56*math.sin(b)),(0,.70*math.cos(b+.2),.70*math.sin(b+.2)),(.98,.56*math.cos(b),.56*math.sin(b))],.03,'cream',.3,6,(0,0,1)) for b in np.arange(8)/8*TAU],
+ lights=lambda:[(ring(0,.62,.50,.06,40,8),'black',None,.6),(ring(.12,.55,.56,.06,40,8),'black',None,.6)]+[(blob((.60*math.cos(b),.52*math.sin(b),.06),(.13,.13,.17),None,8,12),'lit',None,.8) for b in np.arange(12)/12*TAU],
+ ladder=lambda:[rod([(s*.8,0,0),(s*.62,0,11)],.13,'wood2') for s in(-1,1)]+[rod([(-.76+.015*i,0,1+i*1.1),(.76-.015*i,0,1+i*1.1)],.09,'wood') for i in range(9)],
  football=lambda:[(ballgrid(.68)[0],'ball',ballgrid(.68)[1],1)],
  duffel=lambda:[(sweep(np.array([[-1.35,0,.68],[-1.2,0,.70],[0,0,.72],[1.2,0,.70],[1.35,0,.68]]),[.52,.66,.68,.66,.52],[.56,.64,.66,.64,.56],36,side=(0,1,0),cap=(.15,.15)),'teal',None,1)]+[(sweep(spl([(x,-.68,.30),(x,-.70,.9),(x*.55,-.45,1.65),(x*.4,-.30,1.95),(-x*.4,-.30,1.95),(-x*.55,-.45,1.65),(-x,-.70,.9),(-x,-.68,.30)],40),.05,.09,10,side=(1,0,0)),'teal2',None,.8) for x in(.62,)]+[(sweep(spl([(x,.68,.30),(x,.70,.9),(x*.55,.45,1.65),(x*.4,.30,1.95),(-x*.4,.30,1.95),(-x*.55,.45,1.65),(-x,.70,.9),(-x,.68,.30)],40),.05,.09,10,side=(1,0,0)),'teal2',None,.8) for x in(.62,)]+[rod([(-.45,-.70,.92),(.45,-.70,.92)],.03,'cream',.6),box((.62,.62,.16),(0,0,2.0),'teal2',b=.05)],
  guitar=guitar,guitarcase=case,amp=lambda:[box((1.7,1.0,1.75),(0,0,.90),'black',b=.10),page(1.45,1.05,'grill','iron',0,(0,-.535,.70)),box((1.45,.06,.30),(0,-.52,1.50),'grey',b=.02,ol=.6),box((.6,.2,.10),(0,0,1.83),'iron',b=.04),box((.10,.06,.16),(.60,-.56,1.50),'red',b=.01,ol=.4)]+[(blob((-.55+.22*i,-.58,1.50),(.06,.05,.06),None,8,12),'black',None,.4) for i in range(4)]+[(blob((sx*.80,-.46*sy,z),(.13,.13,.13),None,8,12),'steel',None,.8) for sx in(-1,1) for sy in(-1,1) for z in(.12,1.68)],
@@ -112,7 +128,7 @@ BUILD=dict(
  armchair=armchair,teddy=bear,bunny=lambda:bear(True),train=train,blocks=lambda:[box((.42,.42,.42),(0,0,.21),'green2',b=.04),box((.42,.42,.42),(.50,-.12,.21),'yellow',rot(0,0,.3),b=.04),box((.40,.40,.40),(.22,.0,.63),'red',rot(0,0,.5),b=.04)],
  book=book,openbook=lambda:book(True),notepad=lambda:[page(.82,1.08,'note','paper',.0),box((.86,.06,1.12),(0,.05,0),'cream',b=.02,ol=.6)]+[(ring(0,.045,.045,.014,14,6)@rot(0,R(90),0).T+[x,0,.55],'black',None,.1) for x in np.linspace(-.32,.32,7)],
  paper=lambda:[page(.86,1.10,'note','paper',.12)],bench=lambda:[box((5.6,1.7,.35),(0,0,1.60),'stone',b=.06),box((5.2,1.5,1.45),(0,.05,.72),'stone2',b=.03)])
-COL.update(brown3='#6B4326',pinky='#C77FA0',stone='#BFC4CC',stone2='#A3A8B2',ball='#F7F7FA',news='#E9E9EC',note='#F6F1E0',graf='#8D70A3',grill='#3B3B45',weave='#CF9148',yarn='#A48CCB',knit='#B19CD9')
+COL.update(candy='#E0336A',candy2='#F0A21E',candy3='#2F86C8',lit='#FFE39A',brown3='#6B4326',pinky='#C77FA0',stone='#BFC4CC',stone2='#A3A8B2',ball='#F7F7FA',news='#E9E9EC',note='#F6F1E0',graf='#8D70A3',grill='#3B3B45',weave='#CF9148',yarn='#A48CCB',knit='#B19CD9')
 class Things:
     """builds a thing the first time it is asked for"""
     def __init__(t): t.o={}; t.mk={}; t.i={}
@@ -130,12 +146,15 @@ class Things:
         i=t.i.get(name,0); t.i[name]=i+1; p=t.get(name,i); p.o.hide_render=False; p.root.matrix_world=M@Matrix.Diagonal((s,s,s,1)); return p
     def all(t): return [p.o for p in t.o.values()]
 def MX(loc=(0,0,0),e=(0,0,0)): return Matrix.Translation(Vector(loc))@Euler(tuple(R(x) for x in e)).to_matrix().to_4x4()
-def place(T,A,th):
+import acting
+def place(T,A,th,q=None):
     """things of a pose: in the hands, on the body, on the floor"""
     bpy.context.view_layer.update(); r=A.root.matrix_world.copy(); r0=r.to_3x3().normalized().to_4x4(); base=Matrix.Translation(r.translation)@r0; k=r.to_scale()[0]
-    for n,w,loc,e,s in th:
+    for n,w,loc,e,s,*win in th:
+        if win and q is not None and not win[0][0]<=q<win[0][1]: continue
         E_=Euler(tuple(R(x) for x in e)).to_matrix().to_4x4()
-        if w in 'LR': M=Matrix.Translation(A.grip(0 if w=='L' else 1).translation)@r0@Matrix.Translation(Vector(loc))@E_
+        if w=='T': loc=(loc[0],loc[1],loc[2]+acting.tossz(acting.NOW[0])[1]*k); e=(acting.NOW[0]*140,0,20); E_=Euler(tuple(R(x) for x in e)).to_matrix().to_4x4()   # a ball thrown and caught by the right hand
+        if w in 'LRT': M=Matrix.Translation(A.grip(0 if w=='L' else 1).translation)@r0@Matrix.Translation(Vector(loc))@E_
         elif w=='B': m=A.mount(.45); M=Matrix.Translation(m.translation)@m.to_3x3().normalized().to_4x4()@Matrix.Translation(Vector(loc)*k)@E_
         else: M=base@Matrix.Translation(Vector(loc)*(k if n not in('rockingchair','armchair','bench','amp') else 1))@E_
         T.put(n,M,s*k/1.1)

@@ -24,6 +24,7 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
 | `ep1/render.py`, `render.go` | final frames. Pushing `render.go` starts the farm |
 | `ep1/join.py` | checks every clip's size and length and joins the film |
 | `engine/library.py`, `library/` | makes and holds the picture catalogue |
+| `studio/`, `engine/places.py`, `engine/acting.py` | tools for every new film; hall, roof and fair; living movement |
 | `demo/` | the first 41 seconds of episode 1 (older script format, same engine) |
 
 ## The cast

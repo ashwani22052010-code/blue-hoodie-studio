@@ -3,12 +3,14 @@ import sys,os,time,json,math
 from sets import *
 import toon, sets
 from people import Person,PEOPLE,EXPR
-from things import Things,place
+from things import Things,place,MX
+from places import EXPO,OUTDOOR,LIGHTS
+from acting import LOOPS,alive,tread
 from poses import POSES
 HERE=os.path.dirname(os.path.abspath(__file__))
 def ez(x,k='s'):
     x=max(0,min(1,x))
-    if k=='b': c=1.7; return 1+(c+1)*(x-1)**3+c*(x-1)**2
+    if k in 'bn': c=1.7 if k=='b' else .85; return 1+(c+1)*(x-1)**3+c*(x-1)**2
     if k=='l': return x
     if k=='o': return 1-(1-x)**3
     if k=='i': return x**3
@@ -54,7 +56,7 @@ def track(base,K,t,sit,fd=None):
     cur=dict(base)
     for t0,d,to,*e in K:
         if t<t0: break
-        f=ez((t-t0)/d if d>0 else 1,e[0] if e else 's'); isf=isinstance(to,str) and 'f:' in to; to=words(to,sit,fd)
+        f=ez((t-t0)/d if d>0 else 1,e[0] if e else 'n' if fd else 's'); isf=isinstance(to,str) and 'f:' in to; to=words(to,sit,fd)
         if isf:   # a new expression replaces the whole old one
             for k in FACEKEYS:
                 if k not in to and k not in('freckle','lash','glass'): to[k]=FACE[k]
@@ -72,6 +74,7 @@ def gait(p,t,run,ph=0):
 class Ep:
     def __init__(e,shots,voices,vdir,cams=None): e.S=shots; e.V=voices; e.vdir=vdir; e.env={}; e.C={int(k):v for k,v in json.load(open(cams)).items()} if cams and os.path.exists(cams) else {}
     def mouth(e,id,t):
+        if os.environ.get('DRAFT') and not os.path.exists(f'{e.vdir}/{id}.wav'): return 0.   # stills before the voices are ready
         if id not in e.env:
             import soundfile as sf
             fn=f'{e.vdir}/{id}.wav'
@@ -83,9 +86,9 @@ class Ep:
         if ps: base.update({x:v for x,v in ps['p'].items() if x not in('rot','z')}); base['_arms']=1
         base.update(fd[a.get('f',ps['f'] if ps else 'neutral')]); base.update(a.get('p',{})); 
         if a.get('g'): base['_arms']=1
-        D_=s['t1']-s['t0']; K=[(x[0]*D_ if x[0]<=1 and not a.get('sec') else x[0],*x[1:]) for x in a.get('k',[])]; p=track(base,K,u,sit,fd); i=sum(map(ord,k))
+        D_=s['t1']-s['t0']; K=[(x[0]*D_ if x[0]<=1 and not a.get('sec') else x[0],*x[1:]) for x in a.get('k',[])]; p=track(base,K,u,sit,EXPR if new else None); i=sum(map(ord,k))
         if a.get('mv'):   # walks or runs from `at` to `to`
-            gait(p,t if not s.get('slow') else s['t0']+u*s['slow'],a['mv']=='run',i%6)
+            gait(p,tread(s,a,k,u,D_) if new and (a.get('v') or a.get('to')) else t if not s.get('slow') else s['t0']+u*s['slow'],a['mv']=='run',i%6)
         for w in range(6):   # blinks, irregular
             tb=.5+w*(2.3+(i*(w+3)%7)*.27)+(i%5)*.22-(s['t0']*1.7%1.9)
             if tb<=u<tb+.17 and p.get('eye','open')=='open' and not s.get('slow') and D_>1.25: z=(.45,.02,.02,.55)[min(3,int((u-tb)*24+.01))]; p['oL']=min(p.get('oL',1),z); p['oR']=min(p.get('oR',1),z)
@@ -95,7 +98,8 @@ class Ep:
                 if m>.06: p['mo']=max(.08,m*a.get('loud',.7)); p['cp']=p.get('cp',0)+.03*m; p['hp']=p.get('hp',0)-.05*m; p['mw']=p.get('mw',.3)*(.85+.25*((int(t*24)*5)%4)/3); p['wob']=0; p['mk']=None
         sh=a.get('shake',0)
         if sh: p['hx']=p.get('hx',0)+.014*sh*math.sin(t*50); p['cp']=p.get('cp',0)+.006*sh*math.sin(t*43)
-        if not a.get('mv') and a.get('b','stand')=='stand': w=math.sin(t*.55+i*1.7); p['px']=p.get('px',0)+.13*w; p['cl']=p.get('cl',0)-.035*w; p['ct']=p.get('ct',0)+.05*math.sin(t*.4+i); p['pz']=p.get('pz',0)-.05*abs(w)
+        if new: alive(p,s,a,k,u,t,D_,i)
+        elif not a.get('mv') and a.get('b','stand')=='stand': w=math.sin(t*.55+i*1.7); p['px']=p.get('px',0)+.13*w; p['cl']=p.get('cl',0)-.035*w; p['ct']=p.get('ct',0)+.05*math.sin(t*.4+i); p['pz']=p.get('pz',0)-.05*abs(w)
         br=2.6 if not a.get('pant') else 9.; am=.012 if not a.get('pant') else .035
         p['cp']=p.get('cp',0)+am*math.sin(t*br+i); p['hz']=p.get('hz',0)+am*math.sin(t*br-.5+i); p['hl']=p.get('hl',0)+.018*math.sin(t*1.3+i); p['t']=t; return p
     def root(e,s,k,u,q):
@@ -184,9 +188,9 @@ class Props:
         for o in P.all(): o.hide_render=True
     def put(P,p,loc,rot=(0,0,0),s=1.): p.o.hide_render=False; p.root.location=loc; p.root.rotation_mode='XYZ'; p.root.rotation_euler=rot; p.root.scale=(s,)*3 if not hasattr(s,'__len__') else s
     def clock(P,W,h,mi,s):
-        c=np.array(W['clock']); k=W['cr']/1.45; g=[]
+        c=np.array(W['clock']); k=W['cr']/1.45; g=[]; f_=W.get('cdir',1); O=np.array([1,1,1]) if f_>0 else np.array([-1,-1,1])
         for a,L,w,d,mt,b in(((h%12+mi/60)/12,.72,.060,.10,0,.12),(mi/60,1.12,.045,.13,0,.15),(s/60,1.20,.018,.17,1,.26)): a*=math.tau; u=np.array([-math.sin(a),0,math.cos(a)])*k; g.append((sweep(np.linspace(c+[0,d,0]-u*b,c+[0,d,0]+u*L,4),w*k,.02,m=8,side=(math.cos(a),0,math.sin(a))),mt,None,0))
-        g.append((blob(c+[0,.19,0],(.10*k,.05,.10*k),n=8,m=14),1,None,0)); P.hands.set(g); P.hands.o.hide_render=False
+        g.append((blob(c+[0,.19,0],(.10*k,.05,.10*k),n=8,m=14),1,None,0)); P.hands.set([((x[0]-c)*O+c,*x[1:]) for x in g]); P.hands.o.hide_render=False
 def grow(im,j,px=9):
     """near things are made a little fatter in the depth map, so their soft edges never get painted on the wall behind"""
     from scipy.ndimage import minimum_filter
@@ -202,8 +206,9 @@ class Stage:
                     if k not in T.C: T.C[k]=Person(k) if k in PEOPLE else Char(k,**CAST[k])
     def apply(T,s,t,plate=False):
         e=T.ep; u=t-s['t0']; q=u/(s['t1']-s['t0']); loc,tgt,lens,o=e.cam(s,q,t); sh=s.get('hand',.012); loc=loc+Vector((sh*math.sin(t*1.9),sh*math.sin(t*1.3+1),sh*math.sin(t*1.6+2))); toon.CAM[0]=tuple(loc); toon.LW[0]=.055
-        look(T.W['cam'],loc,tgt,lens,roll=o.get('roll',0)); cd=(loc-tgt).normalized(); side=s.get('L',{'cls':(-.42,.0,.62),'cor':(-.42,.0,.62),'bed':(-.55,-.15,.45),'str':(-.35,-.30,.70)}[T.set]); set_light(cd*.80+Vector(side)); m=s.get('mood','day'); set_tint(s.get('tint',(.62,.70,.98) if m=='dark' else (.20,.22,.34) if m=='black' else (.80,.84,.98) if m in DIM else (.98,.92,.86) if m=='lamp' else (1,.95,.88) if m=='gold' else (1,1,1)))
+        look(T.W['cam'],loc,tgt,lens,roll=o.get('roll',0)); cd=(loc-tgt).normalized(); side=s.get('L',{'cls':(-.42,.0,.62),'cor':(-.42,.0,.62),'bed':(-.55,-.15,.45),'str':(-.35,-.30,.70),**LIGHTS}[T.set]); set_light(cd*.80+Vector(side)); m=s.get('mood','day'); set_tint(s.get('tint',(.62,.70,.98) if m=='dark' else (.20,.22,.34) if m=='black' else (.80,.84,.98) if m in DIM else (.98,.92,.86) if m=='lamp' else (1,.95,.88) if m=='gold' else (1.,.90,.88) if m=='dusk' else (.92,.92,.97) if m=='sad' else (1,1,1)))
         P=T.P; P.hide(); D_=s['t1']-s['t0']; j=0
+        if 'clock' in T.W: P.clock(T.W,*s.get('clock',(10,14)),int(t*1.0)%60)   # a clock in the room always has its hands
         for k,c in T.C.items():
             on=k in s['cast'] and not T.blocks(s,k,loc,q); c.vis(on)
             if not on: continue
@@ -212,9 +217,9 @@ class Stage:
             if k in PEOPLE:   # what they wear today and what their pose holds
                 ps=look_up(a['pose'],k) if a.get('pose') else None; c.on=set(PEOPLE[k].get('wear',[]))|({'glass'} if PEOPLE[k].get('glass') else set())|set(a.get('on',[]))|set(ps['on'] if ps else []); c.on-=set(a.get('off',[]))|({'neckphones'} if 'phones' in c.on else set()); p['rot']=r+(ps['p'].get('rot',0) if ps else 0); p['z']+=(ps['p'].get('z',0)*c.sc if ps else 0)
             c.pose(**p); c.face(**p)
-            if k in PEOPLE: c.vis(True); place(P.t,c,list(ps['th'] if ps and not a.get('empty') else [])+list(a.get('hold',[])))
+            if k in PEOPLE: c.vis(True); place(P.t,c,list(ps['th'] if ps and not a.get('empty') else [])+list(a.get('hold',[])),q)
             if s['cam'][0]=='pov' and s['cam'][1]==k: c.vis(True,head=False); c.torso.o.hide_render=True
-            if T.set=='str' and not plate or a.get('mv') and not plate:
+            if T.set in OUTDOOR and not plate or a.get('mv') and not plate:
                 b=P.sh[j]; j+=1; b.hide_render=False; b.location=(x,y,z+(.34 if T.set=='str' and (y<-5.2 or y>13.2) and not z else .05)); b.scale=(1.75*SC.get(k,1),1.25*SC.get(k,1),1)
         if s.get('letter'):
             L=s['letter']; k=L['by']; pw,nn,up=e.paper(s,k); x,y,z,r=e.root(s,k,u,q); dz=L.get('dz',0); w0,wd=L.get('ink',(0,.01)); pr=max(0,min(1,(u-w0*D_)/(wd*D_))); key=(L['tx'],round(pr,2)); 
@@ -233,8 +238,8 @@ class Stage:
         a,b=T.ep.cam(s,0)[0],T.ep.cam(s,1)[0]; D=(a-T.ep.cam(s,0)[1]).length; m=(a-b).length/max(D,1); return [.5] if m<.03 else [.06,.5,.94]
     def plate(T,s,path,res=(2112,1188),spp=16,q=.45):
         SETS[T.set][1](T.W,s.get('mood','day')); sc=bpy.context.scene; ex=sc.view_settings.exposure; plate_setup(*res,spp); 
-        if T.set=='str': sc.view_settings.exposure=-.10
-        T.apply(s,s['t0']+.5*(s['t1']-s['t0']),plate=True); mv=[k for k in s['cast'] if s['cast'][k].get('mv') or T.set=='str']
+        sc.view_settings.exposure=EXPO.get(T.set,.42)
+        T.apply(s,s['t0']+.5*(s['t1']-s['t0']),plate=True); mv=[k for k in s['cast'] if s['cast'][k].get('mv') or T.set in OUTDOOR]
         for k,c in T.C.items():
             for o in c.objs(): o.visible_camera=False
             for x in(*c.hand,*c.shoes,c.arms): x.o.hide_render=True
@@ -305,6 +310,6 @@ class Stage:
     def quick(T,s,q,path,res=(640,360)):
         """cheap look at a shot: everything in one pass"""
         SETS[T.set][1](T.W,s.get('mood','day')); plate_setup(*res,6); 
-        if T.set=='str': bpy.context.scene.view_settings.exposure=-.10
+        bpy.context.scene.view_settings.exposure=EXPO.get(T.set,.42)
         T.frame(s,s['t0']+q*(s['t1']-s['t0'])*.999,path)
 PAPERS={}

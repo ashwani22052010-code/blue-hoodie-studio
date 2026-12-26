@@ -1,0 +1,59 @@
+"""FILM=ep2 python studio/render.py  quick <set|all> [q,q] [i,j]  small stills into /tmp/q | job k/n  a share of the final frames | jobs n | clips  names and lengths"""
+import os,sys,time,subprocess,numpy as np; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import film,shots; from shots import SHOTS,V
+import ep; from ep import *
+F=film.F; HERE=os.path.dirname(os.path.abspath(__file__)); ep.PAPERS.update(getattr(shots,'PAP',{})); E=Ep(SHOTS,V,F+'/audio',F+'/cams.json'); RW=int(os.environ.get('WIDTH','2560')); RH=RW*9//16; SEG=F+'/seg'; J_=f'/tmp/j_{os.path.basename(F)}'
+miss=[l['id'] for l in film.LINES if not os.path.exists(f"{F}/audio/{l['id']}.wav")]
+def quick(sets,q,only):
+    for st in sets:
+        T=Stage(E,st)
+        for s in SHOTS:
+            if s['set']!=st or (only and s['i'] not in only): continue
+            for qq in q:
+                try: T.quick(s,qq,f'/tmp/q/{s["i"]:03d}_{qq}.png')
+                except Exception: import traceback; print('FAIL',s['i'],s['line'],traceback.format_exc().splitlines()[-4:],flush=True)
+        print('QDONE',st,flush=True)
+def jobs(n):
+    """whole shots, one place per job, balanced by what they cost"""
+    cost=lambda s: 0 if s.get('card') else 24+round((s['t1']-s['t0'])*24); LV=[s for s in SHOTS if not s.get('card')]; tot=sum(map(cost,LV)); st_=list(dict.fromkeys(s['set'] for s in LV)); share={st:n*sum(cost(s) for s in LV if s['set']==st)/tot for st in st_}; k={st:max(1,int(v)) for st,v in share.items()}
+    while sum(k.values())<n: st=max(st_,key=lambda q:share[q]/k[q]); k[st]+=1
+    out=[]
+    for st in st_:
+        b=[[0,[]] for _ in range(k[st])]
+        for s in sorted([s for s in LV if s['set']==st],key=cost,reverse=True): m=min(b,key=lambda q:q[0]); m[0]+=cost(s); m[1].append(s)
+        out+=[(c,sorted(x,key=lambda s:s['i'])) for c,x in b if x]
+    out[0][1].extend(s for s in SHOTS if s.get('card')); return out
+px=lambda p: np.asarray(PI.open(p).convert('RGB')).astype('f4')
+def job(k,n,ids=None):
+    assert not miss,('voices missing',miss); J=jobs(n)
+    if k>=len(J): return
+    todo=J[k][1] if not ids else [s for s in SHOTS if s['i'] in ids]; os.makedirs(J_,exist_ok=True); os.makedirs(SEG,exist_ok=True); live=[s for s in todo if not s.get('card')]; T=Stage(E,live[0]['set']) if live else None; t0=time.time(); enc=[]
+    for s in live: [T.plate(s,f'{J_}/p{s["i"]}_{j}.png',res=(RW*11//10,RH*11//10),spp=9,q=q) for j,q in enumerate(T.qs(s))]; print('PL',s['i'],s['line'],round(time.time()-t0),flush=True)
+    if live: T.go_live(RW,RH,12)
+    for s in todo:
+        a,b=round(s['t0']*24),round(s['t1']*24); fr=lambda f:f'{J_}/f{f:05d}.png'
+        if not s.get('card'):
+            T.use(s,[f'{J_}/p{s["i"]}_{j}.png' for j in range(len(T.qs(s)))]); R_=bpy.context.scene.render
+            for f in range(a,b): T.frame(s,f/24,fr(f))
+            # the machine checks itself: some frames once more with a renderer that remembers nothing; if anything differs, the whole shot again that way
+            R_.use_persistent_data=False; bad=0
+            for f in {a+1,(a+b)//2,b-1}: T.frame(s,f/24,f'{J_}/chk.png'); d=np.abs(px(f'{J_}/chk.png')-px(fr(f))).mean(2); bad=max(bad,float((d>30).mean()*100))
+            if bad>.02:
+                print('REDO',s['i'],round(bad,3),flush=True)
+                for f in range(a,b): T.frame(s,f/24,fr(f))
+            R_.use_persistent_data=True
+        enc.append(subprocess.Popen([sys.executable,os.path.abspath(__file__),'enc',str(s['i'])]))
+        if len(enc)>1: assert enc.pop(0).wait()==0,'encoding failed'
+        print('SHOT',s['i'],s['line'],b-a,round(time.time()-t0),flush=True)
+    for p in enc: assert p.wait()==0,'encoding failed'
+    print('JOBDONE',k,flush=True)
+def encode(i):
+    import post; s=SHOTS[i]; a,b=round(s['t0']*24),round(s['t1']*24); post.encode(s,a,b,J_,f'{SEG}/{i:03d}.mp4')
+    for f in range(a,b):
+        try: os.remove(f'{J_}/f{f:05d}.png')
+        except OSError: pass
+if __name__=='__main__':
+    m=sys.argv[1]
+    if m=='job': job(*map(int,sys.argv[2].split('/')),[int(x) for x in sys.argv[3].split(',')] if len(sys.argv)>3 else None)
+    if m=='enc': encode(int(sys.argv[2]))
+    if m=='jobs': J=jobs(int(sys.argv[2])); print(len(J),[c for c,_ in J])
+    if m=='quick': os.makedirs('/tmp/q',exist_ok=True); quick(list(dict.fromkeys(s['set'] for s in SHOTS if s['set']!='card')) if sys.argv[2]=='all' else sys.argv[2].split(','),[float(x) for x in (sys.argv[3] if len(sys.argv)>3 else '.6').split(',')],[int(x) for x in sys.argv[4].split(',')] if len(sys.argv)>4 else None)
