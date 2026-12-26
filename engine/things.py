@@ -94,6 +94,14 @@ def bag():
         for i in range(3): g.append((tip([(x,.1,-.5),(x*1.05+.08*(i-1),.08,-.2),(x*1.25+.2*(i-1),.05,.10)],(.08,.15,.02),10,10,.4),'green',None,.8))
     return g
 def toffee(c=0): k=('candy','candy2','candy3')[c]; return [(blob((0,0,0),(.24,.15,.15),None,12,18),k,None,.8)]+[(sweep(np.array([[s*.20,0,0],[s*.32,0,0],[s*.44,0,0]]),[.05,.12,.17],[.04,.05,.05],12,side=(0,1,0)),k,None,.8) for s in(-1,1)]
+def toffee_close():
+    """the same red toffee for close-ups: pleated wrapper ends, a shine, twisted stripes"""
+    g=[(blob((0,0,0),(.24,.16,.16),None,18,28),'candy',None,.8)]
+    for q in(-.10,.0,.10): b=np.linspace(0,TAU,25)[:-1]; x=q+.035*np.sin(b); r=.162*np.sqrt(np.clip(1-(x/.24)**2,.05,1)); g.append((sweep(np.stack([x,r*np.cos(b),r*np.sin(b)],1)[list(range(24))+[0]],.012,m=6,side=(1,0,0),cap=(0,0)),'candyl',None,.0))
+    for s in(-1,1):
+        g.append((sweep(np.array([[s*.20,0,0],[s*.27,0,0],[s*.36,0,.0],[s*.47,0,.0]]),[.05,.07,.15,.21],[.04,.035,.035,.03],14,side=(0,0,1)),'candy',None,.8))
+        g+=[(sweep(np.array([[s*.26,-.040,.02*k],[s*.36,-.046,.065*k],[s*.455,-.042,.11*k]]),.008,m=6,side=(0,0,1)),'candyd',None,.0) for k in(-1,0,1)]
+    return g+[(blob((-.07,-.125,.075),(.05,.02,.022),None,8,12),'white_',None,.0)]
 def heap():
     r=np.random.default_rng(3); g=[]
     for i in range(16): M=rot(r.uniform(-.5,.5),r.uniform(-.5,.5),r.uniform(0,6)); g+=[(q[0]*.82@M.T+np.array([r.uniform(-.34,.34),r.uniform(-.26,.26),.10+.026*i]),*q[1:]) for q in toffee(i%3)]
@@ -106,7 +114,7 @@ def wheel():
 def stand(): return [rod([(s*7,y*2.4,-14),(0,y*1.7,0)],.38,'teal',1.5,12,(0,1,0)) for s in(-1,1) for y in(-1,1)]+[box((16,6,.8),(0,0,-14.2),'wood2',b=.1)]
 def cabin(c='blue'): return [box((2.3,1.9,.9),(0,0,-1.9),c,b=.2),box((2.5,2.1,.2),(0,0,0.0),c,b=.06)]+[rod([(x,y,-1.6),(x,y,0)],.07,'cream') for x in(-.95,.95) for y in(-.75,.75)]
 BUILD=dict(
- toffee=lambda:toffee(0),toffee2=lambda:toffee(1),toffee3=lambda:toffee(2),toffees=heap,wheel=wheel,wheelstand=stand,cabin=lambda:cabin('blue'),cabin2=lambda:cabin('yellow'),cabin3=lambda:cabin('red'),
+ toffee=lambda:toffee(0),toffeeC=toffee_close,toffee2=lambda:toffee(1),toffee3=lambda:toffee(2),toffees=heap,wheel=wheel,wheelstand=stand,cabin=lambda:cabin('blue'),cabin2=lambda:cabin('yellow'),cabin3=lambda:cabin('red'),
  dholak=lambda:[(sweep(np.array([[-1.0,0,0],[-.5,0,0],[0,0,0],[.5,0,0],[1.0,0,0]]),[.52,.62,.68,.62,.50],m=30,side=(0,1,0),cap=(.05,.05)),'wood2',None,1)]+[(sweep(np.array([[s*.98,0,0],[s*1.04,0,0]]),.54,m=30,side=(0,1,0),cap=(.05,.05)),'cream',None,.8) for s in(-1,1)]+[rod([(-.98,.56*math.cos(b),.56*math.sin(b)),(0,.70*math.cos(b+.2),.70*math.sin(b+.2)),(.98,.56*math.cos(b),.56*math.sin(b))],.03,'cream',.3,6,(0,0,1)) for b in np.arange(8)/8*TAU],
  lights=lambda:[(ring(0,.62,.50,.06,40,8),'black',None,.6),(ring(.12,.55,.56,.06,40,8),'black',None,.6)]+[(blob((.60*math.cos(b),.52*math.sin(b),.06),(.13,.13,.17),None,8,12),'lit',None,.8) for b in np.arange(12)/12*TAU],
  ladder=lambda:[rod([(s*.8,0,0),(s*.62,0,11)],.13,'wood2') for s in(-1,1)]+[rod([(-.76+.015*i,0,1+i*1.1),(.76-.015*i,0,1+i*1.1)],.09,'wood') for i in range(9)],
@@ -128,7 +136,7 @@ BUILD=dict(
  armchair=armchair,teddy=bear,bunny=lambda:bear(True),train=train,blocks=lambda:[box((.42,.42,.42),(0,0,.21),'green2',b=.04),box((.42,.42,.42),(.50,-.12,.21),'yellow',rot(0,0,.3),b=.04),box((.40,.40,.40),(.22,.0,.63),'red',rot(0,0,.5),b=.04)],
  book=book,openbook=lambda:book(True),notepad=lambda:[page(.82,1.08,'note','paper',.0),box((.86,.06,1.12),(0,.05,0),'cream',b=.02,ol=.6)]+[(ring(0,.045,.045,.014,14,6)@rot(0,R(90),0).T+[x,0,.55],'black',None,.1) for x in np.linspace(-.32,.32,7)],
  paper=lambda:[page(.86,1.10,'note','paper',.12)],bench=lambda:[box((5.6,1.7,.35),(0,0,1.60),'stone',b=.06),box((5.2,1.5,1.45),(0,.05,.72),'stone2',b=.03)])
-COL.update(candy='#E0336A',candy2='#F0A21E',candy3='#2F86C8',lit='#FFE39A',brown3='#6B4326',pinky='#C77FA0',stone='#BFC4CC',stone2='#A3A8B2',ball='#F7F7FA',news='#E9E9EC',note='#F6F1E0',graf='#8D70A3',grill='#3B3B45',weave='#CF9148',yarn='#A48CCB',knit='#B19CD9')
+COL.update(candy='#E0336A',candyl='#F78CAE',candyd='#A81B48',white_='#FFF3F6',candy2='#F0A21E',candy3='#2F86C8',lit='#FFE39A',brown3='#6B4326',pinky='#C77FA0',stone='#BFC4CC',stone2='#A3A8B2',ball='#F7F7FA',news='#E9E9EC',note='#F6F1E0',graf='#8D70A3',grill='#3B3B45',weave='#CF9148',yarn='#A48CCB',knit='#B19CD9')
 class Things:
     """builds a thing the first time it is asked for"""
     def __init__(t): t.o={}; t.mk={}; t.i={}

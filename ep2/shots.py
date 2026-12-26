@@ -100,7 +100,7 @@ def spill(T,s,u,q,t):    # the pocket is full: they rain on the ground
         if a>tf_: c_=min(a-tf_,.34); h=max(0,2.2*c_-6.5*c_*c_); z=.14+h; b=tf_+.6*c_
         T.P.t.put(('toffee','toffee2','toffee3')[i%3] if i%4 else 'toffee',Matrix.Translation((x0+vx*b,y0+vy*b,max(.14,z)))@Euler((min(a,.8)*7*(i%3-1),0,i*1.3+min(a,.8)*5)).to_matrix().to_4x4(),1.15)
 beat('d10',[(1.05,M('dusk','grandpa',dict(grandpa=cane(GP,BY,'surprised',k=[(.10,.35,'g:pocket f:gentle'),(.44,.30,OUT),(.44,.3,'f:happy')],hold=[TG(.47)]),boy=P(BY,GP,'nostalgic',k=[(.5,.25,'f:surprised')])),C('med','arc',22))),
- (.8,M('dusk',('hand','grandpa','R',4.6),dict(grandpa=cane(GP,BY,'happy',p=OUT,hold=[TG()])))),
+ (.8,M('dusk',('hand','grandpa','R',4.6),dict(grandpa=cane(GP,BY,'happy',p=OUT,hold=[('toffeeC','R',(0,-.12,.24),(0,8,-38),1.2)])))),
  (.95,M('dusk',('abs',(2.4,-14.8,2.6),(1.8,-14.2,2.0),(-.2,-9.6,1.7),(-.1,-9.7,1.1),34),dict(grandpa=cane(GP,BY,'happy',p=OUT,hold=[TG()])),fx=[spill]))],pre=.25,post=.45,mark='POCKET')
 def lying(T,s,u,q,t):
     x0,y0=GP[0]+1.3,GP[1]-1.1

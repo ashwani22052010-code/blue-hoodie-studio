@@ -257,7 +257,7 @@ class Stage:
     def pcam(T,s,q=.45): return T.ep.cam(s,q)
     def focus(T,s,loc,tgt):
         c=s['cam']; 
-        if c[0] in('abs','pov'): return tgt
+        if c[0] in('abs','pov','hand'): return tgt
         h,_=T.ep.head(s,c[0]); return h+(loc-h).normalized()*.9
     def go_live(T,w=1920,h=1080,spp=8):
         """the room now shows its own photographs. Two of them (before and after this moment of the move) are mixed; the third

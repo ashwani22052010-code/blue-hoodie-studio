@@ -53,7 +53,7 @@ Also `letter=` (a paper on which words write themselves), a wall clock that can 
 These three are in `engine/places.py`. A turning big wheel for the fair: `big_wheel()` in `ep2/shots.py`.
 
 ## More things (`hold=`), since episode 2
-`toffee toffee2 toffee3 toffees` (heap), `dholak`, `lights` (coil of bulbs), `ladder`, `wheel wheelstand cabin cabin2 cabin3`.
+`toffee toffee2 toffee3 toffees` (heap), `toffeeC` (for close-ups), `dholak`, `lights` (coil of bulbs), `ladder`, `wheel wheelstand cabin cabin2 cabin3`.
 
 ## Movement that runs by itself (`loop=`), `engine/acting.py`
 `wave strum drum dhol knit stir laugh dance roll sob talk toss`. `toss` with `hold=[('football','T',...)]`: the hand really throws and catches the ball. People also shift their weight, look about, and their feet do not slide when they walk.
