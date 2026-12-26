@@ -1,0 +1,30 @@
+{
+"c04": {
+"score": 0.91,
+"match": 1.0,
+"f0": 0,
+"dur": 0.96,
+"heard": " Six."
+},
+"t01": {
+"score": 0.95,
+"match": 1.0,
+"f0": 188,
+"dur": 5.92,
+"heard": " In math class, the strictest teacher in the world  throws a piece of chalk at you, and you catch it.  Big mistake."
+},
+"f07": {
+"score": 0.98,
+"match": 1.0,
+"f0": 126,
+"dur": 3.2,
+"heard": " She doesn't like the rain.  Nobody likes the rain."
+},
+"h10": {
+"score": 0.99,
+"match": 1.0,
+"f0": 169,
+"dur": 4.64,
+"heard": " It's you, one hour old, holding onto one finger with your whole hand."
+}
+}
