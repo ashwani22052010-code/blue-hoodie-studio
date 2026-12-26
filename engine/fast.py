@@ -107,7 +107,7 @@ class Fast:
         bpy.context.view_layer.layer_collection.children[R.heavy.name].exclude=not on; toon.FAST[0]=not on
     def seen(R,B,VP,cam):
         pl=np.array([VP[3]+VP[0],VP[3]-VP[0],VP[3]+VP[1],VP[3]-VP[1],VP[3]+VP[2]]); pl=pl/np.linalg.norm(pl[:,:3],axis=1,keepdims=True); B=B[((B[:,:3]@pl[:,:3].T+pl[:,3])>-B[:,3:4]).all(1)]; return B[np.argsort(np.linalg.norm(B[:,:3]-cam,axis=1)-B[:,3])]
-    def lens(R,C,l,w,h,n=.1,f=600.): l=l/18; return np.array([[l,0,0,0],[0,l*w/h,0,0],[0,0,-(f+n)/(f-n),-2*f*n/(f-n)],[0,0,-1,0]])@np.array(C.inverted())
+    def lens(R,C,l,w,h,n=.025,f=600.): l=l/18; return np.array([[l,0,0,0],[0,l*w/h,0,0],[0,0,-(f+n)/(f-n),-2*f*n/(f-n)],[0,0,-1,0]])@np.array(C.inverted())
     def shot(R,s,paths,OV=1.3):
         """the photographs of this shot, how far each of them saw, and from where"""
         T=R.T; c=R.c

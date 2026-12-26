@@ -19,6 +19,23 @@ def laugh(p,t,i): w=abs(S(t*9)); p['cp']=p.get('cp',0)+.035*w; p['hz']=p.get('hz
 def dance(p,t,i): w=S(t*5.6); p['cl']=p.get('cl',0)+.09*w; p['hl']=p.get('hl',0)-.12*w; p['px']=p.get('px',0)+.18*w; p['pz']=p.get('pz',0)-.10*abs(w); p['ct']=p.get('ct',0)+.18*S(t*2.8); sp(p,'aL',0,0,.35*w); sp(p,'aR',0,0,-.35*w)
 def roll(p,t,i): w=S(t*2.4); p['cl']=p.get('cl',0)+.07*w; p['pz']=p.get('pz',0)-.10*(1+w)/2; sp(p,'aL',0,0,.28*w); sp(p,'aR',0,0,-.28*w)
 def sob(p,t,i): w=max(0,S(t*5.5))*max(0,S(t*1.1+.4)); p['cp']=p.get('cp',0)+.05*w; p['hz']=p.get('hz',0)+.05*w
+def grown(a,u,q,D):
+    """size of a person at this moment: a['grow']=(when 0..1, new size[, seconds]) or a list of them. A pop: swells a little, snaps, wobbles"""
+    z=a.get('sc',1)
+    g=a.get('grow'); g=[] if not g else [g] if not isinstance(g[0],(tuple,list)) else g
+    for w,s1,*d in g:
+        d=d[0] if d else .30; x=(u-w*D)/d
+        if x<=-.5: break
+        if x<0: z*=1+.10*(x+.5)*2*(1 if s1<z else -.6); continue
+        e=1-math.exp(-5.5*x)*math.cos(9.5*x) if d<.7 else min(1,x)**2*(3-2*min(1,x)); z=z*((s1/z)**e)
+    return z
+def yak(p,a,u,q,D):
+    """moves the lips of whoever the narrator is speaking for: a['yak']=(from,to) in 0..1"""
+    y=a.get('yak')
+    if not y or not y[0]<=q<=y[1]: return
+    m=max(0,.15+.62*abs(S(u*10.3)*S(u*6.1+.7)))
+    if p.get('mk') in('sad','wavy','wail','gnash','pout'): p.update(ms=-.62,mw=max(.20,p.get('mw',.2)))
+    p.update(mk=None,wob=0,mo=max(.08,m)); p['cp']=p.get('cp',0)+.03*m; p['hp']=p.get('hp',0)-.05*m
 NOW=[0.]
 def tossz(t,T=.72,g=38.):
     """one hand throws a ball up and catches it: height of the hand, height of the ball over the hand. The hand goes down, swings up, lets go, waits, and gives way at the catch"""
@@ -27,13 +44,16 @@ def tossz(t,T=.72,g=38.):
     x-=T; return (hz-1.15*e(x/.30) if x<.30 else hz-1.15+1.15*((x-.30)/.22)**2),0.
 def toss(p,t,i): h,b=tossz(t); q=max(0,min(1,b/2.6)); sp(p,'aR',0,0,h); p['hp']=p.get('hp',0)-.16*q; p['gy']=.9*q-.15; p['pz']=p.get('pz',0)-.10*max(0,-h)
 def talk(p,t,i): sp(p,'aR',.06*S(t*2.7+i),.05*S(t*2.1),.10*S(t*3.1+i)); p['hl']=p.get('hl',0)+.035*S(t*2.3+i)
-LOOPS=dict(toss=toss,wave=wave,strum=strum,drum=drum,dhol=dhol,knit=knit,stir=stir,laugh=laugh,dance=dance,roll=roll,sob=sob,talk=talk)
+def snore(p,t,i): w=S(t*2.4); p['cp']=p.get('cp',0)-.07*w; p['hz']=p.get('hz',0)+.10*w; p['hp']=p.get('hp',0)-.10*w; p.update(mk=None,mo=.10+.38*max(0,w),ms=0,mw=.16)
+def climb(p,t,i): w=S(t*6); p.update(aL=(-.55,-1.0,7.6+.9*w),aR=(.55,-1.0,7.6-.9*w),kL='grip',kR='grip',dL=(0,-.4,1),dR=(0,-.4,1),fL=(-.35,-.5,.6-.6*w),fR=(.35,-.5,.6+.6*w)); p['cl']=p.get('cl',0)+.08*w
+LOOPS=dict(snore=snore,climb=climb,toss=toss,wave=wave,strum=strum,drum=drum,dhol=dhol,knit=knit,stir=stir,laugh=laugh,dance=dance,roll=roll,sob=sob,talk=talk)
 AUTO=dict(waving='wave',playing='strum',confident='strum',rockout='strum',onamp='strum',drumming='drum',knitting='knit',cooking='stir',frying='stir',dancing='dance',riding='roll',skating='roll',bellylaugh='laugh',giggling='laugh',chuckling='laugh')
 def alive(p,s,a,k,u,t,D,i):
     NOW[0]=t; f=LOOPS.get(a.get('loop') or AUTO.get(a.get('pose'),''))
     if f:
         if f is wave: wave(p,t,i,'L' if p.get('aL',(0,0,0))[2]>p.get('aR',(0,0,0))[2] else 'R')
         else: f(p,t,i)
+    if a.get('hop'): x=(u%.62)/.62; p['z']=p.get('z',0)+3.6*4*x*(1-x); p['sq']=.16*max(0,1-x*7)
     calm=0 if a.get('mv') else 1; seated=p.get('pz',0)<-.7 or a.get('still')
     if calm and not seated:     # weight goes slowly from one leg to the other
         w=S(t*.62+i*1.7); p['px']=p.get('px',0)+.12*w; p['cl']=p.get('cl',0)-.035*w; p['ct']=p.get('ct',0)+.05*S(t*.41+i); p['pz']=p.get('pz',0)-.05*abs(w)

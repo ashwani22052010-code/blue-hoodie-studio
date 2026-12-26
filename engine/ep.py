@@ -5,7 +5,7 @@ import toon, sets
 from people import Person,PEOPLE,EXPR
 from things import Things,place,MX
 from places import EXPO,OUTDOOR,LIGHTS
-from acting import LOOPS,alive,tread
+from acting import LOOPS,alive,tread,grown,yak
 from poses import POSES
 HERE=os.path.dirname(os.path.abspath(__file__))
 def ez(x,k='s'):
@@ -104,7 +104,7 @@ class Ep:
                 if m>.06: p['mo']=max(.08,m*a.get('loud',.7)); p['cp']=p.get('cp',0)+.03*m; p['hp']=p.get('hp',0)-.05*m; p['mw']=p.get('mw',.3)*(.85+.25*((int(t*24)*5)%4)/3); p['wob']=0; p['mk']=None
         sh=a.get('shake',0)
         if sh: p['hx']=p.get('hx',0)+.014*sh*math.sin(t*50); p['cp']=p.get('cp',0)+.006*sh*math.sin(t*43)
-        if new: alive(p,s,a,k,u,t,D_,i)
+        if new: yak(p,a,u,q,D_); alive(p,s,a,k,u,t,D_,i)
         elif not a.get('mv') and a.get('b','stand')=='stand': w=math.sin(t*.55+i*1.7); p['px']=p.get('px',0)+.13*w; p['cl']=p.get('cl',0)-.035*w; p['ct']=p.get('ct',0)+.05*math.sin(t*.4+i); p['pz']=p.get('pz',0)-.05*abs(w)
         br=2.6 if not a.get('pant') else 9.; am=.012 if not a.get('pant') else .035
         p['cp']=p.get('cp',0)+am*math.sin(t*br+i); p['hz']=p.get('hz',0)+am*math.sin(t*br-.5+i); p['hl']=p.get('hl',0)+.018*math.sin(t*1.3+i); p['t']=t; return p
@@ -117,6 +117,7 @@ class Ep:
             f=ez(q,a.get('ease','l')); X,Y=a['to']; 
             if a.get('rot') is None: r=math.atan2(X-x,-(Y-y))
             x+=(X-x)*f; y+=(Y-y)*f
+        if 'zto' in a: z+=(a['zto']-z)*ez(q,a.get('zease','s'))
         return x,y,z,r
     def head(e,s,k,q=.5):
         a=s['cast'][k]; x,y,z,r=e.root(s,k,0,q); b=B.get(a.get('b','stand'),{}); h=7.75+b.get('pz',0); sc=a.get('sc',SC.get(k,1))
@@ -219,14 +220,17 @@ class Stage:
             on=k in s['cast'] and not T.blocks(s,k,loc,q); c.vis(on)
             if not on: continue
             a=s['cast'][k]; p=e.acting(s,k,u,q,t); p0=e.acting(s,k,max(0,u-.07),q,t-.07) if not plate else p; p['sw']=max(-.6,min(.6,-(p.get('cl',0)-p0.get('cl',0)+.5*(p.get('ct',0)-p0.get('ct',0)))*6+.05*math.sin(t*2.1))); p['swy']=max(-.5,min(.8,(p.get('cp',0)-p0.get('cp',0))*4)); x,y,z,r=e.root(s,k,u,q); p['z']=p.get('z',0)+z
-            p.update(x=x,y=y,rot=r,sc=a.get('sc',SC.get(k,1))); c.res=2048 if s.get('hd') else 1024
+            p.update(x=x,y=y,rot=r,sc=grown(a,u,q,D_) if k in PEOPLE else a.get('sc',SC.get(k,1))); zz=p['sc'] if k in PEOPLE else 1
+            if a.get('ride'):   # standing on somebody's palm: ('mother','R',(dx,dy,dz))
+                w_,sd,off=a['ride']; g_=T.C[w_].grip(0 if sd=='L' else 1).translation; x,y,z=g_.x+off[0],g_.y+off[1],g_.z+off[2]; p.update(x=x,y=y); p['z']=z
+            c.res=2048 if s.get('hd') else 1024
             if k in PEOPLE:   # what they wear today and what their pose holds
-                ps=look_up(a['pose'],k) if a.get('pose') else None; c.on=set(PEOPLE[k].get('wear',[]))|({'glass'} if PEOPLE[k].get('glass') else set())|set(a.get('on',[]))|set(ps['on'] if ps else []); c.on-=set(a.get('off',[]))|({'neckphones'} if 'phones' in c.on else set()); p['rot']=r+(ps['p'].get('rot',0) if ps else 0); p['z']+=(ps['p'].get('z',0)*c.sc if ps else 0)
+                ps=look_up(a['pose'],k) if a.get('pose') else None; c.on=set(PEOPLE[k].get('wear',[]))|({'glass'} if PEOPLE[k].get('glass') else set())|set(a.get('on',[]))|set(ps['on'] if ps else []); c.on-=set(a.get('off',[]))|({'neckphones'} if 'phones' in c.on else set()); p['rot']=r+(ps['p'].get('rot',0) if ps else 0); p['z']+=(ps['p'].get('z',0)*c.sc*zz if ps else 0)
             c.pose(**p); c.face(**p)
             if k in PEOPLE: c.vis(True); place(P.t,c,list(ps['th'] if ps and not a.get('empty') else [])+list(a.get('hold',[])),q)
             if s['cam'][0]=='pov' and s['cam'][1]==k: c.vis(True,head=False); c.torso.o.hide_render=True
-            if T.set in OUTDOOR and not plate or a.get('mv') and not plate:
-                b=P.sh[j]; j+=1; b.hide_render=False; b.location=(x,y,z+(.34 if T.set=='str' and (y<-5.2 or y>13.2) and not z else .05)); b.scale=(1.75*SC.get(k,1),1.25*SC.get(k,1),1)
+            if not plate and not a.get('ride') and (T.set in OUTDOOR or a.get('mv') or s.get('lib')) and not a.get('noblob'):
+                b=P.sh[j]; j+=1; b.hide_render=False; b.location=(x,y,z+(.34 if T.set=='str' and (y<-5.2 or y>13.2) and not z else .05*min(1,zz*1.2))); zk=zz if k in PEOPLE else SC.get(k,1); b.scale=(1.75*zk*(c.sc if s.get('lib') else 1),1.25*zk*(c.sc if s.get('lib') else 1),1)
         if s.get('letter'):
             L=s['letter']; k=L['by']; pw,nn,up=e.paper(s,k); x,y,z,r=e.root(s,k,u,q); dz=L.get('dz',0); w0,wd=L.get('ink',(0,.01)); pr=max(0,min(1,(u-w0*D_)/(wd*D_))); key=(L['tx'],round(pr,2)); 
             if key!=P.lk: P.li=put_image(P.li,pil_surf(paper_img(PAPERS[L['tx']][1],pr,head=PAPERS[L['tx']][0]))); P.lk=key

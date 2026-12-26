@@ -74,7 +74,8 @@ def hall():
     im=clouds(grad([(0,(120,180,226)),(1,(226,238,240))],1200,800),(252,252,252),3,240,3); d=ImageDraw.Draw(im); [d.ellipse((x-120,560+U_(x,1)*90,x+150,900),fill=(96+x%40,156,70)) for x in range(0,1300,120)]; quad('hsky',[(-34,-34,-6),(-34,30,-6),(-34,30,30),(-34,-34,30)],picture('hsky',im,emit=1.1)); D.objects['hsky'].visible_shadow=False
     _lamp(W,'sun','SUN',(0,0,30),Vector((.80,.30,-.50)).to_track_quat('-Z','Y').to_euler(),6.5,(1,.80,.56)); _lamp(W,'win0','AREA',(X0+.5,-2.5,8),(0,-math.pi/2,0),700,(.90,.94,1.),(9,7)); _lamp(W,'fill','AREA',(3,-9,13.4),(0,0,0),1050,(1,.90,.76),(22,12)); _lamp(W,'kit','AREA',(9.8,Y1+4,13.6),(0,0,0),420,(1,.88,.70),(8,5)); return _finish(W,(.62,.62,.66),.30)
 def light_hall(W,mood):
-    g=mood=='sad'; W['sun'].data.energy=2.2 if g else 6.5; W['sun'].data.color=(.86,.84,.92) if g else (1,.80,.56); W['win0'].data.energy=520 if g else 700; W['win0'].data.color=(.78,.86,1.) if g else (.90,.94,1.); W['fill'].data.energy=560 if g else 1050; W['fill'].data.color=(.92,.90,.96) if g else (1,.90,.76)
+    g=mood=='sad'; W['sun'].data.energy=2.2 if g else 6.5; W['sun'].data.color=(.86,.84,.92) if g else (1,.80,.56); W['win0'].data.energy=520 if g else 700; W['win0'].data.color=(.78,.86,1.) if g else (.90,.94,1.); W['fill'].data.energy=560 if g else 1050; W['fill'].data.color=(.92,.90,.96) if g else (1,.90,.76); n=mood=='night'; D.materials['hsky'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.05 if n else 1.1; W['kit'].data.energy=900 if n else 420
+    if n: W['sun'].data.energy=.9; W['sun'].data.color=(.50,.64,1.); W['win0'].data.energy=260; W['win0'].data.color=(.40,.56,1.); W['fill'].data.energy=300; W['fill'].data.color=(.50,.58,1.)
 def house(x,y,w,d,h,c,r,lit=.4):
     m=M('hs%.2f%.2f'%c[:2],paint,tuple(v*.9 for v in c),c,.85); box('h',(w,d,h),m,(x,y,h/2-22),bev=.1); box('hc',(w+.6,d+.6,.6),M('hcap',flat,(.40,.38,.46)),(x,y,h-22),bev=.08); on=M('wlit',flat,(1.,.70,.32),.5,3.2); off=M('woff',flat,(.08,.10,.18),.2)
     sy=-1 if y>0 else 1; [box('hw',(1.7,.3,2.2),on if r.random()<lit else off,(x-w/2+2+i*3.4,y+sy*(d/2+.02),h-26-j*4.6),bev=.03) for i in range(int((w-2)//3.4)) for j in range(3)]
@@ -143,14 +144,107 @@ def light_mela(W,mood):
     for o in W['skyA']: o.hide_render=d
     for o in W['skyB']: o.hide_render=not d
     W['bg'].inputs[0].default_value=(.46,.36,.66,1) if d else (.62,.74,.95,1); W['bg'].inputs[1].default_value=.42 if d else .60
-SETS.update(hall=(hall,light_hall),roof=(roof,light_roof),mela=(mela,light_mela))
+# ---------------------------------------------------------------- mother's kitchen: a table on which somebody one inch tall can walk about
+def _cloth():
+    im=PI.new('RGB',(1024,1024),(246,240,226)); a=np.asarray(im).astype('f4'); y,x=np.mgrid[0:1024,0:1024]; k=((x//128)%2).astype('f4')[...,None]; l=((y//128)%2).astype('f4')[...,None]; red=np.array([206,48,40],'f4'); m=(k+l)/2; a=a*(1-m)+red*m; r=np.random.default_rng(2); w=(np.sin(x*math.pi/4)*np.sin(y*math.pi/4))[...,None]*7+r.normal(0,3,(1024,1024,1)); return PI.fromarray(np.clip(a+w,0,255).astype('u1'))
+def _marks():
+    """the door post: his height goes up, hers goes down. 1 px = 1/120 unit; the picture covers z 1.6 .. 10"""
+    im=PI.new('RGB',(264,1008),(236,226,204)); d=ImageDraw.Draw(im); Y=lambda z: int(1008-(z-1.6)*120); f=FT('kalam-latin-700',34)
+    for i,z in enumerate((2.6,3.5,4.4,5.3,6.1,6.9,7.7,8.5)): d.line((14,Y(z),104,Y(z)+2),fill=(28,72,190),width=8); d.text((40,Y(z)-40),str(i+3),font=f,fill=(28,72,190))
+    for i,z in enumerate((9.5,9.36,9.2,9.02,8.84,8.62,8.4,8.16)): d.line((160,Y(z)+2,250,Y(z)),fill=(206,40,60),width=6)
+    d.polygon([(205,Y(7.4)),(186,Y(7.75)),(224,Y(7.75))],fill=(206,40,60)); d.polygon([(60,Y(9.5)),(40,Y(9.15)),(80,Y(9.15))],fill=(28,72,190)); return im
+def _tiles(c1,c2,n=8):
+    im=PI.new('RGB',(1024,1024),(236,230,216)); d=ImageDraw.Draw(im); r=random.Random(5); s=1024//n
+    for i in range(n):
+        for j in range(n): q=r.uniform(.92,1.06); c=c1 if (i+j)%2 else c2; d.rounded_rectangle((i*s+4,j*s+4,i*s+s-4,j*s+s-4),8,fill=tuple(min(255,int(v*q)) for v in c))
+    return im
+def tquad(n,pts,mat,su,sv):
+    o=quad(n,pts,mat)
+    for l in o.data.uv_layers[0].data: l.uv=(l.uv[0]*su,l.uv[1]*sv)
+    return o
+def jar(x,y,z,s,c,lid,k):
+    revolve('jr',[(.001,0),(.42*s,0),(.46*s,.08*s),(.46*s,.86*s),(.36*s,1.0*s),(.001,1.0*s)],M('jr%d'%k,flat,c,.25,0,.8),None,28).location=(x,y,z); revolve('jl',[(.001,1.0*s),(.40*s,1.0*s),(.40*s,1.20*s),(.001,1.22*s)],M('jl%d'%(k%3),flat,lid,.4),None,28).location=(x,y,z)
+def kit():
+    W={}; X0,X1,Y0,Y1,H=-15,15,-15,11,14; r=random.Random(4)
+    wall=paint('kwall',(.90,.74,.44),(.95,.81,.53)); green=paint('kgreen',(.24,.44,.36),(.31,.53,.43),.6); w1=woodp('kwood',(.36,.18,.07),(.52,.28,.12)); w2=woodp('kwood2',(.56,.32,.14),(.70,.43,.20)); trim=paint('ktrim',(.88,.84,.74),(.94,.90,.80),.5); steel=flat('ksteel',(.66,.67,.70),.22,0,.9); cop=flat('kcop',(.80,.40,.18),.25,0,.9); dark=flat('kdark',(.05,.05,.06),.5)
+    tf=picture('ktf',_tiles((226,120,70),(244,226,196),8)); tquad('fl',[(X0,Y0,0),(X1,Y0,0),(X1,Y1,0),(X0,Y1,0)],tf,2.5,2.2)
+    box('ceil',(31,27,.2),paint('kceil',(.86,.80,.68),(.92,.87,.76)),(0,-2,H+.1),bev=0); [box('bm',(.7,26,.8),w1,(x,-2,H-.4),bev=.08) for x in(-9,0,9)]
+    box('bw',(30.4,.5,H),wall,(0,Y1+.25,H/2),bev=0); box('rw',(.5,26.4,H),wall,(X1+.25,-2,H/2),bev=0); box('fw',(30.4,.5,H),wall,(0,Y0-.25,H/2),bev=0)
+    z0,z1,ya,yb=4.8,11.6,-6.5,4.5
+    for y0,y1 in((yb,Y1),(Y0,ya)): box('lw',(.5,y1-y0,H),wall,(X0-.25,(y0+y1)/2,H/2),bev=0)
+    box('lw',(.5,yb-ya,z0),wall,(X0-.25,(ya+yb)/2,z0/2),bev=0); box('lw',(.5,yb-ya,H-z1),wall,(X0-.25,(ya+yb)/2,(H+z1)/2),bev=0)
+    for q in np.linspace(ya,yb,4): box('wf',(.42,.32,z1-z0),trim,(X0-.1,q,(z0+z1)/2),bev=.04)
+    for q in(z0,8.6,z1): box('wf',(.52,yb-ya,.30),trim,(X0-.1,(ya+yb)/2,q),bev=.04)
+    box('sill',(1.5,yb-ya+.8,.3),trim,(X0+.4,(ya+yb)/2,z0),bev=.06); cu=picture('kcur',_cloth())
+    for y,l in((ya-.9,2.6),(yb+.9,2.6)):
+        Pp=[(X0+.55+.18*math.sin(i*1.1),y-l/2+l*i/28) for i in range(29)]; o=mesh('cu',[(x,yy,z) for x,yy in Pp for z in(4.4,12.4)],[(2*i,2*i+2,2*i+3,2*i+1) for i in range(28)],cu); u=o.data.uv_layers.new(name='UVMap')
+        for lp in o.data.loops: v=o.data.vertices[lp.vertex_index].co; u.data[lp.index].uv=(v.y*.35,v.z*.35)
+    tube('rod',[(X0+.55,ya-2.6,12.5),(X0+.55,yb+2.6,12.5)],.10,w1)
+    for i,y in enumerate((-5.2,-2.6,.4,3.2)): revolve('pt',[(.001,0),(.40,0),(.54,.85),(.60,.9),(.44,.95),(.001,.85)],M('terra',flat,(.68,.30,.14),.7),None,24).location=(X0+.6,y,z0+.15); [sphere('pl',.30+.12*U_(k,i),M('leafh',flat,(.18,.46,.12)),None,(X0+.65+.32*math.cos(k*1.7),y+.40*math.sin(k*1.7),z0+1.3+.26*(k%3)),seg=14) for k in range(7)]; [sphere('fw',.13,M('kfl%d'%(i%2),flat,((.92,.30,.36),(.96,.74,.24))[i%2]),None,(X0+.85+.3*math.cos(k*2.1),y+.45*math.sin(k*2.1),z0+1.75+.2*(k%2)),seg=10) for k in range(5)]
+    # panelling, counter with sink and stove, tiles, shelves full of jars
+    box('pn',(.12,15,4.6),green,(X1-.02,-5,2.3),bev=0); [box('pg',(.2,.10,4.6),M('kgr2',flat,(.16,.32,.26)),(X1-.08,-12.4+i*1.0,2.3),bev=0) for i in range(16)]
+    tquad('bt',[(-14.8,Y1-.05,4.6),(6.2,Y1-.05,4.6),(6.2,Y1-.05,8.0),(-14.8,Y1-.05,8.0)],picture('ktb',_tiles((92,168,140),(120,190,160),8)),6,1)
+    box('ct',(21,3.0,3.9),green,(-4.4,Y1-1.6,1.95),bev=.06); box('cp',(21.3,3.3,.35),w2,(-4.4,Y1-1.7,4.1),bev=.07)
+    for i in range(7): 
+        if i not in(4,): box('cd',(2.6,.14,3.0),M('kgr3',paint,(.30,.52,.43),(.36,.60,.49)),(-13.2+i*2.95,Y1-3.16,1.95),bev=.05); sphere('kn',.13,M('gold',flat,(.9,.6,.15),.25,0,.9),None,(-12.3+i*2.95,Y1-3.3,2.7),seg=14)
+    box('ov',(2.8,.2,3.2),trim,(-1.4,Y1-3.2,1.95),bev=.08); box('ow',(2.0,.1,1.4),dark,(-1.4,Y1-3.32,1.9),bev=.04); [sphere('ok',.16,M('kred',flat,(.80,.16,.12)),None,(-2.4+i*.66,Y1-3.36,3.25),seg=14) for i in range(4)]; box('st',(2.9,2.6,.14),dark,(-1.4,Y1-1.7,4.34),bev=.04)
+    for x in(-2.1,-.7): tube('br',[(x+.45*math.cos(a),Y1-1.7+.45*math.sin(a),4.5) for a in np.linspace(0,6.28,13)[:-1]],.06,steel,None,True)
+    revolve('pot',[(.001,0),(.80,0),(.86,.1),(.86,1.0),(.94,1.04),(.70,1.15),(.001,1.35)],steel,None,32).location=(-2.1,Y1-1.7,4.55); sphere('pk',.13,dark,None,(-2.1,Y1-1.7,5.98),seg=14); revolve('ket',[(.001,0),(.62,0),(.70,.3),(.50,.85),(.18,1.0),(.001,1.1)],M('kred',flat,(.80,.16,.12)),None,32).location=(-.7,Y1-1.7,4.55); tube('kh',[(-1.15,Y1-1.7,5.2),(-1.0,Y1-1.7,6.0),(-.4,Y1-1.7,6.0),(-.25,Y1-1.7,5.2)],.07,dark)
+    box('sk',(2.8,2.0,.1),steel,(-8.4,Y1-1.6,4.30),bev=.05); box('sk2',(2.4,1.6,.1),M('ksink',flat,(.36,.38,.42),.3),(-8.4,Y1-1.6,4.34),bev=.05); tube('tap',[(-8.4,Y1-.5,4.3),(-8.4,Y1-.5,5.8),(-8.4,Y1-.9,6.2),(-8.4,Y1-1.4,6.0),(-8.4,Y1-1.4,5.7)],.11,steel)
+    cl=[(.86,.20,.14),(.95,.66,.16),(.52,.68,.22),(.80,.44,.16),(.42,.24,.52),(.90,.82,.60),(.30,.52,.66)]; ld=[(.92,.90,.84),(.62,.14,.10),(.20,.34,.44)]
+    for zz,n,xs in((8.9,11,-13.4),(11.0,11,-13.2)): box('shf',(17.6,1.3,.24),w1,(-5.6,Y1-.7,zz-.12),bev=.05); [jar(xs+i*1.55+.2*U_(i,int(zz)),Y1-.75,zz,1.0+.35*U_(i,3),cl[(i*3+int(zz))%7],ld[i%3],(i*3+int(zz))%7) for i in range(n)]
+    tube('rl',[(-12.6,Y1-.3,7.7),(4.2,Y1-.3,7.7)],.07,steel)
+    for i,x in enumerate((-12,-10.6,-5.6,-4.2,2.0,3.4)): tube('hk',[(x,Y1-.35,7.7),(x,Y1-.4,6.5)],.05,w1); (revolve('pn',[(.001,0),(.55,0),(.6,.12),(.001,.13)],cop if i%2 else steel,None,28)).__setattr__('location',(x,Y1-.42,5.95)); D.objects[-1] if 0 else None
+    for o in [o for o in D.objects if o.name.startswith('pn') and o.type=='MESH' and abs(o.location.z-5.95)<.01]: o.rotation_euler=(math.pi/2,0,0)
+    # fridge, door to the hall, the post with the marks
+    box('fr',(3.6,3.2,9.4),paint('kfrg',(.56,.78,.76),(.63,.84,.81),.35),(12.9,Y1-1.7,4.7),bev=.35); box('fl2',(3.62,.08,.1),dark,(12.9,Y1-3.31,6.3),bev=0); [box('fh',(.18,.24,l),steel,(11.5,Y1-3.42,z),bev=.06) for l,z in((1.2,7.4),(2.2,4.6))]; [box('mg',(.5,.06,.6),M('mg%d'%i,flat,c),(12.7+i*.75,Y1-3.32,7.9-.3*(i%2)),bev=.03) for i,c in enumerate(((.95,.76,.20),(.90,.34,.40),(.36,.62,.86)))]
+    box('dop',(3.7,.2,10.2),flat('kdoor',(.12,.09,.07),.9),(8.2,Y1-.04,5.1),bev=0); box('dg',(3.6,.12,10.0),woodp('kdr',(.18,.38,.36),(.24,.47,.44),'Z'),(8.2,Y1-.1,5.0),bev=.05); sphere('dk',.2,M('gold',flat,(.9,.6,.15)),None,(9.6,Y1-.35,4.9),seg=18); [box('df',(w,.5,10.6),trim,(x,Y1-.2,5.3),bev=.05) for x,w in((10.3,.5),(6.45,.4))]; box('df',(4.6,.56,.5),trim,(8.2,Y1-.2,10.6),bev=.05)
+    box('mb',(2.3,.30,9.4),trim,(5.0+.1,Y1-.18,4.9+.6),bev=.04) if 0 else None
+    quad('mk',[(4.05,Y1-.36,1.6),(6.25,Y1-.36,1.6),(6.25,Y1-.36,10.0),(4.05,Y1-.36,10.0)],picture('marks',_marks())); box('mb',(2.34,.3,8.6),w2,(5.15,Y1-.19,5.8),bev=.04)
+    # the table (top at z=4.2), chairs, everything on it
+    cm=picture('kcloth',_cloth()); tx,ty=5.6,3.5; tquad('tt',[(-tx,-ty,4.2),(tx,-ty,4.2),(tx,ty,4.2),(-tx,ty,4.2)],cm,5.6,3.5); box('tb',(2*tx-.1,2*ty-.1,.3),w1,(0,0,4.03),bev=.05)
+    n=60; per=[(-tx+2*tx*i/n,-ty) for i in range(n)]+[(tx,-ty+2*ty*i/n) for i in range(n)]+[(tx-2*tx*i/n,ty) for i in range(n)]+[(-tx,ty-2*ty*i/n) for i in range(n)]; V=[];nn=len(per)
+    for i,(x,y) in enumerate(per): k=.10*math.sin(i*.9); nx,ny=(0,-1) if i<n else (1,0) if i<2*n else (0,1) if i<3*n else (-1,0); V+=[(x,y,4.2),(x+nx*(.10+k),y+ny*(.10+k),2.9)]
+    o=mesh('ts',V,[(2*i+1,(2*i+3)%(2*nn),(2*i+2)%(2*nn),2*i) for i in range(nn)],cm,None,False); u=o.data.uv_layers.new(name='UVMap')
+    for p_ in o.data.polygons:
+        i=p_.index
+        for lp,(a,b) in zip(p_.loop_indices,((i,1),(i+1,1),(i+1,0),(i,0))): u.data[lp].uv=(a*.1866/2 if i<n or 2*n<=i<3*n else a*.1166/2,b*.65)
+    [box('tl',(.5,.5,3.9),w1,(a*4.8,b*2.8,1.95),bev=.06) for a in(-1,1) for b in(-1,1)]
+    for x,y,ro in((-2.6,5.4,-math.pi/2),(1.8,5.4,-math.pi/2),(-7.4,0,0),(7.4,0,math.pi)):
+        e=empty('chr'); e.location=(x,y,0); e.rotation_euler=(0,0,ro); box('c1',(1.9,2.0,.22),w2,(0,0,2.5),e,.06); [box('c2',(.18,2.0,.5),w2,(-.9,0,z),e,.06) for z in(4.0,4.8,5.6)]; [box('c4',(.22,.22,6.0),w2,(-.9,b*.9,3.0),e,.04) for b in(-1,1)]; [box('c3',(.24,.24,2.5),w2,(.75,b*.8,1.25),e,.03) for b in(-1,1)]
+    wat=flat('kwat',(.55,.80,.90),.08,0,1.); gls=flat('kgls',(.80,.91,.94),.06,0,1.)
+    revolve('gl',[(.001,0),(.20,0),(.215,.03),(.24,.56),(.001,.56)],wat,None,48).location=(-2.2,-.5,4.2); revolve('gl2',[(.243,.54),(.262,.74),(.246,.74),(.236,.56)],gls,None,48).location=(-2.2,-.5,4.2); revolve('gr',[(.262,.735),(.268,.75),(.250,.76),(.246,.735)],M('kwht',flat,(.95,.95,.93),.2),None,48).location=(-2.2,-.5,4.2)
+    revolve('pl',[(.001,0),(.55,0),(.92,.10),(.95,.13),(.90,.13),(.55,.04),(.001,.04)],M('kwht',flat,(.95,.95,.93),.2),None,56).location=(1.6,1.0,4.2); revolve('cv',[(.80,.06),(.80,.16),(.70,.50),(.34,.72),(.08,.76),(.001,.76)],steel,None,56).location=(1.6,1.0,4.24); sphere('cvk',.09,M('gold',flat,(.9,.6,.15)),None,(1.6,1.0,5.08),seg=20)
+    for x,c,k in((-.35,(.95,.95,.92),0),(-.75,(.30,.24,.22),1)): revolve('sp',[(.001,0),(.13,0),(.15,.05),(.10,.34),(.001,.35)],M('ksp%d'%k,flat,c,.3),None,28).location=(x,1.9,4.2); revolve('spl',[(.001,.34),(.105,.34),(.09,.46),(.001,.48)],steel,None,28).location=(x,1.9,4.2)
+    jar(-3.6,1.6,4.2,.95,(.86,.42,.10),(.62,.14,.10),3); jar(-4.4,.9,4.2,.7,(.80,.16,.10),(.92,.90,.84),0)
+    revolve('fb',[(.001,0),(.40,0),(.95,.42),(1.0,.44),(.86,.42),(.36,.08),(.001,.08)],M('kblu',flat,(.18,.42,.66),.3),None,48).location=(3.9,.2,4.2); [sphere('fu',.30,M('kfu%d'%(i%3),flat,((.88,.18,.14),(.96,.60,.12),(.55,.72,.20))[i%3],.4),None,(3.9+.42*math.cos(i*1.26)*(i<5),.2+.42*math.sin(i*1.26)*(i<5),4.62+.34*(i==5)),seg=24) for i in range(6)]
+    tube('spn',[(.1,-1.6,4.24),(.75,-1.75,4.27),(1.05,-1.82,4.25)],.035,steel); s_=sphere('spb',.17,steel,None,(1.24,-1.87,4.25),(1.3,.85,.25),24); box('nap',(1.1,.8,.03),M('knap',flat,(.96,.80,.36),.9),(-3.7,-2.0,4.225),bev=.01)
+    # pendant lamp above the table, day and night outside
+    tube('pd',[(0,.4,H),(0,.4,11.2)],.05,dark); revolve('ps',[(.2,1.3),(1.5,0),(1.42,0),(.14,1.2)],M('kred',flat,(.80,.16,.12)),None,48).location=(0,.4,10.0); W['bulb']=flat('kbulb',(1.,.78,.44),emit=3); sphere('pb',.42,W['bulb'],None,(0,.4,10.25),seg=24)
+    im=clouds(grad([(0,(96,170,232)),(1,(214,234,240))],1400,900),(255,255,255),5,230,4); d=ImageDraw.Draw(im); [d.ellipse((x-150,600+U_(x,1)*80,x+190,1000),fill=(84+x%50,160,66)) for x in range(0,1500,130)]; [d.ellipse((x-90,700+U_(x,2)*60,x+100,1000),fill=(60+x%40,130,52)) for x in range(40,1500,170)]; P_=[(-34,-34,-8),(-34,32,-8),(-34,32,32),(-34,-34,32)]; W['skyA']=quad('kskyA',P_,picture('kskyA',im,emit=1.25))
+    im=grad([(0,(16,24,64)),(1,(60,64,128))],1400,900); d=ImageDraw.Draw(im); [d.ellipse((x,y,x+q,y+q),fill=(230,236,255)) for x,y,q in((r.randrange(1400),r.randrange(620),r.choice((2,2,3,4))) for _ in range(160))]; d.ellipse((820,150,950,280),fill=(250,246,222)); [d.ellipse((x-150,620+U_(x,1)*80,x+190,1000),fill=(18,34,52)) for x in range(0,1500,130)]; W['skyB']=quad('kskyB',P_,picture('kskyB',im,emit=.9))
+    for k in('skyA','skyB'): W[k].visible_shadow=False
+    _lamp(W,'sun','SUN',(0,0,30),Vector((.82,.22,-.50)).to_track_quat('-Z','Y').to_euler(),6.5,(1,.84,.60)); _lamp(W,'win0','AREA',(X0+.6,-1,8.2),(0,-math.pi/2,0),700,(.90,.95,1.),(10,7)); _lamp(W,'fill','AREA',(2,-9,13.2),(0,0,0),1200,(1,.93,.82),(22,12)); _lamp(W,'pend','POINT',(0,.4,9.7),(0,0,0),1500,(1.,.72,.40),(.4,.4)); _lamp(W,'hood','AREA',(-2,Y1-1.6,8.6),(0,0,0),120,(1,.80,.52),(10,1)); return _finish(W,(.66,.66,.70),.35)
+def light_kit(W,mood):
+    n=mood in('lamp','night'); W['skyA'].hide_render=n; W['skyB'].hide_render=not n; W['sun'].data.energy=0 if n else 6.5; W['win0'].data.energy=130 if n else 700; W['win0'].data.color=(.46,.60,1.) if n else (.90,.95,1.); W['fill'].data.energy=170 if n else 1200; W['pend'].data.energy=2300 if n else 0; W['hood'].data.energy=170 if n else 60
+    W['bulb'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=22 if n else 1.; W['bg'].inputs[0].default_value=(.22,.28,.52,1) if n else (.66,.66,.70,1); W['bg'].inputs[1].default_value=.25 if n else .35
+def bed2():
+    """the bedroom, now with a morning too"""
+    W=SETS_bed[0](); im=clouds(grad([(0,(110,178,232)),(1,(250,226,190))],1400,900),(255,250,240),9,230,4); d=ImageDraw.Draw(im); [d.ellipse((x-150,640+U_(x,1)*80,x+190,1000),fill=(96+x%50,166,76)) for x in range(0,1500,130)]
+    W['day']=quad('bdsky',[(-39,-30,-6),(-39,34,-6),(-39,34,34),(-39,-30,34)],picture('bdsky',im,emit=1.2)); W['day'].visible_shadow=False; _lamp(W,'bsun','SUN',(0,0,30),Vector((.80,.10,-.52)).to_track_quat('-Z','Y').to_euler(),7,(1,.82,.58)); W['world_objs'].append(W['day']); return W
+def light_bed2(W,mood):
+    SETS_bed[1](W,'lamp' if mood=='day' else mood); d=mood=='day'; W['day'].hide_render=not d; W['bsun'].data.energy=7 if d else 0
+    if d: W['lampl'].data.energy=0; W['blamp'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=0; W['moon'].data.energy=0; W['win0'].data.energy=900; W['win0'].data.color=(.92,.95,1.); W['fill'].data.energy=700; W['fill'].data.color=(1,.94,.84); W['ceill'].data.energy=900
+    else: W['win0'].data.color=(.45,.60,1.); W['fill'].data.color=(.42,.55,1.)
+SETS_bed=SETS['bed']
+SETS.update(kit=(kit,light_kit),bed=(bed2,light_bed2),hall=(hall,light_hall),roof=(roof,light_roof),mela=(mela,light_mela))
 EXPO=dict(str=-.10,mela=-.05,roof=.30)            # exposure of the room photographs; .42 for the rest
 OUTDOOR={'str','mela','roof'}                     # people get a soft contact shadow of their own
-LIGHTS=dict(hall=(-.50,-.05,.55),roof=(.35,-.10,.62),mela=(-.30,-.25,.70))
+LIGHTS=dict(kit=(-.45,-.10,.60),hall=(-.50,-.05,.55),roof=(.35,-.10,.62),mela=(-.30,-.25,.70))
 LIMIT=dict(hall=((-15.8,-13.8,1.0),(16,9.6,13.6)),roof=((-18.6,-12.6,1.0),(18.6,12.6,30)),mela=((-60,-60,.8),(60,19.0,34)))
 if __name__=='__main__':
     import sys,time
-    V=dict(hall=[((3,-13,7.5),(-5,8,5),20,'day'),((-13,8,8),(10,-8,4),20,'day'),((-12,-10,6),(12,10,6),20,'sad')],roof=[((2,-11,7),(-2,12,6),20,'dark'),((-16,8,8),(14,-4,4),20,'dark')],mela=[((0,-26,7),(0,20,7),22,'dusk'),((-14,14,9),(8,-30,6),22,'dusk'),((6,-28,8),(-4,20,6),22,'day')])
+    V=dict(kit=[((4,-13,8),(-2,6,5),20,'day'),((-1.9,-2.6,4.75),(-1.6,3,4.7),24,'day'),((0,-12,7),(0,8,5.4),22,'lamp'),((-3.2,-1.8,4.6),(1.6,3.2,5.6),24,'lamp')],bed=[((-8.6,-9,7.5),(5,5,4),23,'day')],hall=[((3,-13,7.5),(-5,8,5),20,'day'),((-13,8,8),(10,-8,4),20,'day'),((-12,-10,6),(12,10,6),20,'sad')],roof=[((2,-11,7),(-2,12,6),20,'dark'),((-16,8,8),(14,-4,4),20,'dark')],mela=[((0,-26,7),(0,20,7),22,'dusk'),((-14,14,9),(8,-30,6),22,'dusk'),((6,-28,8),(-4,20,6),22,'day')])
     for n in sys.argv[1:]:
         reset(); t=time.time(); W=SETS[n][0](); print('T build',n,round(time.time()-t,1),len(W['world_objs']),flush=True)
         for i,(a,b,l,m) in enumerate(V[n]): SETS[n][1](W,m); plate_setup(960,540,8); bpy.context.scene.view_settings.exposure=EXPO.get(n,.42); look(W['cam'],a,b,l); t=time.time(); bpy.context.scene.render.filepath=f'/tmp/set_{n}{i}.png'; bpy.ops.render.render(write_still=True); print('T',n,i,round(time.time()-t,1),flush=True)
