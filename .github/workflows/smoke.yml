@@ -1,0 +1,28 @@
+name: smoke
+on:
+  push:
+    paths: ['.github/workflows/smoke.yml']
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: go
+        run: |
+          s=$(date +%s); nproc; free -g | sed -n 2p; lscpu | grep Model.name
+          sudo apt-get update -qq; sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libgl1 libsm6 libxrender1 libegl1 ffmpeg >/dev/null
+          pip install -q bpy==5.0.1 numpy pillow scipy pycairo soundfile || pip install -q bpy numpy pillow scipy pycairo soundfile
+          mkdir -p out ~/.fonts; cp engine/fonts/* ~/.fonts/; fc-cache -f
+          echo "setup $(( $(date +%s)-s ))s cores $(nproc)" | tee out/smoke.txt
+          cd engine && python smoke.py 2>&1 | grep -E '^T|Error' | tee -a ../out/smoke.txt
+      - name: push result
+        if: always()
+        run: |
+          mkdir r && cp out/* r/ ; cp /tmp/smoke*.png r/ || true
+          cd r && git init -q -b smoke && git config user.name bot && git config user.email actions@users.noreply.github.com && git add . && git commit -qm smoke
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} smoke
