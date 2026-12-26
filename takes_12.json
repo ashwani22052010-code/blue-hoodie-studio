@@ -1,0 +1,30 @@
+{
+"b07": {
+"score": 1.0,
+"match": 1.0,
+"f0": 135,
+"dur": 2.4,
+"heard": " I am going to win at everything."
+},
+"d10": {
+"score": 0.93,
+"match": 1.0,
+"f0": 111,
+"dur": 6.72,
+"heard": " you could tell everyone. Right here, right now, you could finally win."
+},
+"f03": {
+"score": 0.96,
+"match": 1.0,
+"f0": 120,
+"dur": 2.56,
+"heard": " You take it, and you wish you hadn't."
+},
+"h06": {
+"score": 0.95,
+"match": 1.0,
+"f0": 116,
+"dur": 6.08,
+"heard": " She fell asleep, sitting up, with your torn shirt in her lap, and the needle still in her fingers."
+}
+}
