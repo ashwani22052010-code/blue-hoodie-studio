@@ -8,13 +8,13 @@ env: { WIDTH: '2560' }
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: { m: '${{ steps.p.outputs.m }}', n: '${{ steps.p.outputs.n }}', from: '${{ steps.p.outputs.from }}', name: '${{ steps.p.outputs.name }}', film: '${{ steps.p.outputs.film }}', part: '${{ steps.p.outputs.part }}' }
+    outputs: { m: '${{ steps.p.outputs.m }}', n: '${{ steps.p.outputs.n }}', from: '${{ steps.p.outputs.from }}', name: '${{ steps.p.outputs.name }}', film: '${{ steps.p.outputs.film }}', part: '${{ steps.p.outputs.part }}', also: '${{ steps.p.outputs.also }}' }
     steps:
       - uses: actions/checkout@v4
       - id: p
         run: |
           g() { grep "^$1=" go/render.txt | cut -d= -f2; }
-          n=$(g n); only=$(g only); for k in n from name film part; do echo "$k=$(g $k)" >> $GITHUB_OUTPUT; done
+          n=$(g n); only=$(g only); for k in n from name film part also; do echo "$k=$(g $k)" >> $GITHUB_OUTPUT; done
           if [ "$only" = none ]; then echo "m=[]"; elif [ -n "$only" ]; then echo "m=[$only]"; else echo "m=[$(seq -s, 0 $((n-1)))]"; fi >> $GITHUB_OUTPUT
           test -f "$(g film)/cams.json"; if [ "$(g part)" != silent ]; then test -f "$(g film)/track.m4a"; fi
   r:
@@ -32,7 +32,7 @@ jobs:
       - name: render
         run: |
           set -o pipefail
-          PART=${{ needs.plan.outputs.part }} FILM=${{ needs.plan.outputs.film }} python studio/render.py job ${{ matrix.i }}/${{ needs.plan.outputs.n }} 2>&1 | grep -E '^(PL|SHOT|REDO|JOB|Trace|  File|[A-Za-z]*Error)'
+          PART=${{ needs.plan.outputs.part }} ALSO=${{ needs.plan.outputs.also }} FILM=${{ needs.plan.outputs.film }} python studio/render.py job ${{ matrix.i }}/${{ needs.plan.outputs.n }} 2>&1 | grep -E '^(PL|SHOT|REDO|JOB|Trace|  File|[A-Za-z]*Error)'
       - uses: actions/upload-artifact@v4
         with: { name: 'seg-${{ matrix.i }}', path: '${{ needs.plan.outputs.film }}/seg/*.mp4', if-no-files-found: error, retention-days: 7, compression-level: 0, overwrite: true }
   film:
