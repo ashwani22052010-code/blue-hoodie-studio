@@ -69,6 +69,10 @@ jobs:
         run: |
           gh release view "$N" >/dev/null 2>&1 || gh release create "$N" --target "$GITHUB_SHA" --title "$N" --notes "Full film. Download the .mp4 below."
           gh release upload "$N" "$N.mp4" --clobber
+      - name: light copy for a phone or tablet
+        run: |
+          ffmpeg -loglevel error -i "$N.mp4" -c:v libx264 -crf 21 -maxrate 5M -bufsize 10M -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$N-light.mp4"; ls -la "$N-light.mp4"
+          gh release upload "$N" "$N-light.mp4" --clobber
       - name: small check copy
         run: |
           mkdir r; ffmpeg -loglevel error -i "$N.mp4" -vf scale=640:-2 -c:v libx264 -crf 30 -preset fast -c:a aac -b:a 96k r/check.mp4

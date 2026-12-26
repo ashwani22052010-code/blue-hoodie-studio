@@ -7,3 +7,4 @@ from=51968463204
 photos=
 width=1920
 name=Har-Jhooth-Par-Ek-Inch
+run=light
