@@ -1,10 +1,10 @@
 film=test1
-n=10
+n=14
 part=
 also=
-only=0
-from=52000440874
+only=
+from=
 photos=52000212893
 width=1920
 name=Test-Scene
-run=2
+run=3

@@ -83,6 +83,12 @@ LW=[.055]    # outline width
 CAM=[None]   # camera position, world
 
 # ---------- geometry ----------
+def unfold(G):
+    """a tube that bends sharper than it is thick folds into itself; here its inner side stops at the crease instead"""
+    c=G.mean(1); T=np.gradient(c,axis=0); L=np.linalg.norm(T,axis=1,keepdims=True)
+    if L.min()<1e-4: return G
+    T/=L; k=np.gradient(T,axis=0)/L; k[0]=k[-1]=0; k=np.apply_along_axis(lambda v:np.convolve(np.pad(v,1,mode='edge'),(.25,.5,.25),'valid'),0,k); K=np.linalg.norm(k,axis=1)
+    o=G-c[:,None]; d=(o*k[:,None]).sum(2); ex=np.maximum(0,d-.80); return G-k[:,None]*(ex/np.maximum(K,1e-6)[:,None]**2)[...,None] if ex.any() else G
 class Part:
     """One mesh object made of closed (n rings x m) grids; carries its own inverted-hull outline."""
     def __init__(s,name,parent,mats): s.name=name; s.par=parent; s.mats=mats; s.o=None
@@ -92,6 +98,7 @@ class Part:
         V=[];off=0; first=s.o is None; F=[];MI=[];UV=[]
         for g in grids:
             G,mi,uv=g[0],g[1],g[2] if len(g)>2 else None; ol=(g[3] or -.2) if len(g)>3 else 1.
+            if s.name.startswith('arms_') and G.shape[0]>6: G=unfold(G)
             n,m,_=G.shape; du=np.gradient(G,axis=0); dv=np.roll(G,-1,1)-np.roll(G,1,1); nr=np.cross(du,dv); ln=np.linalg.norm(nr,axis=2,keepdims=True); 
             c=G.mean(1,keepdims=True); ax=np.gradient(c,axis=0); bad=ln[...,0]<1e-9; nr=nr/np.maximum(ln,1e-9)
             sg=np.sign((nr*(G-c)).sum()) or 1.; nr*=sg
@@ -99,7 +106,12 @@ class Part:
             for e,d in((0,-1),(n-1,1)):
                 if np.ptp(G[e],axis=0).max()<2e-2:
                     a=c[e]-c[max(0,min(n-1,e-d))]; nr[e]=a/(np.linalg.norm(a)+1e-9)
-            V.append(G.reshape(-1,3)); H=G+nr*LW[0]*lw*ol
+            V.append(G.reshape(-1,3)); hw=ol
+            if s.name.startswith('arms_') and n>6:      # inside a bent elbow the rings run into each other: there the ink would come through the sleeve as black rags
+                al=np.linalg.norm(ax,axis=2,keepdims=True); f=(du*ax/np.maximum(al,1e-9)).sum(2,keepdims=True)/np.maximum(al,1e-9); w_=np.where(al>1e-3,np.clip((f-.12)/.30,0,1),1.); w_[:2]=1; w_[-2:]=1
+                for _ in(0,1): w_=np.minimum(w_,np.minimum(np.minimum(np.roll(w_,1,1),np.roll(w_,-1,1)),np.minimum(np.concatenate([w_[:1],w_[:-1]]),np.concatenate([w_[1:],w_[-1:]]))))
+                hw=ol*w_-.35*(1-w_)
+            H=G+nr*LW[0]*lw*hw
             if C is not None: dd=C-H; H=H+dd*(bias/np.linalg.norm(dd,axis=2,keepdims=True))
             V.append(H.reshape(-1,3))
             if first:
