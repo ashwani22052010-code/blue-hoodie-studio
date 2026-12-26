@@ -13,7 +13,8 @@ for who,(desc,tx) in VOICES.items():
     f=f'audio/ref_{who}.wav'; REF[who]=f
     if not os.path.exists(f):
         best=None; lo,hi=PITCH.get(who,(60,420))
-        for s in range(6): a=gen(tx,desc,None,41+s*17); h,y=hear(a); p=f0(y); r=difflib.SequenceMatcher(None,norm(h),norm(tx)).ratio()-(0 if lo<=p<=hi else .4); best=max(best or (-1,),(r,s),key=lambda q:q[0]); sf.write(f'audio/ref_{who}_{s}.wav',a,sr); print('REF',who,s,round(r,2),round(p),flush=True)
+        for s in range(6):
+            a=gen(tx,desc,None,41+s*17); h,y=hear(a); p=f0(y); r=difflib.SequenceMatcher(None,norm(h),norm(tx)).ratio()-(0 if lo<=p<=hi else .4); best=max(best or (-1,),(r,s),key=lambda q:q[0]); sf.write(f'audio/ref_{who}_{s}.wav',a,sr); print('REF',who,s,round(r,2),round(p),flush=True)
             if r>.86: break
         os.replace(f'audio/ref_{who}_{best[1]}.wav',f)
 P={k:f0(librosa.load(v,sr=16000)[0]) for k,v in REF.items()}; print('PITCH',P,flush=True)
