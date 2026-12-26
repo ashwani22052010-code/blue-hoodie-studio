@@ -2,7 +2,7 @@
 import os,sys,time,subprocess,numpy as np; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import film,shots; from shots import SHOTS,V
 import ep; from ep import *
 F=film.F; HERE=os.path.dirname(os.path.abspath(__file__)); ep.PAPERS.update(getattr(shots,'PAP',{})); E=Ep(SHOTS,V,F+'/audio',F+'/cams.json'); RW=int(os.environ.get('WIDTH','2560')); RH=RW*9//16; SEG=F+'/seg'; J_=f'/tmp/j_{os.path.basename(F)}'
-PART=os.environ.get('PART') or 'all'; MINE=[s for s in SHOTS if PART=='all' or (PART=='silent')==(not s['line']) or str(s['i']) in os.environ.get('ALSO','').split(',')]   # silent shots have a fixed length: they can be made before the voices exist
+PART=os.environ.get('PART') or 'all'; MINE=[s for s in SHOTS if PART=='all' or PART!='list' and (PART=='silent')==(not s['line']) or str(s['i']) in os.environ.get('ALSO','').split(',')]   # silent shots have a fixed length: they can be made before the voices exist
 miss=[] if PART=='silent' else [l['id'] for l in film.LINES if not os.path.exists(f"{F}/audio/{l['id']}.wav")]
 def quick(sets,q,only):
     for st in sets:
@@ -15,7 +15,9 @@ def quick(sets,q,only):
         print('QDONE',st,flush=True)
 def jobs(n):
     """whole shots, one place per job, balanced by what they cost"""
-    cost=lambda s: 0 if s.get('card') else 24+round((s['t1']-s['t0'])*24); LV=[s for s in MINE if not s.get('card')]; tot=sum(map(cost,LV)); st_=list(dict.fromkeys(s['set'] for s in LV)); share={st:n*sum(cost(s) for s in LV if s['set']==st)/tot for st in st_}; k={st:max(1,int(v)) for st,v in share.items()}
+    cost=lambda s: 0 if s.get('card') else 24+round((s['t1']-s['t0'])*24); LV=[s for s in MINE if not s.get('card')]; tot=sum(map(cost,LV)); st_=list(dict.fromkeys(s['set'] for s in LV))
+    if not LV: return [(0,MINE)]
+    share={st:n*sum(cost(s) for s in LV if s['set']==st)/tot for st in st_}; k={st:max(1,int(v)) for st,v in share.items()}
     while sum(k.values())<n: st=max(st_,key=lambda q:share[q]/k[q]); k[st]+=1
     out=[]
     for st in st_:

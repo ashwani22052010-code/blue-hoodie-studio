@@ -1,7 +1,7 @@
 film=ep2
-n=20
-part=spoken
-also=29
-only=14
-from=51938789808,51942381554
+n=10
+part=list
+also=0,1,2,4,10,11,16,20,59,61,62
+only=
+from=51938789808,51942381554,51943076299
 name=Dada-Ji-Ki-Jeb-2K

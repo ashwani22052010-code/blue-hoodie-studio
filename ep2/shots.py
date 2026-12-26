@@ -115,7 +115,7 @@ SB=(-3.3,-2.5)
 beat(None,[(1.15,H('boy',dict(boy=P(SB,GC,'smile',k=[(.10,.35,'g:pocket'),(.40,.32,OUT),(.42,.3,'f:happy')],hold=[TG(.44)]),grandpa=seat(f='curious',k=[(.55,.3,'f:surprised'),(.75,.3,'f:happy')])),C('two','arc'))),
  (.95,H('grandpa',dict(grandpa=seat(f='happy',p=dict(aR=(.95,-1.4,4.05),kR='pinch',dR=(-.2,-.3,.9)),hold=[('toffee','R',(0,-.05,.16),(0,15,0),.95)],k=[(.35,.4,'f:proud'),(.5,.4,dict(hl=.14))]),boy=P(SB,GC,'laughing',g='chest')),C('med','push',-24))),
  (1.,H(('abs',(-1.4,-12.6,5.6),(.2,-13.3,6.8),(-1.0,2,4.4),(-.6,2,4.7),19),dict(grandpa=seat(f='chuckling',loop='laugh'),boy=P(SB,-.35,'laughing',loop='laugh'),grandma=knit(f='laughing'),mother=P((.6,3.6),-.2,'warm',g='chest'),father=P((3.8,4.0),-.3,'proud'),sister=P((.2,-.6),-.35,'cheering',g='up'))))],d=7.2,mark='HOME')
-beat(None,[(1,card([('आज अपने दादा-दादी को',.28,150,(28,48,140),.25,.9),('एक फ़ोन कर लेना।',.47,150,(28,48,140),1.05,.8),('दादा जी की जेब',.73,96,(150,14,20),2.1,.7)]))],d=4.2,mark='CARD')
+beat(None,[(1,card([('आज दादा और दादी को',.28,150,(28,48,140),.25,.9),('एक फ़ोन कर लेना।',.47,150,(28,48,140),1.05,.8),('दादा जी की जेब',.73,96,(150,14,20),2.1,.7)]))],d=4.2,mark='CARD')
 START=0; END=T[0]
 KEY=set(); HITS=[(MARK['ON'],7,7)]
 if __name__=='__main__':
