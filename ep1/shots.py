@@ -29,7 +29,7 @@ def P(at,rot=0,f='neutral',g=None,b='stand',k=(),**kw):
     r.update(kw); return r
 def X(st,cam,cast,mood='day',**kw): return dict(set=st,cam=cam,cast=cast,mood=mood,**kw)
 PAP=dict(trust=(None,[('Us par',"r",150),('bharosa mat',"r",150),('karna.',"r",150)]),signs=(None,[('1. Neeli cycle',"r",112),('2. Toota chashma',"r",112),('3. Laal gubbara',"r",112),('',"b",50),('Teeno dikhein to',"b",96),('aankhein band',"b",96),('kar lena.',"b",96)]),
- s1=(None,[('1. Neeli cycle',"r",118)]),s2=(None,[('1. Neeli cycle',"b",118),('2. Toota chashma',"r",114)]),s3=(None,[('1. Neeli cycle',"b",118),('2. Toota chashma',"b",114),('3. Laal gubbara',"r",114)]),s4=(None,[('1. Neeli cycle',"b",112),('2. Toota chashma',"b",108),('3. Laal gubbara',"b",108),('',"b",40),('Teeno dikhein to',"r",106),('aankhein band',"r",106),('kar lena.',"r",106)]),
+ s1=(None,[('1. Neeli cycle',"r",118)]),s2=(None,[('1. Neeli cycle',"b",118),('2. Toota chashma',"r",98)]),s3=(None,[('1. Neeli cycle',"b",118),('2. Toota chashma',"b",98),('3. Laal gubbara',"r",114)]),s4=(None,[('1. Neeli cycle',"b",112),('2. Toota chashma',"b",108),('3. Laal gubbara',"b",108),('',"b",40),('Teeno dikhein to',"r",106),('aankhein band',"r",106),('kar lena.',"r",106)]),
  nice=(None,[('',"b",120),('Achhi',"r",190),('koshish.',"r",190)]),turn=(None,[('',"b",60),('Ab',"r",190),('tumhari',"r",190),('baari.',"r",190)]),first=('15 / 07',[('Theek 10:15 baje,',"b",108),('khidki se door',"b",108),('hat jaana.',"b",108)]),wr=('15 / 07',[('Theek 10:15 baje,',"r",108),('khidki se door',"r",108),('hat jaana.',"r",108)]))
 # ============================================================= B. corridor
 A=(-1.75,-8.); Z=(1.75,-8.); hA=yaw(A,Z); hZ=yaw(Z,A)
