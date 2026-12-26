@@ -68,7 +68,6 @@ class Ep:
         if id not in e.env:
             import soundfile as sf
             fn=f'{e.vdir}/{id}.wav'
-            if not os.path.exists(fn): return .5+.5*math.sin(t*22)
             a,sr=sf.read(fn); h=sr//24; v=np.array([np.sqrt((a[i*h:(i+1)*h]**2).mean()) for i in range(len(a)//h+1)]); v/=np.percentile(v,90)+1e-6; e.env[id]=np.convolve(v,[.2,.6,.2],'same')
         i=int((t-e.V[id])*24+.01); v=e.env[id]; return float(min(1.,v[i])) if t>=e.V[id]-1e-6 and i<len(v) else 0.
     def acting(e,s,k,u,q,t):
@@ -80,7 +79,7 @@ class Ep:
             gait(p,t if not s.get('slow') else s['t0']+u*s['slow'],a['mv']=='run',i%6)
         for w in range(6):   # blinks, irregular
             tb=.5+w*(2.3+(i*(w+3)%7)*.27)+(i%5)*.22-(s['t0']*1.7%1.9)
-            if tb<=u<tb+.17 and p.get('eye','open')=='open' and not s.get('slow'): z=(.45,.02,.02,.55)[min(3,int((u-tb)*24+.01))]; p['oL']=min(p.get('oL',1),z); p['oR']=min(p.get('oR',1),z)
+            if tb<=u<tb+.17 and p.get('eye','open')=='open' and not s.get('slow') and D_>1.25: z=(.45,.02,.02,.55)[min(3,int((u-tb)*24+.01))]; p['oL']=min(p.get('oL',1),z); p['oR']=min(p.get('oR',1),z)
         if a.get('say'):
             for id in a['say'].split():
                 m=e.mouth(id,t)
@@ -217,7 +216,7 @@ class Stage:
         c=s['cam']; 
         if c[0] in('abs','pov'): return tgt
         h,_=T.ep.head(s,c[0]); return h+(loc-h).normalized()*.9
-    def go_live(T,w=1920,h=1080,spp=10):
+    def go_live(T,w=1920,h=1080,spp=8):
         W=T.W; Pj=empty('PROJ'); m=toon.new('proj'); t=[x for x in m.t.nodes if x.bl_idname=='ShaderNodeOutputMaterial'][0]; tc=m.n('TexCoord'); tc.object=Pj; s=m.n('SeparateXYZ'); m.l(tc.outputs['Object'],s.inputs[0])
         def ma(op,a,b):
             q=m.n('Math',operation=op)

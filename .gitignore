@@ -5,3 +5,4 @@ frames/
 plates/
 ep1/audio/*_raw.wav
 ep1/*.log
+ep1/seg/

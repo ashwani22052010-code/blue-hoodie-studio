@@ -177,7 +177,7 @@ def trk(x0,x1,y=1.6):
     return f
 beat('e19',[(1.1,st(('abs',(-2,-3.4,2.4),(-1.4,-3.2,2.2),(-40,2,5.),(-34,2,5.),46,dict(e='l',fs=9.)),dict(),livefx=[trk(-78,-34)],hand=.05)),(.9,st(('abs',(-16.5,-3.,1.3),(-16.5,-3.,1.3),(-30,2.,3.4),(-24,2.,3.4),30,dict(e='l',fs=9.)),dict(),livefx=[trk(-58,-29)],hand=.06))],pre=.1,post=.05)
 CR=P(KR,yaw(KR,(7.6,3)),f='happy',b='crouch',p=dict(aR=(.4,-1.5,.9+1.75),kR='claw',dR=(0,-.4,-1)))
-beat('e20',[(1,st(('hero',8,4.0,-.1,48,dict(push=.12)),dict(hero=P((2.6,-6.8),yaw((2.6,-6.8),KR),f='shout',loud=1.25,z=z,g='grab',p=dict(cp=.22))),hand=.04))],pre=.05,post=.12,mark='SCREAM')
+beat('e20',[(1,st(('hero',8,4.0,-.1,48,dict(push=.12)),dict(hero=P((2.6,-6.8),yaw((2.6,-6.8),KR),f='shout',loud=1.25,z=z,g='grab',p=dict(cp=.22))),hand=.04))],pre=.05,post=.45,mark='SCREAM')
 # time stretches
 beat('e21',[(1.,st(('kabc',30,5.2,.4,42,dict(push=.05)),dict(kabc=P(KR,2.0,f='happy',b='crouch',k=[(.3,.7,dict(hp=-.3,ht=-.7)),(.6,.3,'f:shock')])),'gold',slow=.5)),(1.1,st(('hero',2,2.9,.12,66,dict(push=.10)),dict(hero=P((2.6,-6.8),math.pi-.5,f='terror',z=z)),'gold',hd=1,slow=.5))],pre=.2,mark='SLOW')
 flash=lambda T,s,u,q,t:None

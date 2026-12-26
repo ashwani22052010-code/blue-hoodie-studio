@@ -2,6 +2,8 @@
 import os,sys,time,subprocess; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HERE,HERE+'/../engine']
 import shots; from shots import SHOTS,V,PAP
 import ep; from ep import *
+HERE=os.path.dirname(os.path.abspath(__file__))   # the star import above brings in the engine's own HERE
+assert os.path.exists(HERE+'/audio/b03.wav'),'voices missing'
 ep.PAPERS.update(PAP); E=Ep(SHOTS,V,HERE+'/audio')
 def quick(sets,q,only):
     for st in sets:

@@ -73,7 +73,7 @@ for x,v in(('e05',86),('e10',98),('e18',112)): t=V[x]-.04; note(TKO,t,1.,30,v); 
 pulse(B['e06'],B['e09'],.56,.52,36,46); drone(B['e06'],B['e09'],[38,45,53],32,STR); pulse(B['e09'],B['e15'],.48,.38,44,62); drone(B['e09'],B['e15'],[38,44,51],42); drone(B['e15'],B['e18'],[39,45,51,57],52); pulse(B['e15'],B['e18'],.34,.30,58,74)
 sc=MARK['SCREAM']; chase(B['e19'],sc+.05,152,39,1.05); sl=MARK['SLOW']; chord(CHO,sl,B['e24']-sl,[50,57,62],52); drone(sl,B['e24'],[38,45],40); [note(HARP,sl+i*.62,2.2,[74,77,81,76][i%4],38) for i in range(int((B['e24']-sl)/.62))]
 tender(B['e24'],B['e25'],1.1,74); chord(STR,B['e25'],B['e26']-B['e25'],[38,45,50,57,62],58); [note(STR,B['e25']+i*(B['e26']-B['e25'])/16,.2,62+i,44+3*i) for i in range(16)]; [note(TKO,B['e25']+(B['e26']-B['e25'])*(i/14)**.8,.2,40,36+5*i) for i in range(14)]
-wh=MARK['WHITE']; chase(MARK['RUN'],wh-.5,150,38,1.25); chord(BRASS,MARK['RUN'],2.,[50,57,62],100); [note(BRASS,MARK['RUN']+o,.8,p,96) for o,p in((0,69),(.8,72),(1.6,74),(2.4,77),(3.2,81))]
+wh=MARK['WHITE']; R0=fin('e26')+.05; chase(R0,wh-.5,150,38,1.25); chord(BRASS,R0,2.,[50,57,62],100); [note(BRASS,R0+o,.8,p,96) for o,p in((0,69),(.8,72),(1.6,74),(2.4,77),(3.2,81))]
 # F
 tender(B['f01']+.9,B['f04'],.8,62); drone(B['f04'],E_['f07'],[38,45,50],40,STR); drone(B['f05'],E_['f07'],[57,58,63],36); motif(B['f05']+.1,v=52); motif(B['f07'],v=60,g=.5); note(CELLO,B['f06'],3.,50,60); chord(CHO,B['f07'],E_['f07']-B['f07'],[50,53,57],56); pulse(B['f08'],B['f09'],.6,.55,32,40,PIZ,50); drone(B['f09'],E_['f10'],[33,39,45],54); motif(B['f10'],v=62,tr=-6); note(TKO,E_['f10'],1,30,110)
 # G
@@ -186,11 +186,13 @@ b1=sf.read('audio/b1_cut.wav')[0]
 def speak(x,t,who,rev=None,g=1.):
     x=hp(x,80 if who=='n' else 130); x=x*g; x=x+.25*bp(x,2500,6000,1); x=np.tanh(x*1.5)/1.5; st=np.stack([x,x],1); imp,w=rev or ((room,.03) if who=='n' else (hall,.12)); wet=np.stack([fftconvolve(x,imp[:,c]) for c in(0,1)],1); wet*=w*np.sqrt((x**2).mean())/np.sqrt((wet**2).mean()+1e-9)*2; i=int(t*SR); n=min(len(wet),NN-i); vo[i:i+n]+=wet[:n]; n=min(len(st),NN-i); vo[i:i+n]+=st[:n]; act[i:i+n]=1
 for id,t in V.items():
-    x,_=sf.read(f'audio/{id}.wav'); w=WHO[id]; spec={'b19':(hall,.18),'d12':(hall,.18),'f10':(hall,.2),'x10':(hall,.15),'e24':(dream,.35),'h03':(hall,.15),'m02':(dream,.25)}.get(id); speak(x,t,w,spec,dict(e20=1.25,e26=1.08).get(id,1.02 if w=='n' else 1.08))
+    x,_=sf.read(f'audio/{id}.wav'); w=WHO[id]; spec={'b19':(hall,.18),'d12':(hall,.18),'f10':(hall,.2),'x10':(hall,.15),'e24':(dream,.35),'h03':(hall,.15),'m02':(dream,.25)}.get(id); speak(x,t,w,spec,dict(e20=1.3,e26=1.35,e19=1.2,c01=1.15,h04=1.3,e25=1.2,f10=1.15,e10=1.2,e18=1.2,d11=1.15).get(id,1.02 if w=='n' else 1.08))
 speak(b1,bh+.52,'f',None,1.45)
 s_=int(.16*SR); smv=np.clip(fftconvolve(act,np.ones(s_)/s_,'same'),0,1); duck=1-.56*smv; a_,b_=int(B['c01']*SR),int(B['c05']*SR); rm=np.sqrt((music[a_:b_]**2).mean()); music*=.034/rm; T_=np.arange(NN)/SR
 pts=[(0,1),(sc-.05,1.),(sc,.0),(MARK['SLOW']-.02,.0),(MARK['SLOW'],1.3),(MARK['RUN'],1.3),(w0-.02,1.5),(w0,.0),(B['f01']+.8,.0),(B['f01']+1.0,1.1),(END,1.2)]; lv=np.interp(T_,[p[0] for p in pts],[p[1] for p in pts]); mus=music*(duck*lv)[:,None]; fxm=fx*.40*(1-.32*smv)[:,None]; am=amb*2.2
-wet=(T_>MARK['SLOW'])&(T_<MARK['RUN']); am=am*(1-.8*sm(wet.astype('f4')))[:,None]; mix=vo+mus+fxm+am; mix[:int(START*SR)]=0; f=int(.9*SR); e=int(END*SR); mix=mix[:e]; mix[-f:]*=np.linspace(1,0,f)[:,None]**1.4
+wet=(T_>MARK['SLOW'])&(T_<MARK['RUN']); am=am*(1-.8*sm(wet.astype('f4')))[:,None]; xd=np.ones(NN)
+for i in('b02','b11','c01','d11','e10','e18','e19','e25','e26','f10','h04','x06','e20'): xd[int((V[i]-.06)*SR):int((fin(i)+.05)*SR)]=.42
+xd=fftconvolve(xd,np.ones(2400)/2400,'same')[:,None]; mix=vo+mus*xd+fxm*np.sqrt(xd)+am; mix[:int(START*SR)]=0; f=int(.9*SR); e=int(END*SR); mix=mix[:e]; mix[-f:]*=np.linspace(1,0,f)[:,None]**1.4
 R=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1); O=act[:NN]>0; print('dB voice',R(vo[O]),'music under',R(mus[O]),'music alone',R(mus[~O]),'fx under',R(fxm[O]),'fx alone',R(fxm[~O]),'air',R(am))
 sf.write('/tmp/ep_pre.wav',mix[int(START*SR):]*.7,SR,subtype='FLOAT'); np.save('/tmp/ep_dbg.npy',np.array([0]))
 subprocess.run('ffmpeg -y -loglevel error -i /tmp/ep_pre.wav -af "acompressor=threshold=-19dB:ratio=2.2:attack=12:release=150,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000" /tmp/ep_mix.wav',shell=True,check=True)
