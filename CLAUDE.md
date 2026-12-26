@@ -103,3 +103,12 @@ Go through the shots in order and write down, for each person: shoes and clothes
 A frame takes about 5 s, a room photo about 35 s, three photos a shot. Free GitHub accounts get 20 machines at once, so more parts than that wait in line; that is normal. `only=` runs parts in the order given: put the longest first. Before changing the renderer for speed, compare old and new frames in numbers: above 45 dB nobody can see a difference.
 
 The repository is public so that GitHub's machines are free and 20 run at once. Never put keys, names or e-mail addresses in it.
+
+## The world is alive (owner's wish, 2026-12-26; test1/ shows how)
+- **Never an empty place.** Before writing a shot ask: who is really here at this hour, what are they doing, what stands around? School: pupils in uniform, teacher, guard, parents, school bus. Shops: keeper and customers. Fair: a crowd. Office, hospital, station, plane, sea, jungle: the same question each time. Do this without being told; the owner expects full responsibility for the whole production.
+- Crowd people live in `engine/extras.py` (stu0-11, kidA/B, teach, sir, guard, chai, shop, aunty0-2, uncle0-2, worker). Add new ones there for new places. References show a style: do not copy their places or clothes, and do not use a place again without a reason in the story.
+- **`life=1` on a shot** switches on `engine/life.py`: `look='mother'` or a point, `turn=` when they start looking, `look0=` before that, `talk='warm|shy|lively|table'` hands of the speaker, `yak=(q0,q1)` when they speak, `steady=1` no glancing away. A listener nods by himself. In a talk two people always look at each other; `look` at a point a little towards the camera shows more of the face.
+- Tears (`tears`) are now single drops with a wet line. Whoever stands on a palm (`ride`) stands on the real skin of the hand.
+- **`FILM=x python studio/collide.py`** before every render: nobody inside people, bus (`solid=`) or furniture.
+- The clock on the wall must fit the story (`clock=(7,45)`), a face must not have closed eyes for a whole shot, and both faces of a talk must be seen: wide, over his shoulder, over hers.
+- Steps: story in ten lines -> one picture per scene -> first minute -> whole film after the owner's yes.

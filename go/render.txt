@@ -1,10 +1,10 @@
-film=ep3
-n=20
+film=test1
+n=10
 part=
 also=
-only=none
-from=51968463204
-photos=
+only=
+from=
+photos=52000212893
 width=1920
-name=Har-Jhooth-Par-Ek-Inch
-run=light
+name=Test-Scene
+run=1

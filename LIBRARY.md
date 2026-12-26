@@ -67,3 +67,7 @@ These are in `engine/places.py`. A turning big wheel for the fair: `big_wheel()`
 Things: `bigplant`, `chappal`, `sock`, `pencil`, `coin`, `photo`, `milk`, `kheer` (a big bowl), `phone1 phone2 phone4` (chat on the screen), `letter0`..`letter5` (a note being written).
 Acting: `grow=(when,new size[,seconds])` or a list: a person pops smaller or bigger; `yak=(from,to)`: lips move while the narrator speaks for them; `ride=('mother','R',(dx,dy,dz))`: stands on a hand; `zto=` with `z=`: moves up or down; `hop=1`; `loop='snore'`, `'climb'`. A person faced with a point, `P(at,(x,y),...)`, turns a little to the camera by itself.
 Pictures over the film: `hud=(inches before, after[, when])`, a tailor's tape in the corner.
+
+## Added with test1
+- People: engine/extras.py (26 townspeople). Hair: short, side, curly.
+- Things: `bus` (school bus, 21 long, +x forward), `cup`, `cupbroken`.
