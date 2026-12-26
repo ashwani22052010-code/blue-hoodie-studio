@@ -57,25 +57,29 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
 - 2026-12-26: the owner's pictures are examples, not a limit: add or redesign whatever the script and the scene need.
 - 2026-12-26: other chats may add pictures and build things here too. The owner also wants to make videos from a phone without Claude, with the Gemini API on GitHub (not built yet).
 
+- 2026-12-26, after watching episode 1: a clock must always have hands; clothes and shoes must follow the story (Kabir still had shoes on after they were stolen); a hand must move with the ball it throws. Everything else was liked. Faster rendering must not bring faults.
+- 2026-12-26: a film should use several different places and both family and friends.
+
+## Continuity: check before rendering
+Go through the shots in order and write down, for each person: shoes and clothes, what is in which hand, tears or injuries, where they stand. After something is lost, given or stolen it must be so in every later shot. Clock time (`clock=(h,m)` in a shot) must fit the scene. Anything thrown, played or held moves together with the hand (`loop=`). Look at three moments of every shot, not one.
+
 ## If you are a chat that adds pictures or things
 - New pictures go to `sheets/inbox/` (see the note there). A picture alone changes nothing in a film: it has to be built in `engine/`.
 - Pull first, commit small, push to `main`. Never force-push: another chat may be working at the same time.
-- **Do not touch `ep1/render.go` or `voice.go`** unless a film is to be rendered: pushing them starts 20 machines.
+- **Do not touch `ep1/render.go`, `voice.go`, `go/voice.txt` or `go/render.txt`** unless a film is to be rendered: pushing them starts 20 machines.
 - Do not change people, places or things that exist. Look at a still of what you built before you push it.
 
-## Making a new episode
-1. Copy `ep1/` to `ep2/` without `audio/`, `cams.json`, `force.json`, `track.m4a`. Point the paths in `.github/workflows/*.yml` at the new folder. `join.py` and `START` in `shots.py` expect the `demo/` opening: a new episode has none, so set `START=0` and take the opening out of `join.py` and out of `render.go` (`opening=none`).
-2. Write the story and `script.py`. Tell the owner the story in a few lines first if they did not give one.
-3. Voices: push `voice.go` (see `voice.yml`), fetch with `getvoice.sh`, trim with `cut.py`, check with `hear.py`.
-4. `shots.py`: acting and places. `dry.py` runs every frame's maths without rendering.
-5. `direct.py`, then look at stills of the start and end of every shot (`q.sh`), and fix what is hidden or cut off in `force.json`.
-6. `sound.py`, then `join.py audio`.
-7. **Run one whole part locally at `WIDTH=640` before the farm** (`WIDTH=640 python ep1/render.py job 0/20`): a wrong folder once cost a full run.
-8. Set `name=` in `render.go`, push. The film appears under Releases by itself; a small copy goes to the `check` branch, look at it before telling the owner it is done: a contact sheet of the whole film, and `python ep1/look.py check.mp4` for things that turned black.
+## Making a new film (tools in `studio/`, example `ep2/`)
+`ep1/` and `demo/` are finished: leave them. Every tool takes the folder of the film: `FILM=ep3 python studio/...`
+1. New folder with `script.py` (lines, voices, speeds) and the old voices `ep2/audio/ref_?.wav`. Tell the owner the story in a few lines.
+2. Voices: write `go/voice.txt` (`film=`, `branch=`, `ids=` blank for all), push. Fetch the branches `<branch>-0..7` into `audio/`, then `studio/cut.py`.
+3. `shots.py` (see `ep2/shots.py`; helpers in `studio/film.py`). Shot lengths come from the voices. `DRAFT=1` allows stills before the voices exist.
+4. `studio/direct.py` makes the cameras (`cams.json`), then `studio/q.sh "hall mela" .1,.5,.9 out.png 6` shows stills. Fix, repeat. Do the continuity check.
+5. `sound.py` with `studio/soundkit.py` writes `track.m4a`.
+6. Run one part here first: `WIDTH=640 FILM=ep3 python studio/render.py job 0/20`.
+7. Write `go/render.txt` (`film`, `n=20`, `only`, `from`, `name`), push. The file appears under Releases, a small copy on the branch `check`: look at a contact sheet and run `ep1/look.py` on it before saying it is done.
 
-## render.go
-`n` parts (use 20), `only` part numbers to redo (blank = all, `none` = no part), `opening` 0-7 (blank = all, `none`), `from` run numbers (comma between them, oldest first) whose finished clips are reused; with `only=none` and `opening=none` it only joins, `name` of the release.
-If a part fails: fix it, then push `only=<that part>`, `opening=none`, `from=<id of the first run>`.
+`only` = part numbers to redo (blank all, `none` only joins), `from` = earlier run numbers whose clips are reused. In every shot three frames are rendered a second time with a fresh renderer; if they differ, the shot is made again without the shortcut (`REDO` in the log).
 
 ## Local setup
 `apt install libcairo2-dev pkg-config libraqm0 ffmpeg fluidsynth fluid-soundfont-gm`, `pip install bpy==5.0.1 numpy pillow scipy pycairo soundfile mido` (Python 3.11), fonts from `engine/fonts` into `~/.fonts`. The helper scripts call `/opt/bl/bin/python`: make a venv there or change the path.

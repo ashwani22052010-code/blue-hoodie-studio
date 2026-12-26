@@ -29,7 +29,7 @@ sit=lambda f='sad',**k: P(RB,.10,pose='sitting',f=f,**k)
 beat('b01',[(1.1,R(('abs',(10,-11.5,12.5),(5.5,-10.2,7.2),(-2,4,6.5),(-2.2,3.2,4.8),21),dict(boy=sit(p=dict(hp=.18))))),
  (.9,R('boy',dict(boy=sit('tearful',p=dict(hp=.16,gy=-.8),still=1,loop='sob',hold=[('toffee','R',(0,.0,.26),(10,0,20),.95)],k=[(.02,.3,dict(aR=(.35,-1.95,4.35),kR='flat',dR=(-.1,-1,.1),rR=PI_))])),C('med','arc',22)))],pre=.5,post=.40)
 beat('b02',[(1.1,R(('abs',(2.6,-11.2,5.2),(.2,-10.6,4.9),(.6,2,4.3),(-.6,2,4.2),30),dict(sister=go((5.2,-.4),(-2.0,.55),pose='teddy',f='worried'),boy=sit('sad',k=[(.30,.35,dict(ht=.75)),(.40,.3,'f:worried')])),C('two','truck'))),
- (.8,R('boy',dict(boy=sit('worried',k=[(0,.01,dict(ht=.8)),(.35,.4,'f:nostalgic'),(.30,.5,dict(aR=(1.5,-1.55,5.4),kR='flat',dR=(.5,-.8,-.2)))]),sister=P(SR,RB,pose='teddy',f='sad')),C('med','push',-14)))],pre=.25,post=.45)
+ (.8,R(('abs',(3.6,-8.0,5.0),(2.2,-6.4,5.0),(-2.0,2.4,4.7),(-2.2,2.4,4.9),30),dict(boy=sit('worried',k=[(0,.01,dict(ht=.8)),(.35,.4,'f:nostalgic'),(.30,.5,dict(aR=(1.5,-1.55,5.4),kR='flat',dR=(.5,-.8,-.2)))]))))],pre=.25,post=.45)
 def big_wheel(at=(22,40,17.5),sp_=.25):
     def f(T,s,u,q,t):
         c=Matrix.Translation(at)@Matrix.Rotation(-.35,4,'Z'); Z=T.P.t; Z.put('wheelstand',c); Z.put('wheel',c@Matrix.Rotation(-t*sp_,4,'Y'))
@@ -114,7 +114,7 @@ beat('d12',[(1.,M('dusk','boy',hug,C('mfull','arc',75),fx=[lying])),
 SB=(-3.3,-2.5)
 beat(None,[(1.15,H('boy',dict(boy=P(SB,GC,'smile',k=[(.10,.35,'g:pocket'),(.40,.32,OUT),(.42,.3,'f:happy')],hold=[TG(.44)]),grandpa=seat(f='curious',k=[(.55,.3,'f:surprised'),(.75,.3,'f:happy')])),C('two','arc'))),
  (.95,H('grandpa',dict(grandpa=seat(f='happy',p=dict(aR=(.95,-1.4,4.05),kR='pinch',dR=(-.2,-.3,.9)),hold=[('toffee','R',(0,-.05,.16),(0,15,0),.95)],k=[(.35,.4,'f:proud'),(.5,.4,dict(hl=.14))]),boy=P(SB,GC,'laughing',g='chest')),C('med','push',-24))),
- (1.,H(('abs',(-11.2,-12.4,6.6),(-13.6,-13.2,8.4),(-1.0,1,4.8),(0,2,5.0),21),dict(grandpa=seat(f='chuckling',loop='laugh'),boy=P(SB,GC,'laughing',loop='laugh'),grandma=knit(f='laughing'),mother=P((8.6,3.4),GC,'warm',g='chest'),father=P((12.0,3.6),GC,'proud'),sister=P((.8,.4),GC,'cheering',g='up'))))],d=7.2,mark='HOME')
+ (1.,H(('abs',(-1.4,-12.6,5.6),(.2,-13.3,6.8),(-1.0,2,4.4),(-.6,2,4.7),19),dict(grandpa=seat(f='chuckling',loop='laugh'),boy=P(SB,-.35,'laughing',loop='laugh'),grandma=knit(f='laughing'),mother=P((.6,3.6),-.2,'warm',g='chest'),father=P((3.8,4.0),-.3,'proud'),sister=P((.2,-.6),-.35,'cheering',g='up'))))],d=7.2,mark='HOME')
 beat(None,[(1,card([('आज अपने दादा-दादी को',.28,150,(28,48,140),.25,.9),('एक फ़ोन कर लेना।',.47,150,(28,48,140),1.05,.8),('दादा जी की जेब',.73,96,(150,14,20),2.1,.7)]))],d=4.2,mark='CARD')
 START=0; END=T[0]
 KEY=set(); HITS=[(MARK['ON'],7,7)]

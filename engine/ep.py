@@ -71,6 +71,11 @@ def gait(p,t,run,ph=0):
     p.update(fL=(-.42,-A*c(w)*(1.),max(0,-s(w))*L),fR=(.42,A*c(w),max(0,s(w))*L),uL=(.8 if run else .3)*max(0,-s(w-.6)),uR=(.8 if run else .3)*max(0,s(w-.6)),tL=-.08,tR=.08,pz=-(.42 if run else .16)+(.26 if run else .07)*abs(s(w+.4)),cl=p.get('cl',0)+.05*c(w),ct=p.get('ct',0)+(.30 if run else .12)*c(w))
     if run: p.update(cp=.34+p.get('cp',0),aL=(-1.05,-.2+1.35*c(w),5.0+.45*max(0,-c(w))),aR=(1.05,-.2-1.35*c(w),5.0+.45*max(0,c(w))),kL='fist',kR='fist',dL=(.1,-.8,.4),dR=(-.1,-.8,.4),eL=(-.5,1,-.5),eR=(.5,1,-.5),hp=p.get('hp',0)-.12)
     elif not p.get('_arms'): p.update(aL=(-1.22,-.2+.62*c(w),3.98),aR=(1.22,-.2-.62*c(w),3.98))
+_FL={}
+def film_len(e,id):
+    f=f'{e.vdir}/{id}.wav'
+    if f not in _FL: import soundfile as sf; _FL[f]=sf.info(f).duration if os.path.exists(f) else 0
+    return _FL[f]
 class Ep:
     def __init__(e,shots,voices,vdir,cams=None): e.S=shots; e.V=voices; e.vdir=vdir; e.env={}; e.C={int(k):v for k,v in json.load(open(cams)).items()} if cams and os.path.exists(cams) else {}
     def mouth(e,id,t):
@@ -95,6 +100,7 @@ class Ep:
         if a.get('say'):
             for id in a['say'].split():
                 m=e.mouth(id,t)
+                if new and p.get('mk') in('sad','wavy','wail','gnash','pout') and e.V.get(id,1e9)-.04<t<e.V.get(id,1e9)+film_len(e,id): p.update(mk=None,ms=-.62,mo=0,mw=max(.20,p.get('mw',.2)))   # sad people speak with a sad mouth
                 if m>.06: p['mo']=max(.08,m*a.get('loud',.7)); p['cp']=p.get('cp',0)+.03*m; p['hp']=p.get('hp',0)-.05*m; p['mw']=p.get('mw',.3)*(.85+.25*((int(t*24)*5)%4)/3); p['wob']=0; p['mk']=None
         sh=a.get('shake',0)
         if sh: p['hx']=p.get('hx',0)+.014*sh*math.sin(t*50); p['cp']=p.get('cp',0)+.006*sh*math.sin(t*43)
