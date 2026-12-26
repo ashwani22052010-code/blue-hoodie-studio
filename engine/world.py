@@ -52,6 +52,17 @@ def sky_img():
     for i in range(46):
         x=i*56+r.randrange(-20,20); q=r.randrange(70,150); yy=980-r.randrange(0,120)*(1 if not 1200<x<2080 else .2); g=r.choice([(86,158,72),(104,176,80),(72,140,70),(124,190,90)]); d.ellipse((x-q,yy-q,x+q,yy+q),fill=g); d.ellipse((x-q*.7,yy-q*.85,x+q*.4,yy+q*.1),fill=tuple(min(255,c+18) for c in g))
     d.rectangle((0,1010,w,h),fill=(150,196,104)); return im.filter(ImageFilter.GaussianBlur(5))
+def wallclock(W,CL,cr):
+    W['clock']=CL; W['cr']=cr
+    rim=flat('clockrim',(.10,.12,.18),.3); im=PI.new('RGB',(900,900),(250,247,238)); d=ImageDraw.Draw(im)
+    for i in range(60):
+        a=i/60*math.tau; L=70 if i%5==0 else 30; d.line((450+410*math.sin(a),450-410*math.cos(a),450+(410-L)*math.sin(a),450-(410-L)*math.cos(a)),fill=(24,26,40),width=16 if i%5==0 else 6)
+    f=FT('latin',104)
+    for i in range(1,13): a=i/12*math.tau; t=str(i); w=d.textlength(t,font=f); d.text((450+285*math.sin(a)-w/2,450-285*math.cos(a)-84),t,font=f,fill=(24,26,40))
+    o=revolve('cr',[(cr-.02,-.0),(cr+.22,.0),(cr+.22,.35),(cr,.38),(cr-.03,.2)],rim); o.location=CL-Vector((0,.2,0)); o.rotation_euler=(-math.pi/2,0,0); quad('cfc',[CL+Vector((-cr,-.05,-cr)),CL+Vector((cr,-.05,-cr)),CL+Vector((cr,-.05,cr)),CL+Vector((-cr,-.05,cr))],None)
+    cf=D.objects['cfc']; cf.data.materials.clear(); 
+    V=[(CL.x+cr*1.01*math.sin(a),CL.y-.02,CL.z+cr*1.01*math.cos(a)) for a in np.linspace(0,math.tau,49)[:-1]]; D.objects.remove(cf); cf=mesh('cfc',V,[tuple(range(48))],picture('clock',im),None,False); u=cf.data.uv_layers.new(name='UVMap')
+    for l in cf.data.loops: v=cf.data.vertices[l.vertex_index].co; u.data[l.index].uv=(.5-(v.x-CL.x)/(2*cr),.5+(v.z-CL.z)/(2*cr))
 def build():
     W={}; s=bpy.context.scene
     cream=paint('cream',(.80,.66,.46),(.88,.76,.57)); mint=paint('mint',(.20,.50,.47),(.27,.58,.54)); stripe=flat('stripe',(.72,.22,.07)); white=paint('ceil',(.72,.68,.60),(.80,.76,.68)); trim=paint('trim',(.78,.70,.56),(.86,.79,.66),.45)
@@ -89,16 +100,7 @@ def build():
     # blackboard, clock, posters
     box('bf',(15.4,.35,6.9),w1,(3,Y0+.2,8.3),bev=.08); quad('bb',[(3+7.3,Y0+.42,5.2),(3-7.3,Y0+.42,5.2),(3-7.3,Y0+.42,11.4),(3+7.3,Y0+.42,11.4)],picture('board',board_img())); 
     D.objects['bb'].scale=(1,1,1); box('tray',(14,.5,.14),w1,(3,Y0+.6,4.95),bev=.03)
-    # clock (face only; hands are live)
-    rim=flat('clockrim',(.10,.12,.18),.3); im=PI.new('RGB',(900,900),(250,247,238)); d=ImageDraw.Draw(im)
-    for i in range(60):
-        a=i/60*math.tau; L=70 if i%5==0 else 30; d.line((450+410*math.sin(a),450-410*math.cos(a),450+(410-L)*math.sin(a),450-(410-L)*math.cos(a)),fill=(24,26,40),width=16 if i%5==0 else 6)
-    f=FT('latin',104)
-    for i in range(1,13): a=i/12*math.tau; t=str(i); w=d.textlength(t,font=f); d.text((450+285*math.sin(a)-w/2,450-285*math.cos(a)-84),t,font=f,fill=(24,26,40))
-    CL=W['clock']=Vector((3,Y0+.30,13.7)); cr=1.45; o=revolve('cr',[(cr-.02,-.0),(cr+.22,.0),(cr+.22,.35),(cr,.38),(cr-.03,.2)],rim); o.location=CL-Vector((0,.2,0)); o.rotation_euler=(-math.pi/2,0,0); quad('cfc',[CL+Vector((-cr,-.05,-cr)),CL+Vector((cr,-.05,-cr)),CL+Vector((cr,-.05,cr)),CL+Vector((-cr,-.05,cr))],None)
-    cf=D.objects['cfc']; cf.data.materials.clear(); 
-    V=[(CL.x+cr*1.01*math.sin(a),CL.y-.02,CL.z+cr*1.01*math.cos(a)) for a in np.linspace(0,math.tau,49)[:-1]]; D.objects.remove(cf); cf=mesh('cfc',V,[tuple(range(48))],picture('clock',im),None,False); u=cf.data.uv_layers.new(name='UVMap')
-    for l in cf.data.loops: v=cf.data.vertices[l.vertex_index].co; u.data[l.index].uv=(.5-(v.x-CL.x)/(2*cr),.5+(v.z-CL.z)/(2*cr))
+    wallclock(W,Vector((3,Y0+.30,13.7)),1.45)
     pm=[picture(f'poster{k}',poster(k)) for k in range(4)]
     def hang(k,x,z,w=2.6,wall='back',y=None):
         h=w*4/3

@@ -29,6 +29,9 @@ c06|h|pleading|कल मत जा यार।
 c07|k|laughing, surprised|क्यों? तुझे हारने से डर लग रहा है क्या?
 c08|n|gentle, thoughtful|तुम क्या कहोगे? कि एक कागज़ ने बताया है?
 c09|n|quiet|तुम चुप रह जाते हो। और यही चुप्पी… तुम्हें रात भर सोने नहीं देती।
+m01|n|warm, nostalgic|पहली क्लास का पहला दिन। तुम सबसे पीछे, अकेले बैठे थे।
+m02|k|friendly, playful|अकेले क्यों बैठा है? चल, मेरे साथ खेल!
+m03|n|soft, emotional|उस दिन के बाद… तुम कभी अकेले नहीं बैठे।
 d01|n|night, hushed|रात के ग्यारह बजे। नींद का नाम नहीं।
 d02|n|thinking aloud, tense|एक कहता है, कबीर खतरे में है। दूसरा कहता है, उस पर भरोसा मत करो।
 d03|n|chilling|और दोनों… तुम ही हो।
@@ -53,6 +56,11 @@ x08|n|deadpan, dry humour|प्लान नंबर एक… फ़ेल।
 x09|n|lowering voice, uneasy|तभी जेब में कुछ सरसराता है। कागज़ पर बस दो शब्द हैं।
 x10|n|dry, eerie|अच्छी कोशिश।
 x11|n|chilling|कोई है… जो तुम्हें देख रहा है।
+w01|n|playful, determined|प्लान नंबर दो। सीधा सच बोल दो।
+w02|h|nervous, serious|कबीर, ये सुनने में पागलपन लगेगा… पर मैंने कल वाले खुद को देखा है।
+w03|k|amused, joking|कल वाला तू? तो उससे पूछ लेता ना, मैच कौन जीता!
+w04|n|deadpan, tired|प्लान नंबर दो… वो भी फ़ेल।
+w05|n|serious, low|अब बस एक रास्ता बचा है। तीनों निशानियाँ पूरी होने से पहले… उसे रोकना।
 e01|n|steady, ominous|पंद्रह जुलाई। वही तारीख, जो चिट्ठी पर लिखी थी।
 e02|n|observing, calm|तीन बज के पचास मिनट। तुम स्कूल के बाहर खड़े हो।
 e03|n|calm, uneasy|चाय की दुकान। बस स्टॉप। एक बिल्कुल आम सी सड़क।
@@ -101,7 +109,10 @@ h02|n|slow, dark|चिट्ठी तुमने नहीं लिखी।
 h03|n|whispering, scary|तो खाली क्लास में, तुम्हारी डेस्क पर झुका हुआ… वो कौन है?
 h04|h|stunned whisper|कबीर?
 h05|k|tearful, gentle, tired|सॉरी यार। पहली बार में… तू नहीं बचा था।
+h07|k|heartbroken, quiet|हर बार तू मेरे लिए भागता है। और हर बार… मैं तुझे खो देता हूँ।
+h08|n|slow realisation|इसलिए लिखा था, उस पर भरोसा मत करना। इसलिए कहा था… आँखें बंद कर लेना।
 h06|k|determined, tearful|इस बार… मैं तुझे बचाने आया हूँ।
+z01|n|direct, intriguing, friendly|अगर कल की चिट्ठी तुम्हें मिले… तो तुम भागोगे? या आँखें बंद करोगे?
 '''
 L=[dict(zip(('id','who','how','tx'),r.split('|'))) for r in RAW.strip().split('\n')]
 if __name__=='__main__': print(len(L),'lines',sum(len(x['tx']) for x in L),'chars; about',round(sum(len(x['tx']) for x in L)/13.5),'s of voice')

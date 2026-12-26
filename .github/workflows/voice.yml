@@ -18,9 +18,11 @@ jobs:
           pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q voxcpm soundfile faster-whisper librosa
           python -c "import torch,voxcpm; print(torch.__version__)"
+      - id: b
+        run: echo "b=$(grep '^branch=' ep1/voice.go | cut -d= -f2)" >> $GITHUB_OUTPUT
       - name: speak
-        run: cd ep1 && SHARD=${{ matrix.i }}/12 python voice.py 2>&1 | grep -E '^(V|PITCH|VOICE|Trace|\S*Error)'
+        run: cd ep1 && IDS="$(grep '^ids=' voice.go | cut -d= -f2)" SHARD=${{ matrix.i }}/12 python voice.py 2>&1 | grep -E '^(V|PITCH|VOICE|Trace|\S*Error)'
       - name: push
         if: always()
         run: |
-          mkdir r && cp ep1/audio/*_raw.wav r/ && cp ep1/takes.json r/takes_${{ matrix.i }}.json && cd r && git init -q -b voice-${{ matrix.i }} && git config user.name bot && git config user.email actions@users.noreply.github.com && git add . && git commit -qm voice && git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} voice-${{ matrix.i }}
+          mkdir r && cp ep1/audio/*_raw.wav r/ && cp ep1/takes.json r/takes_${{ matrix.i }}.json && cd r && git init -q -b ${{ steps.b.outputs.b }}-${{ matrix.i }} && git config user.name bot && git config user.email actions@users.noreply.github.com && git add . && git commit -qm voice && git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} ${{ steps.b.outputs.b }}-${{ matrix.i }}

@@ -306,6 +306,11 @@ def hand_grids(kind,flip):
     g.append((sweep(np.array(pts),np.linspace(.080,.066,len(pts)),m=12),0))
     if flip: g=[(a*np.array([-1,1,1]),b) for a,b in g]
     return g
+def chappal_grids():
+    y=np.linspace(.40,-.98,14); w=np.interp(y,[-.98,-.7,-.3,.1,.40],[.24,.33,.30,.27,.24]); g=[(sweep(np.stack([y*0,y,y*0+z],1),w+.03,np.full(14,.055),22,side=(1,0,0),cap=(1.4,1.8),ex=3.),m) for z,m in((.06,1),(.15,2))]
+    y=np.linspace(.32,-.80,12); w=np.interp(y,[-.8,-.5,0,.32],[.24,.27,.22,.20]); h=np.interp(y,[-.8,-.5,-.1,.32],[.10,.15,.26,.24]); g.append((sweep(np.stack([y*0,y,.20+h],1),w,h,18,side=(1,0,0)),0))
+    for s in(-1,1): g.append((sweep(np.array([[0,-.66,.44],[s*.16,-.42,.53],[s*.27,-.10,.42],[s*.27,.04,.24]]),.045,m=8),1,None,.6))
+    return g
 def shoe_grids():
     y=np.linspace(.42,-1.02,15); w=np.interp(y,[-1.02,-.8,-.4,0,.42],[.27,.35,.355,.31,.27]); h=np.interp(y,[-1.02,-.85,-.55,-.2,.05,.42],[.17,.25,.34,.50,.60,.56])
     g=[]; P=np.stack([y*0,y,y*0+.105],1); g.append((sweep(P,w+.035,np.full(15,.105),24,side=(1,0,0),cap=(1.6,2.2),ex=3.),0))   # sole
@@ -321,7 +326,7 @@ def shoe_grids():
     # tongue
     g.append((blob((0,-.05,.76),(.17,.10,.17),rot(-.5,0,0),8,14),1)); return g
 
-POSE=dict(x=0,y=0,z=0,rot=0,sq=0,px=0,py=0,pz=0,pp=0,pl=0,pt=0,cp=0,cl=0,ct=0,hp=0,hl=0,ht=0,hz=0,hx=0,hy=0,hsq=0,
+POSE=dict(sc=1,x=0,y=0,z=0,rot=0,sq=0,px=0,py=0,pz=0,pp=0,pl=0,pt=0,cp=0,cl=0,ct=0,hp=0,hl=0,ht=0,hz=0,hx=0,hy=0,hsq=0,
   aL=(-1.27,-.26,3.87),aR=(1.27,-.26,3.87),eL=(-.6,.9,-.35),eR=(.6,.9,-.35),kL='relax',kR='relax',rL=0,rR=0,bL=0,bR=0,dL=None,dR=None,
   fL=(-.60,0,0),fR=(.60,0,0),tL=-.28,tR=.28,uL=0,uR=0,nL=(-.25,-1,0),nR=(.25,-1,0),sw=0,swy=0)
 PAL=dict(skin='#FFFFFF',skins='#C9CAE4',top='#1C66DF',pants='#222A42',shoe='#3579E6',string='#86C8F2',cloth='hoodie',hood=True,hair=None,hairc='#3A2418',hurt=0)
@@ -335,8 +340,8 @@ class Char:
         Pn=h(p['pants']); pants=toon('pants_'+name,Pn,mul(Pn,(.45,.45,.5)),.04,.06,rim=.5,rimc=tuple(x*2.2+.01 for x in Pn))
         Sh=h(p['shoe']); shoe=toon('shoe_'+name,Sh,mul(Sh,(.5,.5,.6)),-.1,.05); wh=toon('white_'+name,(.93,.93,.95),(.60,.61,.76),-.1,.05); st=toon('str_'+name,h(p['string']),mul(h(p['string']),.6),-.2,.05)
         me=[]; c.head=Part('head_'+name,r,[head]); c.head.set([(blob((0,0,0),1.,n=40,m=64),0)]); c.torso=Part('torso_'+name,r,[top,top2,skin,st,pants]); c.arms=Part('arms_'+name,r,[slv]); c.legs=Part('legs_'+name,r,[pants,wh])
-        c.hand=[Part('hand%d_%s'%(i,name),r,[skin]) for i in(0,1)]; c.shoes=[Part('shoe%d_%s'%(i,name),r,[wh,shoe]) for i in(0,1)]; c.kh=[None,None]
-        sg=shoe_grids()
+        c.hand=[Part('hand%d_%s'%(i,name),r,[skin]) for i in(0,1)]; c.shoes=[Part('shoe%d_%s'%(i,name),r,[wh if not p.get('chappal') else skin,shoe if not p.get('chappal') else toon('chp_'+name,h('#2456A8'),h('#143468'),-.1,.05),wh]) for i in(0,1)]; c.kh=[None,None]
+        sg=shoe_grids() if not p.get('chappal') else chappal_grids(); c.sock=1 if p.get('chappal') else 0
         for s in c.shoes: s.set(sg)
         for i in(0,1): c.hand[i].set(hand_grids('relax',i==0),.72)
         c.hairp=None
@@ -350,7 +355,7 @@ class Char:
             if c.hairp: c.hairp.o.hide_render=True
     def pose(c,**kw):
         p=dict(POSE); p.update({k:v for k,v in kw.items() if k in POSE}); P=type('P',(),p); r=c.root; c.P=P
-        r.location=(P.x,P.y,P.z); r.rotation_euler=(0,0,P.rot); r.scale=(1+P.sq*.45,1+P.sq*.45,1-P.sq); bpy.context.view_layer.update()
+        r.location=(P.x,P.y,P.z); r.rotation_euler=(0,0,P.rot); r.scale=(P.sc*(1+P.sq*.45),P.sc*(1+P.sq*.45),P.sc*(1-P.sq)); bpy.context.view_layer.update()
         # spine
         n=19; v=np.linspace(0,1,n); Rp=rot(P.pp,P.pl,P.pt); pos=np.array([P.px,P.py,3.82+P.pz]); Q=[];F=[]
         for i in range(n):

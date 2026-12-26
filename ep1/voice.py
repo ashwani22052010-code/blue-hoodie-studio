@@ -16,6 +16,8 @@ for who,desc,tx in(('k','A cheerful cheeky 14 year old Indian schoolboy, bright 
         os.replace(f'audio/ref_{who}_{best[1]}.wav',f)
 REF['f']=REF['h']; P={k:f0(librosa.load(v,sr=16000)[0]) for k,v in REF.items()}; print('PITCH',P,flush=True)
 SH=os.environ.get('SHARD'); only=[] if SH else sys.argv[1:]
+ID=os.environ.get('IDS','').split()
+if ID: L=[l for l in L if l['id'] in ID]
 if SH: i_,n_=map(int,SH.split('/')); L=L[i_::n_]
 info=json.load(open('takes.json')) if os.path.exists('takes.json') else {}
 for l in L:
