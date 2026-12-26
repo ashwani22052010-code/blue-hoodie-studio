@@ -1,0 +1,37 @@
+{
+"a05": {
+"score": 0.99,
+"match": 1.0,
+"f0": 131,
+"dur": 6.08,
+"heard": " She fills it, she covers it, then she walks into your room and pulls the blanket back over your feet."
+},
+"d02": {
+"score": 0.96,
+"match": 1.0,
+"f0": 120,
+"dur": 4.48,
+"heard": " He's done it to everybody.  And nobody says no to Rocky."
+},
+"e05": {
+"score": 0.98,
+"match": 0.98,
+"f0": 149,
+"dur": 4.48,
+"heard": " The T-Man gave it to his daughter for her first train to the big city."
+},
+"g06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 140,
+"dur": 9.28,
+"heard": " He watches it again and again and then he stands up.  And in that empty office, all alone, he claps."
+},
+"i02": {
+"score": 0.97,
+"match": 0.97,
+"f0": 144,
+"dur": 5.6,
+"heard": " and you wanna say something, something big,  but all you can say is, are you hungry?  I'll make tea."
+}
+}
