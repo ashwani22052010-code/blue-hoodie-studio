@@ -23,7 +23,29 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
 | `ep1/sound.py` | music (FluidR3 instruments), footsteps and effects, mix. Then `join.py audio` writes `track.m4a` |
 | `ep1/render.py`, `render.go` | final frames. Pushing `render.go` starts the farm |
 | `ep1/join.py` | checks every clip's size and length and joins the film |
+| `engine/library.py`, `library/` | makes and holds the picture catalogue |
 | `demo/` | the first 41 seconds of episode 1 (older script format, same engine) |
+
+## The library: look here before building anything
+[LIBRARY.md](LIBRARY.md) shows pictures of every person, expression, gesture, thing and place already built, with the name to use in `shots.py`. They are 3D, so they can be shown again from any new angle, in any light, doing anything.
+- **Use what exists.** Build only what the story needs and the library lacks.
+- **Everything new goes into `engine/`, never into one episode's folder**: people in `CAST`/`SC`/`FX`, expressions in `F`, gestures in `G`, body positions in `B`, things in `Props` (all in `ep.py`), places in `sets.py` + `SETS` (and their room limits in `BOX` in `direct.py`).
+- An episode is not finished until `python engine/library.py <what changed>` has been run, `LIBRARY.md` has the new names, and both are pushed.
+- Never change how an existing person or place looks unless the owner asks: viewers know them.
+
+## Stories that touch the heart
+- One clear feeling a film (friendship, guilt, a mother's love, fear of losing someone). Decide it first; every scene serves it.
+- Begin inside the problem in the first 3 seconds. A new question or turn about every 30 seconds; the last turn changes how the beginning is understood.
+- Small true details make people feel (a toffee hidden from a friend, chappals on the wrong day), not big words. Show it in a face or a hand before the narrator says it.
+- Leave silence before and after the strongest line. Let the music stop there.
+- It must feel made by people: uneven rhythm, held looks, mistakes in movement, no template captions or effects.
+- Original stories only. The style may be like other channels, never their story, words or characters.
+
+## The owner's wishes (add every new one here, with the date)
+- 2026-12-26: whole bodies and a moving, cinematic camera, not only faces. 2K. Files on GitHub.
+- 2026-12-26: faster rendering, but never by lowering the picture quality.
+- 2026-12-26: save every scene, object, person and place so that later films reuse them and nothing is built twice.
+- 2026-12-26: sketches are coming for school, college, hospital, streets, family members and dogs.
 
 ## Making a new episode
 1. Copy `ep1/` to `ep2/` without `audio/`, `cams.json`, `force.json`, `track.m4a`. Point the paths in `.github/workflows/*.yml` at the new folder. `join.py` and `START` in `shots.py` expect the `demo/` opening: a new episode has none, so set `START=0` and take the opening out of `join.py` and out of `render.go` (`opening=none`).
@@ -41,5 +63,8 @@ If a part fails: fix it, then push `only=<that part>`, `opening=none`, `from=<id
 
 ## Local setup
 `apt install libcairo2-dev pkg-config libraqm0 ffmpeg fluidsynth fluid-soundfont-gm`, `pip install bpy==5.0.1 numpy pillow scipy pycairo soundfile mido` (Python 3.11), fonts from `engine/fonts` into `~/.fonts`. The helper scripts call `/opt/bl/bin/python`: make a venv there or change the path.
+
+## Speed (measured 2026-12-26, 4 cores, 2K)
+A frame takes about 5 s, a room photo about 35 s, three photos a shot. Free GitHub accounts get 20 machines at once, so more parts than that wait in line; that is normal. `only=` runs parts in the order given: put the longest first. Before changing the renderer for speed, compare old and new frames in numbers: above 45 dB nobody can see a difference.
 
 The repository is public so that GitHub's machines are free and 20 run at once. Never put keys, names or e-mail addresses in it.
