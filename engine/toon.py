@@ -9,16 +9,20 @@ def lin(h):
 def mul(c,k): return tuple(a*b for a,b in zip(c,k if hasattr(k,'__len__') else (k,)*3))
 LN=[];TN=[]          # light-direction and tint nodes, set per shot
 def set_light(v): 
-    v=Vector(v).normalized()
+    v=Vector(v).normalized(); NOWL[0]=tuple(v)
     for n in LN:
         for i in range(3): n.inputs[i].default_value=v[i]
 def set_tint(c):
+    NOWL[1]=tuple(c)
     for n in TN: n.outputs[0].default_value=(*c,1)
 IMG={}; USERS={}; OLD=[]
+PAR={}; RAW={}; VER={}; NOWL=[(0,0,1),(1,1,1)]; FAST=[False]   # for the fast renderer (fast.py): what every paint is made of, the pictures as bytes, how often a mesh was changed
 def image(name,w,h):
     im=D.images.new(name,8,8,alpha=True); im['key']=name; IMG[name]=im; return im
 def put_image(im,surf):
     w,h=surf.get_width(),surf.get_height()
+    kk=im.get('key',im.name); RAW[kk]=(np.ndarray((h,w,4),np.uint8,surf.get_data())[::-1].copy(),RAW.get(kk,(0,0))[1]+1)
+    if FAST[0]: return im
     a=np.ndarray((h,w,4),np.uint8,surf.get_data()).astype('f4')[::-1]/255
     al=a[...,3:4]; rgb=np.where(al>1e-4,a[...,2::-1]/np.maximum(al,1e-4),0)
     nodes=USERS.get(im['key'],[]) if 'key' in im else []; px=np.concatenate([rgb,al],2).ravel(); key=im.get('key',im.name)
@@ -40,7 +44,7 @@ def new(name):
     m=N(name); m.t.nodes.remove(m.p); return m
 def toon(name,base,shade=None,thr=.0,soft=.05,img=None,face=False,rim=.0,rimc=None):
     if name in D.materials: return D.materials[name]
-    m=new(name); shade=shade or mul(base,(.42,.45,.60)); g=m.n('NewGeometry'); L=m.n('CombineXYZ'); LN.append(L)
+    m=new(name); shade=shade or mul(base,(.42,.45,.60)); PAR[m.m.name]=dict(base=base,shade=shade,thr=thr,soft=soft,img=img['key'] if img else None,face=face,rim=rim,rimc=rimc or (.3,.6,1.)); g=m.n('NewGeometry'); L=m.n('CombineXYZ'); LN.append(L)
     d=m.n('VectorMath',operation='DOT_PRODUCT'); m.l(g.outputs['Normal'],d.inputs[0]); m.l(L.outputs[0],d.inputs[1])
     r=m.n('MapRange',interpolation_type='SMOOTHSTEP'); m.l(d.outputs['Value'],r.inputs[0]); r.inputs[1].default_value=thr-soft; r.inputs[2].default_value=thr+soft
     c=m.n('MixRGB'); m.l(r.outputs[0],c.inputs[0]); c.inputs[1].default_value=(*shade,1); c.inputs[2].default_value=(*base,1); col=c.outputs[0]
@@ -118,6 +122,7 @@ class Part:
             for x in s.mats: me.materials.append(x)
             me.materials.append(ink()); s.o=link(D.objects.new(s.name,me),s.par)
         else: s.o.data.vertices.foreach_set('co',V.ravel()); s.o.data.update()
+        VER[s.o.data.name]=VER.get(s.o.data.name,0)+1
         return s
 def frames(P,side):
     """parallel-transported (tangent, side, normal) along polyline P"""

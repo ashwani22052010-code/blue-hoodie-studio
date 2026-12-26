@@ -49,6 +49,17 @@ def job(k,n,ids=None):
         print('SHOT',s['i'],s['line'],b-a,round(time.time()-t0),flush=True)
     for p in enc: assert p.wait()==0,'encoding failed'
     print('JOBDONE',k,flush=True)
+def fast_shot(R,s,out):
+    """the live frames of one shot with the fast renderer; grading and encoding run beside it"""
+    import post,queue,threading; a,b=round(s['t0']*24),round(s['t1']*24); Q=queue.Queue(6); err=[]
+    def work():
+        try: post.encode(s,a,b,None,out,src=lambda f:Q.get())
+        except BaseException as x: err.append(x)
+    th=threading.Thread(target=work); th.start()
+    for f in range(a,b):
+        if err: raise err[0]
+        Q.put(R.frame(s,f/24))
+    th.join(); assert not err,err
 def encode(i):
     import post; s=SHOTS[i]; a,b=round(s['t0']*24),round(s['t1']*24); post.encode(s,a,b,J_,f'{SEG}/{i:03d}.mp4')
     for f in range(a,b):

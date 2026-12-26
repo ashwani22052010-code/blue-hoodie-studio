@@ -28,13 +28,14 @@ def card(s,t):
     for tx,yc,sz,col,t0,dd in s['card']:
         dv=any(0x900<=ord(c)<0x980 for c in tx); f=ImageFont.truetype(FD+('kalam-devanagari-700' if dv else 'kalam-latin-700')+'.ttf',round(sz*PX)); w=d.textlength(tx,font=f); L=Image.new('L',(W,H),0); ImageDraw.Draw(L).text(((W-w)/2,yc*H-sz*PX*.55),tx,font=f,fill=255); p=max(0,min(1,(u-t0)/dd)); L.paste(0,(int((W-w)/2-20*PX+(w+44*PX)*p),0,W,H)); im=Image.composite(Image.new('RGB',(W,H),col),im,L)
     z=1+.012*u; cw,ch=W/z,H/z; im=im.resize((W,H),Image.BICUBIC,box=((W-cw)/2,(H-ch)/2,(W+cw)/2,(H+ch)/2)); return np.asarray(im,'f4')*vg(.24)*min(1,u/.12)*max(0,min(1,(D-u)/.25))
-def encode(s,a,b,d,out):
+def encode(s,a,b,d,out,src=None):
+    """src: a function that gives the picture of frame f; without it the pictures are files in d"""
     p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-crf','15','-preset','medium','-bf','0','-g','48','-pix_fmt','yuv420p','-video_track_timescale','12288','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',out],stdin=subprocess.PIPE)
     for f in range(a,b):
         t=f/24
         if s.get('card'): x=card(s,t)
         elif s.get('white'):
             q=(f-a)/max(1,b-a-1); x=np.full((H,W,3),252.*(1-.0*q),'f4'); 
-        else: x=grade(Image.open(f'{d}/f{f:05d}.png').convert('RGB'),s,t)
+        else: x=grade(Image.fromarray(src(f)) if src else Image.open(f'{d}/f{f:05d}.png').convert('RGB'),s,t)
         p.stdin.write(np.clip(x+GR[(f//2)%6],0,255).astype('u1').tobytes())
     p.stdin.close(); assert p.wait()==0
