@@ -1,0 +1,30 @@
+{
+"c06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 137,
+"dur": 5.92,
+"heard": " Your best friend looks at you.  How are you doing this?  Talent, you say?  Pure talent."
+},
+"t03": {
+"score": 0.96,
+"match": 1.0,
+"f0": 117,
+"dur": 7.04,
+"heard": " she writes much better. Then she looks around and rubs it out. Because strict teachers don't do that."
+},
+"f09": {
+"score": 0.91,
+"match": 1.0,
+"f0": 212,
+"dur": 5.44,
+"heard": " It's a very small umbrella.  You both get completely wet,  and it's the best day of the whole year."
+},
+"h12": {
+"score": 1.0,
+"match": 1.0,
+"f0": 132,
+"dur": 7.84,
+"heard": " It's you with a fever on the longest night of the year,  and this hand on your forehead until the sun came up."
+}
+}
