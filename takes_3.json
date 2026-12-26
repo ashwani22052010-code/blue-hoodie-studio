@@ -1,0 +1,37 @@
+{
+"a04": {
+"score": 0.91,
+"match": 1.0,
+"f0": 104,
+"dur": 7.04,
+"heard": " It's five in the morning.  The house is dark,  and your mom is standing in the kitchen  holding this same cup."
+},
+"d01": {
+"score": 0.94,
+"match": 0.97,
+"f0": 120,
+"dur": 5.28,
+"heard": " And then there's Rocky.  Rocky takes things.  Today, he takes your back."
+},
+"e04": {
+"score": 0.98,
+"match": 1.0,
+"f0": 124,
+"dur": 4.16,
+"heard": " He bought one glass of tea with it and told the tea man to keep the rest."
+},
+"g05": {
+"score": 0.95,
+"match": 0.95,
+"f0": 154,
+"dur": 5.28,
+"heard": " He takes out his phone and he watches you, 30 seconds of you hitting that ball."
+},
+"i01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 154,
+"dur": 4.8,
+"heard": " She opens her eyes.  What happened?  She says.  Did you have a bad dream?"
+}
+}
