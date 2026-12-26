@@ -153,15 +153,15 @@ def facade(x,y,w,h,c,face='S',cols=None,rows=None,night=False,what='home',seed=1
             if shut and r.random()<.8: [box('hsh',(.95,.16,wh+.3),pt(shut,.8),(X+q*(ww/2+.72),y+s*.12,Z),bev=.04) for q in(-1,1)]
             if balc and j and r.random()<.5: box('hb',(ww+1.6,1.5,.2),tr,(X,y+s*.8,Z-wh/2-.35),bev=.04); [tube('hbr',[(X-ww/2-.7+q*(ww+1.4)/7,y+s*1.45,Z-wh/2-.3),(X-ww/2-.7+q*(ww+1.4)/7,y+s*1.45,Z-wh/2+1.1)],.05,fl('#2B3550',.4)) for q in range(8)]; tube('hbr',[(X-ww/2-.75,y+s*1.45,Z-wh/2+1.1),(X+ww/2+.75,y+s*1.45,Z-wh/2+1.1)],.07,fl('#2B3550',.4))
             elif r.random()<.45: box('hfb',(ww,.55,.45),pt('#9A5A34'),(X,y+s*.6,Z-wh/2-.02),bev=.05); [sphere('hfl',.24,fl(r.choice(('#E8505A','#F2B23C','#E77FB3','#5FAE4E','#4C9A44')),.7),None,(X-ww/2+.25+q*.3,y+s*(.55+.18*U(q,j)),Z-wh/2+.36),seg=10) for q in range(int(ww/.3))]
-def shopf(x,y,w,sign,kind,c,sc,face='S',h=9.,aw=('#D9483A','#F6EFE0'),seed=1,night=False,fg=(255,246,214)):
+def shopf(x,y,w,sign,kind,c,sc,face='S',h=12.,aw=('#D9483A','#F6EFE0'),seed=1,night=False,fg=(255,246,214)):
     """a shop at street level: board, awning, open front with goods"""
-    s={'S':-1,'N':1}[face]; r=random.Random(seed); wm=pt(c); tr=pt('#F2EBDC',.94,.5); ow=w-1.4; [box('sw',(.7,1.,h),wm,(x+q*(w/2-.35),y-s*.5,h/2),bev=.06) for q in(-1,1)]; box('sw',(w,1.,h-7.6),wm,(x,y-s*.5,(h+7.6)/2),bev=.05); face_quad('sgn',(x,y+s*.36,h-.75),w-.8,1.5,face,board(sign,w-.8,1.5,tuple(int(sc[i:i+2],16) for i in(1,3,5)),fg,'latin',.62)); box('sgb',(w-.5,.3,1.75),tr,(x,y+s*.15,h-.75),bev=.05)
-    box('sfl',(ow,5.4,.2),checker('shfl','#D9C9A8','#B89A74',1.4),(x,y-s*3.2,.35),bev=0); box('sbw',(ow,.3,7.6),pt('#C98F5A' if not night else '#E0A860'),(x,y-s*5.9,3.8),bev=0); [box('ssw',(.3,5.8,7.6),pt('#B87F4C'),(x+q*(ow/2+.1),y-s*3.,3.8),bev=0) for q in(-1,1)]; box('sc',(ow,6,.2),pt('#E8DCC4'),(x,y-s*3.,7.6),bev=0)
+    s={'S':-1,'N':1}[face]; r=random.Random(seed); wm=pt(c); tr=pt('#F2EBDC',.94,.5); ow=w-1.4; [box('sw',(.7,1.,h),wm,(x+q*(w/2-.35),y-s*.5,h/2),bev=.06) for q in(-1,1)]; box('sw',(w,1.,h-10.6),wm,(x,y-s*.5,(h+10.6)/2),bev=.05); face_quad('sgn',(x,y+s*.36,h-.75),w-.8,1.5,face,board(sign,w-.8,1.5,tuple(int(sc[i:i+2],16) for i in(1,3,5)),fg,'latin',.62)); box('sgb',(w-.5,.3,1.75),tr,(x,y+s*.15,h-.75),bev=.05)
+    box('sfl',(ow,5.4,.2),checker('shfl','#D9C9A8','#B89A74',1.4),(x,y-s*3.2,.35),bev=0); box('sbw',(ow,.3,10.6),pt('#C98F5A' if not night else '#E0A860'),(x,y-s*5.9,3.8),bev=0); [box('ssw',(.3,5.8,10.6),pt('#B87F4C'),(x+q*(ow/2+.1),y-s*3.,3.8),bev=0) for q in(-1,1)]; box('sc',(ow,6,.2),pt('#E8DCC4'),(x,y-s*3.,10.6),bev=0)
     n=max(6,int(w*1.1)); A,B=fl(aw[0],.8),fl(aw[1],.8)
-    for i in range(n): xa,xb=x-w/2+.1+(w-.2)*i/n,x-w/2+.1+(w-.2)*(i+1)/n; m=A if i%2 else B; mesh('aw',[(xa,y+s*3.2,6.0),(xb,y+s*3.2,6.0),(xb,y+s*.1,7.5),(xa,y+s*.1,7.5)],[(0,1,2,3)],m); mesh('aw',[(xa,y+s*3.2,5.45),((xa+xb)/2,y+s*3.22,5.25),(xb,y+s*3.2,5.45),(xb,y+s*3.2,6.0),(xa,y+s*3.2,6.0)],[(0,1,2,3,4)],m)
+    for i in range(n): xa,xb=x-w/2+.1+(w-.2)*i/n,x-w/2+.1+(w-.2)*(i+1)/n; m=A if i%2 else B; mesh('aw',[(xa,y+s*3.2,9.4),(xb,y+s*3.2,9.4),(xb,y+s*.1,10.5),(xa,y+s*.1,10.5)],[(0,1,2,3)],m); mesh('aw',[(xa,y+s*3.2,8.95),((xa+xb)/2,y+s*3.22,8.75),(xb,y+s*3.2,8.95),(xb,y+s*3.2,9.4),(xa,y+s*3.2,9.4)],[(0,1,2,3,4)],m)
     P=['#E2553F','#F2B23C','#4F9A4A','#8E5AA8','#3F86C4','#F0803C','#D9486E']; sh=wd('#8A5A30','#A87040'); Y=y-s*5.4
     if kind in('general','books','shoes','bakery'):
-        for j in range(4):
+        for j in range(6):
             box('shl',(ow-.3,.9,.14),sh,(x,Y,1.6+j*1.5),bev=.03)
             if kind=='books': books(x,Y,1.7+j*1.5,ow-.6,seed+j,1.15,.7)
             else:
@@ -180,7 +180,7 @@ def shopf(x,y,w,sign,kind,c,sc,face='S',h=9.,aw=('#D9483A','#F6EFE0'),seed=1,nig
     if kind=='tea':
         box('ctr',(ow-.6,1.7,3.3),wd('#6A3F1E','#8A5A30'),(x,y-s*1.3,1.65),bev=.08); al=fl('#C9CCD2',.25); e=empty('ket'); e.location=(x-1.7,y-s*1.4,3.35); revolve('kb',[(.001,0),(.7,0),(.85,.4),(.75,.9),(.4,1.2),(.1,1.3),(.001,1.4)],al,e,28); tube('sp',[(.7,0,.4),(1.1,0,.7),(1.3,0,1.1)],[.14,.1,.08],al,e); tube('hh',[(-.5,0,1.),(0,0,1.8),(.5,0,1.)],.05,al,e); [(lambda o:setattr(o,'location',(x+.1+i*.42,y-s*1.0,3.32)))(revolve('gls',[(.001,0),(.14,0),(.19,.44),(.001,.42)],fl('#B8662E',.2),None,14)) for i in range(7)]; [(lambda o:setattr(o,'location',(x-ow/2+1+i*1.0,Y,4.6)))(revolve('jar',[(.001,0),(.36,0),(.38,1.),(.27,1.1),(.27,1.3),(.001,1.3)],fl(P[i%7],.3),None,18)) for i in range(int(ow-1))]; box('shl',(ow-.3,.9,.14),sh,(x,Y,4.5),bev=.03)
     if kind=='tailor': [box('sht',(1.1,.25,2.2),fl(P[i%7],.8),(x-ow/2+1.1+i*1.4,Y,4.6),bev=.14) for i in range(int(ow/1.4))]; tube('rl',[(x-ow/2+.3,Y,5.9),(x+ow/2-.3,Y,5.9)],.06,fl('#C9CCD2',.3)); box('ctr',(ow-1.,1.6,3.3),wd('#7A4A26','#9C6638'),(x,y-s*1.6,1.65),bev=.08)
-    lm=fl('#FFE2A8',.5,6. if night else .6); [sphere('blb',.24,lm,None,(x+q*ow*.28,y-s*1.8,6.7),seg=12) for q in(-1,1)]
+    lm=fl('#FFE2A8',.5,6. if night else .6); [sphere('blb',.24,lm,None,(x+q*ow*.28,y-s*1.8,9.7),seg=12) for q in(-1,1)]
 def streetlamp(x,y,s=1,on=False,face=-1): m=fl('#2F4A4A',.45); tube('slp',[(x,y,0),(x,y,12.5*s),(x,y+face*.6*s,13.4*s),(x,y+face*2.4*s,13.5*s)],[.24*s,.15*s,.11*s,.10*s],m); revolve('slb',[(.001,0),(.5*s,0),(.42*s,.9*s),(.24*s,1.1*s),(.001,1.1*s)],m).location=(x,y,0); sphere('sll',.46*s,fl('#FFE9B0',.4,9. if on else .4),None,(x,y+face*2.6*s,13.2*s),(1,1.4,.55),14)
 def ground(name,c1,c2,w,d,x=0,y=0,z=-.1,scale=.25,rough=.9): return box(name,(w,d,.2),M(name,paint,hx(c1),hx(c2),rough,scale),(x,y,z),bev=0)
 def road(y,w,x0=-120,x1=120,zebra=(),wet=False,c=('#54545E','#6A6A74')):
