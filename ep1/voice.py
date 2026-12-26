@@ -15,13 +15,15 @@ for who,desc,tx in(('k','A cheerful cheeky 14 year old Indian schoolboy, bright 
         for s in range(3): a=gen(tx,desc,None,41+s*17); h,y=hear(a); r=difflib.SequenceMatcher(None,norm(h),norm(tx)).ratio(); best=max(best or (-1,),(r,s),key=lambda q:q[0]); sf.write(f'audio/ref_{who}_{s}.wav',a,sr); print('REF',who,s,round(r,2),round(f0(y)),flush=True)
         os.replace(f'audio/ref_{who}_{best[1]}.wav',f)
 REF['f']=REF['h']; P={k:f0(librosa.load(v,sr=16000)[0]) for k,v in REF.items()}; print('PITCH',P,flush=True)
-only=sys.argv[1:]; info=json.load(open('takes.json')) if os.path.exists('takes.json') else {}
+SH=os.environ.get('SHARD'); only=[] if SH else sys.argv[1:]
+if SH: i_,n_=map(int,SH.split('/')); L=L[i_::n_]
+info=json.load(open('takes.json')) if os.path.exists('takes.json') else {}
 for l in L:
     if l['id'] in info and l['id'] not in only: continue
     best=None; how=l['how']+(', hoarse, exhausted' if l['who']=='f' else ''); mx=len(l['tx'])/8.5+2.2
-    for k in range(4):
+    for k in range(5):
         a=gen(l['tx'],how,REF[l['who']],hash_:=(sum(map(ord,l['id']))*7+k*131+(900 if only else 0))); h,y=hear(a); r=difflib.SequenceMatcher(None,norm(h),norm(l['tx'])).ratio(); p=f0(y); d=abs(np.log2(max(p,50)/P[l['who']])) if p else .5; dur=len(a)/sr; sc=r-.25*max(0,d-.15)-.15*max(0,dur-mx)
         if best is None or sc>best[0]: best=(sc,r,p,dur,h); sf.write(f"audio/{l['id']}_raw.wav",a,sr)
-        if k>=1 and best[0]>.80 or best[0]>.93: break
+        if k>=2 and best[0]>.80 or k>=1 and best[0]>.92: break
     info[l['id']]=dict(score=round(best[0],2),match=round(best[1],2),f0=round(best[2]),dur=round(best[3],2),heard=best[4]); json.dump(info,open('takes.json','w'),ensure_ascii=False,indent=0); print('V',l['id'],k+1,info[l['id']],flush=True)
 print('VOICEDONE',flush=True)
