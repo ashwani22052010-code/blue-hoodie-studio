@@ -1,0 +1,30 @@
+{
+"p01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 148,
+"dur": 5.6,
+"heard": " But here's something nobody tells you.  Never, ever touch the pole on a bus."
+},
+"t04": {
+"score": 0.94,
+"match": 1.0,
+"f0": 113,
+"dur": 6.24,
+"heard": " What she says, nothing ma'am.  And you put the chalk back on her table, very, very gently."
+},
+"g01": {
+"score": 0.96,
+"match": 1.0,
+"f0": 119,
+"dur": 6.88,
+"heard": " At home, your dad's bag is by the door.  He came home late, he always comes home late.  And he missed your match."
+},
+"h13": {
+"score": 0.91,
+"match": 1.0,
+"f0": 102,
+"dur": 6.72,
+"heard": " It's you on your first day of school,  running in, not turning around,  and this hand still up in the air."
+}
+}
