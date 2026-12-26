@@ -1,0 +1,7 @@
+setup 41s cores 4
+T build 2.6
+00:02.385  cycles           | WARNING CUEW initialization failed: Error opening the library
+T smoke_plate 94.2
+T smoke_live0 3.7
+T smoke_live1 3.7
+T smoke_live2 3.7
