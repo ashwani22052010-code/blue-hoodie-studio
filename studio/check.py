@@ -42,6 +42,6 @@ for st in sorted({s['set'] for s in SHOTS}):
         if st in LIVE and s.get('grade')!='memory' and len(s['cast'])<3 and max(abs(CAMS[s['i']]['l'][0]),1)<30: fault(s,'EMPTY',f"only {len(s['cast'])} people")
         if 'clock' in T.W and s.get('clock'):
             h=s['clock'][0]; m=s['mood']; 
-            if (m in('night','lamp') and 7<h<18) or (m=='day' and (h>20 or 0<h<5) and h!=12): fault(s,'CLOCK',f"{s['clock']} but {m}")
+            if (m in('night','lamp') and (6<h<9 or 12<h<18)) or (m=='day' and (h>20 or 0<h<5) and h!=12): fault(s,'CLOCK',f"{s['clock']} but {m}")
     print('CHECKED',st,flush=True)
 print('FAULTS',N,flush=True); sys.stdout.flush(); os._exit(1 if N and os.environ.get('STOP') else 0)

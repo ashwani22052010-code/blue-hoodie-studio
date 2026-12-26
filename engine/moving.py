@@ -136,3 +136,18 @@ def rain(area=(-22,22,-26,16),n=230,h=17,seed=1):
             else: g=(k-.86)/.14; T.P.t.put('ring_',Matrix.Translation((x,y,.34 if abs(y)>8.6 else .03)),.3+1.1*g)
     return f
 COL.update(raind='#D4E6F6'); BUILD.update(drop_=lambda:[(sweep(np.array([[0,0,0],[0,0,1.5]]),[.028,.012],m=5),'raind',None,.02)],ring_=lambda:[(sweep(np.stack([np.sin(np.linspace(0,TAU,17))*.42,np.cos(np.linspace(0,TAU,17))*.42,np.zeros(17)+.03],1),.022,m=4,cap=(0,0)),'raind',None,.02)])
+COL.update(mote='#FFF3D0'); BUILD.update(mote_=lambda:[(blob((0,0,0),(.030,.030,.030),None,5,8),'mote',None,.0)],leafl=lambda:[(blob((0,0,0),(.20,.10,.02),None,6,10),'leaf2',None,.25)])
+def dust(c,n=16,r=5.):
+    """motes in the light of a room"""
+    import random; R_=random.Random(int(c[0]*7+c[1]*3)); D=[(R_.uniform(-r,r),R_.uniform(-r*.7,r*.4),R_.uniform(-2.4,3.4),R_.random()*6.28,R_.uniform(.5,1.2)) for _ in range(n)]
+    def f(T,sh,u,q,t):
+        for x,y,z,p,s in D: k=math.sin(t*.9+p*3); k>-.4 and T.P.t.put('mote_',Matrix.Translation((c[0]+x+.5*math.sin(t*.23+p),c[1]+y+.4*math.cos(t*.19+p),c[2]+z+.35*math.sin(t*.31+p*2))),s*(.55+.45*k))
+    return f
+def leaves(c,n=7,r=12.,h=11.):
+    """a few leaves come down"""
+    import random; R_=random.Random(int(c[0]*5+c[1])); D=[(R_.uniform(-r,r),R_.uniform(-r*.8,r*.8),R_.random(),R_.random()*6.28) for _ in range(n)]
+    def f(T,sh,u,q,t):
+        for x,y,p,a in D: k=(t*.11+p)%1; T.P.t.put('leafl',Matrix.Translation((c[0]+x+1.3*math.sin(t*1.7+a),c[1]+y+.8*math.cos(t*1.3+a),h*(1-k)+.1))@Euler((t*2+a,.8*math.sin(t*2.3+a),t*1.1+a)).to_matrix().to_4x4(),1.3)
+    return f
+'''kept for the engine: a driver sits in the school bus'''
+_bus0=BUILD['bus']; BUILD['bus']=lambda:_bus0()+driver(9.75,-1.5,5.3,'hairk','blue',.82)+driver(9.6,1.5,5.0,'hairk','cream',.62)[:0]

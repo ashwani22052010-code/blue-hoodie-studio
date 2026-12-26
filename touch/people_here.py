@@ -28,7 +28,7 @@ def pupils(seed=1,av=(),D=3.,area=(-34,30,2,24),n=9,up=True,sit=True,extra=()):
     if sit and m: C[m[0]]=P((-23.4,17.9),0,'happy',seat=2.5,look=(-20,8,5)); 
     if sit and len(m)>1: C[m[1]]=P((-20.6,17.9),.1,'laughing',seat=2.5,look=m[0]); C[m[0]]['look']=m[1]
     [v.__setitem__('bg',1) for v in C.values()]
-    C['teach']=C.get('teach') or P((12,26.5),.3,'gentle',look=(4,4,5)); return C
+    C['teach']=C.get('teach') or P((12,26.5),.3,'gentle',look=(4,4,5),bg=1); return C
 # ---------------------------------------------------------------- the class
 def desk(i,j): return (-10.2+i*6.0,3.2-j*5.0-2.4)
 def pupil(k,i,j,f='neutral',**kw): return {k:P(desk(i,j),PI_,f,seat=2.35,**{**dict(look=(-1.5,12.6,8.4)),**kw})}

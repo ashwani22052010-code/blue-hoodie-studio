@@ -7,15 +7,29 @@ permissions: { contents: write, actions: read }
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: { m: '${{ steps.p.outputs.m }}', n: '${{ steps.p.outputs.n }}', from: '${{ steps.p.outputs.from }}', name: '${{ steps.p.outputs.name }}', film: '${{ steps.p.outputs.film }}', part: '${{ steps.p.outputs.part }}', also: '${{ steps.p.outputs.also }}', photos: '${{ steps.p.outputs.photos }}', width: '${{ steps.p.outputs.width }}' }
+    outputs: { m: '${{ steps.p.outputs.m }}', n: '${{ steps.p.outputs.n }}', from: '${{ steps.p.outputs.from }}', name: '${{ steps.p.outputs.name }}', film: '${{ steps.p.outputs.film }}', part: '${{ steps.p.outputs.part }}', also: '${{ steps.p.outputs.also }}', photos: '${{ steps.p.outputs.photos }}', width: '${{ steps.p.outputs.width }}', check: '${{ steps.p.outputs.check }}' }
     steps:
       - uses: actions/checkout@v4
       - id: p
         run: |
           g() { grep "^$1=" go/render.txt | cut -d= -f2; }
-          w=$(g width); echo "width=${w:-2560}" >> $GITHUB_OUTPUT; n=$(g n); only=$(g only); for k in n from name film part also photos; do echo "$k=$(g $k)" >> $GITHUB_OUTPUT; done
+          w=$(g width); echo "width=${w:-2560}" >> $GITHUB_OUTPUT; n=$(g n); only=$(g only); for k in n from name film part also photos check; do echo "$k=$(g $k)" >> $GITHUB_OUTPUT; done
           if [ "$only" = none ]; then echo "m=[]"; elif [ -n "$only" ]; then echo "m=[$only]"; else echo "m=[$(seq -s, 0 $((n-1)))]"; fi >> $GITHUB_OUTPUT
           if [ "$(g part)" != silent ] && [ "$(g part)" != voiced ] && [ "$(g name)" != none ]; then test -f "$(g film)/track.m4a"; fi
+  check:
+    needs: plan
+    if: needs.plan.outputs.check == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: bash .github/install.sh
+      - name: a machine looks for faults; one fault and nothing is published
+        run: |
+          set -o pipefail
+          STOP=1 FILM=${{ needs.plan.outputs.film }} python studio/check.py 2>&1 | grep -E '^(FAULT|CHECKED|Trace|  File|[A-Za-z]*Error)'
   r:
     needs: plan
     if: needs.plan.outputs.m != '[]'
@@ -41,8 +55,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: 'seg-${{ matrix.i }}', path: '${{ needs.plan.outputs.film }}/seg/*.mp4', if-no-files-found: warn, retention-days: 7, compression-level: 0, overwrite: true }
   film:
-    needs: [plan, r]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.part != 'silent' && needs.plan.outputs.part != 'voiced' && needs.plan.outputs.name != 'none' && needs.r.result != 'failure' }}
+    needs: [plan, r, check]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.part != 'silent' && needs.plan.outputs.part != 'voiced' && needs.plan.outputs.name != 'none' && needs.r.result != 'failure' && needs.check.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env: { GH_TOKEN: '${{ github.token }}', N: '${{ needs.plan.outputs.name }}', FROM: '${{ needs.plan.outputs.from }}', WIDTH: '${{ needs.plan.outputs.width }}' }
