@@ -62,6 +62,13 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
 
 - 2026-12-26: long films (12-13 min) in the manner of the two reference recordings: **one narrator speaks everything**, a cut about every 2 seconds, every sentence has its own visual joke, a strange rule -> its fun -> its price -> a turn that touches the heart, original topics. **No written cards or notebook pages** (no title card, no end card, no report card). Use only the characters the story really needs, not all 13.
 
+- 2026-12-27, after watching episode 3 (channel name: **Keshu Parthu**):
+  - The tears look cheap and unreal: a new kind is needed before anybody cries again.
+  - People who talk must look at each other: eyes, then head, then shoulders, with nods and turns. In episode 3 the mother stared to one side while the boy spoke to her.
+  - Whoever stands on a hand or a thing must touch it; nobody may float or go into an object. `studio/inside.py` must know every place and be run for every film.
+  - Pictures and recordings of the owner are examples of a STYLE. Do not copy their places, clothes and things again and again. Give people clothes and things that fit the scene.
+  - Do not reuse a place only because it exists (the fair and the classroom had no part in episode 3). Each place must be needed by the story.
+
 ## Continuity: check before rendering
 Go through the shots in order and write down, for each person: shoes and clothes, what is in which hand, tears or injuries, where they stand. After something is lost, given or stolen it must be so in every later shot. Clock time (`clock=(h,m)` in a shot) must fit the scene. Anything thrown, played or held moves together with the hand (`loop=`). Look at three moments of every shot, not one.
 
