@@ -1,0 +1,30 @@
+{
+"c05": {
+"score": 0.9,
+"match": 0.99,
+"f0": 0,
+"dur": 6.56,
+"heard": " By lunch, you found three lost pens, one lost shoe, and a tooth.  Nobody asked about the tooth."
+},
+"t02": {
+"score": 0.93,
+"match": 0.93,
+"f0": 143,
+"dur": 7.52,
+"heard": " It's 11 at night.  She's checking 40 notebooks one by one,  and at yours, she stops and she smiles."
+},
+"f08": {
+"score": 1.0,
+"match": 1.0,
+"f0": 133,
+"dur": 4.48,
+"heard": " So you do the only thing that makes sense.  You hold it over both of you."
+},
+"h11": {
+"score": 0.95,
+"match": 1.0,
+"f0": 115,
+"dur": 3.2,
+"heard": " It's you, learning to walk and letting go."
+}
+}
