@@ -9,7 +9,7 @@ def dur(i):
 Q=lambda x: round(x*FPS)/FPS
 START=927/24+2.29   # the demo (up to its title card) opens the film
 SHOTS=[];V={};MARK={}; T=[START]
-def beat(line,shots,pre=.12,post=.22,d=None,mark=None):
+def beat(line,shots,pre=.16,post=.40,d=None,mark=None):
     t0=T[0]; 
     if line: V[line]=Q(t0+pre); L=pre+dur(line)+post
     else: L=d
