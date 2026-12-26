@@ -1,0 +1,37 @@
+{
+"a03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 136,
+"dur": 2.24,
+"heard": " and suddenly, you're not in your room anymore."
+},
+"p04": {
+"score": 0.95,
+"match": 1.0,
+"f0": 114,
+"dur": 9.28,
+"heard": " The next day, you wear gloves.  In summer, your mom thinks you're sick.  Your sister thinks you're a superhero.  Grandpa asks if he can have them after you."
+},
+"e03": {
+"score": 0.99,
+"match": 1.0,
+"f0": 130,
+"dur": 3.52,
+"heard": " A worker got it, for carrying bricks all day in the sun."
+},
+"g04": {
+"score": 0.94,
+"match": 0.94,
+"f0": 148,
+"dur": 4.48,
+"heard": " An office, 11 at night, everybody has gone home, one lamp is still on."
+},
+"h16": {
+"score": 0.98,
+"match": 1.0,
+"f0": 125,
+"dur": 4.16,
+"heard": " everything this hand remembers is you."
+}
+}
