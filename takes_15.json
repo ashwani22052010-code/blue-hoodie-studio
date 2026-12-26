@@ -1,0 +1,30 @@
+{
+"c03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 151,
+"dur": 6.4,
+"heard": " Then, the cricket match.  You touch the ball first, and you already know, it's coming slow, and to the left."
+},
+"d13": {
+"score": 1.0,
+"match": 1.0,
+"f0": 140,
+"dur": 3.52,
+"heard": " He gives the bat back too.  He says it was too heavy anyway."
+},
+"f06": {
+"score": 0.97,
+"match": 1.0,
+"f0": 121,
+"dur": 5.44,
+"heard": " and you left through the other gate. Every single day, you never even looked."
+},
+"h09": {
+"score": 0.91,
+"match": 1.0,
+"f0": 0,
+"dur": 1.44,
+"heard": " And it's you."
+}
+}
