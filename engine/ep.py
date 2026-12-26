@@ -5,7 +5,7 @@ import toon, sets
 from people import Person,PEOPLE,EXPR
 from things import Things,place,MX
 from places import EXPO,OUTDOOR,LIGHTS
-import life,extras
+import life,extras,hands,grasp
 from acting import LOOPS,alive,tread,grown,yak
 from poses import POSES
 HERE=os.path.dirname(os.path.abspath(__file__))
@@ -36,6 +36,7 @@ CAST=dict(hero=dict(),fut=dict(hurt=1.,top='#1A58BE',cloth='torn'),kab=dict(hair
  mom=dict(hair='bun',hairc='#1E1210',top='#A8324A',cloth='plain',hood=False,pants='#E3C27A',shoe='#8A4B2A'),gud=dict(hair='pony',hairc='#4A2A16',top='#F2B632',cloth='plain',hood=False,pants='#C2477A',shoe='#FFFFFF'),
  dev=dict(hair='messy',hairc='#6B3F1D',top='#E0A326',cloth='plain',hood=False,pants='#3F4F3A',shoe='#8A5A2B'),sam=dict(hair='neat',hairc='#17171F',top='#F0E3C0',cloth='shirt',hood=False,pants='#5A4636',shoe='#6B4A33'),ria=dict(hair='pony',hairc='#2B1A14',top='#D9534F',cloth='plain',hood=False,pants='#3B4A6B',shoe='#C94C4C'),zoya=dict(hair='bob',hairc='#1B1420',top='#7A4FA3',cloth='plain',hood=False,pants='#2E2A3F',shoe='#D8D3E8'))
 FX=dict(sam=dict(glass=1),dev=dict(freckle=1),ria=dict(lash=1),zoya=dict(lash=1),mom=dict(lash=1),gud=dict(lash=1)); SC=dict(mom=1.13,gud=.66)
+MAINS={'boy','close','mother','father','grandpa','grandma','sister','best','cool','nerd','sporty','rocker','chef'}
 DIM={'dim','black','dark','door'}
 PH={}
 def look_up(name,k):
@@ -63,7 +64,8 @@ def track(base,K,t,sit,fd=None):
                 if k not in to and k not in('freckle','lash','glass'): to[k]=FACE[k]
         for a,b in to.items():
             c=cur.get(a,NEU.get(a))
-            if isinstance(b,str) or b is None or c is None: cur[a]=b
+            if a in('kL','kR') and isinstance(b,str) and c is not None: cur[a]=hands.mixed(c,b,f)      # fingers move from shape to shape
+            elif isinstance(b,str) or b is None or c is None: cur[a]=b
             elif isinstance(b,tuple): cur[a]=tuple(p+(q-p)*f for p,q in zip(c,b))
             else: cur[a]=c+(b-c)*f
     return cur
@@ -219,7 +221,7 @@ class Stage:
         look(T.W['cam'],loc,tgt,lens,roll=o.get('roll',0)); cd=(loc-tgt).normalized(); side=s.get('L',{'cls':(-.42,.0,.62),'cor':(-.42,.0,.62),'bed':(-.55,-.15,.45),'str':(-.35,-.30,.70),**LIGHTS}[T.set]); set_light(cd*.80+Vector(side)); m=s.get('mood','day'); set_tint(s.get('tint',(.62,.70,.98) if m=='dark' else (.20,.22,.34) if m=='black' else (.80,.84,.98) if m in DIM else (.98,.92,.86) if m=='lamp' else (1,.95,.88) if m=='gold' else (1.,.90,.88) if m=='dusk' else (.92,.92,.97) if m=='sad' else (.78,.84,1.) if m=='night' else (1,1,1)))
         P=T.P; P.hide(); D_=s['t1']-s['t0']; j=0
         if 'clock' in T.W: P.clock(T.W,*s.get('clock',(10,14)),int(t*1.0)%60)   # a clock in the room always has its hands
-        for k,c in sorted(T.C.items(),key=lambda x:bool(s['cast'].get(x[0],{}).get('ride'))):   # who stands on a hand comes after the hand
+        for k,c in sorted(T.C.items(),key=lambda x:(bool(s['cast'].get(x[0],{}).get('ride')),bool(s['cast'].get(x[0],{}).get('touch')))):   # who stands on a hand comes after the hand
             on=k in s['cast'] and not T.blocks(s,k,loc,q); c.vis(on)
             if not on: continue
             a=s['cast'][k]; p=e.acting(s,k,u,q,t); p0=e.acting(s,k,max(0,u-.07),q,t-.07) if not plate else p; p['sw']=max(-.6,min(.6,-(p.get('cl',0)-p0.get('cl',0)+.5*(p.get('ct',0)-p0.get('ct',0)))*6+.05*math.sin(t*2.1))); p['swy']=max(-.5,min(.8,(p.get('cp',0)-p0.get('cp',0))*4)); x,y,z,r=e.root(s,k,u,q); p['z']=p.get('z',0)+z
@@ -229,8 +231,18 @@ class Stage:
             c.res=2048 if s.get('hd') else 1024
             if k in PEOPLE:   # what they wear today and what their pose holds
                 ps=look_up(a['pose'],k) if a.get('pose') else None; c.on=set(PEOPLE[k].get('wear',[]))|({'glass'} if PEOPLE[k].get('glass') else set())|set(a.get('on',[]))|set(ps['on'] if ps else []); c.on-=set(a.get('off',[]))|({'neckphones'} if 'phones' in c.on else set()); p['rot']=r+(ps['p'].get('rot',0) if ps else 0); p['z']+=(ps['p'].get('z',0)*c.sc*zz if ps else 0)
-            c.pose(**p); c.face(**p)
-            if k in PEOPLE: c.vis(True); place(P.t,c,list(ps['th'] if ps and not a.get('empty') else [])+list(a.get('hold',[])),q)
+            if k in PEOPLE:
+                c.aim,TH=grasp.plan(T,s,k,c,a,p,q,D_) if a.get('take') or a.get('hold') or a.get('touch') else ({},[])
+                if s.get('life') and a.get('mv')!='run':
+                    for h_,w_ in(('kL',0),('kR',1)):    # empty fingers are never quite still
+                        if w_ not in c.aim and k in MAINS: F_=np.array(hands.shape(p[h_])); F_[:12]+=np.repeat([.07*math.sin(t*1.7+w_*2+j*.8+len(k)) for j in range(4)],3); p[h_]=F_
+            c.pose(**p)
+            if k in PEOPLE and c.aim:
+                go=lambda:c.pose(**p); c.miss=grasp.lean(c,p,c.aim,go)
+                if grasp.second(T,c,p,c.aim,TH,__import__('things').BUILD): go(); c.miss=max(c.miss,grasp.lean(c,p,{i:d for i,d in c.aim.items() if d['must']},go))
+            if k in PEOPLE and s.get('life'): grasp.apart(T,s,k,c,p,lambda:c.pose(**p)); c.when=(s['i'],t)
+            c.face(**p)
+            if k in PEOPLE: c.vis(True); place(P.t,c,list(ps['th'] if ps and not a.get('empty') else [])+[h for h in a.get('hold',[]) if not grasp.is_new(h)],q); grasp.put(T,c,p,TH)
             if s['cam'][0]=='pov' and s['cam'][1]==k: c.vis(True,head=False); c.torso.o.hide_render=True
             if not plate and not a.get('ride') and (T.set in OUTDOOR or a.get('mv') or s.get('lib')) and not a.get('noblob'):
                 b=P.sh[j]; j+=1; b.hide_render=False; b.location=(x,y,z+(.34 if T.set=='str' and (y<-5.2 or y>13.2) and not z else .05*min(1,zz*1.2))); zk=zz if k in PEOPLE else SC.get(k,1); b.scale=(1.75*zk*(c.sc if s.get('lib') else 1),1.25*zk*(c.sc if s.get('lib') else 1),1)

@@ -13,7 +13,8 @@ TALK=dict(warm=('low','openR','both','self','low','openL'),shy=('clasp','self','
 def mixh(p,A,B,f):
     dz=min(0,p.get('pz',0))*(.9 if p.get('pz',0)<-.4 else 0)      # sitting: the hands come down with the body
     for k in('aL','aR','dL','dR'): p[k]=tuple(a+(b-a)*f+(dz if k[0]=='a' and n==2 else 0) for n,(a,b) in enumerate(zip(A[k],B[k])))
-    for k in('kL','kR'): p[k]=B[k] if f>.45 else A[k]
+    import hands
+    for k in('kL','kR'): p[k]=hands.mixed(A[k],B[k],f)
     p['eL']=(-.8,.5,-.5); p['eR']=(.8,.5,-.5)
 def segs(seed,D,speaker,start):
     r=random.Random(seed); L=[(-9.,1,0,0)]; t=start+r.uniform(1.0,2.0) if speaker else start+r.uniform(1.7,2.9)
@@ -26,7 +27,12 @@ def live(e,s,k,p,a,u,q,D,t):
         W=TALK[a['talk'] if isinstance(a['talk'],str) else 'warm']; y0=(a['yak'][0] if a.get('yak') else 0)*D; y1=(a['yak'][1] if a.get('yak') else 1)*D; n=(u-y0)/1.05; rest=HAND[W[0]]; g=lambda j: rest if j<0 or y0+j*1.05>y1-.2 else HAND[W[(j+i)%len(W)]]
         j=math.floor(n); f=sm((n-j)*1.05/.34); mixh(p,g(j-1),g(j),f); w=S(u*7.1+i)*.5+S(u*4.3)*.5
         if y0<=u<=y1: p['aL']=(p['aL'][0],p['aL'][1],p['aL'][2]+.06*w); p['aR']=(p['aR'][0],p['aR'][1],p['aR'][2]-.06*w); p['cp']=p.get('cp',0)+.05; p['cl']=p.get('cl',0)+.03*S(u*2.2+i)
-    if tg is None: return
+    import grasp
+    from people import PEOPLE
+    LK=grasp.focus(e,s,k,a,q,D,PEOPLE[k]['sc']*a.get('sc',1)) if a.get('take') else []
+    if tg is None:
+        if not LK: return
+        tg=(x+6*S(r),y-6*math.cos(r),h.z-.4)
     def ang(g):
         if isinstance(g,str): H=e.head(s,g,q)[0]; G=(H.x,H.y,H.z-.12)
         else: G=g
@@ -34,7 +40,9 @@ def live(e,s,k,p,a,u,q,D,t):
     A,E_=ang(tg); st=(a['turn']*D if a.get('turn') is not None else -9.); L=segs(i*7+s['i'],D,sp,max(0,st))
     if a.get('steady'): L=L[:1]
     if a.get('turn') is not None: A0,E0=ang(a['look0']) if a.get('look0') is not None else (0.,-.05); L=[(-9.,2,A0,E0),(st,1,0,0)]+[x for x in L[1:] if x[0]>st+.8]
-    goal=lambda g:(A,E_) if g[1]==1 else (g[2],g[3]) if g[1]==2 else (cl(A*.45+g[2],-1.3,1.3),g[3])
+    for t0_,t1_,pt in LK: L=[g for g in L if not t0_-.1<=g[0]<=t1_+.2]+[(t0_,3,pt,0),(t1_,1,0,0)]
+    L.sort(key=lambda g:g[0])
+    goal=lambda g:ang(g[2]) if g[1]==3 else (A,E_) if g[1]==1 else (g[2],g[3]) if g[1]==2 else (cl(A*.45+g[2],-1.3,1.3),g[3])
     n=max(j for j,g in enumerate(L) if g[0]<=u); G1=goal(L[n]); G0=goal(L[n-1]) if n else G1; du=u-L[n][0]; ee,hh,bb=sm(du/.09),sm((du-.05)/.36),sm((du-.14)/.60)
     mix=lambda f,j:G0[j]+(G1[j]-G0[j])*f
     body=cl(mix(bb,0)*.24,-.36,.36); head=cl(mix(hh,0)-body,-1.12,1.12)*.84; p['ct']=p.get('ct',0)+body; p['ht']=head; p['gx']=cl((mix(ee,0)-body-head)/.42,-1.,1.); up=cl(mix(hh,1)*.62,-.55,.50); p['hp']=p.get('hp',0)-up; p['gy']=cl((mix(ee,1)-up)/.42,-1.,1.); p['hl']=p.get('hl',0)+.06*S(t*.9+i)+.05*head

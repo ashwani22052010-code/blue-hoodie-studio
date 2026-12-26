@@ -2,7 +2,7 @@
 Person is a Char: same poses, same gestures (written for the hero's size and fitted to every body), other bodies, clothes, hair and faces.
 Measures are in head radii, taken from the sheets."""
 import math,cairo,numpy as np,bpy
-import faces
+import faces,hands
 from toon import *
 from toon import _s
 import toon   # the star import above brought a function of the same name
@@ -315,7 +315,7 @@ class Person(Char):
         if o.get('hair')=='beanie': tn('cuff',hc,img=tex('cuff',_cuff(_s(hc))))
         tn('hat','#FFFFFF'); tn('ink2','#14141A'); tn('tache',o.get('tachec','#999999'),.72,img=tex('tache',hair_tex(_s(o.get('tachec','#999999')),20,5))); tn('frame','#3A3648' if o.get('glass')=='thick' else '#15151B'); tn('dark','#2B2B32'); tn('metal','#9A9CA6',.6); tn('lens','#26262C',img=tex('lens',lens_tex()))
         sh=o['shoe']; tn('shoe',sh,.55,-.1); tn('sole','#EFEFF3' if not o.get('feet') else '#4A2E1E' if o['feet']!='flat' else sh,.6,-.1); tn('lace',o.get('lace','#F4F4F7'),.7,-.1)
-        c.K=list(M); ms=list(M.values()); r=c.root; c.head=Part('head_'+n,r,[c.headm]); c.head.set([(blob((0,0,0),1.,n=40,m=64),0)]); c.torso=Part('torso_'+n,r,ms); c.arms=Part('arms_'+n,r,ms); c.legs=Part('legs_'+n,r,ms); c.hand=[Part('hand%d_%s'%(i,n),r,[M['skin']]) for i in(0,1)]; [c.hand[i].set(hand_grids('relax',i==0),.72) for i in(0,1)]; c.kh=['relax','relax']
+        c.K=list(M); ms=list(M.values()); r=c.root; c.head=Part('head_'+n,r,[c.headm]); c.head.set([(blob((0,0,0),1.,n=40,m=64),0)]); c.torso=Part('torso_'+n,r,ms); c.arms=Part('arms_'+n,r,ms); c.legs=Part('legs_'+n,r,ms); c.hand=[Part('hand%d_%s'%(i,n),r,[M['skin']]) for i in(0,1)]; [c.hand[i].set(hands.grids('relax',i==0),.55) for i in(0,1)]; c.kh=['relax','relax']; c.aim={}; c.short=[np.zeros(3)]*2
         ft=o.get('feet','sneaker'); sg=dict(sneaker=shoe_grids,leather=leather_grids,flat=flat_grids,low=lambda:flat_grids(False))[ft](); c.shoes=[Part('shoe%d_%s'%(i,n),r,[M['sole'] if ft=='sneaker' else M['skin'],M['shoe'],M['sole'],M['ink2'],M['lace']]) for i in(0,1)]
         if ft=='sneaker': sg=[(g[0],4 if 3<=i<=5 else g[1],*g[2:]) for i,g in enumerate(sg)]
         [s.set(sg,.9) for s in c.shoes]
@@ -381,18 +381,22 @@ class Person(Char):
         # arms
         A=[]; aad=lambda G,k,uv=None,ol=1.: A.append((G,K(k),uv,ol*lk)); c.wr=[]; sty=o.get('sleeve','long')
         for i,sd in enumerate((-1,1)):
-            S=at(.80,sd*.72*b.w,-.02); W=c.fit(np.array(P.aL if sd<0 else P.aR)-[0,0,P.pz])+[0,0,P.pz*b.leg] if not kw.get('raw') else np.array(P.aL if sd<0 else P.aR,float); W=W+(at(.80,0,0)-np.array([0,0,H+.80*TL]))*(kw.get('ride',0)); E,W=ik(S,W,1.09*b.arm,1.07*b.arm,np.array(P.eL if sd<0 else P.eR,float)); pts=limb(S,E,W); u=np.linspace(0,1,len(pts)); fl=(lambda q:q) if sd>0 else (lambda q:np.stack([1-q[...,0],q[...,1]],-1)); aw=b.aw
+            S=at(.80,sd*.72*b.w,-.02); W=c.fit(np.array(P.aL if sd<0 else P.aR)-[0,0,P.pz])+[0,0,P.pz*b.leg] if not kw.get('raw') else np.array(P.aL if sd<0 else P.aR,float); W=W+(at(.80,0,0)-np.array([0,0,H+.80*TL]))*(kw.get('ride',0)); 
+            if c.aim.get(i) and c.aim[i]['P'] is not None: W=W+(c.aim[i]['P']-W)*c.aim[i]['w']
+            W0=W; E,W=ik(S,W,1.09*b.arm,1.07*b.arm,np.array(P.eL if sd<0 else P.eR,float)); c.short[i]=np.array(W0)-W; pts=limb(S,E,W); u=np.linspace(0,1,len(pts)); fl=(lambda q:q) if sd>0 else (lambda q:np.stack([1-q[...,0],q[...,1]],-1)); aw=b.aw
             if sty=='long':
                 rr=np.interp(u,[0,.1,.45,.72,.84,.875,.90,1],[.30,.345,.325,.315,.325,.285,.262,.265])*aw; G=sweep(pts,rr,m=22,side=(1,0,0),cap=(1,.35)); aad(G,'slv',fl(np.clip(uvgrid(G,-.12,1.03),0.,.996)))
             else:
                 cut=.46 if sty=='short' else .60; aad(sweep(pts,np.interp(u,[0,.5,1],[.24,.215,.18])*aw*(1.05 if sty=='rolled' else 1),m=16),'skin'); j=max(4,int(len(pts)*cut)); q=pts[:j]; t=np.linspace(0,1,j); G=sweep(q,np.interp(t,[0,.2,1],[.30,.35,.37 if sty=='short' else .33])*aw*(1.05 if sty=='short' else 1),m=22,cap=(1,.05)); aad(G,'top2')
                 if sty=='rolled': d=q[-1]-q[-3]; d/=np.linalg.norm(d); aad(sweep(np.linspace(q[-1]-d*.16,q[-1]+d*.05,4),.375*aw,m=22,cap=(.3,.3)),'top2')
-            d=pts[-1]-pts[-4]; d/=np.linalg.norm(d); hd=P.dL if sd<0 else P.dR
+            d=pts[-1]-pts[-4]; d/=np.linalg.norm(d); hd=P.dL if sd<0 else P.dR; am=c.aim.get(i)
             if hd is not None: d=np.array(hd,float); d/=np.linalg.norm(d)
             ro,be=(P.rL,P.bL) if sd<0 else (P.rR,P.bR); q=Vector(d).to_track_quat('-Z','Y')@Euler((be,0,ro)).to_quaternion(); Hd=c.hand[i]; kd=P.kL if sd<0 else P.kR
-            pk=kd=='pocket'; kd='flat' if pk else kd
-            if kd!=c.kh[i]: Hd.set(hand_grids(kd,sd<0),.72); c.kh[i]=kd
-            Hd.o.location=pts[-1]+(pts[-1]-pts[-3])/np.linalg.norm(pts[-1]-pts[-3])*.05*b.hand; Hd.o.rotation_mode='QUATERNION'; Hd.o.rotation_quaternion=q; Hd.o.scale=(1.08*b.hand if not pk else .02,)*3; c.wr.append((np.array(Hd.o.location),np.array(q.to_matrix())))
+            pk=isinstance(kd,str) and kd=='pocket'; kd='flat' if pk else kd
+            if am: q=q.slerp(Matrix(am['R']).to_quaternion(),am['w']) if am['w']<1 else Matrix(am['R']).to_quaternion(); kd=am['F']()
+            ky=kd if isinstance(kd,(str,tuple)) else tuple(np.round(kd,3))
+            if ky!=c.kh[i]: Hd.set(hands.grids(kd,sd<0),.55); c.kh[i]=ky
+            Hd.o.location=pts[-1]+(pts[-1]-pts[-3])/np.linalg.norm(pts[-1]-pts[-3])*(.05*b.hand if not (am and am['P'] is not None) else 0); Hd.o.rotation_mode='QUATERNION'; Hd.o.rotation_quaternion=q; Hd.o.scale=(1.08*b.hand if not pk else .02,)*3; c.wr.append((np.array(Hd.o.location),np.array(q.to_matrix())))
         c.arms.set(A,bias=.24*min(1,b.aw)**2)
     # ------------------------------------------------------------ clothes
     def _clothes(c,P,at,surf,Rc,add,NB,hc):

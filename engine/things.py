@@ -200,6 +200,41 @@ def cup(broken=False):
         H=G.copy(); x=H[...,0]*sg; cut=.03*np.sign(np.sin(H[...,2]*26)); x=np.maximum(x,cut); H[...,0]=x*sg; out.append((H@rot(0,ang,0).T+np.array(off),'cupw',None,.7))
     out.append((sweep(np.array([[.36,-.18,.02],[.44,-.10,.02],[.40,-.02,.03]]),[.03,.07,.02],[.02,.03,.02],8,side=(0,0,1)),'cupb',None,.4)); return out
 BUILD.update(bus=bus,cup=cup,cupbroken=lambda:cup(True))
+COL.update(ropek='#C9A263',batw='#D9A866',batg='#2F6FB5',cball='#B3262B',tball='#D7E04A',plate='#F4F6FA',plateb='#4F86C6',umb='#D23B4E',umb2='#F2F0E8',pena='#2C5FC4',tea='#A85A24',bagc='#C98A4B',bagp='#E9E2D2',ink3='#26262C',keyc='#D9A93A',steel2='#C9CED8')
+def ropeline(L=6.,r=.085,k='ropek'):
+    """a twisted rope along x, its middle at 0"""
+    x=np.linspace(-L/2,L/2,int(L*14)); g=[]
+    for q in range(3): a=x*5.2+q*TAU/3; g.append((sweep(np.stack([x,np.cos(a)*r*.52,np.sin(a)*r*.52],1),r*.62,m=9,side=(0,1,0)),k,None,.45))
+    return g
+def bat():
+    z=np.linspace(-1.55,.62,16); w=np.interp(z,[-1.55,-1.45,.2,.45,.62],[.24,.27,.27,.17,.085]); d=np.interp(z,[-1.55,-1.2,-.6,.3,.62],[.10,.17,.17,.10,.08]); return [(sweep(np.stack([z*0,z*0,z],1),w,d,24,ex=3.2,cap=(.5,.2)),'batw',None,1),(sweep(np.array([[0,0,z_] for z_ in np.linspace(.58,1.42,9)]),[.085,.084,.09,.084,.09,.084,.09,.084,.10],m=16),'batg',None,.8)]
+def seamball(k): a=np.linspace(0,TAU,41); return [(blob((0,0,0),.235,None,20,32),k,None,.8),(sweep(np.stack([np.sin(a)*.232,np.cos(a)*.232,a*0],1),.014,.026,6,side=(0,0,1),cap=(0,0)),'white',None,.05)]
+def plate(food=False):
+    g=[lathe([(.02,0),(.42,0),(.46,.03),(.78,.12),(.80,.15),(.77,.16),(.46,.075),(.02,.06)],'plate',m=44,ol=.7),lathe([(.60,.115),(.68,.140),(.69,.142),(.61,.119)],'plateb',m=44,ol=.02)]
+    if food: g+=[(blob((x,y,.13+.05*q),(.27,.27,.035),rot(.05*q,.04,q),8,22),'crust' if q%2 else 'cream',None,.5) for q,(x,y) in enumerate(((-.10,.05),(-.06,.02),(-.09,.03)))]+[(blob((.27,-.02,.13),(.17,.20,.08),None,10,18),'orange',None,.5)]
+    return g
+def pen(): return [rod([(0,0,.09),(0,0,.80)],.040,'pena',.55,12),(sweep(np.array([[0,0,0],[0,0,.05],[0,0,.11]]),[.008,.022,.038],m=12),'steel2',None,.4),rod([(0,0,.74),(0,0,.88)],.045,'pena',.5,12),box((.018,.03,.26),(0,-.055,.68),'steel2',b=.006,ol=.3)]
+def glass_tea(): return [lathe([(.02,0),(.15,0),(.165,.05),(.205,.46),(.185,.46),(.150,.08),(.02,.06)],'glassy',m=30,ol=.7),lathe([(.02,.07),(.155,.07),(.187,.36),(.02,.37)],'tea',m=28,ol=.05)]
+def paperbag():
+    g=[box((.95,.52,1.15),(0,0,-1.02),'bagp',b=.05,ex=8),box((.955,.525,.16),(0,0,-1.02),'red',b=.02,ex=8,ol=.05)]
+    return g+[rod([(-.24,y,-.46),(-.20,y*.35,-.16),(0,y*.12,-.02),(.20,y*.35,-.16),(.24,y,-.46)],.028,'bagc',.5,8) for y in(-.20,.20)]
+def umbrella(open_=True):
+    g=[rod([(0,0,-.2),(0,0,3.1)],.035,'steel2',.5,8),(sweep(spl([(0,0,-.62),(0,0,-.2),(0,0,.16)],12),.085,m=14),'ink3',None,.8),rod([(0,0,-.55),(0,-.04,-.78),(0,-.20,-.88),(0,-.34,-.74)],.065,'ink3',.8,12)]
+    if open_:
+        n=8
+        for i in range(n):
+            a0=i/n*TAU; t=np.linspace(0,1,9); w=np.linspace(0,1,7); S=np.array([[((1-abs(2*v-1)**2*.0)*math.sin(a0+v*TAU/n)*2.05*math.sin(u*1.35)/math.sin(1.35),-math.cos(a0+v*TAU/n)*2.05*math.sin(u*1.35)/math.sin(1.35),3.02-1.02*(1-math.cos(u*1.35))/(1-math.cos(1.35))-.16*u*u*(math.sin(v*math.pi)*-1+1)) for v in w] for u in t]); g.append((sheet(S,.03),'umb' if i%2 else 'umb2',None,.6))
+        g.append(rod([(0,0,3.0),(0,0,3.28)],.04,'steel2',.5,8))
+    else: g.append((sweep(np.array([[0,0,.55],[0,0,.9],[0,0,2.7],[0,0,3.05]]),[.10,.21,.10,.03],m=16),'umb',None,.8))
+    return g
+def tiffin(): return [box((1.0,.62,.50),(0,0,.27),'teal2',b=.12,ex=5),box((1.02,.64,.09),(0,0,.44),'cream',b=.04,ex=5,ol=.4)]
+def note_(): return [page(.92,.46,'money','paper',.03,th=.012)]
+def key(): a=np.linspace(0,TAU,25); return [(sweep(np.stack([np.sin(a)*.12,a*0,np.cos(a)*.12+.12],1),.032,m=8,side=(0,1,0),cap=(0,0)),'keyc',None,.5),rod([(0,0,0),(0,0,-.42)],.032,'keyc',.5,8),box((.12,.045,.06),(.06,0,-.38),'keyc',b=.01,ol=.4),box((.09,.045,.06),(.05,0,-.27),'keyc',b=.01,ol=.4)]
+def _money():
+    from PIL import Image as PI,ImageDraw
+    im=PI.new('RGB',(560,280),(214,170,196)); d=ImageDraw.Draw(im); d.rectangle((10,10,549,269),outline=(120,70,110),width=6); d.ellipse((210,50,350,230),fill=(232,204,220),outline=(120,70,110),width=5); [d.line((30+i*18,30,30+i*18,90),fill=(150,96,136),width=5) for i in range(8)]; [d.rectangle((x,y,x+90,y+44),fill=(150,96,136)) for x,y in((30,200),(440,30))]; return im
+TEX.update(money=lambda:_pil(_money())); COL['money']='#FFFFFF'
+BUILD.update(rope=ropeline,bat=bat,cricketball=lambda:seamball('cball'),tennisball=lambda:seamball('tball'),plate=plate,platefood=lambda:plate(True),pen=pen,glass=glass_tea,paperbag=paperbag,umbrella=umbrella,umbrellac=lambda:umbrella(False),tiffin=tiffin,money=note_,key=key)
 class Things:
     """builds a thing the first time it is asked for"""
     def __init__(t): t.o={}; t.mk={}; t.i={}
