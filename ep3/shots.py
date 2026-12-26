@@ -6,7 +6,7 @@ def Z(st,su,mood,cast,**k): return dict(set=st,su=su,mood=mood,cam=('abs',),cast
 mk=lambda st,md: (lambda su,cast,mood=md,**k: Z(st,su,mood,cast,**k))
 K,H,B,C,O,S,R,M=mk('kit','day'),mk('hall','day'),mk('bed','day'),mk('cls','day'),mk('cor','day'),mk('str','day'),mk('roof','dark'),mk('mela','dusk')
 KN=lambda su,c,**k: K(su,c,mood='lamp',**k); HN=lambda su,c,**k: H(su,c,mood='night',**k); BL=lambda su,c,**k: B(su,c,mood='lamp',**k); MD=lambda su,c,**k: M(su,c,mood='day',**k)
-def beat3(line,shots,pre=.06,post=.24,**k): beat(line,shots,pre=pre,post=post,**k)
+def beat3(line,shots,pre=.10,post=.38,**k): beat(line,shots,pre=pre,post=post,**k)
 N=beat3
 def put(name,loc,e=(0,0,0),s=1.):     # a thing that stands in the shot
     def f(T,sh,u,q,t): T.P.t.put(name,Matrix.Translation(Vector(loc))@Euler(tuple(math.radians(x) for x in e)).to_matrix().to_4x4(),s)
@@ -223,6 +223,22 @@ for s in SHOTS:
     for a in s['cast'].values():
         for q in ('pose','mv','rot'):
             if q in a and a[q] is None and q!='rot': del a[q]
+# every pop happens at the moment the narrator says it
+import json; WORDS=json.load(open(film.F+'/words.json')) if os.path.exists(film.F+'/words.json') else {}
+for line,W_ in WORDS.items():
+    P_=[V[line]+w for w in W_ if line in V]; ev=[]
+    for s in SHOTS:
+        if s['line']!=line: continue
+        for a in s['cast'].values():
+            g=a.get('grow'); g=[] if not g else [list(g)] if not isinstance(g[0],(tuple,list)) else [list(x) for x in g]
+            if g: a['grow']=g; ev+=[(s,a,x) for x in g if not(len(x)>2 and x[2]>.7)]
+    for n,(s,a,x) in enumerate(ev[:len(P_)]):
+        w=(P_[n]-s['t0'])/(s['t1']-s['t0'])
+        w=max(.03,w) if w>-.06 else w
+        if .02<w<.985:
+            if s.get('hud') and x is a['grow'][0] and len(s['hud'])>2: s['hud']=(*s['hud'][:2],w,*s['hud'][3:])
+            d=w-x[0]; a['k']=[(min(.98,max(0,q[0]+d)),*q[1:]) if abs(q[0]-x[0])<.14 else q for q in a.get('k',[])]; x[0]=w
+        else: print('POP OUTSIDE',line,s['i'],round(w,2))
 CAMS={s['i']:cam(s['set'],s['su']) for s in SHOTS}
 # actors cheat: whoever talks to somebody turns a little to the camera, so that the face is always seen
 for s in SHOTS:
