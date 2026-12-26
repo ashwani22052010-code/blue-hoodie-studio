@@ -1,0 +1,30 @@
+{
+"c01": {
+"score": 0.98,
+"match": 1.0,
+"f0": 174,
+"dur": 1.92,
+"heard": " So on the way to school, you test it."
+},
+"d11": {
+"score": 1.0,
+"match": 1.0,
+"f0": 141,
+"dur": 5.12,
+"heard": " But you open your own lunch, and you say, my mom made way too much, again."
+},
+"f04": {
+"score": 0.92,
+"match": 1.0,
+"f0": 106,
+"dur": 8.32,
+"heard": " because it's yesterday, and the day before, and the day before that.  And she's standing at this same bus stop, alone, for an hour."
+},
+"h07": {
+"score": 0.99,
+"match": 1.0,
+"f0": 131,
+"dur": 6.08,
+"heard": " and you're scared because you know what you'll see,  how tired she is, everything she never says."
+}
+}
