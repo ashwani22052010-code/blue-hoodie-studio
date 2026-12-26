@@ -4,7 +4,7 @@ import shots; from shots import SHOTS,V,PAP
 import ep; from ep import *
 HERE=os.path.dirname(os.path.abspath(__file__))   # the star import above brings in the engine's own HERE
 assert os.path.exists(HERE+'/audio/b03.wav'),'voices missing'
-ep.PAPERS.update(PAP); E=Ep(SHOTS,V,HERE+'/audio')
+ep.PAPERS.update(PAP); E=Ep(SHOTS,{**V,'b1':shots.MARK['BHAG']+.52},HERE+'/audio')
 def quick(sets,q,only):
     for st in sets:
         T=Stage(E,st)
