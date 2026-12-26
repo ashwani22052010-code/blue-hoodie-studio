@@ -4,7 +4,7 @@ import shots; from shots import SHOTS,V,PAP
 import ep; from ep import *
 HERE=os.path.dirname(os.path.abspath(__file__))   # the star import above brings in the engine's own HERE
 assert os.path.exists(HERE+'/audio/b03.wav'),'voices missing'
-ep.PAPERS.update(PAP); E=Ep(SHOTS,{**V,'b1':shots.MARK['BHAG']+.52},HERE+'/audio')
+ep.PAPERS.update(PAP); E=Ep(SHOTS,{**V,'b1':shots.MARK['BHAG']+.52},HERE+'/audio',HERE+'/cams.json'); RW=int(os.environ.get('WIDTH','2560')); RH=RW*9//16
 def quick(sets,q,only):
     for st in sets:
         T=Stage(E,st)
@@ -16,7 +16,7 @@ def quick(sets,q,only):
         print('QDONE',st,flush=True)
 def jobs(n):
     """whole shots, one set per job, balanced by what they cost"""
-    cost=lambda s: 14+round((s['t1']-s['t0'])*24); tot=sum(map(cost,SHOTS)); out=[]
+    cost=lambda s: 0 if s.get('white') else 15*(1 if s['cam'][0]=='pov' else 2)+round((s['t1']-s['t0'])*24); tot=sum(map(cost,SHOTS)); out=[]
     for st in('cor','bed','cls','str'):
         L=[s for s in SHOTS if s['set']==st]; k=max(1,round(n*sum(map(cost,L))/tot)); b=[[0,[]] for _ in range(k)]
         for s in sorted(L,key=cost,reverse=True): m=min(b,key=lambda q:q[0]); m[0]+=cost(s); m[1].append(s)
@@ -27,12 +27,12 @@ def job(k,n):
     if k>=len(J): return
     todo=[s for s in J[k][1]]; os.makedirs('/tmp/j',exist_ok=True); os.makedirs(HERE+'/seg',exist_ok=True); st=todo[0]['set']; T=Stage(E,st); t0=time.time()
     for s in todo:
-        if not s.get('white'): T.plate(s,f'/tmp/j/p{s["i"]}.png'); print('PL',s['i'],s['line'],round(time.time()-t0),flush=True)
-    T.go_live()
+        if not s.get('white'): [T.plate(s,f'/tmp/j/p{s["i"]}_{j}.png',res=(RW*11//10,RH*11//10),spp=10,q=q) for j,q in enumerate(T.qs(s))]; print('PL',s['i'],s['line'],round(time.time()-t0),flush=True)
+    T.go_live(RW,RH)
     for s in todo:
         a,b=round(s['t0']*24),round(s['t1']*24)
         if not s.get('white'):
-            T.use(s,f'/tmp/j/p{s["i"]}.png')
+            T.use(s,[f'/tmp/j/p{s["i"]}_{j}.png' for j in range(len(T.qs(s)))])
             for f in range(a,b): T.frame(s,f/24,f'/tmp/j/f{f:05d}.png')
         post.encode(s,a,b,'/tmp/j',f'{HERE}/seg/{s["i"]:03d}.mp4')
         for f in range(a,b):

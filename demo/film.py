@@ -1,8 +1,8 @@
-import sys,os,time
+import sys,os,time; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/../engine')
 from world import *
 import toon,score,soundfile as sf
 from score import S,V,dur,FPS,HIT,TICK,INK,FLICK,END
-import os,sys; B=os.path.dirname(os.path.abspath(__file__))+'/'; sys.path.insert(0,B+'../engine'); HX,HY=HERO
+B=os.path.dirname(os.path.abspath(__file__))+'/'; HX,HY=HERO
 def ez(x,k='s'):
     x=max(0,min(1,x))
     if k=='b': c=1.7; return 1+(c+1)*(x-1)**3+c*(x-1)**2
@@ -113,28 +113,31 @@ def cam(n,q,t):
     """q: 0..1 across the shot -> loc,tgt,lens,fstop,focus,roll"""
     L=lambda a,b,k='s': tuple(p+(r-p)*ez(q,k) for p,r in zip(a,b)); hd=(HX,HY-.9,6.3); pw=Vector((HX,HY,0))+Vector(PAPER); nn=Vector((0,math.cos(PT),math.sin(PT))); up=Vector((0,-math.sin(PT),math.cos(PT)))
     ins=lambda u,x,d0,d1,l=34,k='s': (tuple(pw+nn*(d0+(d1-d0)*ez(q,k))+up*u+Vector((x,0,0))),tuple(pw+up*u+Vector((x,0,0))),l,3.2,None)
-    if n=='wide': return L((-1.4,-12.3,8.0),(-1.7,-11.5,7.8),'l'),L((-2.7,3.0,4.75),(-3.1,3.2,4.85),'l'),30,5.,hd
+    arc=lambda a,b,c,k='s': (lambda f:tuple(p*(1-f)**2+2*(m*2-(p+r_)/2)*f*(1-f)+r_*f*f for p,m,r_ in zip(a,b,c)))(ez(q,k)*.5+q*.5)
+    if n=='wide': return arc((2.6,-14.6,10.2),(.3,-12.6,8.3),(-2.6,-9.9,6.6)),L((-1.6,2.4,4.2),(-4.2,3.0,4.95),'l'),27,8.,hd
     if n=='pull': return L((HX+.52,HY+.32,6.86),(HX+.42,HY+.22,6.76)),L((HX-.62,HY-2.22,3.1),(HX-.56,HY-2.16,3.1)),32,3.,None
-    if n=='read': return L((-4.4,-4.4,5.8),(-4.7,-3.6,5.8)),(HX+.1,HY,5.55),44,2.2,hd
-    if n=='date': return ins(.80,-.36,2.7,2.2,44)
-    if n=='board': return L((-1.4,-12.4,8.8),(-1.7,-14.5,9.4),'o'),(-2.3,-23.6,10.4),52,6.,None
-    if n in('eyes','last'): return L((HX+.25,HY-5.4,6.15),(HX+.15,HY-4.4 if n=='eyes' else HY-3.7,6.25),'o'),(HX+.0,HY,6.40),60,3.,(HX,HY-1.2,6.3)
-    if n=='line': return ins(.12,0,3.0,2.45,36,'l')
-    if n=='window': return L((HX+4.6,HY-3.0,6.0),(HX+3.9,HY-2.5,6.1)),L((-12,3.3,6.4),(-12,3.0,6.6)),30,4.,(HX,HY,6.3)
-    if n=='lookup': return L((-5.6,-2.6,4.4),(-5.8,-2.0,4.4)),(HX+.1,HY-.1,6.0),40,2.2,hd
-    if n=='clock': return L((1.6,-16.2,12.0),(1.9,-17.8,12.4),'l'),tuple(W['clock']),58,6.,None
-    if n=='tick': return L((2.6,-18.6,13.0),(2.7,-19.4,13.2),'l'),tuple(W['clock']),58,6.,None
-    if n=='friend': return L((-8.6,-1.9,6.1),(-8.0,-1.4,6.0)),(-.4,3.9,5.0),27,3.4,(1,3.4,6)
-    if n=='tense': return L((-5.2,-3.2,5.4),(-5.9,-1.7,5.6)),(HX-.35,HY,6.05),44,2.,hd
-    if n=='smash': return L((-3.0,-3.9,4.7),(-3.3,-3.5,4.8),'l'),(-9.3,3.2,6.35),25,6.,hd
-    if n=='slow': return L((-5.9,-3.6,5.7),(-6.3,-2.9,5.7),'l'),L((-7.4,3.4,6.0),(-6.9,3.6,6.0),'l'),34,3.4,(HX,HY+1,5.9)
-    if n=='class': return L((-7.6,1.9,7.0),(-6.8,1.7,6.8),'o'),(4.4,-.9,4.5),28,5.,(1,2,5)
-    if n in('after','after2'): return L((-4.6,-3.0,5.0),(-5.0,-2.3,5.2)),(HX-.6,HY,5.75),36 if n=='after' else 46,2.8,hd
-    if n=='floor': return L((-4.2,-1.9,1.5),(-4.7,-1.2,1.4)),(-5.9,2.4,.5),36,2.4,(-5.5,1.6,.5)
-    if n=='newline': return ins(-.22,0,3.0,2.35,34,'s')
-    if n=='eyes2': return L((HX+.9,HY-6.2,5.9),(HX+.5,HY-4.7,6.1)),(HX,HY,6.15),48,2.4,hd
-    if n=='behind': return L((-9.2,-2.8,6.0),(-9.0,-2.4,6.05)),L((-2.0,5.5,5.8),(-1.7,5.5,5.8)),29,2.6,(HX,HY,6.2)
-    if n=='door': return L((9.4,3.2,5.0),(10.6,5.4,5.6),'o'),L((15.1,13.4,5.8),(15.1,13.4,6.75),'o'),36,4.,(15,13.4,6.5)
+    if n=='read': return arc((-2.0,-5.2,7.2),(-3.7,-5.3,6.3),(-5.2,-4.9,5.6)),L((HX+.5,HY,4.9),(HX+.2,HY,5.2)),33,7.,hd
+    if n=='date': return ins(.80,-.36,2.9,2.1,44)
+    if n=='board': return L((1.6,-11.4,7.4),(-1.7,-14.9,9.6),'o'),(-2.3,-23.6,10.4),48,7.,None
+    if n=='eyes': return L((HX+1.1,HY-7.3,5.7),(HX+.3,HY-4.7,6.2),'o'),(HX,HY,L((5.9,),(6.3,))[0]),46,5.,(HX,HY-1.2,6.3)
+    if n=='last': return L((HX+.25,HY-5.4,6.15),(HX+.15,HY-3.7,6.25),'o'),(HX+.0,HY,6.40),60,3.,(HX,HY-1.2,6.3)
+    if n=='line': return ins(.12,0,3.1,2.4,36,'l')
+    if n=='window': return arc((HX+5.6,HY-4.6,5.4),(HX+5.3,HY-3.0,6.2),(HX+4.4,HY-1.5,6.8)),L((-12,3.0,5.9),(-12,3.4,6.6)),28,7.,(HX,HY,6.3)
+    if n=='lookup': return L((-3.9,-4.6,3.2),(-5.0,-3.6,3.7)),L((HX+.4,HY-.1,5.2),(HX+.2,HY-.1,5.8)),30,7.,hd
+    if n=='clock': return L((4.4,-13.8,9.2),(2.2,-17.6,12.0),'s'),tuple(W['clock']),50,7.,None
+    if n=='tick': return L((2.9,-17.8,12.7),(2.7,-19.6,13.3),'l'),tuple(W['clock']),58,6.,None
+    if n=='friend': return arc((-9.0,-2.8,7.3),(-8.0,-2.3,6.3),(-6.7,-2.2,5.6)),L((-1.0,3.9,4.7),(-.2,3.9,5.0)),26,7.,(1,3.4,6)
+    if n=='tense': return arc((-3.0,-4.4,4.6),(-4.8,-4.0,5.3),(-6.5,-3.1,6.1)),L((HX+.2,HY,5.2),(HX-.1,HY,5.9)),32,7.,hd
+    if n=='smash': return L((-2.0,-5.0,4.3),(-3.3,-3.9,5.0),'l'),L((-8.9,3.2,5.9),(-9.2,3.2,6.3),'l'),24,8.,hd
+    if n=='slow': return arc((-3.6,-3.6,4.4),(-5.7,-4.0,5.0),(-7.9,-3.7,5.9),'l'),L((-7.3,3.4,5.6),(-7.3,3.6,6.0),'l'),28,7.,(HX,HY+1,5.9)
+    if n=='class': return L((-8.6,2.0,8.2),(-6.2,1.3,6.4),'o'),(4.4,-.9,4.3),26,7.,(1,2,5)
+    if n=='after': return arc((-2.4,-4.2,6.4),(-3.6,-4.1,5.5),(-4.7,-3.7,4.8)),L((HX-.1,HY,4.9),(HX-.4,HY,5.4)),30,7.,hd
+    if n=='after2': return L((-4.2,-4.3,4.2),(-5.2,-3.0,5.4)),L((HX+.1,HY,5.2),(HX-.3,HY,5.8)),36,7.,hd
+    if n=='floor': return L((-3.4,-2.6,1.1),(-4.9,-1.4,1.7)),(-5.9,2.4,.6),33,5.,(-5.5,1.6,.5)
+    if n=='newline': return ins(-.22,0,3.1,2.3,34,'s')
+    if n=='eyes2': return arc((HX+3.2,HY-8.2,7.6),(HX+1.6,HY-6.9,6.7),(HX+.4,HY-4.9,6.1)),L((HX+.1,HY,5.2),(HX,HY,6.15)),40,6.,hd
+    if n=='behind': return L((-9.6,-3.9,6.6),(-8.9,-2.4,5.9)),L((-2.4,5.3,5.6),(-1.6,5.5,5.8)),28,5.,(HX,HY,6.2)
+    if n=='door': return L((8.0,2.0,3.9),(10.6,5.2,5.6),'o'),L((15.1,13.4,5.2),(15.1,13.4,6.6),'o'),32,6.,(15,13.4,6.5)
 POV=('date','line','newline','pull')
 PO=dict(read=(0,-.10,-.50),eyes=(0,-.1,-.6),lookup=(0,-.15,-.85),window=(0,-.1,-.6),friend=(0,-.15,-.80),eyes2=(0,-.1,-.75),behind=(0,-.15,-.85),last=(0,-.1,-.8))
 DIM=('eyes2','behind','door','last','newline')
@@ -269,9 +272,11 @@ def flick_state(t):
     k=int((t-FLICK)*24+.01); return 'kk..kkkbbkbb'[k].replace('.','') if k<12 else 'b'
 LIVE=lambda:[LET.p.o,FOLD.p.o,BALL.o,SHP.o,JAG.o,HANDS_.o,BAT.o,*PANE]
 OV=dict(wide=1.34,clock=1.3,board=1.3,door=1.4,eyes=1.35,last=1.35,window=1.28,read=1.25,tense=1.3,friend=1.25,pull=1.35,line=1.3,newline=1.35,date=1.35,after=1.25,floor=1.3)
-def plate_cam(n): loc,tgt,l,f,fo=cam(n,.5 if n in('wide','pull') else .35,0); return loc,tgt,l/OV.get(n,1.24),f,fo
+def views(n):
+    a,b=Vector(cam(n,0,0)[0]),Vector(cam(n,1,0)[0]); return [.5] if n in POV or (a-b).length<.3 else [.06,.5,.94]
+def plate_cam(n,q=.5): loc,tgt,l,f,fo=cam(n,q,0); return loc,tgt,l/1.3,f,fo
 def frame_of(n,x): a,b=S[n]; return min(b-1/24,a+round(x*(b-a)*24)/24)
-def do_plate(name,path):
+def do_plate(name,path,vq=.5):
     n=name.split('_')[0]; v=name.split('_')[1] if '_' in name else ''; s=bpy.context.scene
     lights(n,flick=v=='k'); apply(frame_of(n,dict(smash=.3,window=.8,behind=.25,door=.7).get(n,.5)),live=False)
     if v=='b': c=C['fut']; c.vis(True); p=fut(.0,0); p.update(hp=.12,hl=-.25,aL=(-1.2,-.2,3.95),kL='relax',dL=None,aR=(1.25,-.2,3.95),kR='relax',dR=None,rot=-.35,oL=.9,oR=.9); c.pose(x=16.5,y=13.9,**p); c.face(**p); toon.TN and None
@@ -280,58 +285,45 @@ def do_plate(name,path):
         if not(k=='fut' and v=='b'):
             for x in(*c.hand,*c.shoes,c.arms): x.o.hide_render=True   # nothing touches a surface, so no black holes when they lift off
     for o in LIVE(): o.hide_render=True
-    loc,tgt,l,f,fo=plate_cam(n); look(W['cam'],loc,tgt,l,f=f*1.0,focus=fo); s.render.filepath=path; bpy.ops.render.render(write_still=True)
-def proj_setup():
-    """world shows its pre-lit plate, projected from the plate camera: true parallax, no noise, ~2 s a frame"""
-    P=empty('PROJ'); m=toon.new('proj'); t=[x for x in m.t.nodes if x.bl_idname=='ShaderNodeOutputMaterial'][0]; tc=m.n('TexCoord'); tc.object=P; s=m.n('SeparateXYZ'); m.l(tc.outputs['Object'],s.inputs[0])
-    def ma(op,a,b): 
-        q=m.n('Math',operation=op)
-        for i,v in enumerate((a,b)):
-            if isinstance(v,(int,float)): q.inputs[i].default_value=v
-            else: m.l(v,q.inputs[i])
-        return q
-    z=ma('MULTIPLY',s.outputs[2],-1.).outputs[0]; kx=ma('DIVIDE',s.outputs[0],z); ky=ma('DIVIDE',s.outputs[1],z); fx=ma('MULTIPLY',kx.outputs[0],1.); fy=ma('MULTIPLY',ky.outputs[0],1.); cb=m.n('CombineXYZ'); m.l(ma('ADD',fx.outputs[0],.5).outputs[0],cb.inputs[0]); m.l(ma('ADD',fy.outputs[0],.5).outputs[0],cb.inputs[1])
-    im=m.n('TexImage',extension='EXTEND'); m.l(cb.outputs[0],im.inputs[0]); e=m.n('Emission'); m.l(im.outputs[0],e.inputs[0]); m.l(e.outputs[0],t.inputs[0])
-    for o in W['world_objs']:
-        for i in range(len(o.data.materials)): o.data.materials[i]=m.m
-    for l in D.lights: pass
-    for o in D.objects:
-        if o.type=='LIGHT': o.hide_render=True
-    imgs={}
-    def use(name):
-        if use.last==name: return
-        n=name.split('_')[0]
-        if name not in imgs: imgs[name]=D.images.load(f'{B}plates/{name}.png')
-        im.image=imgs[name]; loc,tgt,l,f,fo=plate_cam(n); loc=Vector(loc); P.location=loc; P.rotation_mode='QUATERNION'; P.rotation_quaternion=(Vector(tgt)-loc).to_track_quat('-Z','Y'); fx.inputs[1].default_value=l/36; fy.inputs[1].default_value=l/36*16/9; use.last=name
-    use.last=None; return use
-def live_setup(w=1920,h=1080,spp=10):
-    s=bpy.context.scene; s.render.engine='CYCLES'; c=s.cycles; c.device='CPU'; c.samples=spp; c.use_adaptive_sampling=False; c.use_denoising=False; c.max_bounces=0; c.transparent_max_bounces=24; c.pixel_filter_type='BLACKMAN_HARRIS'; s.render.use_persistent_data=True; s.render.resolution_x=w; s.render.resolution_y=h; s.view_settings.view_transform='Standard'; s.view_settings.exposure=0; s.render.image_settings.file_format='PNG'; s.render.image_settings.compression=15
-def live(use,t,path):
-    n,u,q=shot_at(t); v=flick_state(t); apply(t); use(n+('_'+v if v else ''))
+    loc,tgt,l,f,fo=plate_cam(n,vq); look(W['cam'],loc,tgt,l,f=f*1.0,focus=fo); s.render.filepath=path; bpy.ops.render.render(write_still=True)
+WD=int(os.environ.get('WIDTH','2560')); HT=WD*9//16
+def names(n): return [n]+(['behind_k','behind_b'] if n=='behind' else [])
+def stage():
+    import ep
+    class Op(ep.Stage):
+        def __init__(T): T.W=W; T.C=C; T.P=type('P',(),dict(all=staticmethod(LIVE)))(); T.live_=False; T.set='cls'
+        def qs(T,s): return views(s['n'])
+        def pcam(T,s,q=.5): loc,tgt,l,f,fo=cam(s['n'],q,0); return Vector(loc),Vector(tgt),l,{}
+    return Op()
+def live(T,t,path,d):
+    n,u,q=shot_at(t); v=flick_state(t); nm=n+('_'+v if v else ''); 
+    if T.last!=nm: apply(t); T.use(dict(n=n),[f'{d}/{nm}_{j}.png' for j in range(len(views(n)))]); T.last=nm
+    apply(t); T.weigh(q)
     if v=='k': set_tint((.20,.22,.34))
     bpy.context.scene.render.filepath=path; bpy.ops.render.render(write_still=True)
-PLATES=[]
-for n_ in S:
-    if n_ not in('title',): PLATES+=[n_]+(['behind_k','behind_b'] if n_=='behind' else [])
+ORDER=[n for n in S if n!='title']
+def shares(k):
+    cost=lambda n: 45*len(names(n))*len(views(n))/3+round((S[n][1]-S[n][0])*24); b=[[0,[]] for _ in range(k)]
+    for n in sorted(ORDER,key=cost,reverse=True): m=min(b,key=lambda q:q[0]); m[0]+=cost(n); m[1].append(n)
+    return [sorted(x,key=ORDER.index) for _,x in b]
 if __name__=='__main__':
-    reset(); setup(); s=bpy.context.scene; m=sys.argv[1]
-    if m=='st':
-        plate_setup(640,360,8)
-        for a in sys.argv[2:]: n,x=a.split(':'); t=frame_of(n,float(x)); lights(n); apply(t,live=False); s.render.filepath=f'{B}stills/{n}_{x}.png'; bpy.ops.render.render(write_still=True)
-    if m=='plates':
-        plate_setup(2112,1188,16)
-        for n in (sys.argv[2:] or PLATES):
-            p=f'{B}plates/{n}.png'
-            if os.path.exists(p): continue
-            q=time.time(); do_plate(n,B+'plates/tmp.png'); os.rename(B+'plates/tmp.png',p); print('PL',n,round(time.time()-q,1),flush=True)
-        print('PLATESDONE',flush=True)
-    if m=='lst':
-        use=proj_setup(); live_setup(960,540,8)
-        for a in sys.argv[2:]: n,x=a.split(':'); q=time.time(); live(use,frame_of(n,float(x)),f'{B}stills/L{n}_{x}.png'); print('LV',a,round(time.time()-q,2),flush=True)
-    if m=='live':
-        use=proj_setup(); live_setup(); N1=round(S['title'][0]*24); q=time.time(); L=[i for i in range(N1) if len(sys.argv)<3 or shot_at(i/24)[0] in sys.argv[2:]]
-        for i in L:
-            p=f'{B}frames/{i:04d}.png'
-            if os.path.exists(p): continue
-            live(use,i/24,B+'frames/tmp.png'); os.rename(B+'frames/tmp.png',p); print('F',i,N1,round(time.time()-q),flush=True)
-        print('LIVEDONE',flush=True)
+    m=sys.argv[1]; d='/tmp/od'; os.makedirs(d,exist_ok=True); os.makedirs(B+'seg',exist_ok=True); s=None
+    if m=='title': import post; a,b=round(S['title'][0]*24),982; post.encode(a,b,d,f'{B}seg/o{len(ORDER):02d}.mp4'); sys.exit()
+    reset(); setup(); s=bpy.context.scene
+    if m=='st':      # quick stills: st wide:.1 wide:.9
+        plate_setup(640,360,6); os.makedirs('/tmp/oq',exist_ok=True)
+        for a in sys.argv[2:]: n,x=a.split(':'); t=frame_of(n,float(x)); lights(n); apply(t,live=False); s.render.filepath=f'/tmp/oq/{ORDER.index(n):02d}{n}_{x}.png'; bpy.ops.render.render(write_still=True)
+    if m=='job':     # job k/n: final clips of a share of the opening
+        k,n_=map(int,sys.argv[2].split('/')); todo=sys.argv[3:] or shares(n_)[k]; q=time.time(); plate_setup(WD*11//10,HT*11//10,10)
+        for n in todo:
+            for nm in names(n):
+                for j,vq in enumerate(views(n)): do_plate(nm,f'{d}/{nm}_{j}.png',vq)
+                print('PL',nm,round(time.time()-q),flush=True)
+        for c in C.values():
+            for o in c.objs(): o.visible_camera=True
+        import post; T=stage(); T.last=None; T.go_live(WD,HT)
+        for n in todo:
+            a,b=round(S[n][0]*24),round(S[n][1]*24)
+            for i in range(a,b): live(T,i/24,f'{d}/f{i:05d}.png',d)
+            post.encode(a,b,d,f'{B}seg/o{ORDER.index(n):02d}.mp4'); print('SHOT',n,b-a,round(time.time()-q),flush=True)
+        print('JOBDONE',k,flush=True)

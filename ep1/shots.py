@@ -46,8 +46,9 @@ beat('b06',[(.9,two(('fut',-30,4.6,0,46,dict(push=.1)),dict(f='confused'),dict(f
 def coins(T,s,u,q,t): T.P.put(T.P.coins,Vector((A[0]+.0,A[1],0))+Vector((1.42,-.02,5.02)),(0,0,1.57),.62)
 beat('b07',[(.9,two(('hero',18,4.4,-.9,44,dict(tz=-1.1)),dict(f='worried',g='pocket',p=dict(hp=.3,gy=-.8),k=[(.55,.3,dict(aR=(.30,-1.5,5.0),dR=(-.5,-.8,-.05),kR='flat'),'b')]),dict(f='tired'))),
  (1.2,X('cor',('abs',(-1.9,-7.9,7.4),(-1.8,-7.9,7.1),(-.55,-8.02,4.85),(-.55,-8.02,4.85),46,dict(fs=2.4)),dict(),'dim',props=[lambda T,s,u,q,t: palm(T)])),(.6,two(('hero',-10,3.7,.05,54,dict(push=.12)),dict(f='worried',k=[(.1,.14,'f:shock','b')]),dict(f='tired'),hd=1))])
-beat('b08',[(1,two(('fut',-22,4.4,.1,46,dict(push=.12)),dict(f='shock'),dict(f='resolve',g='grab',p=dict(cp=.14))))])
-beat('b09',[(1.2,two(('fut',-14,3.7,.1,54,dict(push=.16)),dict(f='worried'),dict(f='sad',p=dict(gy=-.3)),hd=1)),(1.3,two(('hero',34,6.4,.2,38,dict(at2='fut',mix=.45,push=.10)),dict(f='worried',k=[(.55,.2,'f:shock')]),dict(f='sad')))],pre=.2,post=.4)
+def wt(cam,y,h,z_,**k): return X('cor',cam,dict(hero=dict(at=(-1.5,y),v=(0,-3.5),rot=None,mv='walk',b='stand',k=[],**h),fut=dict(at=(1.5,y),v=(0,-3.5),rot=None,mv='walk',b='stand',k=[],**z_)),'dim',**k)
+beat('b08',[(1,wt(('fut',-26,4.4,.1,46),22,dict(f='shock',p=dict(ht=.6)),dict(f='resolve',p=dict(ht=-.55))))])
+beat('b09',[(1.2,wt(('fut',24,3.7,.1,54),11,dict(f='worried',p=dict(ht=.6)),dict(f='sad',p=dict(ht=-.25,gy=-.3)))),(1.3,two(('hero',34,6.4,.2,38,dict(at2='fut',mix=.45,push=.10)),dict(f='worried',k=[(.55,.2,'f:shock')]),dict(f='sad',g='chest')))],pre=.2,post=.4)
 KS=(1.,3.4)
 beat('b10',[(1.,X('cls',('kab',16,5.2,-.1,44,dict(push=.10)),dict(kab=P(KS,-.3,f='laugh',g='desk',b='sit',k=[(.5,.3,'f:grin g:wave')]),dev=P((9.2,3.4),-.4,f='happy',g='desk',b='sit')),'day',grade='memory')),(1.,X('cls',('abs',(-3,-1.2,7.2),(-3,-.6,7.1),(-3,9,6.7),(-3,9,6.8),36),dict(hero=P((-4.3,8.6),.25,f='laugh',k=[(.2,.3,'g:up')]),kab=P((-1.7,8.6),-.25,f='grin',g='up',k=[(.5,.3,'g:hips f:laugh')])),'day',grade='memory')),(.7,two(('hero',12,3.8,.05,54,dict(push=.12)),dict(f='sad'),dict(f='sad'),hd=1))])
 beat('b11',[(1,two(('hero',20,4.2,-.1,46,dict(push=.10)),dict(f='angry',g='fists',loud=1.,p=dict(cp=.12),k=[(.15,.2,'g:grab')]),dict(f='sad')))],post=.1)
@@ -98,11 +99,11 @@ beat('d08',[(1,X('bed',('pov','hero',dict(d=(3.2,2.8),u=.1)),dict(hero=P(BD,bR,b
 beat('d09',[(1,X('bed',('pov','hero',dict(d=(2.3,2.0),u=.75,e='l')),dict(hero=P(BD,bR,b='bed',g='hold')),'dark',letter=dict(by='hero',tx='s1',ink=(-1,.1)),glow=1))],post=.1)
 beat('d10',[(1,X('bed',('pov','hero',dict(d=(2.4,2.1),u=.55,e='l')),dict(hero=P(BD,bR,b='bed',g='hold')),'dark',letter=dict(by='hero',tx='s2',ink=(.02,.6)),glow=1))],post=.1)
 beat('d11',[(1,X('bed',('pov','hero',dict(d=(2.6,2.3),u=.35,e='l')),dict(hero=P(BD,bR,b='bed',g='hold')),'dark',letter=dict(by='hero',tx='s3',ink=(.02,.6)),glow=1))],post=.2)
-beat('d12',[(1.2,X('bed',('pov','hero',dict(d=(3.0,2.6),u=-.1)),dict(hero=P(BD,bR,b='bed',g='hold',shake=1)),'dark',letter=dict(by='hero',tx='s4',ink=(.05,.75)),glow=1)),(.9,bd(('hero',4,3.3,.05,60,dict(push=.15)),dict(f='scared',p=dict(gy=-.5)),mood='dark',hd=1,glow=1))],post=.3)
+beat('d12',[(1.2,X('bed',('pov','hero',dict(d=(3.25,2.95),u=.10)),dict(hero=P(BD,bR,b='bed',g='hold',shake=1)),'dark',letter=dict(by='hero',tx='s4',ink=(.05,.75)),glow=1)),(.9,bd(('hero',4,3.3,.05,60,dict(push=.15)),dict(f='scared',p=dict(gy=-.5)),mood='dark',hd=1,glow=1))],post=.3)
 beat('d13',[(1.,bd(('hero',-22,4.2,0,48),dict(f='confused',g='shrug',k=[(.4,.3,'f:annoyed')]),mood='dark')),(.9,bd(('hero',12,3.6,.08,56,dict(push=.12)),dict(f='worried',k=[(.35,.4,'f:resolve')]),mood='dark',hd=1))],post=.5)
 # ============================================================= X. plan number one: the shoes
 AL=(-9.0,8.7); KB=(-2.6,8.4)
-beat('x01',[(1.,X('cls',('hero',14,4.6,0,46,dict(push=.10)),dict(hero=P((-5,8.6),.2,f='smirk',g='chin',k=[(.55,.3,'g:pointup f:grin')])),'day'))],pre=.35)
+beat('x01',[(1.,X('cls',('hero',14,4.6,0,46,dict(push=.10)),dict(hero=dict(at=(-8.2,8.8),v=(3.3,0),rot=None,mv='walk',f='smirk',b='stand',g='chin',k=[(.55,.3,'g:pointup f:grin')])),'day'))],pre=.35)
 def sh_floor(T,s,u,q,t): T.P.put(T.P.shoes,(-2.2,9.6,.0),(0,0,.35))
 def sh_hand(T,s,u,q,t):
     a=s['cast']['hero']; x,y,z,r=T.ep.root(s,'hero',u,q); l=ez_(q); R=Vector((math.sin(r)*1.55,-math.cos(r)*1.55,4.1+4.6*l)); T.P.put(T.P.shoes,Vector((x,y,0))+R,(0,0,r),.9)
@@ -122,7 +123,7 @@ beat('x10',[(1.,X('cls',('pov','hero',dict(d=(2.5,2.2),u=.1,e='l')),dict(hero=P(
 beat('x11',[(.9,X('cls',('hero',8,3.4,.1,60,dict(push=.14)),dict(hero=P((-3.4,8.6),.1,f='worried',k=[(.2,.2,'f:scared'),(.5,.1,dict(gx=.9)),(.75,.1,dict(gx=-.9))])),'day',hd=1)),(1.,X('cls',('abs',(-11.0,-1.0,12.6),(-10.8,-.6,12.4),(-3.4,8.6,5.4),(-3.4,8.6,5.4),40,dict(e='l')),dict(hero=P((-3.4,8.6),.1,f='scared',g='hold',k=[(.4,.4,dict(ht=-.8,hp=-.3))])),'dim'))],post=.7)
 # ------------------------------------------------------------- plan number two: the truth
 def co(cam,h,k,**kw): return X('cor',cam,dict(hero=P(A,hA,**h),kabc=P(Z,hZ,**k)),'day',**kw)
-beat('w01',[(1.,X('cor',('hero',16,4.4,0,46,dict(push=.10)),dict(hero=P((-1.6,-6),.15,f='resolve',k=[(.5,.3,'g:fists')])),'day'))],pre=.35)
+beat('w01',[(1.,X('cor',('hero',16,4.4,0,46,dict(push=.10)),dict(hero=dict(at=(-1.2,12),v=(0,-3.6),rot=None,mv='walk',f='resolve',b='stand',k=[])),'day'))],pre=.35)
 beat('w02',[(1.,co(('hero',22,4.6,-.1,46,dict(push=.08)),dict(f='worried',g='plead'),dict(f='confused'))),(1.,co(('hero',34,6.0,.2,38,dict(at2='kabc',mix=.45,push=.08)),dict(f='worried',g='chest',k=[(.4,.3,'g:shrug')]),dict(f='confused')))])
 beat('w03',[(.9,co(('kabc',-22,4.4,0,48,dict(push=.06)),dict(f='worried'),dict(f='confused',k=[(.3,.25,'f:laugh g:hips')]))),(.8,co(('abs',(0,-17,7.2),(0,-16,7.2),(0,-8,6.8),(0,-8,6.8),38),dict(f='annoyed'),dict(f='laugh',g='pat')))])
 beat('w04',[(1.,co(('hero',6,3.9,0,52,dict(push=.05)),dict(f='annoyed',k=[(.5,.12,'f:closed')]),dict(f='laugh'),hd=1))],pre=.2,post=.4)
@@ -132,8 +133,8 @@ z=.3; h0=(2.0,-9.6); k0=(6.0,-9.6)
 def st(cam,cast,mood='day',**kw): return X('str',cam,cast,mood,**kw)
 bys=dict(ria=P((-20,-13.4),math.pi,f='happy',z=z),sam=P((-11,17.2),.3,f='neutral',z=z))
 beat('e01',[(1.3,st(('abs',(-20,-1.0,15),(-16,-2.0,13),(6,4,5),(5,3,5),26,dict(e='l',fs=9.)),dict(hero=P(h0,math.pi,z=z,f='worried')))),(1.,st(('abs',(0,6.5,7.5),(0,3.5,7.4),(0,-19,8.6),(0,-19,8.4),32,dict(fs=8.)),dict(hero=P((0,-11),math.pi,f='worried',z=z))))],pre=.7)
-beat('e02',[(.8,st(('abs',(5.6,-11.8,8.2),(6.0,-13.2,8.3),(7.4,-18.2,8.4),(7.4,-18.2,8.4),50),dict(),props=[lambda T,s,u,q,t: T.P.clock(T.W,3,50,10+int(u*2))])),(1.1,st(('hero',18,5.2,-.2,42,dict(push=.08)),dict(hero=P(h0,math.pi,f='worried',z=z,k=[(.35,.3,dict(ht=.5)),(.7,.3,dict(ht=-.5))]))))])
-beat('e03',[(.8,st(('abs',(-9.,6.,6.),(-9.6,7.4,5.9),(-14.5,20,5.6),(-14.5,20,5.6),30,dict(fs=8.)),dict(sam=P((-11.2,16.6),2.6,f='happy',z=z,g='toss')))),(.7,st(('abs',(-13,-6.6,6.),(-14.2,-7.4,5.9),(-21,-15,5.),(-21,-15,5.),30,dict(fs=8.)),dict(ria=P((-22,-13.),math.pi-.4,f='happy',z=z,g='wave')))),(1.1,st(('abs',(13,-13,8.),(12,-12.6,7.6),(-2,4,4.),(-2,4,4.2),28,dict(fs=8.)),dict(hero=P(h0,math.pi,f='worried',z=z))))])
+beat('e02',[(.8,st(('abs',(5.6,-11.8,8.2),(6.0,-13.2,8.3),(7.4,-18.2,8.4),(7.4,-18.2,8.4),50),dict(),props=[lambda T,s,u,q,t: T.P.clock(T.W,3,50,10+int(u*2))])),(1.1,st(('hero',18,5.2,-.2,42,dict(push=.08)),dict(hero=dict(at=(-7.5,-9.6),v=(3.4,0),rot=None,mv='walk',b='stand',f='worried',z=z,k=[(.35,.3,dict(ht=.5)),(.7,.3,dict(ht=-.5))]))))])
+beat('e03',[(.8,st(('abs',(-9.,6.,6.),(-9.6,7.4,5.9),(-14.5,20,5.6),(-14.5,20,5.6),30,dict(fs=8.)),dict(sam=P((-11.2,16.6),2.6,f='happy',z=z,g='toss')))),(.7,st(('abs',(-12,-6.2,6.4),(-13,-6.8,6.3),(-21.4,-14,5.6),(-21.4,-14,5.6),28,dict(fs=8.)),dict(ria=P((-22,-13.),math.pi-.4,f='happy',z=z,g='wave')))),(1.1,st(('abs',(13,-13,8.),(12,-12.6,7.6),(-2,4,4.),(-2,4,4.2),28,dict(fs=8.)),dict(hero=P(h0,math.pi,f='worried',z=z))))])
 def cyc(x0,x1,y,back=0):
     def f(T,s,u,q,t):
         x=x0+(x1-x0)*q; T.P.put(T.P.cyc,(x,y,0),(0,.0,0)); 
@@ -185,7 +186,7 @@ beat('e22',[(.9,st(('hero',-20,3.8,0,52),dict(hero=P((2.6,-6.8),math.pi-.5,f='sc
 beat('e23',[(1.,st(('abs',(13.4,-9.2,6.6),(12.8,-8.9,6.5),(5,-3,5.1),(4.8,-2.9,5.1),24,dict(e='l',fs=8.)),dict(hero=P((2.6,-6.8),yaw((2.6,-6.8),KR),f='terror',z=z),kabc=P(KR,-1.6,f='shock',b='crouch')),'gold',livefx=[trk(-26,-21)],slow=.4))],pre=.3,post=.3)
 beat('e24',[(1.,bd(('mom',14,4.4,-.05,50,dict(push=.10)),dict(f='sad'),m=dict(f='tender',g='chest'),grade='memory')),(.9,st(('hero',2,3.0,.1,64,dict(push=.12)),dict(hero=P((2.6,-6.8),math.pi-.5,f='scared',z=z,k=[(.25,.5,'f:sad')])),'gold',hd=1,slow=.3))],pre=.15)
 beat('e25',[(1.,st(('hero',2,3.2,.14,72,dict(push=.10,tz=.05)),dict(hero=P((2.6,-6.8),math.pi-.5,f='closed',z=z,k=[(.55,.14,'f:resolve','b')])),'gold',hd=1,slow=.3))],pre=.35,post=.25)
-beat('e26',[(1.,st(('abs',(8.4,4.6,4.2),(8.6,5.2,4.4),(2.6,-7.4,5.6),(4.4,-4.,5.7),34,dict(e='l',fs=7.)),dict(hero=dict(at=(2.2,-8.4),to=(4.8,-3.4),rot=None,mv='run',f='resolve',ease='i',k=[])),'gold',slow=.75,hand=.03))],pre=.15,post=.1,mark='RUN')
+beat('e26',[(1.,st(('abs',(8.4,4.6,4.2),(8.6,5.2,4.4),(2.6,-7.4,5.8),(4.4,-4.,6.6),31,dict(e='l',fs=7.)),dict(hero=dict(at=(2.2,-8.4),to=(4.8,-3.4),rot=None,mv='run',f='resolve',ease='i',k=[])),'gold',slow=.75,hand=.03))],pre=.15,post=.1,mark='RUN')
 beat(None,[(.9,st(('abs',(3.4,13.8,5.6),(3.8,13.0,5.5),(4.0,-.6,4.7),(4.8,.2,4.7),27,dict(e='l',fs=8.)),dict(hero=dict(at=(3.4,-5.6),to=(6.2,.2),rot=None,mv='run',f='shout',ease='l',k=[]),kabc=P(KR,-1.7,f='terror',b='crouch')),'gold',livefx=[trk(-22,-9)],hand=.05,slow=.9)),(.7,st(('abs',(16.5,1.6,1.7),(15.8,1.6,1.7),(0,1.6,4.6),(0,1.6,4.6),42,dict(e='l',fs=9.)),dict(kabc=P(KR,-1.57,f='terror',b='crouch')),'gold',livefx=[trk(-17,-6)],hand=.09)),
  (.75,st(('abs',(4.8,14.4,6.0),(5.4,14.6,5.8),(6.6,2.0,4.6),(7.6,3.0,4.6),26,dict(e='l',fs=8.)),dict(hero=dict(at=(6.0,-.4),to=(8.6,3.4),rot=None,mv='run',f='shout',ease='l',k=[],p=dict(cp=.2)),kabc=P(KR,-1.3,f='terror',b='stand',to=(10.6,5.6),ease='o',k=[(.25,.3,dict(cp=-.5,pz=-.6,cl=.3)),(.2,.2,'g:up')])),'gold',livefx=[trk(-13,-3)],hand=.10,slow=.7))],d=3.0,mark='PUSH')
 beat(None,[(1,dict(st(('abs',(0,0,9),(0,0,9),(0,10,9),(0,10,9),40),dict()),white=1))],d=.95,mark='WHITE')
@@ -204,9 +205,9 @@ def pane(T,s,u,q,t): P=T.P.pane; P.hide_render=False; P.location=(GH[0]-.0,GH[1]
 beat('f05',[(1.,st(('fut',20,7.0,.9,36,dict(tz=-.6)),dict(fut=P(GH,0,f='worried',z=z,k=[(.3,.4,dict(ht=1.2)),(.6,.3,dict(ht=1.9,ct=.4))])),'gold')),(1.2,st(('fut',0,3.45,0,38,dict(push=.08)),dict(fut=P(GH,math.pi,f='worried',z=z,k=[(.4,.15,'f:shock','b')])),'gold',livefx=[pane]))])
 beat('f06',[(.9,st(('fut',0,3.3,.1,58,dict(push=.10)),dict(fut=P(GH,math.pi,f='shock',z=z,g='touchface')),'gold',livefx=[pane],hd=1)),(1.1,X('cls',('abs',(10.6,5.4,5.6),(11.0,6.2,5.8),(15.1,13.4,6.6),(15.1,13.4,6.75),36),dict(fut=P((14.9,13.3),-.45,f='tired',p=dict(aL=(-1.75,-.55,6.6),kL='claw',dL=(-.5,-.1,1),aR=(.30,-.95,4.75),kR='flat',dR=(-1,-.1,-.1),hp=.2,cp=.2),pant=1)),'door',grade='memory'))],post=.2)
 beat('f07',[(1,st(('fut',0,2.9,.12,68,dict(push=.18)),dict(fut=P(GH,math.pi,f='shock',z=z,k=[(.4,.4,'f:scared')])),'gold',livefx=[pane],hd=1))],pre=.2,post=.6)
-beat('f08',[(1.,st(('fut',24,4.4,0,46,dict(push=.08)),dict(fut=P(GH,.5,f='confused',z=z,k=[(.4,.3,'f:think g:chin')])),'gold')),(.8,st(('fut',-8,3.5,.05,56,dict(push=.10)),dict(fut=P(GH,.5,f='think',z=z,g='chin',k=[(.5,.3,'f:worried')])),'gold',hd=1))])
+beat('f08',[(1.,st(('fut',24,4.4,0,46,dict(push=.08)),dict(fut=dict(at=(-2.4,14.9),v=(2.8,0),rot=None,mv='walk',b='stand',f='confused',z=z,g='chin',k=[(.4,.3,'f:think')])),'gold')),(.8,st(('fut',-8,3.5,.05,56,dict(push=.10)),dict(fut=P(GH,.5,f='think',z=z,g='chin',k=[(.5,.3,'f:worried')])),'gold',hd=1))])
 beat('f09',[(1,st(('fut',18,4.6,-.5,42,dict(tz=-.95)),dict(fut=P(GH,.5,f='worried',z=z,g='pocket',k=[(.55,.3,'g:hold f:scared')])),'gold'))],pre=.2)
-beat('f10',[(1.2,st(('pov','fut',dict(d=(3.0,2.4),u=-.05)),dict(fut=P(GH,.5,z=z,g='hold',shake=1)),'gold',letter=dict(by='fut',tx='turn',ink=(.03,.6)),glow=1)),(.7,st(('fut',4,3.2,.1,62,dict(push=.14)),dict(fut=P(GH,.5,f='terror',z=z,p=dict(gy=-.4))),'gold',hd=1,glow=1))],pre=.35,post=.35)
+beat('f10',[(1.2,st(('pov','fut',dict(d=(3.2,2.7),u=.22)),dict(fut=P(GH,.5,z=z,g='hold',shake=1)),'gold',letter=dict(by='fut',tx='turn',ink=(.03,.6)),glow=1)),(.7,st(('fut',4,3.2,.1,62,dict(push=.14)),dict(fut=P(GH,.5,f='terror',z=z,p=dict(gy=-.4))),'gold',hd=1,glow=1))],pre=.35,post=.35)
 beat(None,[(1,dict(st(('abs',(0,0,9),(0,0,9),(0,10,9),(0,10,9),40),dict()),white=1))],d=.5,mark='BLINK')
 # ============================================================= G. the loop closes
 DR=(14.9,13.3); DS=(-7.2,3.4); PU=dict(aL=(-1.75,-.55,6.6),kL='claw',dL=(-.5,-.1,1),eL=(-1,.4,-.6))
@@ -230,7 +231,7 @@ KE=dict(b='sit',g='desk',rot=None)
 beat('h05',[(1.,X('cls',('kab2',14,5.0,-.1,44,dict(push=.12)),dict(kab2=P(DS,1.1,f='sad',b='sit',g='lap',k=[(.4,.4,'f:cry')])),'dim')),(1.1,X('cls',('kab2',4,3.3,.1,60,dict(push=.12)),dict(kab2=P(DS,1.1,f='cry',b='sit',g='lap')),'dim',hd=1))],pre=.35,post=.6)
 KQ=(-5.3,4.6); HQ=(-1.8,7.2)
 beat('h07',[(1.,X('cls',('kab2',16,4.6,0,46,dict(push=.10)),dict(kab2=P(KQ,yaw(KQ,HQ),f='cry',g='chest'),fut=P(HQ,yaw(HQ,KQ),f='shock')),'dim')),(1.,X('cls',('fut',-14,3.6,.05,54,dict(push=.12)),dict(kab2=P(KQ,yaw(KQ,HQ),f='cry'),fut=P(HQ,yaw(HQ,KQ),f='shock',k=[(.4,.5,'f:sad')])),'dim',hd=1))],pre=.25,post=.3)
-beat('h08',[(1.,X('cor',('pov','hero',dict(d=(2.9,2.5),u=.35)),dict(hero=P(A,hA,g='hold')),'dim',letter=dict(by='hero',tx='trust',ink=(-1,.1)),grade='memory')),(.6,X('cls',('fut',2,3.2,.1,62,dict(push=.10)),dict(fut=P(HQ,yaw(HQ,KQ),f='shock',k=[(.4,.3,'f:cry')])),'dim',hd=1)),(1.,X('bed',('pov','hero',dict(d=(3.0,2.7),u=-.1)),dict(hero=P(BD,bR,b='bed',g='hold')),'dark',letter=dict(by='hero',tx='s4',ink=(-1,.1)),grade='memory',glow=1))],pre=.3,post=.5)
+beat('h08',[(1.,X('cor',('pov','hero',dict(d=(2.9,2.5),u=.35)),dict(hero=P(A,hA,g='hold')),'dim',letter=dict(by='hero',tx='trust',ink=(-1,.1)),grade='memory')),(.6,X('cls',('fut',2,3.2,.1,62,dict(push=.10)),dict(fut=P(HQ,yaw(HQ,KQ),f='shock',k=[(.4,.3,'f:cry')])),'dim',hd=1)),(1.,X('bed',('pov','hero',dict(d=(3.25,3.0),u=.10)),dict(hero=P(BD,bR,b='bed',g='hold')),'dark',letter=dict(by='hero',tx='s4',ink=(-1,.1)),grade='memory',glow=1))],pre=.3,post=.5)
 beat('h06',[(1.,X('cls',('abs',(4.6,-2.6,7.),(3.8,-2.0,7.),(-4,5.6,6.2),(-4.4,5.6,6.3),34,dict(fs=6.)),dict(kab2=P((-5.3,4.6),yaw((-5.3,4.6),(-1.8,7.2)),f='sad'),fut=P((-1.8,7.2),yaw((-1.8,7.2),(-5.3,4.6)),f='shock')),'dim')),(1.2,X('cls',('kab2',4,3.2,.1,62,dict(push=.18)),dict(kab2=P((-5.3,4.6),yaw((-5.3,4.6),(-1.8,7.2)),f='sad',k=[(.45,.3,'f:resolve')])),'dim',hd=1))],pre=.3,post=.7)
 for a_,b_ in zip(SHOTS,SHOTS[1:]):
     if a_.get('white') and not b_.get('white'): b_['after_white']=1

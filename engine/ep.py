@@ -63,7 +63,7 @@ def gait(p,t,run,ph=0):
     if run: p.update(cp=.34+p.get('cp',0),aL=(-1.05,-.2+1.35*c(w),5.0+.45*max(0,-c(w))),aR=(1.05,-.2-1.35*c(w),5.0+.45*max(0,c(w))),kL='fist',kR='fist',dL=(.1,-.8,.4),dR=(-.1,-.8,.4),eL=(-.5,1,-.5),eR=(.5,1,-.5),hp=p.get('hp',0)-.12)
     elif not p.get('_arms'): p.update(aL=(-1.22,-.2+.62*c(w),3.98),aR=(1.22,-.2-.62*c(w),3.98))
 class Ep:
-    def __init__(e,shots,voices,vdir): e.S=shots; e.V=voices; e.vdir=vdir; e.env={}
+    def __init__(e,shots,voices,vdir,cams=None): e.S=shots; e.V=voices; e.vdir=vdir; e.env={}; e.C={int(k):v for k,v in json.load(open(cams)).items()} if cams and os.path.exists(cams) else {}
     def mouth(e,id,t):
         if id not in e.env:
             import soundfile as sf
@@ -86,10 +86,14 @@ class Ep:
                 if m>.06: p['mo']=max(.08,m*a.get('loud',.7)); p['cp']=p.get('cp',0)+.03*m; p['hp']=p.get('hp',0)-.05*m; p['mw']=p.get('mw',.3)*(.85+.25*((int(t*24)*5)%4)/3); p['wob']=0
         sh=a.get('shake',0)
         if sh: p['hx']=p.get('hx',0)+.014*sh*math.sin(t*50); p['cp']=p.get('cp',0)+.006*sh*math.sin(t*43)
+        if not a.get('mv') and a.get('b','stand')=='stand': w=math.sin(t*.55+i*1.7); p['px']=p.get('px',0)+.13*w; p['cl']=p.get('cl',0)-.035*w; p['ct']=p.get('ct',0)+.05*math.sin(t*.4+i); p['pz']=p.get('pz',0)-.05*abs(w)
         br=2.6 if not a.get('pant') else 9.; am=.012 if not a.get('pant') else .035
         p['cp']=p.get('cp',0)+am*math.sin(t*br+i); p['hz']=p.get('hz',0)+am*math.sin(t*br-.5+i); p['hl']=p.get('hl',0)+.018*math.sin(t*1.3+i); p['t']=t; return p
     def root(e,s,k,u,q):
         a=s['cast'][k]; x,y=a.get('at',(0,0)); z=a.get('z',0); r=a.get('rot',0)
+        if a.get('v'):   # walking at a steady pace, however long the line turns out
+            D=s['t1']-s['t0']; vx,vy=a['v']; x+=vx*q*D; y+=vy*q*D
+            if a.get('rot') is None: r=math.atan2(vx,-vy)
         if a.get('to'):
             f=ez(q,a.get('ease','l')); X,Y=a['to']; 
             if a.get('rot') is None: r=math.atan2(X-x,-(Y-y))
@@ -98,7 +102,9 @@ class Ep:
     def head(e,s,k,q=.5):
         a=s['cast'][k]; x,y,z,r=e.root(s,k,0,q); b=B.get(a.get('b','stand'),{}); h=7.75+b.get('pz',0); sc=a.get('sc',SC.get(k,1)); return Vector((x+math.sin(r)*.2*0,y,z+h*sc)),r
     def cam(e,s,q,t=0):
-        c=s['cam']; 
+        c=s['cam']; k=e.C.get(s['i'])
+        if k:   # the director's move: a curve, the point looked at, and the lens, never quite at rest
+            f=.55*q+.45*ez(q) if k.get('e','s')=='s' else q; a,m,b=map(Vector,k['p']); m=m*2-(a+b)/2; f_=max(0,min(1,f)); return a*(1-f_)**2+m*2*f_*(1-f_)+b*f_*f_,Vector(k['t'][0]).lerp(Vector(k['t'][1]),f_),k['l'][0]+(k['l'][1]-k['l'][0])*f_,dict(fs=k['fs'])
         if c[0]=='abs':
             _,l0,l1,t0,t1,lens,*o=c; o=o[0] if o else {}; f=ez(q,o.get('e','s')); L=lambda a,b:Vector(a).lerp(Vector(b),f); return L(l0,l1),L(t0,t1),lens,o
         if c[0]=='pov':   # over your own hands, at the letter
@@ -169,6 +175,11 @@ class Props:
         c=np.array(W['clock']); k=W['cr']/1.45; g=[]
         for a,L,w,d,mt,b in(((h%12+mi/60)/12,.72,.060,.10,0,.12),(mi/60,1.12,.045,.13,0,.15),(s/60,1.20,.018,.17,1,.26)): a*=math.tau; u=np.array([-math.sin(a),0,math.cos(a)])*k; g.append((sweep(np.linspace(c+[0,d,0]-u*b,c+[0,d,0]+u*L,4),w*k,.02,m=8,side=(math.cos(a),0,math.sin(a))),mt,None,0))
         g.append((blob(c+[0,.19,0],(.10*k,.05,.10*k),n=8,m=14),1,None,0)); P.hands.set(g); P.hands.o.hide_render=False
+def grow(im,j,px=9):
+    """near things are made a little fatter in the depth map, so their soft edges never get painted on the wall behind"""
+    from scipy.ndimage import minimum_filter
+    w,h=im.size; a=np.empty(w*h*4,'f4'); im.pixels.foreach_get(a); d=a.reshape(h,w,4)[...,0]; d=np.where(d<.02,1e4,d); m=minimum_filter(d,px); d=np.where(d-m>.05*d+.12,m,d); D.images.remove(im)
+    o=D.images.new('z%d_%d'%(j,int(time.time()*1e3)%10**7),w,h,float_buffer=True,is_data=True); o.pixels.foreach_set(np.repeat(d[...,None],4,2).astype('f4').ravel()); o.update(); return o
 class Stage:
     def __init__(T,ep,setname):
         [x.clear() for x in(toon.LN,toon.TN,toon.USERS,toon.IMG,toon.OLD)]; reset(); T.ep=ep; T.set=setname; T.W=SETS[setname][0](); T.P=Props(); T.C={}; T.live_=False
@@ -197,9 +208,13 @@ class Stage:
     def blocks(T,s,k,loc,q):
         """a friend whose head would hide the face we are looking at steps out of the shot, as on any film set"""
         c=s['cam']
-        if c[0] in('abs','pov') or k==c[0] or s.get('keep'): return False
+        if c[0] in('abs','pov') or k==c[0] or s.get('keep') or s['i'] in T.ep.C: return False
         a=loc.xy; b=T.ep.head(s,c[0],.5)[0].xy; x,y,_,_=T.ep.root(s,k,0,q); p=Vector((x,y)); d=b-a; L=d.length; d/=L; f=(p-a).dot(d); return -.5<f<L-.6 and abs((p-a).cross(d))<1.5+.75*(f/L)
-    def plate(T,s,path,res=(2112,1188),spp=16):
+    def qs(T,s):
+        """where along the move the room is photographed"""
+        if s['cam'][0]=='pov' or s['i'] not in T.ep.C: return [.45]
+        a,b=T.ep.cam(s,0)[0],T.ep.cam(s,1)[0]; D=(a-T.ep.cam(s,0)[1]).length; m=(a-b).length/max(D,1); return [.5] if m<.03 else [.06,.5,.94]
+    def plate(T,s,path,res=(2112,1188),spp=16,q=.45):
         SETS[T.set][1](T.W,s.get('mood','day')); sc=bpy.context.scene; ex=sc.view_settings.exposure; plate_setup(*res,spp); 
         if T.set=='str': sc.view_settings.exposure=-.10
         T.apply(s,s['t0']+.5*(s['t1']-s['t0']),plate=True); mv=[k for k in s['cast'] if s['cast'][k].get('mv') or T.set=='str']
@@ -208,31 +223,62 @@ class Stage:
             for x in(*c.hand,*c.shoes,c.arms): x.o.hide_render=True
             if k in mv: c.vis(False)
         for o in T.P.all(): o.hide_render=True
-        loc,tgt,l,o=T.pcam(s); f=o.get('fs',2.6 if s['cam'][0] not in('abs',) else 7.); fo=T.focus(s,loc,tgt); look(T.W['cam'],loc,tgt,l/OV,f=f,focus=fo,roll=o.get('roll',0)); sc.render.filepath=path; bpy.ops.render.render(write_still=True)
+        loc,tgt,l,o=T.pcam(s,q); f=o.get('fs',2.6 if s['cam'][0] not in('abs',) else 7.)*(1.3 if s['i'] in T.ep.C else 1); f=max(f,8.) if len(T.qs(s))>1 else f; fo=T.focus(s,loc,tgt); look(T.W['cam'],loc,tgt,l/OV,f=f,focus=fo,roll=o.get('roll',0)); sc.render.filepath=path; bpy.ops.render.render(write_still=True)
         for c in T.C.values():
             for o in c.objs(): o.visible_camera=True
-    def pcam(T,s): return T.ep.cam(s,.45)
+    def pcam(T,s,q=.45): return T.ep.cam(s,q)
     def focus(T,s,loc,tgt):
         c=s['cam']; 
         if c[0] in('abs','pov'): return tgt
         h,_=T.ep.head(s,c[0]); return h+(loc-h).normalized()*.9
     def go_live(T,w=1920,h=1080,spp=8):
-        W=T.W; Pj=empty('PROJ'); m=toon.new('proj'); t=[x for x in m.t.nodes if x.bl_idname=='ShaderNodeOutputMaterial'][0]; tc=m.n('TexCoord'); tc.object=Pj; s=m.n('SeparateXYZ'); m.l(tc.outputs['Object'],s.inputs[0])
-        def ma(op,a,b):
+        W=T.W; m=toon.new('proj'); t=[x for x in m.t.nodes if x.bl_idname=='ShaderNodeOutputMaterial'][0]; T.pr=[]; sumc=sumw=None
+        def ma(op,a,b=None,c=None):
             q=m.n('Math',operation=op)
-            for i,v in enumerate((a,b)):
+            for i,v in enumerate((a,b,c)):
+                if v is None: continue
                 if isinstance(v,(int,float)): q.inputs[i].default_value=v
                 else: m.l(v,q.inputs[i])
             return q
-        z=ma('MULTIPLY',s.outputs[2],-1.).outputs[0]; T.fx=ma('MULTIPLY',ma('DIVIDE',s.outputs[0],z).outputs[0],1.); T.fy=ma('MULTIPLY',ma('DIVIDE',s.outputs[1],z).outputs[0],1.); cb=m.n('CombineXYZ'); m.l(ma('ADD',T.fx.outputs[0],.5).outputs[0],cb.inputs[0]); m.l(ma('ADD',T.fy.outputs[0],.5).outputs[0],cb.inputs[1]); T.im=m.n('TexImage',extension='EXTEND'); m.l(cb.outputs[0],T.im.inputs[0]); e=m.n('Emission'); m.l(T.im.outputs[0],e.inputs[0]); m.l(e.outputs[0],t.inputs[0]); T.Pj=Pj
+        blank=D.images.new('blank',4,4)
+        for j in range(3):   # up to three photographs of the room; each wall point asks which of them really saw it
+            P=empty('PROJ%d'%j); tc=m.n('TexCoord'); tc.object=P; sp=m.n('SeparateXYZ'); m.l(tc.outputs['Object'],sp.inputs[0]); z=ma('MULTIPLY',sp.outputs[2],-1.).outputs[0]; zz=ma('MAXIMUM',z,.01).outputs[0]
+            fx=ma('MULTIPLY',ma('DIVIDE',sp.outputs[0],zz).outputs[0],1.); fy=ma('MULTIPLY',ma('DIVIDE',sp.outputs[1],zz).outputs[0],1.); u=ma('ADD',fx.outputs[0],.5).outputs[0]; v=ma('ADD',fy.outputs[0],.5).outputs[0]; cb=m.n('CombineXYZ'); m.l(u,cb.inputs[0]); m.l(v,cb.inputs[1])
+            im=m.n('TexImage',extension='EXTEND'); im.image=blank; m.l(cb.outputs[0],im.inputs[0]); de=m.n('TexImage',extension='EXTEND',interpolation='Closest'); de.image=blank; m.l(cb.outputs[0],de.inputs[0]); dz=m.n('SeparateColor'); m.l(de.outputs[0],dz.inputs[0]); dz=dz.outputs[0]
+            seen=ma('MAXIMUM',ma('LESS_THAN',z,ma('MULTIPLY_ADD',dz,1.015,.10).outputs[0]).outputs[0],ma('LESS_THAN',dz,.02).outputs[0]).outputs[0]
+            ins=ma('MULTIPLY',ma('LESS_THAN',ma('ABSOLUTE',fx.outputs[0]).outputs[0],.498).outputs[0],ma('LESS_THAN',ma('ABSOLUTE',fy.outputs[0]).outputs[0],.498).outputs[0]).outputs[0]; ins=ma('MULTIPLY',ins,ma('GREATER_THAN',z,.05).outputs[0]).outputs[0]
+            wt=ma('MULTIPLY',ma('MULTIPLY_ADD',ma('MULTIPLY',seen,ins).outputs[0],1.,.0008).outputs[0],0.); sc_=m.n('VectorMath',operation='SCALE'); m.l(im.outputs[0],sc_.inputs[0]); m.l(wt.outputs[0],sc_.inputs['Scale'])
+            if sumc is None: sumc,sumw=sc_.outputs[0],wt.outputs[0]
+            else: ad=m.n('VectorMath',operation='ADD'); m.l(sumc,ad.inputs[0]); m.l(sc_.outputs[0],ad.inputs[1]); sumc=ad.outputs[0]; sumw=ma('ADD',sumw,wt.outputs[0]).outputs[0]
+            T.pr.append(dict(P=P,fx=fx,fy=fy,im=im,de=de,w=wt))
+        dv=m.n('VectorMath',operation='SCALE'); m.l(sumc,dv.inputs[0]); m.l(ma('DIVIDE',1.,ma('MAXIMUM',sumw,1e-7).outputs[0]).outputs[0],dv.inputs['Scale']); cd=m.n('CameraData'); T.mode=m.n('MixRGB'); T.mode.inputs[0].default_value=0; m.l(dv.outputs[0],T.mode.inputs[1]); cz=m.n('CombineXYZ'); [m.l(cd.outputs['View Z Depth'],cz.inputs[i]) for i in(0,1,2)]; m.l(cz.outputs[0],T.mode.inputs[2]); e=m.n('Emission'); m.l(T.mode.outputs[0],e.inputs[0]); m.l(e.outputs[0],t.inputs[0])
         for o in W['world_objs']:
             for i in range(len(o.data.materials)): o.data.materials[i]=m.m
         for o in D.objects:
             if o.type=='LIGHT': o.hide_render=True
         s=bpy.context.scene; c=s.cycles; s.render.engine='CYCLES'; c.device='CPU'; c.samples=spp; c.use_adaptive_sampling=False; c.use_denoising=False; c.max_bounces=0; c.transparent_max_bounces=32; s.render.use_persistent_data=True; s.render.resolution_x=w; s.render.resolution_y=h; s.view_settings.view_transform='Standard'; s.view_settings.exposure=0; s.render.image_settings.file_format='PNG'; s.render.image_settings.compression=15; T.live_=True
-    def use(T,s,path):
-        T.im.image=D.images.load(path); loc,tgt,l,o=T.pcam(s); l/=OV; T.Pj.location=loc; T.Pj.rotation_mode='QUATERNION'; T.Pj.rotation_quaternion=(tgt-loc).to_track_quat('-Z','Y')@Euler((0,0,o.get('roll',0))).to_quaternion(); T.fx.inputs[1].default_value=l/36; T.fy.inputs[1].default_value=l/36*16/9
-    def frame(T,s,t,path): T.apply(s,t); bpy.context.scene.render.filepath=path; bpy.ops.render.render(write_still=True)
+    def use(T,s,paths):
+        if isinstance(paths,str): paths=[paths]
+        T.qq=T.qs(s) if len(paths)>1 else [T.qs(s)[0]]; sc=bpy.context.scene; r=sc.render; old=(r.resolution_x,r.resolution_y,sc.cycles.samples,r.filepath); hid=[(o,o.hide_render) for c in T.C.values() for o in c.objs()]+[(o,o.hide_render) for o in T.P.all()]
+        for o,_ in hid: o.hide_render=True
+        T.mode.inputs[0].default_value=1; r.image_settings.file_format='OPEN_EXR'; r.image_settings.color_depth='32'; sc.cycles.samples=1; sc.cycles.filter_width=.01; r.resolution_x,r.resolution_y=1920,1080; ims=[]
+        for j,(q,p) in enumerate(zip(T.qq,paths)):   # how far the photograph saw, pixel by pixel
+            loc,tgt,l,o=T.pcam(s,q); look(T.W['cam'],loc,tgt,l/OV,roll=o.get('roll',0)); r.filepath=p[:-4]+'_z.exr'; bpy.ops.render.render(write_still=True); ims.append(grow(D.images.load(r.filepath),j))
+        T.mode.inputs[0].default_value=0; r.image_settings.file_format='PNG'; r.image_settings.color_depth='8'; r.image_settings.compression=15; r.resolution_x,r.resolution_y,sc.cycles.samples,r.filepath=old; sc.cycles.filter_width=1.5
+        for o,h in hid: o.hide_render=h
+        for j,d in enumerate(T.pr):
+            d['on']=j<len(T.qq); d['w'].inputs[1].default_value=0.
+            if not d['on']: continue
+            loc,tgt,l,o=T.pcam(s,T.qq[j]); l/=OV; d['im'].image=D.images.load(paths[j]); d['de'].image=ims[j]; P=d['P']; P.location=loc; P.rotation_mode='QUATERNION'; P.rotation_quaternion=(Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y')@Euler((0,0,o.get('roll',0))).to_quaternion(); d['fx'].inputs[1].default_value=l/36; d['fy'].inputs[1].default_value=l/36*16/9
+    def weigh(T,q):
+        Q=T.qq
+        for j,d in enumerate(T.pr):
+            if not d['on']: d['w'].inputs[1].default_value=0.; continue
+            d['w'].inputs[1].default_value=1. if len(Q)==1 else .02+max(0.,1-abs(q-Q[j])/(Q[1]-Q[0]))**1.5 if Q[0]<=q<=Q[-1] else .02+(1. if (j==0 and q<Q[0]) or (j==len(Q)-1 and q>Q[-1]) else 0)
+    def frame(T,s,t,path):
+        T.apply(s,t)
+        if T.live_: T.weigh((t-s['t0'])/(s['t1']-s['t0']))
+        bpy.context.scene.render.filepath=path; bpy.ops.render.render(write_still=True)
     def quick(T,s,q,path,res=(640,360)):
         """cheap look at a shot: everything in one pass"""
         SETS[T.set][1](T.W,s.get('mood','day')); plate_setup(*res,6); 

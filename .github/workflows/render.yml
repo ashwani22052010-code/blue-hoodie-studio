@@ -1,37 +1,88 @@
 name: render
+# Starts when ep1/render.go is pushed. Renders the whole film on 20 machines at once, joins it, and puts the finished file under Releases.
 on:
   push:
     paths: ['ep1/render.go']
-permissions: { contents: write }
+permissions: { contents: write, actions: read }
+env: { WIDTH: '2560' }
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: { m: '${{ steps.p.outputs.m }}', n: '${{ steps.p.outputs.n }}' }
+    outputs: { m: '${{ steps.p.outputs.m }}', n: '${{ steps.p.outputs.n }}', o: '${{ steps.p.outputs.o }}', from: '${{ steps.p.outputs.from }}', name: '${{ steps.p.outputs.name }}' }
     steps:
       - uses: actions/checkout@v4
       - id: p
         run: |
-          n=$(grep '^n=' ep1/render.go | cut -d= -f2); only=$(grep '^only=' ep1/render.go | cut -d= -f2)
-          echo "n=$n" >> $GITHUB_OUTPUT
-          if [ -n "$only" ]; then echo "m=[$only]" >> $GITHUB_OUTPUT; else echo "m=[$(seq -s, 0 $((n-1)))]" >> $GITHUB_OUTPUT; fi
+          g() { grep "^$1=" ep1/render.go | cut -d= -f2; }
+          n=$(g n); only=$(g only); o=$(g opening)
+          echo "n=$n" >> $GITHUB_OUTPUT; echo "from=$(g from)" >> $GITHUB_OUTPUT; echo "name=$(g name)" >> $GITHUB_OUTPUT
+          if [ "$only" = none ]; then echo "m=[]" >> $GITHUB_OUTPUT; elif [ -n "$only" ]; then echo "m=[$only]" >> $GITHUB_OUTPUT; else echo "m=[$(seq -s, 0 $((n-1)))]" >> $GITHUB_OUTPUT; fi
+          if [ "$o" = none ]; then echo "o=[]" >> $GITHUB_OUTPUT; elif [ -n "$o" ]; then echo "o=[$o]" >> $GITHUB_OUTPUT; else echo "o=[0,1,2,3,4,5,6,7]" >> $GITHUB_OUTPUT; fi
+  opening:
+    needs: plan
+    if: needs.plan.outputs.o != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy: { fail-fast: false, matrix: { i: '${{ fromJSON(needs.plan.outputs.o) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: install
+        run: bash .github/install.sh
+      - name: render
+        run: |
+          set -o pipefail; cd demo; if [ ${{ matrix.i }} = 0 ]; then python film.py title; fi
+          python film.py job ${{ matrix.i }}/8 2>&1 | grep -E '^(PL|SHOT|JOB|Trace|  File|[A-Za-z]*Error)'
+      - uses: actions/upload-artifact@v4
+        with: { name: 'open-${{ matrix.i }}', path: 'demo/seg/*.mp4', if-no-files-found: error, retention-days: 7, compression-level: 0, overwrite: true }
   r:
     needs: plan
+    if: needs.plan.outputs.m != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 240
     strategy: { fail-fast: false, max-parallel: 20, matrix: { i: '${{ fromJSON(needs.plan.outputs.m) }}' } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - name: install
-        run: |
-          sudo apt-get update -qq; sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libgl1 libsm6 libxrender1 libegl1 ffmpeg libcairo2-dev pkg-config libraqm0 >/dev/null
-          pip install -q bpy==5.0.1 numpy pillow scipy pycairo soundfile; mkdir -p ~/.fonts; cp engine/fonts/* ~/.fonts/; fc-cache -f
+        run: bash .github/install.sh
       - name: render
         run: |
           set -o pipefail
-          python ep1/render.py job ${{ matrix.i }}/${{ needs.plan.outputs.n }} 2>&1 | grep -E '^(PL|SHOT|JOB|Trace|  File|[A-Za-z]*Error)' ; test -n "$(ls ep1/seg)"
-      - name: push clips
-        if: always()
+          python ep1/render.py job ${{ matrix.i }}/${{ needs.plan.outputs.n }} 2>&1 | grep -E '^(PL|SHOT|JOB|Trace|  File|[A-Za-z]*Error)'
+      - uses: actions/upload-artifact@v4
+        with: { name: 'seg-${{ matrix.i }}', path: 'ep1/seg/*.mp4', if-no-files-found: error, retention-days: 7, compression-level: 0, overwrite: true }
+  film:
+    needs: [plan, opening, r]
+    if: ${{ !cancelled() && needs.opening.result != 'failure' && needs.r.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: install
+        run: bash .github/install.sh
+      - name: clips of an earlier run
+        if: needs.plan.outputs.from != ''
+        uses: actions/download-artifact@v4
+        with: { path: old, merge-multiple: true, run-id: '${{ needs.plan.outputs.from }}', github-token: '${{ github.token }}' }
+      - name: clips of this run
+        uses: actions/download-artifact@v4
+        with: { path: new, merge-multiple: true }
+      - name: join
         run: |
-          mkdir r && cp ep1/seg/*.mp4 r/ && cd r && git init -q -b seg-${{ matrix.i }} && git config user.name bot && git config user.email actions@users.noreply.github.com && git add . && git commit -qm "clips ${{ github.run_number }}" && for k in 1 2 3 4 5; do git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} seg-${{ matrix.i }} && break; sleep $((RANDOM%20+5)); done
+          mkdir -p old new clips; cp old/*.mp4 clips/ 2>/dev/null || true; cp new/*.mp4 clips/ 2>/dev/null || true; ls clips | wc -l
+          python ep1/join.py join clips "${{ needs.plan.outputs.name }}.mp4"
+      - name: put it under Releases
+        env: { GH_TOKEN: '${{ github.token }}', N: '${{ needs.plan.outputs.name }}' }
+        run: |
+          gh release view "$N" >/dev/null 2>&1 || gh release create "$N" --target "$GITHUB_SHA" --title "$N" --notes "Full film, 2560x1440. Download the .mp4 below."
+          gh release upload "$N" "$N.mp4" --clobber
+      - name: small check copy
+        env: { N: '${{ needs.plan.outputs.name }}' }
+        run: |
+          mkdir r; ffmpeg -loglevel error -i "$N.mp4" -vf scale=640:-2 -c:v libx264 -crf 30 -preset fast -c:a aac -b:a 96k r/check.mp4
+          cd r && git init -q -b check && git config user.name bot && git config user.email actions@users.noreply.github.com && git add . && git commit -qm "check copy" && git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} check

@@ -1,13 +1,13 @@
 """grade, glow, shake, flash; one clip per shot with identical encoder settings so they join without re-encoding"""
-import numpy as np,subprocess,math
+import numpy as np,subprocess,math,os
 from PIL import Image,ImageFilter
 from shots import MARK,V,dur
-W,H=1920,1080; yy,xx=np.mgrid[0:H,0:W]; R2=(xx/W-.5)**2*1.5+(yy/H-.5)**2*1.9; vg=lambda k:(1-k*np.clip(R2*2-.18,0,1)).astype('f4')[...,None]
-g_=np.random.default_rng(1); GR=[np.asarray(Image.fromarray(g_.normal(0,1,(H//2,W//2)).astype('f4')).resize((W,H),Image.BICUBIC))[...,None]*1.4 for _ in range(6)]
+W=int(os.environ.get('WIDTH','2560')); H=W*9//16; PX=W/1920; yy,xx=np.mgrid[0:H,0:W]; R2=(xx/W-.5)**2*1.5+(yy/H-.5)**2*1.9; vg=lambda k:(1-k*np.clip(R2*2-.18,0,1)).astype('f4')[...,None]
+g_=np.random.default_rng(1); GR=[np.asarray(Image.fromarray(g_.normal(0,1,(540,960)).astype('f4')).resize((W,H),Image.BICUBIC))[...,None]*1.4 for _ in range(6)]
 DIM=('dim','black','dark','door'); VG={}
 HITS=[(MARK.get('BHAG',0)+.5,16,5),(MARK.get('SCREAM',0),10,6),(MARK.get('PUSH',0)+2.3,16,3)]
 def shake(t):
-    s=sum(a*math.exp(-(t-c)*k) for c,a,k in HITS if t>=c); return s*math.sin(t*73),s*math.cos(t*89)
+    s=sum(a*math.exp(-(t-c)*k) for c,a,k in HITS if t>=c); s*=PX; return s*math.sin(t*73),s*math.cos(t*89)
 def grade(im,s,t):
     ox,oy=shake(t)
     if abs(ox)+abs(oy)>.4: z=1.03; cw,ch=W/z,H/z; cx=min(W-cw/2,max(cw/2,W/2+ox)); cy=min(H-ch/2,max(ch/2,H/2+oy)); im=im.resize((W,H),Image.BICUBIC,box=(cx-cw/2,cy-ch/2,cx+cw/2,cy+ch/2))
@@ -22,7 +22,7 @@ def grade(im,s,t):
     if s.get('i')==0: x*=min(1,u/.2)
     return x*255
 def encode(s,a,b,d,out):
-    p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-crf','17','-preset','medium','-bf','0','-g','48','-pix_fmt','yuv420p','-video_track_timescale','12288','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',out],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-crf','15','-preset','medium','-bf','0','-g','48','-pix_fmt','yuv420p','-video_track_timescale','12288','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',out],stdin=subprocess.PIPE)
     for f in range(a,b):
         t=f/24
         if s.get('white'):
