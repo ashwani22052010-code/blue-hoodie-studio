@@ -1,10 +1,11 @@
-film=test1
-n=14
+film=touch
+n=20
 part=
 also=
 only=
 from=
-photos=52000212893
+photos=52020561541,52022727208
 width=1920
-name=Test-Scene
-run=3
+check=1
+name=What-If-Touch-Remembered
+run=4

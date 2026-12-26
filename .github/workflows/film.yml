@@ -20,7 +20,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.check == '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

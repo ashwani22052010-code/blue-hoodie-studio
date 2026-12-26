@@ -84,7 +84,7 @@ def lean(c,p,A,pose):
         v=max(g,key=np.linalg.norm); m=float(np.linalg.norm(v))
         if m<.02: return m
         f=max(-1.2,min(1.2,-v[1])); h=max(-1.2,min(1.2,v[0])); dn=max(0,-v[2])
-        p['cp']=max(-.25,min(1.25,p.get('cp',0)+f*.24+dn*.16)); p['ct']=max(-.8,min(.8,p.get('ct',0)+h*.18)); p['cl']=max(-.35,min(.35,p.get('cl',0)+h*.12)); p['py']=max(-1.1,min(.6,p.get('py',0)-f*.16)); p['px']=max(-.8,min(.8,p.get('px',0)+h*.22)); p['pz']=max(-2.0,p.get('pz',0)-max(0,dn-.15)*.35); pose()
+        p['cp']=max(-.25,min(1.25,p.get('cp',0)+f*.24+dn*.16)); p['ct']=max(-.8,min(.8,p.get('ct',0)+h*.18)); p['cl']=max(-.35,min(.35,p.get('cl',0)+h*.12)); p['py']=max(-1.1,min(.6,p.get('py',0)-f*.16)); p['px']=max(-.8,min(.8,p.get('px',0)+h*.22)); p['pz']=max(min(-2.0 if p.get('pz',0)>-1.9 else -2.75,p.get('pz',0)),p.get('pz',0)-max(0,dn-.15)*.35); pose()
     return m
 def apart(T,s,k,c,p,pose):
     """heads never melt together: who comes later gives way, a little sideways and back"""
