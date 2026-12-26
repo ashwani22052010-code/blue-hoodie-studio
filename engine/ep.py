@@ -5,7 +5,7 @@ import toon, sets
 from people import Person,PEOPLE,EXPR
 from things import Things,place,MX
 from places import EXPO,OUTDOOR,LIGHTS
-import life,extras,hands,grasp
+import life,extras,hands,grasp,walk
 from acting import LOOPS,alive,tread,grown,yak
 from poses import POSES
 HERE=os.path.dirname(os.path.abspath(__file__))
@@ -96,7 +96,9 @@ class Ep:
         if a.get('g'): base['_arms']=1
         D_=s['t1']-s['t0']; K=[(x[0]*D_ if x[0]<=1 and not a.get('sec') else x[0],*x[1:]) for x in a.get('k',[])]; p=track(base,K,u,sit,EXPR if new else None); i=sum(map(ord,k))
         if a.get('mv'):   # walks or runs from `at` to `to`
-            gait(p,tread(s,a,k,u,D_) if new and (a.get('v') or a.get('to')) else t if not s.get('slow') else s['t0']+u*s['slow'],a['mv']=='run',i%6)
+            if new and s.get('life') and (a.get('v') or a.get('to')): walk.gait(p,k,a,q,D_,i)
+            else: gait(p,tread(s,a,k,u,D_) if new and (a.get('v') or a.get('to')) else t if not s.get('slow') else s['t0']+u*s['slow'],a['mv']=='run',i%6)
+        if new and a.get('seat') is not None: walk.seat(p,k,a,q,D_)
         for w in range(6):   # blinks, irregular
             tb=.5+w*(2.3+(i*(w+3)%7)*.27)+(i%5)*.22-(s['t0']*1.7%1.9)
             if tb<=u<tb+.17 and p.get('eye','open')=='open' and not s.get('slow') and D_>1.25: z=(.45,.02,.02,.55)[min(3,int((u-tb)*24+.01))]; p['oL']=min(p.get('oL',1),z); p['oR']=min(p.get('oR',1),z)
@@ -115,10 +117,12 @@ class Ep:
         p['cp']=p.get('cp',0)+am*math.sin(t*br+i); p['hz']=p.get('hz',0)+am*math.sin(t*br-.5+i); p['hl']=p.get('hl',0)+.018*math.sin(t*1.3+i); p['t']=t; return p
     def root(e,s,k,u,q):
         a=s['cast'][k]; x,y=a.get('at',(0,0)); z=a.get('z',0); r=a.get('rot',0)
-        if a.get('v'):   # walking at a steady pace, however long the line turns out
+        if k in PEOPLE and a.get('mv') and s.get('life') and (a.get('v') or a.get('to')):
+            x,y,r_,_,_=walk.way(a,q,s['t1']-s['t0']); r=r_ if a.get('rot') is None else r
+        elif a.get('v'):   # walking at a steady pace, however long the line turns out
             D=s['t1']-s['t0']; vx,vy=a['v']; x+=vx*q*D; y+=vy*q*D
             if a.get('rot') is None: r=math.atan2(vx,-vy)
-        if a.get('to'):
+        if a.get('to') and not (k in PEOPLE and a.get('mv') and s.get('life')):
             f=ez(q,a.get('ease','l')); X,Y=a['to']; 
             if a.get('rot') is None: r=math.atan2(X-x,-(Y-y))
             x+=(X-x)*f; y+=(Y-y)*f
@@ -218,7 +222,7 @@ class Stage:
                     if k not in T.C: T.C[k]=Person(k) if k in PEOPLE else Char(k,**CAST[k])
     def apply(T,s,t,plate=False):
         e=T.ep; u=t-s['t0']; q=u/(s['t1']-s['t0']); loc,tgt,lens,o=e.cam(s,q,t); sh=s.get('hand',.012); loc=loc+Vector((sh*math.sin(t*1.9),sh*math.sin(t*1.3+1),sh*math.sin(t*1.6+2))); toon.CAM[0]=tuple(loc); toon.LW[0]=.055
-        look(T.W['cam'],loc,tgt,lens,roll=o.get('roll',0)); cd=(loc-tgt).normalized(); side=s.get('L',{'cls':(-.42,.0,.62),'cor':(-.42,.0,.62),'bed':(-.55,-.15,.45),'str':(-.35,-.30,.70),**LIGHTS}[T.set]); set_light(cd*.80+Vector(side)); m=s.get('mood','day'); set_tint(s.get('tint',(.62,.70,.98) if m=='dark' else (.20,.22,.34) if m=='black' else (.80,.84,.98) if m in DIM else (.98,.92,.86) if m=='lamp' else (1,.95,.88) if m=='gold' else (1.,.90,.88) if m=='dusk' else (.92,.92,.97) if m=='sad' else (.78,.84,1.) if m=='night' else (1,1,1)))
+        T.tgt=tuple(tgt); look(T.W['cam'],loc,tgt,lens,roll=o.get('roll',0)); cd=(loc-tgt).normalized(); side=s.get('L',{'cls':(-.42,.0,.62),'cor':(-.42,.0,.62),'bed':(-.55,-.15,.45),'str':(-.35,-.30,.70),**LIGHTS}[T.set]); set_light(cd*.80+Vector(side)); m=s.get('mood','day'); set_tint(s.get('tint',(.62,.70,.98) if m=='dark' else (.20,.22,.34) if m=='black' else (.80,.84,.98) if m in DIM else (.98,.92,.86) if m=='lamp' else (1,.95,.88) if m=='gold' else (1.,.90,.88) if m=='dusk' else (.92,.92,.97) if m=='sad' else (.78,.84,1.) if m=='night' else (1,1,1)))
         P=T.P; P.hide(); D_=s['t1']-s['t0']; j=0
         if 'clock' in T.W: P.clock(T.W,*s.get('clock',(10,14)),int(t*1.0)%60)   # a clock in the room always has its hands
         for k,c in sorted(T.C.items(),key=lambda x:(bool(s['cast'].get(x[0],{}).get('ride')),bool(s['cast'].get(x[0],{}).get('touch')))):   # who stands on a hand comes after the hand

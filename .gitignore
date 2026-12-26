@@ -13,3 +13,7 @@ test*/audio/*_raw.wav
 test*/audio/takes*.json
 test*/seg/
 test*/photos/
+touch/audio/*_raw.wav
+touch/audio/takes*.json
+touch/seg/
+touch/photos/

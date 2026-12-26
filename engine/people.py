@@ -32,7 +32,7 @@ def on_head(x,z,r=1.): y=-np.sqrt(np.maximum(0,1-x*x-z*z)); return np.stack([x*r
 def flower(c,n,r,up=(0,0,1)):
     c=np.asarray(c,float); n=np.asarray(n,float)/np.linalg.norm(n); s=np.cross(up,n); s/=np.linalg.norm(s); u=np.cross(n,s); M=np.stack([s,n,u],1); return [blob(c+M@np.array([math.cos(b)*r*.62,0,math.sin(b)*r*.62]),(r*.40,r*.22,r*.40),M,8,12) for b in(np.arange(5)/5*TAU+math.pi/2)],blob(c+n*r*.16,(r*.26,r*.2,r*.26),M,8,12)
 # ================================================================== drawn cloth
-INKC=(.01,.012,.03)
+INKC=(.085,.062,.215)
 class Cloth:
     """flat drawing wrapped round the body: x across the front (or back) in head radii, z up from the hem, 0..2.62"""
     W,H=2048,1024

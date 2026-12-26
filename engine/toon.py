@@ -2,7 +2,7 @@
 import bpy, math, cairo, numpy as np
 from mathutils import Vector, Matrix, Euler, Quaternion
 from rigbase import link, empty, N, U_
-D=bpy.data; INK=(.012,.012,.018)
+D=bpy.data; INK=(.0115,.0075,.046)
 def lin(h):
     h=h.lstrip('#'); c=[int(h[i:i+2],16)/255 for i in(0,2,4)]
     return tuple(x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4 for x in c)

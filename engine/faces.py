@@ -9,7 +9,7 @@ TAU=math.tau
 FACE.update(ek=None,ekL=None,ekR=None,mk=None,sk=0.,bags=0.,tears=0.,crease=0.,hatch=0.,band=0.,red=0.,lines=0.,puff=0.,nose=0.,bt=1.,drool=0.,shd=0.)
 # where things sit on each kind of head: eyes, brows, mouth, cheeks
 LAY=dict(ex=.365,ey=.03,by=.45,my=-.47,cx=.59,cy=-.24,er=1.,bg=None,wr=0,bl=0.,lash=0,brow=1.,smile=0)
-INK=(.008,.008,.014)
+INK=(.085,.055,.215)
 def pface(p,res=1024,lay=None):
     q=dict(FACE); q.update(ms=.5,mw=.28,blush=0.); q.update({k:v for k,v in p.items() if k in FACE}); P=type('P',(),q); Y=dict(LAY); Y.update(lay or {}); Y=type('L',(),Y)
     s=cairo.ImageSurface(cairo.FORMAT_ARGB32,res,res); c=cairo.Context(s); c.scale(res/(2*FS),-res/(2*FS)); c.translate(FS+P.fx,-FS+P.fy); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)

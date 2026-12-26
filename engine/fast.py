@@ -13,9 +13,15 @@ VS='''#version 330
 uniform mat4 VP,M;uniform mat3 NM;in vec3 p;in vec3 n;in vec2 uv;out vec3 W,N,O;out vec2 U;
 void main(){vec4 w=M*vec4(p,1);W=w.xyz;N=NM*n;O=p;U=uv;gl_Position=VP*w;}'''
 LIN='vec3 lin(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}\n'
+SUNF='''uniform sampler2D SW,SP;uniform mat4 LW,LP;uniform float sun;
+float pcf(sampler2D m,vec3 q,float r,float b){if(any(lessThan(q.xy,vec2(.002)))||any(greaterThan(q.xy,vec2(.998)))||q.z>.999)return 1.;float s=0.;vec2 px=r/vec2(textureSize(m,0));
+for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)s+=step(q.z-b,texture(m,q.xy+vec2(i,j)*px*.5).r);return s/25.;}
+vec3 inl(mat4 L,vec3 w){vec4 q=L*vec4(w,1);return q.xyz*.5+.5;}
+'''
 FS_='''#version 330
 in vec3 W,N,O;in vec2 U;out vec4 o;uniform vec3 base,shade,rimc,tint,L,cam;uniform vec2 ts;uniform float rim,neg;uniform sampler2D tex;const float FS=1.35;
-'''+LIN+'''void main(){vec3 n=normalize(N);if(gl_FrontFacing==(neg>.5))n=-n;float d=dot(n,L);vec3 c=mix(shade,base,smoothstep(ts.x-ts.y,ts.x+ts.y,d));
+'''+LIN+SUNF+'''uniform vec3 dim;
+void main(){vec3 n=normalize(N);if(gl_FrontFacing==(neg>.5))n=-n;float d=dot(n,L);vec3 c=mix(shade,base,smoothstep(ts.x-ts.y,ts.x+ts.y,d));
 c*=mix(.90,1.04,clamp((d+.3)/1.3,0.,1.));
 #ifdef RIM
 float f=1.-abs(dot(n,normalize(cam-W)));c=mix(c,rimc,smoothstep(.62,.70,f)*smoothstep(.38,.50,d)*rim);
@@ -29,17 +35,30 @@ t=texture(tex,U,-.5);
 #endif
 if(t.a>0.)c=mix(c,lin(clamp(t.rgb/t.a,0.,1.)),t.a);
 #endif
+if(sun>0.){float a=pcf(SW,inl(LW,W),2.2,.0035),b=pcf(SP,inl(LP,W),1.8,.006);c*=mix(dim,vec3(1),min(a,.35+.65*b));}
 o=vec4(c*tint,1);}'''
+IVS='''#version 330
+uniform mat4 VP,M;uniform mat3 NM;uniform float thin;in vec3 p;in vec3 n;in vec2 uv;out vec3 W,N,O;out vec2 U;
+void main(){vec4 w=M*vec4(p+n*thin,1);W=w.xyz;N=NM*n;O=p;U=uv;gl_Position=VP*w;}'''
+SVS='#version 330\nuniform mat4 VP,M;in vec3 p;void main(){gl_Position=VP*M*vec4(p,1);}'
+SFS='#version 330\nvoid main(){}'
+DVS='#version 330\nuniform mat4 VP,M;in vec3 p;out float z;void main(){gl_Position=VP*M*vec4(p,1);z=gl_Position.w;}'
+BFS='''#version 330
+uniform sampler2D t,d;uniform float zf,K,mx;uniform vec2 px;out vec4 o;float coc(float z){float c=(z-zf)/max(z,.05);return clamp(abs(c)-.10,0.,1.)*K*(c<0.?.55:1.);}
+void main(){vec2 u=gl_FragCoord.xy*px;float z=texture(d,u).r;z=z<.02?900.:z;float c=min(coc(z),mx);vec3 s=texture(t,u).rgb;float w=1.;
+for(int i=1;i<=40;i++){float a=float(i)*2.39996,r=sqrt(float(i)/40.)*mx;vec2 q=u+vec2(cos(a),sin(a))*r*px;float zs=texture(d,q).r;zs=zs<.02?900.:zs;float cs=min(coc(zs),mx);float need=zs<z-.4?cs:min(cs,c);float k=smoothstep(r-1.,r+1.,need);vec3 v=texture(t,q).rgb;s+=v*v*k;w+=k;}
+vec3 c0=texture(t,u).rgb;s=s-c0+c0*c0;o=vec4(sqrt(s/w),1);}'''
 INKF='#version 330\nin vec3 W,N,O;in vec2 U;out vec4 o;uniform vec3 base;void main(){o=vec4(base,1);}'
 SHF='''#version 330
 in vec3 W,N,O;in vec2 U;out vec4 o;void main(){float g=max(1.-length(O),0.);vec3 a=vec3(1),b=vec3(.52,.50,.60),c=vec3(.38,.36,.48);o=vec4(g<.55?mix(a,b,g/.55):mix(b,c,(g-.55)/.45),1);}'''
 PVS='''#version 330
-uniform mat4 VP,P0,P1,P2;in vec3 p;out vec3 a,b,c;void main(){vec4 w=vec4(p,1);a=(P0*w).xyz;b=(P1*w).xyz;c=(P2*w).xyz;gl_Position=VP*w;}'''
+uniform mat4 VP,P0,P1,P2;in vec3 p;out vec3 a,b,c,G;void main(){G=p;vec4 w=vec4(p,1);a=(P0*w).xyz;b=(P1*w).xyz;c=(P2*w).xyz;gl_Position=VP*w;}'''
 PFS='''#version 330
-in vec3 a,b,c;out vec4 o;uniform sampler2D A,B,C,Da,Db,Dc;uniform vec2 w;uniform float avg;
-'''+LIN+'''void main(){float ia=1./a.z,ib=1./b.z;vec2 ua=a.xy*ia,ub=b.xy*ib;float sa=ia>texture(Da,ua).r?w.x:0.,sb=ib>texture(Db,ub).r?w.y:0.,s=sa+sb;vec3 r;
+in vec3 a,b,c,G;out vec4 o;uniform sampler2D A,B,C,Da,Db,Dc;uniform vec2 w;uniform float avg;uniform vec3 amb,sd;
+'''+LIN+SUNF+'''void main(){float ia=1./a.z,ib=1./b.z;vec2 ua=a.xy*ia,ub=b.xy*ib;float sa=ia>texture(Da,ua).r?w.x:0.,sb=ib>texture(Db,ub).r?w.y:0.,s=sa+sb;vec3 r;
 if(s>1e-6){float k=sb/s;r=k<=0.?lin(texture(A,ua).rgb):k>=1.?lin(texture(B,ub).rgb):mix(lin(texture(A,ua).rgb),lin(texture(B,ub).rgb),k);}
 else{float ic=1./c.z;vec2 uc=c.xy*ic;r=ic>texture(Dc,uc).r?lin(texture(C,uc).rgb):mix(lin(texture(A,ua).rgb),lin(texture(B,ub).rgb),avg);}
+if(sun>0.){vec3 q=inl(LP,G);float k=1.-pcf(SP,q,2.6,.0012);if(k>.004){vec3 n=normalize(cross(dFdx(G),dFdy(G)));float f=smoothstep(.04,.16,abs(dot(n,sd)));k*=f*pcf(SW,inl(LW,G),2.2,.0022);r*=mix(vec3(1),amb,k);}}
 o=vec4(r,1);}'''
 ZVS='#version 330\nuniform mat4 VP;in vec3 p;out float z;void main(){gl_Position=VP*vec4(p,1);z=gl_Position.w;}'
 ZFS='#version 330\nin float z;out float o;void main(){o=z;}'
@@ -55,7 +74,7 @@ class Fast:
         R.rp=c.program(vertex_shader=RVS,fragment_shader=RFS); R.rp['K'],R.rp['S']=K,S; R.rv=c.vertex_array(R.rp,[(c.buffer(np.array([-1,-1,3,-1,-1,3],'f4').tobytes()),'2f','p')])
         R.pp=c.program(vertex_shader=PVS,fragment_shader=PFS); [R.pp.__setitem__(k,i) for i,k in enumerate(('A','B','C','Da','Db','Dc'))]
         R.zp=c.program(vertex_shader=ZVS,fragment_shader=ZFS); R.zf=c.framebuffer([c.texture((1920,1080),1,dtype='f4')],c.depth_renderbuffer((1920,1080))); R.ZD=1920,1080; R.heavy=None
-        R.ink=c.program(vertex_shader=VS,fragment_shader=INKF); R.ink['base']=toon.INK; R.shp=c.program(vertex_shader=VS,fragment_shader=SHF)
+        R.ink=c.program(vertex_shader=IVS,fragment_shader=INKF); R.ink['base']=toon.INK; R.ink['thin']=0.; R.sp=c.program(vertex_shader=SVS,fragment_shader=SFS); R.dp=c.program(vertex_shader=DVS,fragment_shader=ZFS); R.bp=c.program(vertex_shader=RVS,fragment_shader=BFS); R.bv=c.vertex_array(R.bp,[(c.buffer(np.array([-1,-1,3,-1,-1,3],'f4').tobytes()),'2f','p')]); mk=lambda n:(lambda t:(t,c.framebuffer([],t)))(c.depth_texture((n,n))); R.sw,R.swf=mk(3072); R.ps,R.psf=mk(2048); R.sun=0.; [setattr(x,'compare_func','') or setattr(x,'repeat_x',False) or setattr(x,'repeat_y',False) for x in(R.sw,R.ps)]; R.dt=c.texture((w,h),1,dtype='f4'); R.dt.repeat_x=R.dt.repeat_y=False; R.df=c.framebuffer([R.dt],c.depth_renderbuffer((w,h))); R.bt=c.framebuffer([c.texture((w,h),3)]); R.shp=c.program(vertex_shader=VS,fragment_shader=SHF)
     def prog(R,p):
         k=(p['rim']>0,p['img'] is not None,p['face'])
         if k not in R.pg: d=''.join(f'#define {n}\n' for n,on in zip(('RIM','TEX','FACE'),k) if on); R.pg[k]=R.c.program(vertex_shader=VS,fragment_shader=FS_.replace('#version 330\n','#version 330\n'+d))
@@ -95,8 +114,8 @@ class Fast:
             if o.type not in('MESH','CURVE') or (i.parent.original if i.is_instance and i.parent else o.original).name not in names or o.hide_render or not o.visible_camera: continue
             m=o.to_mesh(); m.calc_loop_triangles(); n=len(m.loop_triangles)
             if not n: continue
-            ix=np.empty(n*3,'i4'); m.loop_triangles.foreach_get('vertices',ix); co=np.empty(len(m.vertices)*3,'f4'); m.vertices.foreach_get('co',co); M=np.array(i.matrix_world); co=(co.reshape(-1,3)@M[:3,:3].T+M[:3,3]).astype('f4'); V.append(co); I.append(ix+nv); lo,hi=co.min(0),co.max(0); B.append((*((lo+hi)/2),np.linalg.norm(hi-lo)/2,ni,n*3)); nv+=len(co); ni+=n*3
-        c=R.c; vb=c.buffer(np.concatenate(V).tobytes()); ib=c.buffer(np.concatenate(I).astype('u4').tobytes()); return dict(va=c.vertex_array(R.pp,[(vb,'3f','p')],ib),vz=c.vertex_array(R.zp,[(vb,'3f','p')],ib),B=np.array(B))
+            ix=np.empty(n*3,'i4'); m.loop_triangles.foreach_get('vertices',ix); co=np.empty(len(m.vertices)*3,'f4'); m.vertices.foreach_get('co',co); M=np.array(i.matrix_world); co=(co.reshape(-1,3)@M[:3,:3].T+M[:3,3]).astype('f4'); V.append(co); I.append(ix+nv); lo,hi=co.min(0),co.max(0); B.append((*((lo+hi)/2),np.linalg.norm(hi-lo)/2,ni,n*3,float(o.original.visible_shadow and 'sky' not in o.name.lower() and o.original.name[:2] not in('gl','bg','sg')))); nv+=len(co); ni+=n*3
+        c=R.c; vb=c.buffer(np.concatenate(V).tobytes()); ib=c.buffer(np.concatenate(I).astype('u4').tobytes()); return dict(va=c.vertex_array(R.pp,[(vb,'3f','p')],ib),vz=c.vertex_array(R.zp,[(vb,'3f','p')],ib),vs=c.vertex_array(R.sp,[(vb,'3f','p')],ib),vd=c.vertex_array(R.dp,[(vb,'3f','p')],ib),B=np.array(B))
     def studio(R,on):
         """Blender only has to know where the skeletons are; everything heavy is taken out of its sight while the fast renderer works"""
         sc=bpy.context.scene
@@ -120,20 +139,58 @@ class Fast:
             d=np.frombuffer(R.zf.read(components=1,dtype='f4'),'f4').reshape(h,w); d=np.where(d<.02,1e4,d); m=minimum_filter(d,9); d=np.where(d-m>.05*d+.12,m,d); v=np.where(d>9e3,1e-7,1/(d*1.015+.10)).astype('f4'); v[:4]=v[-4:]=1e6; v[:,:4]=v[:,-4:]=1e6   # as in ep.grow
             t2=c.texture((w,h),1,v.tobytes(),dtype='f4'); t2.filter=(moderngl.NEAREST,)*2; a=np.asarray(Image.open(p).convert('RGB'))[::-1]; t=c.texture((a.shape[1],a.shape[0]),3,a.tobytes(),alignment=1); t.repeat_x=t.repeat_y=t2.repeat_x=t2.repeat_y=False
             R.vw.append((np.array(Matrix(((l/36,0,-.5,0),(0,l/36*16/9,-.5,0),(0,0,-1,0),(0,0,0,1)))@C.inverted()),t,t2))
+        R.sunlight(s)
         bg=bpy.context.scene.world.node_tree.nodes['Background']; R.bg=tuple(x*bg.inputs[1].default_value for x in bg.inputs[0].default_value[:3])
+    def ortho(R,c,r,D=170.):
+        """the sun looks at a circle of the world"""
+        z=-np.array(R.sd); z/=np.linalg.norm(z); x=np.cross([0,0,1.],z); x/=np.linalg.norm(x); y=np.cross(z,x); c=np.asarray(c,float); A=np.eye(4); A[0,:3],A[1,:3],A[2,:3]=x/r,y/r,-z/D; A[:3,3]=-(A[:3,:3]@c); return A
+    def sunlight(R,s):
+        """what the sun reaches in this room: once for the shot"""
+        T=R.T; c=R.c; L=[o for k,o in T.W.items() if hasattr(o,'type') and o.type=='LIGHT' and o.data.type=='SUN' and o.data.energy>.4]; R.sun=0.
+        if not L or s.get('nosun'): return
+        o=max(L,key=lambda o:o.data.energy); R.sd=tuple((o.matrix_world.to_3x3()@Vector((0,0,-1))).normalized()); k=o.data.energy; m=s.get('mood','day'); R.sun=1.; night='night' in m or 'dark' in m or 'moon' in o.name
+        R.amb=s.get('amb',(.40,.44,.62) if night else (.43,.40,.55) if T.set in getattr(__import__('ep'),'OUTDOOR',()) else (.55,.47,.50)); R.dim=s.get('dim',((.74,.73,.87) if T.set in getattr(__import__('ep'),'OUTDOOR',()) else (.88,.86,.93)) if not night else (.80,.82,.95)); R.fc=np.array(T.pcam(s,.5)[1],float); loc=np.array(T.pcam(s,.5)[0],float); d=R.fc-loc; R.fc=loc+d*min(1.,45/np.linalg.norm(d)); R.lw=R.ortho(R.fc,s.get('sunr',52.)); R.swf.use(); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND|moderngl.CULL_FACE); R.swf.clear(depth=1.); R.sp['VP'].write(f4(R.lw)); R.sp['M'].write(f4(np.eye(4)))
+        for x in R.wo['B']:
+            if x[6]: R.wo['vs'].render(vertices=int(x[5]),first=int(x[4]))
+    def cast(R,D):
+        """the shadows of people and things: every frame"""
+        c=R.c; P=[]
+        for o in D: M=R.where(o); P+=[M@Vector(v) for v in (o.bound_box[0],o.bound_box[6])]
+        P=np.array(P) if P else np.zeros((1,3)); P=P[np.linalg.norm(P-R.fc,axis=1)<48]
+        if not len(P): P=R.fc[None]
+        lo,hi=P.min(0),P.max(0); mid=(lo+hi)/2; r=min(46.,np.linalg.norm(hi-lo)/2+1.5); R.lp=R.ortho(mid,r); R.psf.use(); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND|moderngl.CULL_FACE); R.psf.clear(depth=1.); R.sp['VP'].write(f4(R.lp))
+        for o in D:
+            g=R.mesh(o); R.sp['M'].write(f4(R.where(o)))
+            for name,a,k in g['rg']:
+                if name!='ink': R.va(g,R.sp).render(vertices=k,first=a)
+    def lit(R,p):
+        if 'sun' not in p: return
+        p['sun']=R.sun if 'LP' in p else 0.
+        if not R.sun: return
+        R.sw.use(8); R.ps.use(9)
+        for k,v in(('SW',8),('SP',9)):
+            if k in p: p[k]=v
+        for k,v in(('LW',R.lw),('LP',R.lp)):
+            if k in p: p[k].write(f4(v))
+        for k,v in(('amb',R.amb),('dim',R.dim),('sd',R.sd)):
+            if k in p: p[k]=tuple(v)
     def weigh(R,q):
         Q=R.T.qq; n=len(Q); k=0 if n<3 or q<Q[1] else 1; ro=(k,k+1,2 if k==0 else 0) if n==3 else (0,0,0)
         return ro,([.02+max(0.,1-abs(q-Q[j])/(Q[1]-Q[0]))**1.5 if Q[0]<=q<=Q[-1] else .02+(1. if (j==0 and q<Q[0]) or (j==n-1 and q>Q[-1]) else 0) for j in ro[:2]] if n==3 else [1.,0.])
     def frame(R,s,t):
         T=R.T; c=R.c; T.apply(s,t); ro,wt=R.weigh((t-s['t0'])/(s['t1']-s['t0'])); bpy.context.view_layer.update(); co=T.W['cam']; cam=np.array(co.matrix_world.translation,'f4')
         VP=R.lens(co.matrix_world.normalized(),co.data.lens,R.w,R.h); vp=f4(VP)
+        VO=[x for k in T.C.values() for x in k.objs()]+T.P.all(); VO=[o for o in VO if not o.hide_render and not (o.name.startswith('bs') and o.data.materials[0].name=='shadowm')]
+        if R.sun: R.cast(VO)
+        co_=T.W['cam']; tg=getattr(T,'tgt',None); zf=(Vector(tg)-co_.matrix_world.translation).length if tg is not None else 14.; wide=zf*36/co_.data.lens; f_=max(.42,min(1.,wide/11.5)); R.thin=.055*(1-f_)*.62
         R.fb.use(); c.enable_direct(0x8DB9); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND|moderngl.CULL_FACE); R.fb.clear(*R.bg,1.); 
         # people and things first: what they hide of the room is then never painted
         D=[]; Sh=[]
         for o in [x for k in T.C.values() for x in k.objs()]+T.P.all():
             if o.hide_render: continue
             (Sh if o.name.startswith('bs') and o.data.materials[0].name=='shadowm' else D).append(o)
-        for p in (*R.pg.values(),R.ink,R.shp): R.view(p,vp,cam)
+        for p in (*R.pg.values(),R.ink,R.shp): R.view(p,vp,cam); R.lit(p)
+        R.ink['thin']=R.thin
         for ip in(0,1):
             for o in D:
                 g=R.mesh(o); Mw=R.where(o); M=np.array(Mw); neg=Mw.determinant()<0; m=f4(M); nm=np.array(Mw.to_3x3().inverted_safe(),'f4').tobytes()
@@ -142,7 +199,7 @@ class Fast:
                     if ip: p=R.ink; c.enable(moderngl.CULL_FACE); c.front_face='cw' if neg else 'ccw'
                     else:
                         q=toon.PAR[name]; p=R.prog(q)
-                        if 'VPset' not in p.extra if p.extra else True: R.view(p,vp,cam); p.extra={'VPset':1}
+                        if 'VPset' not in p.extra if p.extra else True: R.view(p,vp,cam); R.lit(p); p.extra={'VPset':1}
                         p['base'],p['shade'],p['tint'],p['L'],p['ts']=q['base'],q['shade'],toon.NOWL[1],toon.NOWL[0],(q['thr'],q['soft']); p['neg']=float(neg)
                         if q['rim']>0: p['rim'],p['rimc']=q['rim'],q['rimc']
                         if q['img']: R.pic(q['img']).use(0); p['tex']=0
@@ -150,7 +207,7 @@ class Fast:
                     p['M'].write(m); R.va(g,p).render(vertices=k,first=a)
             c.disable(moderngl.CULL_FACE); c.front_face='ccw'
         # the room
-        p=R.pp; p['VP'].write(vp)
+        p=R.pp; p['VP'].write(vp); R.lit(p)
         for j in range(3): Q,a,b=R.vw[ro[j]]; p['P%d'%j].write(f4(Q)); a.use(j); b.use(3+j)
         p['w']=tuple(wt); p['avg']=wt[1]/sum(wt)
         for x in R.seen(R.wo['B'],VP,cam): R.wo['va'].render(vertices=int(x[5]),first=int(x[4]))
@@ -158,7 +215,15 @@ class Fast:
             c.enable(moderngl.BLEND); c.blend_func=(moderngl.ZERO,moderngl.SRC_COLOR); R.fb.depth_mask=False
             for o in Sh: g=R.mesh(o); R.shp['M'].write(f4(R.where(o))); [R.va(g,R.shp).render(vertices=k,first=a) for _,a,k in g['rg']]
             R.fb.depth_mask=True; c.disable(moderngl.BLEND)
-        c.disable_direct(0x8DB9); c.disable(moderngl.DEPTH_TEST); R.out.use(); R.col.use(0); R.rp['t']=0; R.rv.render(moderngl.TRIANGLES,vertices=3); return np.frombuffer(R.out.read(components=3,alignment=1),'u1').reshape(R.h,R.w,3)[::-1]
+        c.disable_direct(0x8DB9); c.disable(moderngl.DEPTH_TEST); R.out.use(); R.col.use(0); R.rp['t']=0; R.rv.render(moderngl.TRIANGLES,vertices=3)
+        out=R.out; K=s.get('dof'); K=max(0.,min(1.,13.5/max(zf,1.)-.62)) if K is None else K
+        if K>.02:
+            R.df.use(); c.enable(moderngl.DEPTH_TEST); R.df.clear(); R.dp['VP'].write(vp)
+            for o in VO: g=R.mesh(o); R.dp['M'].write(f4(R.where(o))); R.va(g,R.dp).render()
+            R.dp['M'].write(f4(np.eye(4)))
+            for x in R.seen(R.wo['B'],VP,cam): R.wo['vd'].render(vertices=int(x[5]),first=int(x[4]))
+            c.disable(moderngl.DEPTH_TEST); R.bt.use(); R.out.color_attachments[0].use(0); R.dt.use(1); b=R.bp; b['t'],b['d'],b['zf'],b['K'],b['mx'],b['px']=0,1,zf*(1+s.get('dofz',0.)),K*.022*R.w,K*.0095*R.w,(1/R.w,1/R.h); R.bv.render(moderngl.TRIANGLES,vertices=3); out=R.bt
+        return np.frombuffer(out.read(components=3,alignment=1),'u1').reshape(R.h,R.w,3)[::-1]
     def where(R,o): return (o.parent.matrix_world if o.parent else Matrix())@o.matrix_parent_inverse@o.matrix_basis
     def view(R,p,vp,cam):
         p['VP'].write(vp)
