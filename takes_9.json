@@ -1,0 +1,37 @@
+{
+"b04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 137,
+"dur": 4.48,
+"heard": " Your own left shoe.  The dog.  You really didn't want to know that."
+},
+"d07": {
+"score": 0.98,
+"match": 1.0,
+"f0": 173,
+"dur": 3.2,
+"heard": " I already ate, he says.  He didn't."
+},
+"e10": {
+"score": 0.99,
+"match": 1.0,
+"f0": 129,
+"dur": 5.76,
+"heard": " You look at the note. It's worth almost nothing, and it's the most expensive thing you've ever held."
+},
+"h03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 137,
+"dur": 3.68,
+"heard": " And there's only one thing in this house  that you haven't touched."
+},
+"i07": {
+"score": 0.98,
+"match": 1.0,
+"f0": 124,
+"dur": 7.2,
+"heard": " Because one day, somebody might pick it up after you,  and you want them to know that somebody was here  and that he was happy."
+}
+}
