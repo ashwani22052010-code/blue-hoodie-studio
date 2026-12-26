@@ -1,0 +1,30 @@
+{
+"c02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 151,
+"dur": 6.56,
+"heard": " A man drops his keys.  You pick them up and you know exactly where he parked.  He thinks you're a genius."
+},
+"d12": {
+"score": 1.0,
+"match": 1.0,
+"f0": 132,
+"dur": 3.68,
+"heard": " He looks at it for a very long time, and then, he sits down."
+},
+"f05": {
+"score": 0.98,
+"match": 1.0,
+"f0": 125,
+"dur": 3.84,
+"heard": " waiting for you, so that you wouldn't have to go home by yourself."
+},
+"h08": {
+"score": 0.95,
+"match": 1.0,
+"f0": 190,
+"dur": 1.6,
+"heard": " You take her hand."
+}
+}
