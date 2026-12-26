@@ -1,0 +1,37 @@
+{
+"b03": {
+"score": 0.98,
+"match": 1.0,
+"f0": 124,
+"dur": 5.44,
+"heard": " the cookie jar, your little sister, last night, and the night before, and the night before  that."
+},
+"d06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 148,
+"dur": 6.88,
+"heard": " One lunchbox. Just one. Then a tiny girl walks in and asks him, what about yours?"
+},
+"e09": {
+"score": 0.94,
+"match": 1.0,
+"f0": 195,
+"dur": 1.44,
+"heard": " He bought a kite."
+},
+"h02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 136,
+"dur": 3.36,
+"heard": " Things don't remember who used them.  They remember who held on."
+},
+"i06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 137,
+"dur": 6.4,
+"heard": " but before you put it down, you stop,  and you hold it with both hands just a little longer."
+}
+}
