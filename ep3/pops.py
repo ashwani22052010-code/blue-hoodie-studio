@@ -12,5 +12,5 @@ def seg(i):
 for i in list(A):
     if not os.path.exists(f'{H}/audio/{i}.wav'): continue
     if T[i].count('पॉप')==1 and T[i].rstrip('।!').endswith('पॉप'): A[i]=[seg(i)[-1]]
-A['c09']=seg('c09'); A['i05']=[.03]; A['l04']=[.03]; A['h04']=[4.70]; A.pop('f10',None); json.dump(A,open(H+'/words.json','w')); print(A)
+A['c09']=seg('c09'); A['i05']=[.03]; A['l04']=[.03]; A['h04']=[4.70]; A['e13']=[1.6,3.61,5.57]; A.pop('f10',None); json.dump(A,open(H+'/words.json','w')); print(A)
 if len(sys.argv)>1: print(sys.argv[1],seg(sys.argv[1]))

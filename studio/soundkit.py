@@ -8,7 +8,7 @@ for s in SHOTS:
     if s['line']: sh0.setdefault(s['line'],s['t0']); sh1[s['line']]=s['t1']
 nth=lambda line,k:[s for s in SHOTS if s['line']==line][k]
 ev={}
-def note(pr,t,d,p,v): t+=rng.normal(0,.006); ev.setdefault(pr,[]).append((max(START-.05,t),d,p,int(max(1,min(127,v+rng.normal(0,4))))))
+def note(pr,t,d,p,v): t+=rng.normal(0,.006); ev.setdefault(pr,[]).append((max(0.,t),max(.05,d),p,int(max(1,min(127,v+rng.normal(0,4))))))
 def chord(pr,t,d,ps,v):
     for i,p in enumerate(ps): note(pr,t+.010*i,d,p,v)
 PNO,CEL,PIZ,STR,TREM,CEB,CELLO,BASS,TKO,WOOD,BRASS,CLAR,CHO,BSN,HARP=0,8,45,48,44,43,42,32,116,115,61,71,52,70,46
