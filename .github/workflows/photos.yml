@@ -1,5 +1,5 @@
 name: photos
-# Pushing go/photos.txt (film=, n=, width=) takes the film's room photographs on n machines. They stay as artifacts ph-<k>; the render picks them up by run number.
+# Pushing go/photos.txt (film=, n=, width=, shots= only the cameras of these shots) takes the film's room photographs on n machines. They stay as artifacts ph-<k>; the render picks them up by run number.
 on:
   push:
     paths: ['go/photos.txt']
@@ -7,12 +7,12 @@ permissions: { contents: write }
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: { m: '${{ steps.p.outputs.m }}', n: '${{ steps.p.outputs.n }}', film: '${{ steps.p.outputs.film }}', width: '${{ steps.p.outputs.width }}' }
+    outputs: { m: '${{ steps.p.outputs.m }}', n: '${{ steps.p.outputs.n }}', film: '${{ steps.p.outputs.film }}', width: '${{ steps.p.outputs.width }}', shots: '${{ steps.p.outputs.shots }}' }
     steps:
       - uses: actions/checkout@v4
       - id: p
         run: |
-          for k in film n width; do echo "$k=$(grep "^$k=" go/photos.txt | cut -d= -f2)" >> $GITHUB_OUTPUT; done
+          for k in film n width shots; do echo "$k=$(grep "^$k=" go/photos.txt | cut -d= -f2)" >> $GITHUB_OUTPUT; done
           n=$(grep "^n=" go/photos.txt | cut -d= -f2); echo "m=[$(seq -s, 0 $((n-1)))]" >> $GITHUB_OUTPUT
   p:
     needs: plan
@@ -26,6 +26,6 @@ jobs:
       - run: bash .github/install.sh
       - run: |
           set -o pipefail
-          FILM=${{ needs.plan.outputs.film }} WIDTH=${{ needs.plan.outputs.width }} python studio/photos.py ${{ matrix.i }}/${{ needs.plan.outputs.n }} 2>&1 | grep -E '^(PHOTO|Trace|  File|[A-Za-z]*Error)'
+          SHOTS=${{ needs.plan.outputs.shots }} FILM=${{ needs.plan.outputs.film }} WIDTH=${{ needs.plan.outputs.width }} python studio/photos.py ${{ matrix.i }}/${{ needs.plan.outputs.n }} 2>&1 | grep -E '^(PHOTO|Trace|  File|[A-Za-z]*Error)'
       - uses: actions/upload-artifact@v4
         with: { name: 'ph-${{ matrix.i }}', path: '${{ needs.plan.outputs.film }}/photos/*.jpg', if-no-files-found: error, retention-days: 30, compression-level: 0, overwrite: true }

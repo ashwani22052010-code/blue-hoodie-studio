@@ -3,10 +3,11 @@ import os,sys,time; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))
 import ep; from ep import *
 from setups import cam
 F=film.F; OUT=os.environ.get('PHOTOS',F+'/photos'); RW=int(os.environ.get('WIDTH','1920')); SPP=int(os.environ.get('SPP','9'))
+ONE=os.environ.get('SHOTS','').replace(',',' ').split()   # only the cameras of these shots
 def name(st,su,mood,j): return f'{OUT}/{st}_{su}_{mood}_{j}.jpg'
 def todo():
     """[(set, setup, mood)] that the shots really use"""
-    return list(dict.fromkeys((s['set'],s['su'],s['mood']) for s in SHOTS if s.get('su')))
+    return list(dict.fromkeys((s['set'],s['su'],s['mood']) for s in SHOTS if s.get('su') and (not ONE or str(s['i']) in ONE)))
 def main(k,n):
     L=sorted(todo()); E=Ep([],{},'' ); os.makedirs(OUT,exist_ok=True); L=L[k*len(L)//n:(k+1)*len(L)//n]; t0=time.time()
     for st in dict.fromkeys(a for a,_,_ in L):

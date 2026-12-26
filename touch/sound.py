@@ -124,7 +124,7 @@ for s in SHOTS:
 sh_=lambda l,n=0:[s for s in SHOTS if s['line']==l][n]
 s=sh_('c04',0); put(fx,modes(420,((1,1,.18),(2.4,.7,.10),(4.1,.4,.06)),.09,.9),s['t0']+.28*(s['t1']-s['t0']),1.25); cheer(sh_('c04',1)['t0'],2.6,.26); cheer(sh_('c04',0)['t0']+.9,1.4,.12)
 s=sh_('t01',2); whoosh(s['t0']-.35,.5,.30,900,6000); clap(s['t0']+.34*(s['t1']-s['t0']),.5); s=sh_('d03',2); whoosh(s['t0'],.55,.5,150,1200); put(fx,lp(nz(.2),300)*np.exp(-tt(.2)/.05),s['t0']+.62*(s['t1']-s['t0']),1.4)
-s=sh_('a05',0); u=tt(s['t1']-s['t0']); put(fx,bp(nz(len(u)/SR),500,2400)*(.7+.3*np.sin(u*40))*np.minimum(1,u*6),s['t0'],.12); s=sh_('e05',0); u=tt(1.6); put(fx,(np.sin(2*np.pi*392*u)+np.sin(2*np.pi*494*u)+.7*np.sin(2*np.pi*587*u))*np.hanning(len(u))**.5,sh_('e05',2)['t0']-.2,.11)
+s=sh_('a05',0); u=tt(s['t1']-s['t0']); put(fx,bp(rng.standard_normal(len(u)),500,2400)*(.7+.3*np.sin(u*40))*np.minimum(1,u*6),s['t0'],.12); s=sh_('e05',0); u=tt(1.6); put(fx,(np.sin(2*np.pi*392*u)+np.sin(2*np.pi*494*u)+.7*np.sin(2*np.pi*587*u))*np.hanning(len(u))**.5,sh_('e05',2)['t0']-.2,.11)
 s=sh_('p02',0); boom(s['t0'],.45); s=sh_('d04',0); boom(s['t0']+.05,.35); [hb(x,.10) for x in np.arange(sh_('d04',1)['t0'],sh_('d04',1)['t1'],.85)]; [hb(x,.10) for x in np.arange(S_('h08')+.2,X('h08'),.9)]
 s=sh_('f01',0); [put(fx,lp(nz(1.8),90,3)*np.exp(-tt(1.8)/.6),s['t0']+.1,5.),whoosh(s['t0'],.8,.2,300,3000)]; [step(t,.32,rng.uniform(-.4,.4)) for t in np.arange(S_('f09'),X('f09'),.24)]
 s=sh_('b04',1); [put(fx,bp(nz(.12),250,900)*np.hanning(int(.12*SR)),s['t0']+x,.5) for x in(.15,.42)]; s=sh_('i03',1); [put(fx,bp(nz(.10),300,1100)*np.hanning(int(.10*SR)),s['t0']+x,.22) for x in(.4,.8,1.2)]

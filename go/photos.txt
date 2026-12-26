@@ -1,4 +1,5 @@
 film=touch
-n=20
+n=1
 width=1920
-run=3
+shots=26,193
+run=4
