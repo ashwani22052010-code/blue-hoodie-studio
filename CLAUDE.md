@@ -51,6 +51,17 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
 - 2026-12-26: the owner sent 11 character sheets (kept in `sheets/`): from the next film on use exactly these people, in full detail.
 - 2026-12-26: more sheets are coming: places (school, college, hospital, streets), dogs and other things. Keep each in `sheets/`, build it in `engine/`, show it in the library.
 
+- 2026-12-26: **render in 20 parts (`n=20`)**, because 20 machines run at once. Not 60 or 80.
+- 2026-12-26: movement, expressions and places as real and alive as possible, in the look of the sheets.
+- 2026-12-26: the owner's pictures are examples, not a limit: add or redesign whatever the script and the scene need.
+- 2026-12-26: other chats may add pictures and build things here too. The owner also wants to make videos from a phone without Claude, with the Gemini API on GitHub (not built yet).
+
+## If you are a chat that adds pictures or things
+- New pictures go to `sheets/inbox/` (see the note there). A picture alone changes nothing in a film: it has to be built in `engine/`.
+- Pull first, commit small, push to `main`. Never force-push: another chat may be working at the same time.
+- **Do not touch `ep1/render.go` or `voice.go`** unless a film is to be rendered: pushing them starts 20 machines.
+- Do not change people, places or things that exist. Look at a still of what you built before you push it.
+
 ## Making a new episode
 1. Copy `ep1/` to `ep2/` without `audio/`, `cams.json`, `force.json`, `track.m4a`. Point the paths in `.github/workflows/*.yml` at the new folder. `join.py` and `START` in `shots.py` expect the `demo/` opening: a new episode has none, so set `START=0` and take the opening out of `join.py` and out of `render.go` (`opening=none`).
 2. Write the story and `script.py`. Tell the owner the story in a few lines first if they did not give one.
@@ -58,11 +69,11 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
 4. `shots.py`: acting and places. `dry.py` runs every frame's maths without rendering.
 5. `direct.py`, then look at stills of the start and end of every shot (`q.sh`), and fix what is hidden or cut off in `force.json`.
 6. `sound.py`, then `join.py audio`.
-7. **Run one whole part locally at `WIDTH=640` before the farm** (`WIDTH=640 python ep1/render.py job 0/80`): a wrong folder once cost a full run.
+7. **Run one whole part locally at `WIDTH=640` before the farm** (`WIDTH=640 python ep1/render.py job 0/20`): a wrong folder once cost a full run.
 8. Set `name=` in `render.go`, push. The film appears under Releases by itself; a small copy goes to the `check` branch, look at it before telling the owner it is done.
 
 ## render.go
-`n` parts, `only` part numbers to redo (blank = all, `none` = no part), `opening` 0-7 (blank = all, `none`), `from` run number whose finished clips are reused, `name` of the release.
+`n` parts (use 20), `only` part numbers to redo (blank = all, `none` = no part), `opening` 0-7 (blank = all, `none`), `from` run number whose finished clips are reused, `name` of the release.
 If a part fails: fix it, then push `only=<that part>`, `opening=none`, `from=<id of the first run>`.
 
 ## Local setup
