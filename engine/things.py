@@ -174,6 +174,32 @@ BUILD.update(phone1=lambda:phone('chat1'),phone2=lambda:phone('chat2'),phone4=la
  coin=lambda:[disc((0,0,.03),.18,.05,'coinm',.7)],milk=lambda:[lathe([(.02,0),(.20,0),(.25,.62),(.23,.62),(.02,.50)],'glassy',ol=.6),lathe([(.02,.02),(.19,.02),(.236,.50),(.02,.51)],'milk',ol=.1)],
  kheer=lambda:[lathe([(.02,0),(.9,0),(1.6,.75),(1.72,.80),(1.60,.86),(1.45,.76),(.02,.70)],'blue',ol=.8),disc((0,0,.72),1.50,.05,'milk',.1)]+[(blob((1.0*math.cos(i*2.4)*(.4+.6*(i%3)/2),1.0*math.sin(i*2.4)*(.4+.6*(i%3)/2),.78),(.14,.09,.05),None,8,12),'penc' if i%2 else 'leaf2',None,.4) for i in range(9)],
  **{f'letter{i}':(lambda i:lambda:[page(2.4,1.72,f'let{i}','paper',0,th=.004)])(i) for i in range(6)})
+def _busside():
+    from PIL import Image as PI,ImageDraw,ImageFont; import os
+    im=PI.new('RGB',(2048,640),(247,190,38)); d=ImageDraw.Draw(im); d.rectangle((0,392,2048,424),fill=(30,30,38)); d.rectangle((0,470,2048,484),fill=(30,30,38)); f=ImageFont.truetype(os.path.dirname(os.path.abspath(__file__))+'/fonts/deva.ttf',96); t='आदर्श विद्यालय'; w=d.textlength(t,font=f); d.text(((2048-w)/2,492),t,font=f,fill=(120,24,24))
+    for i in range(6):
+        x=70+i*322; d.rounded_rectangle((x,70,x+270,340),26,fill=(30,30,38)); d.rounded_rectangle((x+16,86,x+254,324),18,fill=(168,214,232)); d.polygon([(x+30,324),(x+110,86),(x+150,86),(x+70,324)],fill=(205,234,244)); d.line((x+16,205,x+254,205),fill=(30,30,38),width=8)
+        if i in(0,1,3,4):  # children look out
+            hx=x+135+(i%2)*24-12; hc=((36,34,46),(74,46,34))[i%2]; d.ellipse((hx-62,196,hx+62,320),fill=(255,253,248),outline=(30,30,38),width=8); d.chord((hx-66,184,hx+66,310),182,358,fill=hc,outline=(30,30,38),width=6); [d.ellipse((hx+q-6,256,hx+q+6,276),fill=(30,30,38)) for q in(-20,20)]; d.arc((hx-22,262,hx+22,296),15,165,fill=(30,30,38),width=6); d.rectangle((x+16,312,x+254,324),fill=(168,214,232))
+    return im
+TEX.update(busside=lambda:_pil(_busside())); COL.update(busside='#F7BE26',bus='#F7BE26',busd='#1E1E26',busw='#A8D6E8',buslt='#FFF2C0',red2='#D23B2E',cupw='#FBF7EE',cupb='#3E7CB8')
+def bus():
+    """a yellow school bus, +x is forward, 21 long"""
+    g=[(bx3((0,0,5.2),(20,7.2,7.0),.55),'bus',None,1.4),(bx3((0,0,8.95),(19.2,6.6,.7),.3),'cream',None,1.),(bx3((11.0,0,3.9),(3.6,6.8,3.8),.7),'bus',None,1.4),(bx3((9.98,0,6.9),(.25,6.0,2.7),.1),'busw',None,.8),(bx3((12.9,0,2.2),(.5,7.2,.9),.2),'busd',None,.8),(bx3((-10.2,0,2.2),(.5,7.2,.9),.2),'busd',None,.8),(bx3((12.85,0,3.9),(.2,3.2,1.6),.1),'busd',None,.6)]
+    for y in(-2.6,2.6): g.append((blob((12.9,y,4.0),(.25,.55,.55),None,12,20),'buslt',None,.7)); g.append((blob((-10.1,y,4.6),(.2,.35,.35),None,10,16),'red2',None,.6))
+    for x in(8.6,-6.6):
+        for s in(-1,1): g+=[(sweep(np.array([[x,s*3.0,1.35],[x,s*3.75,1.35]]),1.35,m=36,side=(1,0,0),cap=(.15,.15)),'busd',None,1.),(sweep(np.array([[x,s*3.6,1.35],[x,s*4.02,1.35]]),.62,m=24,side=(1,0,0),cap=(.15,.15)),'grey',None,.6)]
+    for s in(-1,1): p=page(19.2,5.9,'busside','bus',0,(0,-3.66,5.35),th=.01); g.append((p[0]@(I3 if s<0 else rot(0,0,math.pi)).T,*p[1:]))
+    return g
+def bx3(c,s,b): x,y,z=c; a,b_,h=s; P=np.array([[x,y,z-h/2],[x,y,z-h/2+b],[x,y,z+h/2-b],[x,y,z+h/2]]); k=np.array([1-b/max(a,.01),1,1,1-b/max(a,.01)]); return sweep(P,a/2*k,b_/2*k,32,side=(1,0,0),cap=(.02,.02),ex=9.)
+def cup(broken=False):
+    prof=[(.02,0),(.20,0),(.27,.10),(.31,.42),(.32,.62),(.285,.62),(.27,.42),(.02,.10)]; g=lathe(prof,'cupw',m=36,ol=.7); band=lathe([(.312,.40),(.322,.42),(.327,.50),(.318,.52)],'cupb',m=36,ol=.1); h=(sweep(spl([(.30,0,.52),(.52,0,.52),(.55,0,.26),(.30,0,.16)],14),.045,m=10,side=(0,1,0)),'cupw',None,.6)
+    if not broken: return [g,band,h]
+    G=g[0]; m=G.shape[1]; a=np.arange(m)/m*TAU; out=[]
+    for k,(sg,off,ang) in enumerate(((1,(.16,0,.02),.5),(-1,(-.17,.02,0),-.45))):   # two halves, a jagged edge between them
+        H=G.copy(); x=H[...,0]*sg; cut=.03*np.sign(np.sin(H[...,2]*26)); x=np.maximum(x,cut); H[...,0]=x*sg; out.append((H@rot(0,ang,0).T+np.array(off),'cupw',None,.7))
+    out.append((sweep(np.array([[.36,-.18,.02],[.44,-.10,.02],[.40,-.02,.03]]),[.03,.07,.02],[.02,.03,.02],8,side=(0,0,1)),'cupb',None,.4)); return out
+BUILD.update(bus=bus,cup=cup,cupbroken=lambda:cup(True))
 class Things:
     """builds a thing the first time it is asked for"""
     def __init__(t): t.o={}; t.mk={}; t.i={}

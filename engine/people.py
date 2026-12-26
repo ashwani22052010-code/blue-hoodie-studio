@@ -63,6 +63,10 @@ def letterB(k,cx,cz,h,fill,b=0,edge=None):
     f=lambda P,g=0:[(cx+((x-.38)*(1+g))*h,cz+((z-.5)*(1+g))*h) for x,z in P]
     if edge: k.poly(f(BP,.26),edge,9,b=b)
     k.poly(f(BP),fill,10,b=b); [k.poly(f(q),edge or k.base,8,b=b) for q in BH]
+def mark_(k,ch,cx,cz,h,fill):
+    """K for Keshu, P for Parthu, on the pocket"""
+    P=dict(K=[(.0,0),(.0,1),(.24,1),(.24,.62),(.56,1),(.86,1),(.46,.54),(.90,0),(.58,0),(.24,.42),(.24,0)],P=[(.10,0),(.10,1),(.52,1),(.74,.94),(.84,.76),(.80,.56),(.62,.42),(.35,.40),(.35,0)])[ch]; q=lambda L:[(cx+(x-.45)*h,cz+(z-.5)*h) for x,z in L]; k.poly(q(P),fill,13)
+    if ch=='P': k.poly(q([(.35,.60),(.35,.82),(.50,.82),(.60,.71),(.50,.60)]),k.base,8)
 def folds(k,base,bust=False):
     s=(*dk(base,.50),.75)
     for q in(-1,1): k.line([(q*.90,1.62),(q*.80,1.42),(q*.74,1.18)],8); k.line([(q*.34,.62),(q*.46,.52),(q*.60,.50)],6,s)
@@ -75,7 +79,9 @@ def vneck(k,shirt,z0,wd=.44,edge=None,band=.0,bcol=None):
 def body_tex(kind,base,o):
     k=Cloth(); k.base=base; L=lin; D=dk(base); s=lambda h:_s(h); hem=.24
     if kind=='hoodie':
-        t=cloth_tex('hoodie',shade=(*dk(base),.5)); k.c.save(); k.c.translate(0,k.H*.045); k.c.scale(1,.955); k.c.set_source_surface(t,0,0); k.c.paint(); k.c.restore(); return k.s
+        t=cloth_tex('hoodie',shade=(*dk(base),.5)); k.c.save(); k.c.translate(0,k.H*.045); k.c.scale(1,.955); k.c.set_source_surface(t,0,0); k.c.paint(); k.c.restore()
+        if o.get('mark'): mark_(k,o['mark'],.0,.60,.56,_s(o.get('markc','#FFD23C')))
+        return k.s
     if kind=='track':
         folds(k,base,True); k.band(0,hem,(*D,.35)); k.hoop(hem); w=(.86,.90,.91); k.line([(0,0),(0,2.62)],26,curve=False); k.line([(0,0),(0,2.62)],13,(*w,1),curve=False); k.c.set_dash([9,9]); k.line([(0,0),(0,2.62)],4,(.35,.40,.42,1),curve=False); k.c.set_dash([]); k.poly([(-.05,2.18),(.05,2.18),(.07,1.98),(-.07,1.98)],w,8)
         for q in(-1,1): k.line([(q*.72,.52),(q*.52,.92)],28,curve=False); k.line([(q*.72,.52),(q*.52,.92)],15,(.93,.96,.96,1),curve=False)
@@ -190,6 +196,12 @@ def head_parts(o,L):
     def edge(a,H,k): q=np.append(np.arange(len(a)),0); P=np.stack([k*np.sin(H)*np.sin(a),-k*np.sin(H)*np.cos(a),k*np.cos(H)],1)[q]; m_=np.abs(np.append(a,math.pi))<1.9; add(sweep(P[m_],.021,m=6),'ink2',None,.05)
     if h=='flick':          # rocker: bald ball with three flicks in front
         for P,r in(([(.10,-.42,.90),(.20,-.50,1.10),(.42,-.52,1.22)],(.15,.13,.02)),([(.26,-.50,.82),(.42,-.58,1.0),(.66,-.56,1.06)],(.15,.12,.02)),([(.36,-.58,.72),(.56,-.64,.80),(.74,-.60,.84)],(.12,.09,.015))): add(tip(P,r,12,14),w,None,1)
+    if h in('short','side','curly'):      # everybody else in town
+        F=dict(short=[(-.97,-.02),(-.95,.20),(-.84,.44),(-.55,.66),(-.25,.74),(0,.72),(.25,.75),(.55,.66),(.84,.44),(.95,.20),(.97,-.02)],side=[(-.97,-.02),(-.95,.22),(-.86,.42),(-.62,.52),(-.20,.60),(.22,.72),(.34,.82),(.52,.70),(.84,.44),(.95,.20),(.97,-.02)],curly=[(-.97,.02),(-.95,.24),(-.82,.48),(-.50,.66),(0,.72),(.50,.66),(.82,.48),(.95,.24),(.97,.02)])[h]; a,H=hairline(F,[(84,96),(100,106),(140,116),(180,120)],300)
+        G,UV=cap(a,H,lambda a,t,u:(.07+.11*np.clip(np.cos(t),0,1)**.8)*np.sin(min(1,u*3+.25)*math.pi/2)+.008*np.sin(a*13)*u); add(G,w,UV,1); [add(blob((sd*1.0,.04,-.08),(.10,.13,.17),rot(0,0,sd*.35),10,16),'skin',None,.8) for sd in(-1,1)]
+        if h=='short': [add(tip([(x,-.55,.86),(x+.06,-.74,1.02),(x+.20,-.80,1.10)],(.15,.13,.02),12,14),w,None,1) for x in(-.36,-.12,.12)]
+        if h=='side': add(tip([(.34,-.52,.90),(.0,-.78,.92),(-.40,-.80,.76),(-.72,-.66,.56)],(.10,.20,.19,.02),14,18),w,None,1)
+        if h=='curly': r_=np.random.default_rng(3); [add(blob((1.02*math.sin(q)*math.sin(t),-1.02*math.sin(q)*math.cos(t),1.02*math.cos(q)),(.23,.23,.20),None,10,14),w,None,1) for q,t in [(.15,0)]+[(.55,j*1.05) for j in range(6)]+[(.95,j*.63+.3) for j in range(10) if abs(((j*.63+.3+math.pi)%(2*math.pi))-math.pi)>.0]]
     if h=='sporty':
         a=np.linspace(-math.pi,math.pi,96,endpoint=False); T=rot(R(-17),0,0)
         S=np.stack([np.stack([k*np.sin(t)*np.sin(np.append(a,math.pi)),-k*np.sin(t)*np.cos(np.append(a,math.pi)),k*np.cos(t)*np.ones(97)],1) for t,k in((R(60),1.035),(R(66),1.065),(R(76),1.065),(R(83),1.035))]).transpose(1,0,2)@T.T; add(sheet(S,.05),'band',None,1)
@@ -205,7 +217,8 @@ def head_parts(o,L):
         for sd in(-1,1):
             for P,r in(([(sd*.90,.22,-.30),(sd*1.02,.18,-.62),(sd*1.03,.10,-.90),(sd*1.28,.04,-1.06)],(.20,.25,.20,.015)),([(sd*.74,.52,-.42),(sd*.84,.52,-.80),(sd*.82,.44,-1.02),(sd*1.0,.40,-1.18)],(.24,.28,.21,.015)),([(sd*.42,.74,-.45),(sd*.44,.78,-.84),(sd*.34,.72,-1.10),(sd*.44,.72,-1.24)],(.25,.29,.22,.02))): add(tip(P,r,14,18),w,None,1)
         add(tip([(0,.84,-.40),(0,.92,-.80),(0,.84,-1.08),(.05,.84,-1.24)],(.25,.30,.24,.02),14,18),w,None,1)
-        pt,md=flower(on_head(np.array(.70),np.array(.50))*1.17,on_head(np.array(.62),np.array(.40)),.235); [add(x,'petal',None,.7) for x in pt]; add(md,'pin',None,.6)
+        if o.get('plain'): pt,md=[],None
+        else: pt,md=flower(on_head(np.array(.70),np.array(.50))*1.17,on_head(np.array(.62),np.array(.40)),.235); [add(x,'petal',None,.7) for x in pt]; md is not None and add(md,'pin',None,.6)
         for sd in(-1,1): add(tip([(0,1.10,-.16),(sd*.15,1.17,-.12),(sd*.30,1.12,-.16)],(.03,.13,.105),12,12,.5,side=(0,0,1)),'bow',None,.8)
         add(blob((0,1.15,-.16),(.07,.07,.08),None,8,12),'bow',None,.8)
     if h=='sister':
@@ -461,6 +474,9 @@ class Person(Char):
         if key!=c.last: c.img=put_image(c.img,pface(kw,c.res,c.lay)); c.last=key
     # ------------------------------------------------------------ places to hang things
     def grip(c,i): p,M=c.wr[i]; r=c.root.matrix_world; return r@(Matrix.Translation(Vector(p+M@(np.array([0,-.10,-.42])*c.b.hand)))@Matrix(M).to_4x4())
+    def top(c,i,x,y,r=.20):
+        """height of the skin of a hand at a place: what stands there touches it"""
+        me=c.hand[i].o.data; V=np.empty(len(me.vertices)*3,'f4'); me.vertices.foreach_get('co',V); M=np.array(c.root.matrix_world); V=V.reshape(-1,3)@M[:3,:3].T+M[:3,3]; d=np.hypot(V[:,0]-x,V[:,1]-y); V=V[d<max(r,np.sort(d)[12])]; return float(V[:,2].max())-toon.LW[0]*.72*c.lk*c.sc
     def mount(c,v,x=0,y=0): return c.root.matrix_world@(Matrix.Translation(Vector(c.at(v,x,y)))@Matrix(c.F[int(np.clip(v,0,1)*18)]).to_4x4())
 def _box(s,M,c,b=.10,ex=4.5): z=s[2]/2; f=np.linspace(0,math.pi/2,6); h=np.concatenate([-z+b*(1-np.cos(f)),[0],(z-b*(1-np.cos(f)))[::-1]]); q=np.concatenate([np.sin(f),[1],np.sin(f)[::-1]]); P=np.stack([h*0,h*0,h],1); k=1-(1-q)*min(.9,2*b/s[0]); k2=1-(1-q)*min(.9,2*b/s[1]); return sweep(P,s[0]/2*k,s[1]/2*k2,48,cap=(.04,.04),ex=ex)@np.asarray(M).T+np.asarray(c)
 def _ribs(base):

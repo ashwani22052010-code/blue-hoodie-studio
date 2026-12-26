@@ -154,18 +154,31 @@ def pface(p,res=1024,lay=None):
     if P.puff>0: K(.6*P.puff); [curve((sd*.55,my+.12),(sd*.62,my+.06),(sd*.62,my-.02),(sd*.56,my-.07),.016) for sd in(-1,1)]
     if P.drool>0: el(mx+w+.03,my-.12,.055,.055); c.set_source_rgba(.86,.94,1,.8); c.fill_preserve(); c.set_source_rgb(.55,.70,.85); c.set_line_width(.014); c.stroke()
     # ---- tears and sweat over everything
-    if P.tears>0:
+    if P.tears>0:      # water stands in the eye, a drop swells on the lid, sticks, runs down the cheek and leaves a wet line
+        q=P.tears; import cairo as ca
         for sd in(-1,1):
-            x=sd*(Y.ex+.02); y=Y.ey-.04; L=1.02*P.tears; ed=lambda k:.80*sd; f=P.t*2.2
-            c.move_to(x-.13,y); c.curve_to(x-.13+sd*.02,y-.18,x-.09+sd*.10,y-.42,x-.085+sd*.12,y-L); c.line_to(x+.095+sd*.16,y-L); c.curve_to(x+.11+sd*.14,y-.42,x+.14+sd*.03,y-.18,x+.14,y); c.curve_to(x+.06,y-.05,x-.06,y-.05,x-.13,y); c.close_path(); c.set_source_rgba(.68,.86,.97,.92); c.fill_preserve(); c.set_source_rgb(.33,.60,.82); c.set_line_width(.022); c.stroke()
-            c.set_source_rgba(1,1,1,.85); [line([(x+sd*.05+sd*.07*(((i*.37+f*.5)%1)),y-.10-L*.8*((i*.37+f*.5)%1)),(x+sd*.055+sd*.085*((i*.37+f*.5)%1),y-.20-L*.8*((i*.37+f*.5)%1))],.026) for i in(0,1)]
-            if P.tears>.8:
-                for i,(a,b,r) in enumerate(((.88,-.02,.060),(.97,-.20,.045))): drop(c,sd*a,b+Y.ey,r,sd*.5)
+            ex,ey=sd*(Y.ex+.02),Y.ey; sh=.5+.5*math.sin(P.t*7+sd)
+            g=ca.LinearGradient(0,ey-.17,0,ey-.06); g.add_color_stop_rgba(0,.60,.82,.98,.95); g.add_color_stop_rgba(1,.80,.93,1,.0); c.move_to(ex-.16,ey-.085); c.curve_to(ex-.09,ey-.205,ex+.09,ey-.205,ex+.16,ey-.085); c.curve_to(ex+.07,ey-.13+.012*sh,ex-.07,ey-.13-.012*sh,ex-.16,ey-.085); c.close_path(); c.set_source(g); c.fill(); el(ex-.05+.05*sh,ey-.148,.030,.013); c.set_source_rgba(1,1,1,.95); c.fill()
+            for n in range(1 if q<.7 else 2):
+                T=3.1 if q<.7 else 2.5; f=((P.t+sd*.62+n*T*.5+9)/T)%1; x0=ex+sd*(.05-.10*n); path=lambda v:(x0+sd*(.05*v+.085*v*v)+.008*math.sin(v*9),ey-.165-(1.02+.06*n)*v)
+                if f<.30: a=f/.30; r=.012+.040*a; v=0.; al=1.
+                else: a=(f-.30)/.62; r=.052; k_=min(1,a); v=k_+.045*math.sin(k_*3*2*math.pi)*(1-k_); v=max(0,min(1.,v*v*.55+v*.45)); al=1. if a<1 else max(0,1-(a-1)*9)
+                if f>=.30:   # the wet line behind it
+                    m=22; fade=al*(1 if a<.8 else max(.0,1-(a-.8)*2.2)); pts=[path(v*w/(m-1)) for w in range(m)]
+                    for w in range(m-1): b_=w/(m-1); c.set_line_width(.016+.022*b_); c.set_source_rgba(.66,.85,.97,(.18+.42*b_)*fade); c.move_to(*pts[w]); c.line_to(*pts[w+1]); c.stroke()
+                x,y=path(v); y-=r*.6
+                if v<.985: bead(c,x,y,r,al,min(1,.55+v),sd*.10*v)
     if P.sweat>0:
         for i,(x,y,r) in enumerate(((.80,.36,.075),(-.86,.26,.06),(.90,-.06,.05),(-.70,.66,.05))):
             f=min(1,max(0,P.sweat*4-i));
             if f>0: drop(c,x,y-.10*((P.t*.45+i*.31)%1),r*f,0)
     return s
+def bead(c,x,y,r,al=1.,st=1.,tilt=0):
+    """a real drop: see-through, dark towards the light, a bright caustic below, a small window of light"""
+    import cairo as ca
+    c.save(); c.translate(x,y); c.rotate(-tilt); h=r*(1.0+.95*st); c.move_to(0,h); c.curve_to(r*.42,h*.45,r,r*.35,r,-r*.12); c.arc_negative(0,-r*.12,r,0,math.pi); c.curve_to(-r,r*.35,-r*.42,h*.45,0,h); c.close_path()
+    g=ca.LinearGradient(0,h,0,-r*1.1); g.add_color_stop_rgba(0,.52,.76,.94,.75*al); g.add_color_stop_rgba(.55,.70,.88,.99,.88*al); g.add_color_stop_rgba(1,.93,.985,1,.97*al); c.set_source(g); c.fill_preserve(); c.set_source_rgba(.25,.50,.74,.75*al); c.set_line_width(max(.006,r*.17)); c.stroke()
+    c.save(); c.translate(-r*.34,r*.10); c.rotate(.3); c.scale(.6,1); c.arc(0,0,r*.27,0,7); c.restore(); c.set_source_rgba(1,1,1,.98*al); c.fill(); c.arc(r*.30,-r*.52,r*.13,0,7); c.set_source_rgba(1,1,1,.8*al); c.fill(); c.restore()
 def drop(c,x,y,r,tilt=0):
     c.save(); c.translate(x,y); c.rotate(-tilt); c.move_to(0,r*1.9); c.curve_to(r*.5,r*.9,r,r*.4,r,-r*.1); c.arc_negative(0,-r*.1,r,0,math.pi); c.curve_to(-r,r*.4,-r*.5,r*.9,0,r*1.9); c.close_path(); c.set_source_rgb(.66,.86,.98); c.fill_preserve(); c.set_source_rgb(.18,.42,.66); c.set_line_width(.018); c.stroke(); c.arc(-r*.3,0,r*.25,0,7); c.set_source_rgb(1,1,1); c.fill(); c.restore()
 

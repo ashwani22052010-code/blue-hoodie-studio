@@ -5,6 +5,7 @@ import toon, sets
 from people import Person,PEOPLE,EXPR
 from things import Things,place,MX
 from places import EXPO,OUTDOOR,LIGHTS
+import life,extras
 from acting import LOOPS,alive,tread,grown,yak
 from poses import POSES
 HERE=os.path.dirname(os.path.abspath(__file__))
@@ -104,7 +105,9 @@ class Ep:
                 if m>.06: p['mo']=max(.08,m*a.get('loud',.7)); p['cp']=p.get('cp',0)+.03*m; p['hp']=p.get('hp',0)-.05*m; p['mw']=p.get('mw',.3)*(.85+.25*((int(t*24)*5)%4)/3); p['wob']=0; p['mk']=None
         sh=a.get('shake',0)
         if sh: p['hx']=p.get('hx',0)+.014*sh*math.sin(t*50); p['cp']=p.get('cp',0)+.006*sh*math.sin(t*43)
-        if new: yak(p,a,u,q,D_); alive(p,s,a,k,u,t,D_,i)
+        if new:
+            yak(p,a,u,q,D_); alive(p,s,dict(a,gaze=0) if a.get('look') is not None and s.get('life') else a,k,u,t,D_,i)
+            if s.get('life'): life.live(e,s,k,p,a,u,q,D_,t)
         elif not a.get('mv') and a.get('b','stand')=='stand': w=math.sin(t*.55+i*1.7); p['px']=p.get('px',0)+.13*w; p['cl']=p.get('cl',0)-.035*w; p['ct']=p.get('ct',0)+.05*math.sin(t*.4+i); p['pz']=p.get('pz',0)-.05*abs(w)
         br=2.6 if not a.get('pant') else 9.; am=.012 if not a.get('pant') else .035
         p['cp']=p.get('cp',0)+am*math.sin(t*br+i); p['hz']=p.get('hz',0)+am*math.sin(t*br-.5+i); p['hl']=p.get('hl',0)+.018*math.sin(t*1.3+i); p['t']=t; return p
@@ -222,7 +225,7 @@ class Stage:
             a=s['cast'][k]; p=e.acting(s,k,u,q,t); p0=e.acting(s,k,max(0,u-.07),q,t-.07) if not plate else p; p['sw']=max(-.6,min(.6,-(p.get('cl',0)-p0.get('cl',0)+.5*(p.get('ct',0)-p0.get('ct',0)))*6+.05*math.sin(t*2.1))); p['swy']=max(-.5,min(.8,(p.get('cp',0)-p0.get('cp',0))*4)); x,y,z,r=e.root(s,k,u,q); p['z']=p.get('z',0)+z
             p.update(x=x,y=y,rot=r,sc=grown(a,u,q,D_) if k in PEOPLE else a.get('sc',SC.get(k,1))); zz=p['sc'] if k in PEOPLE else 1
             if a.get('ride'):   # standing on somebody's palm: ('mother','R',(dx,dy,dz))
-                w_,sd,off=a['ride']; g_=T.C[w_].grip(0 if sd=='L' else 1).translation; x,y,z=g_.x+off[0],g_.y+off[1],g_.z+off[2]; p.update(x=x,y=y); p['z']=z
+                w_,sd,off=a['ride']; g_=T.C[w_].grip(0 if sd=='L' else 1).translation; x,y,z=g_.x+off[0],g_.y+off[1],T.C[w_].top(0 if sd=='L' else 1,g_.x+off[0],g_.y+off[1])+off[2]; p.update(x=x,y=y); p['z']=z
             c.res=2048 if s.get('hd') else 1024
             if k in PEOPLE:   # what they wear today and what their pose holds
                 ps=look_up(a['pose'],k) if a.get('pose') else None; c.on=set(PEOPLE[k].get('wear',[]))|({'glass'} if PEOPLE[k].get('glass') else set())|set(a.get('on',[]))|set(ps['on'] if ps else []); c.on-=set(a.get('off',[]))|({'neckphones'} if 'phones' in c.on else set()); p['rot']=r+(ps['p'].get('rot',0) if ps else 0); p['z']+=(ps['p'].get('z',0)*c.sc*zz if ps else 0)

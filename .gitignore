@@ -9,3 +9,7 @@ ep1/seg/
 demo/seg/
 ep*/seg/
 ep*/photos/
+test*/audio/*_raw.wav
+test*/audio/takes*.json
+test*/seg/
+test*/photos/
