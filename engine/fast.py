@@ -7,7 +7,7 @@ import os; os.environ.setdefault('LIBGL_ALWAYS_SOFTWARE','1')
 import math,numpy as np,bpy,moderngl,toon
 from PIL import Image
 from mathutils import Matrix,Vector,Euler
-from scipy.ndimage import minimum_filter
+from scipy.ndimage import minimum_filter,gaussian_filter
 SRGB8=0x8C43
 VS='''#version 330
 uniform mat4 VP,M;uniform mat3 NM;in vec3 p;in vec3 n;in vec2 uv;out vec3 W,N,O;out vec2 U;
@@ -228,9 +228,16 @@ class Fast:
         try: B=R.frame1(s,t).astype('f4')
         finally: R.skip=()
         a=[v(q,t) if callable(v) else v for v in g.values()]; a=sum(a)/len(a); m=np.clip(np.abs(A-B).max(2,keepdims=True)/18.,0,1); w=s.get('glow',0.); w=w(q,t) if callable(w) else w; A=A*(1-w)+np.array([255,236,196],'f4')*w; o=B+(A-B)*a*m
+        if w>.3 and s.get('mood')=='dawn':      # against a bright sky: warm glass with a shining edge
+            A=A*.86+np.array([255,226,170],'f4')*.14; s8=m[::8,::8,0]; H=gaussian_filter(s8,R.w/8*.020); H=np.asarray(Image.fromarray((np.clip(H,0,1)*255).astype('u1')).resize((R.w,R.h),Image.BILINEAR),'f4')[...,None]/255; a=min(1.,a*1.25); return np.clip(B+(A-B)*a*m+H*(1-m)*np.array([60,44,14],'f4')*(w/.42)*(1.2-a)*1.6,0,255).astype('u1')
+        if w>.3:      # made of light: the lines stay dark, the rest shines, and there is a halo round her
+            l=np.clip(1.25-A.mean(2,keepdims=True)/255*1.9,0,1); f_=A*.60+np.array([255,232,186],'f4')*.40; o=B*(1-m*a*(.30+.70*l))+f_*m*a*(1-l)*1.02
+            s8=m[::8,::8,0]*(a if a<.8 else .8*(1-(a-.8)*5)); H=gaussian_filter(s8,R.w/8*.030)+.6*gaussian_filter(s8,R.w/8*.075); H=np.asarray(Image.fromarray((np.clip(H,0,1)*255).astype('u1')).resize((R.w,R.h),Image.BILINEAR),'f4')[...,None]/255; o+=H*np.array([92,74,44],'f4')*(1-.5*m)*min(1.,w/.42)
+            return np.clip(o,0,255).astype('u1')
         return np.clip(o+m*w*10,0,255).astype('u1')
     def frame1(R,s,t):
-        T=R.T; c=R.c; T.apply(s,t)
+        T=R.T; c=R.c
+        if not R.skip: T.apply(s,t)
         for k in R.skip:
             if k in T.C: T.C[k].vis(False)
             for key,x in T.P.t.o.items():
