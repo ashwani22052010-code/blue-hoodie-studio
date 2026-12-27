@@ -1,7 +1,7 @@
 """FILM=x python studio/check.py [set] : the owner's list, looked at by a machine, before anything is rendered. Every fault = one line FAULT; the render workflow stops when there is one.
  1 nobody inside another person (feet, bodies, heads)   2 the hand really reaches the thing it holds, the feet do not float
  3 who we look at is not hidden behind something or somebody, no face cut off by the edge   4 no eyes shut for a whole shot   5 places with nobody in them   6 a clock that disagrees with the light"""
-import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import film,shots; from ep import *; import fast; from shots import SHOTS,V,CAMS
+import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import film,shots; from ep import *; import fast,solid; from shots import SHOTS,V,CAMS
 from mathutils.bvhtree import BVHTree
 E=Ep(SHOTS,V,film.F+'/audio'); E.C=CAMS; N=0
 def fault(s,k,t): global N; N+=1; print(f"FAULT {k} shot {s['i']} {s['line']} {s['set']}: {t}",flush=True)
@@ -22,6 +22,7 @@ for st in sorted({s['set'] for s in SHOTS if not IDS or str(s['i']) in IDS}):
         for q in (.12,.37,.63,.9):
             try: T.apply(s,s['t0']+q*D)
             except Exception as x: fault(s,'CRASH',repr(x)[:160]); break
+            for a_ in solid.measure(T,s): fault(s,'SOLID',f'{a_[0]}: {a_[1]} is {a_[2]} deep at {q}')
             bpy.context.view_layer.update(); H={}
             for k in s['cast']:
                 c=T.C[k]; H[k]=(c.root.matrix_world@Vector(c.hc),c.sc*c.P.sc)

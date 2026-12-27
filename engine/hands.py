@@ -115,7 +115,7 @@ GRIPS={}
 def G(name,grip='main',**k): GRIPS.setdefault(name,{})[grip]=dict(dict(z=-.32,d=.0,use=(1,1,1,1),thumb=True),**k)
 def frame(g,flip):
     """thing -> hand, both in the size of the hand"""
-    n=nz(np.array(g['n'],float)); x=np.array(g['th'],float)*(-1 if flip else 1); x=nz(x-n*(x@n)); y=-n; z=np.cross(x,y); A=np.stack([x,y,z],1); o=np.array(g['p'],float)*g['sc']; org=o-A@np.array([g.get('x',0.)*(-1 if flip else 1),-.112-g['d'],g['z']]); H=np.eye(4); H[:3,:3]=A; H[:3,3]=org; return Matrix(H)   # hand -> thing (thing scaled)
+    n=nz(np.array(g['n'],float)); x=np.array(g['th'],float)*(-1 if flip else 1); x=nz(x-n*(x@n)); y=-n; z=np.cross(x,y); A=np.stack([x,y,z],1); o=np.array(g['p'],float)*g['sc']+nz(np.array(g['th'],float))*g.get('sh',0.); org=o-A@np.array([g.get('x',0.)*(-1 if flip else 1),-.112-g['d'],g['z']]); H=np.eye(4); H[:3,:3]=A; H[:3,3]=org; return Matrix(H)   # hand -> thing (thing scaled)
 _done={}
 def taken(name,grip,ratio,flip,build):
     """(matrix hand -> scaled thing, bend of the fingers). ratio: size of the thing measured in hands"""
@@ -149,3 +149,19 @@ GRIPS['cricketball']['tips']=dict(GRIPS['cricketball']['main'],z=-.50); G('stack
 G('quilt','a',p=(1.0,-.30,.10),n=(0,.25,-1),th=(-1,0,0),z=-.42,spread=(.05,0,0,-.05)); G('quilt','b',p=(-.6,-.30,.10),n=(0,.25,-1),th=X_,z=-.42)
 GRIPS['satchel2']=GRIPS['satchel']; GRIPS['tiffine']=GRIPS['tiffin']; GRIPS['umbrella']['low']=dict(GRIPS['umbrella']['main'],p=(0,.085,-.42))
 G('guitar','neck',p=(0,-.065,1.75),n=(0,-1,0),th=Z_,z=-.36); G('guitar','low',p=(0,-.065,.75),n=(0,-1,0),th=Z_,z=-.36); G('teddy',p=(-.42,0,-.05),n=X_,th=Z_,z=-.30); G('teddy','other',p=(.42,0,-.05),n=(-1,0,0),th=Z_,z=-.30); G('fish',p=(0,.16,.5),n=(0,-1,0),th=Z_,z=-.34)
+
+ROUND={'cup','glass','jar','plate','cricketball','football','kettle','cookie','bowl','bucket','pot','lantern','torch','ball','candle','mug'}   # may stand turned any way: nobody sees a difference
+def pair(name,gr):
+    """two hands on one round thing never take the same spot: one from the left, one from the right. Returns the names of the two grips (left hand, right hand)"""
+    if isinstance(gr,(tuple,list)) and gr[0]!=gr[1]: return tuple(gr)
+    g0=gr[0] if isinstance(gr,(tuple,list)) else gr; g=GRIPS.get(name,{}).get(g0)
+    if g is None: return (g0,g0)
+    if name not in ROUND:      # a handle, a bat, a box: beside each other
+        for q,sx in(('_l',-1),('_r',1)): GRIPS[name].setdefault(g0+q,dict(g,sh=sx*.29))
+        return (g0+'_l',g0+'_r')
+    if abs(g['n'][2])>.7:      # from above or below: beside each other
+        for q,sx in(('_l',-1),('_r',1)): GRIPS[name].setdefault(g0+q,dict(g,p=(g['p'][0]+sx*.0,g['p'][1],g['p'][2]),th=(sx*-1.,0,0) if abs(g['th'][0])>.5 else g['th']))
+        return (g0+'_l',g0+'_r') if g0+'_l' in GRIPS[name] else (g0,g0)
+    r=math.hypot(g['p'][0],g['p'][1]); long_=abs(g['p'][2])<1e-6 and name in('rope','polep')
+    for q,sx in(('_l',-1),('_r',1)): GRIPS[name].setdefault(g0+q,dict(g,p=(sx*r,0,g['p'][2]),n=(-sx,0,0)) if name!='cup' else dict(g,p=(0,sx*r,g['p'][2]),n=(0,-sx,0)))
+    return (g0+'_l',g0+'_r')

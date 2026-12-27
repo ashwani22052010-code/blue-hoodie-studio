@@ -6,7 +6,7 @@ from people import Person,PEOPLE,EXPR
 from things import Things,place,MX
 from places import EXPO,OUTDOOR,LIGHTS
 import land
-import life,extras,hands,grasp,walk,moving
+import life,extras,hands,grasp,solid,walk,moving
 from acting import LOOPS,alive,tread,grown,yak
 from poses import POSES
 HERE=os.path.dirname(os.path.abspath(__file__))
@@ -242,16 +242,27 @@ class Stage:
                 if s.get('life') and a.get('mv')!='run':
                     for h_,w_ in(('kL',0),('kR',1)):    # empty fingers are never quite still
                         if w_ not in c.aim and k in MAINS: F_=np.array(hands.shape(p[h_])); F_[:12]+=np.repeat([.07*math.sin(t*1.7+w_*2+j*.8+len(k)) for j in range(4)],3); p[h_]=F_
+            if k in PEOPLE: c.push={0:np.zeros(3),1:np.zeros(3)}; c.elb={0:np.zeros(3),1:np.zeros(3)}; c.slip={0:np.zeros(3),1:np.zeros(3)}
             c.pose(**p)
             if k in PEOPLE and c.aim:
                 go=lambda:c.pose(**p); c.miss=grasp.lean(c,p,c.aim,go)
                 if grasp.second(T,c,p,c.aim,TH,__import__('things').BUILD): go(); c.miss=max(c.miss,grasp.lean(c,p,{i:d for i,d in c.aim.items() if d['must']},go))
             if k in PEOPLE and s.get('life'): grasp.apart(T,s,k,c,p,lambda:c.pose(**p)); c.when=(s['i'],t)
+            if k in PEOPLE:
+                go=lambda c=c,p=p,TH=TH:(c.pose(**p),grasp.second(T,c,p,c.aim,TH,__import__('things').BUILD) and c.pose(**p)); c.TH=TH; c.p_=p; c.go_=go
+                if s.get('solid',1) and not plate: c.inside=solid.solve(T,s,k,c,p,TH,go); c.sewn=(s['i'],t)
             c.face(**p)
-            if k in PEOPLE: c.vis(True); place(P.t,c,list(ps['th'] if ps and not a.get('empty') else [])+[h for h in a.get('hold',[]) if not grasp.is_new(h)],q); grasp.put(T,c,p,TH)
+            if k in PEOPLE: c.vis(True); place(P.t,c,list(ps['th'] if ps and not a.get('empty') else [])+[h for h in a.get('hold',[]) if not grasp.is_new(h)],q)
             if s['cam'][0]=='pov' and s['cam'][1]==k: c.vis(True,head=False); c.torso.o.hide_render=True
             if not plate and not a.get('ride') and (T.set in OUTDOOR or a.get('mv') or s.get('lib')) and not a.get('noblob'):
                 b=P.sh[j]; j+=1; b.hide_render=False; b.location=(x,y,z+(.34 if T.set=='str' and (y<-5.2 or y>13.2) and not z else .05*min(1,zz*1.2))); zk=zz if k in PEOPLE else SC.get(k,1); b.scale=(1.75*zk*(c.sc if s.get('lib') else 1),1.25*zk*(c.sc if s.get('lib') else 1),1)
+        if not hasattr(T,'solidw') and not plate: T.solidw=solid.room(T)
+        now=[(k,c) for k,c in T.C.items() if getattr(c,'sewn',None)==(s['i'],t) and k in s['cast'] and k in PEOPLE]
+        if s.get('solid',1) and not plate:       # once more, now that everybody stands where they stand
+            for k,c in now:
+                if not s['cast'][k].get('bg') and any(q is not c and not s['cast'][m].get('bg') and (q.root.matrix_world.translation-c.root.matrix_world.translation).length<7*c.sc for m,q in now): c.inside=solid.solve(T,s,k,c,c.p_,c.TH,c.go_,first=False,n=5)
+        for k,c in T.C.items():
+            if k in PEOPLE and k in s['cast'] and hasattr(c,'TH') and not T.blocks(s,k,loc,q): grasp.put(T,c,c.p_,c.TH)
         if s.get('letter'):
             L=s['letter']; k=L['by']; pw,nn,up=e.paper(s,k); x,y,z,r=e.root(s,k,u,q); dz=L.get('dz',0); w0,wd=L.get('ink',(0,.01)); pr=max(0,min(1,(u-w0*D_)/(wd*D_))); key=(L['tx'],round(pr,2)); 
             if key!=P.lk: P.li=put_image(P.li,pil_surf(paper_img(PAPERS[L['tx']][1],pr,head=PAPERS[L['tx']][0]))); P.lk=key

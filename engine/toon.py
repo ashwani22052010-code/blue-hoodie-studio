@@ -89,13 +89,19 @@ def unfold(G):
     if L.min()<1e-4: return G
     T/=L; k=np.gradient(T,axis=0)/L; k[0]=k[-1]=0; k=np.apply_along_axis(lambda v:np.convolve(np.pad(v,1,mode='edge'),(.25,.5,.25),'valid'),0,k); K=np.linalg.norm(k,axis=1)
     o=G-c[:,None]; d=(o*k[:,None]).sum(2); ex=np.maximum(0,d-.80); return G-k[:,None]*(ex/np.maximum(K,1e-6)[:,None]**2)[...,None] if ex.any() else G
+PIDS={}
+def part_of(name,k,n):
+    """which piece of a body a grid belongs to: left/right limb, palm, each finger (the line between two pieces needs to know)"""
+    if name.startswith(('arms_','legs_')): return 1 if k<n/2 else 2
+    if name.startswith('hand'): return 1 if k<2 else k
+    return 1
 class Part:
     """One mesh object made of closed (n rings x m) grids; carries its own inverted-hull outline."""
     def __init__(s,name,parent,mats): s.name=name; s.par=parent; s.mats=mats; s.o=None
     def set(s,grids,lw=1.,bias=0.):
         C=None
         if bias and CAM[0] is not None: C=np.array(s.par.matrix_world.inverted()@Vector(CAM[0]))   # grids: list of (G[n,m,3], material index, UV[n,m,2] or None, outline?)
-        V=[];off=0; first=s.o is None; F=[];MI=[];UV=[]
+        V=[];off=0; first=s.o is None; F=[];MI=[];UV=[]; PG=[]
         for g in grids:
             G,mi,uv=g[0],g[1],g[2] if len(g)>2 else None; ol=(g[3] or -.2) if len(g)>3 else 1.
             if s.name.startswith('arms_') and G.shape[0]>6: G=unfold(G)
@@ -126,13 +132,14 @@ class Part:
                 w=uvq[...,0].max(1)-uvq[...,0].min(1)>.5; t=uvq[w]; t[...,0]=np.where(t[...,0]<.5,t[...,0]+1,t[...,0]); uvq[w]=t
                 UV.append(uvq.reshape(-1,2)); UV.append(np.zeros((len(q)*4,2)))
             off+=2*n*m
+            if first: PG.append(np.full(2*n*m,part_of(s.name,len(PG),len(grids)),'f4'))
         V=np.concatenate(V).astype('f4')
         if first:
             me=D.meshes.new(s.name); Fq=np.concatenate(F); me.vertices.add(len(V)); me.loops.add(Fq.size); me.polygons.add(len(Fq))
             me.vertices.foreach_set('co',V.ravel()); me.loops.foreach_set('vertex_index',Fq.ravel().astype('i')); me.polygons.foreach_set('loop_start',np.arange(0,Fq.size,4,dtype='i'))
             me.polygons.foreach_set('material_index',np.array(MI,dtype='i')); me.update(calc_edges=True); me.uv_layers.new(name='UVMap').data.foreach_set('uv',np.concatenate(UV).astype('f4').ravel()); me.shade_smooth()
             for x in s.mats: me.materials.append(x)
-            me.materials.append(ink()); s.o=link(D.objects.new(s.name,me),s.par)
+            me.materials.append(ink()); s.o=link(D.objects.new(s.name,me),s.par); PIDS[me.name]=np.concatenate(PG)
         else: s.o.data.vertices.foreach_set('co',V.ravel()); s.o.data.update()
         VER[s.o.data.name]=VER.get(s.o.data.name,0)+1
         return s
