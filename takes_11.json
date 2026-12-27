@@ -1,0 +1,37 @@
+{
+"b04": {
+"score": 0.99,
+"match": 1.0,
+"f0": 129,
+"dur": 4.0,
+"heard": " She doesn't even say it.  She just looks at you.  You know that look."
+},
+"d07": {
+"score": 1.0,
+"match": 1.0,
+"f0": 141,
+"dur": 3.2,
+"heard": " The bus driver honks twice.  Then he just drives around you."
+},
+"e17": {
+"score": 0.97,
+"match": 1.0,
+"f0": 121,
+"dur": 0.96,
+"heard": " Oh no."
+},
+"g05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 159,
+"dur": 6.24,
+"heard": " Say it again.  I'm staying.  I'm right here.  Nothing.  And now you can see the whole kitchen."
+},
+"i06": {
+"score": 0.96,
+"match": 0.98,
+"f0": 126,
+"dur": 6.4,
+"heard": " you were four, there was a monster under your bed. She looked, and she said, it's gone now.  And it was gone."
+}
+}
