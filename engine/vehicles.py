@@ -213,3 +213,63 @@ def beacon(o,on=lambda q,t:1.,v=.55,n=2,ph=0.,a=.055,i=1.,c=(1.,.88,.58),tilt=-.
         for j in range(n): g=ph+u*v+j*6.2832/n; T.beams.append(dict(o=o,d=(math.cos(g),math.sin(g),tilt),a=a,c=c,i=i*k,fall=.004))
         T.glows.append((o,(1.*k,.80*k,.42*k),5.5))
     return f
+
+# ------------------------------------------------------------------ the town's cars, seen close
+def tyre2(r=1.05,w=.55,hub='chrome'):
+    """road wheel: grooves, steel rim with slots, hub cap, nuts, valve"""
+    g=[(sweep(np.array([[0,-w/2,0],[0,-w/2+.09,0],[0,w/2-.09,0],[0,w/2,0]]),[r*.90,r,r,r*.90],m=40,side=(1,0,0),cap=(0,0)),'rubber',None,.9)]+[ring3((0,y,0),r*.995,.022,'y',40,'rubber2',.0,5) for y in(-.10,.10)]
+    for i in range(30): a=i/30*TAU; M=np.array([[C(a),0,-S(a)],[0,1,0],[S(a),0,C(a)]]).T; g.append((np.asarray(bx3((r*.99,0,0),(.05,w*.72,.05),.01))@M,'rubber2',None,.0))
+    for s in(-1,1):
+        y=s*w/2; g+=[ring3((0,y+s*.01,0),r*.72,.035,'y',36,'rubber2',.0,6),(sweep(np.array([[0,y-s*.04,0],[0,y+s*.03,0]]),r*.63,m=34,side=(1,0,0),cap=(.1,.1)),'grey',None,.5),ring3((0,y+s*.03,0),r*.61,.045,'y',34,hub,.4,8),(sweep(np.array([[0,y,0],[0,y+s*.10,0],[0,y+s*.15,0]]),[r*.33,r*.30,r*.16],m=24,side=(1,0,0),cap=(.1,.1)),hub,None,.5)]
+        g+=[(blob((r*.475*C(a),y+s*.045,r*.475*S(a)),(.105,.02,.075),rot(0,-a,0),6,10),'rubber',None,.05) for a in np.arange(10)*TAU/10]+[bolt((r*.23*C(a),y+s*.10,r*.23*S(a)),.045) for a in np.arange(5)*TAU/5]
+    return g
+def loaf(P,w,k,bev=.2,ol=1.,lean=0.,z0=0.,sub=3):
+    """a body from its side view: outline P (x,z), half as wide as 2w, edges rounded by bev, sides that lean in with the height"""
+    P=np.array(P,float); Q=[]
+    for a,b in zip(P,np.roll(P,-1,0)): Q+=[a+(b-a)*t for t in np.linspace(0,1,sub+1)[:-1]]
+    Q=np.array(Q)
+    for _ in range(1): Q=.5*Q+.25*(np.roll(Q,1,0)+np.roll(Q,-1,0))
+    t=np.roll(Q,-1,0)-np.roll(Q,1,0); nr=np.stack([t[:,1],-t[:,0]],1); nr/=np.linalg.norm(nr,axis=1,keepdims=True)+1e-9; c=Q.mean(0); nr*=np.sign((nr*(Q-c)).sum()) or 1; G=[]
+    for y,o in((-w,None),(-w,bev),(-w+bev*.3,bev*.3),(-w+bev,0.),(0,0.),(w-bev,0.),(w-bev*.3,bev*.3),(w,bev),(w,None)): R_=(c+(Q-c)*.02) if o is None else Q-nr*o; yy=y*(1-lean*np.clip(R_[:,1]-z0,0,9)); G.append(np.stack([R_[:,0],yy,R_[:,1]],1))
+    return (np.array(G),k,None,ol)
+def sedan(body='red',L=11.):
+    """a small town car made of real panels: doors, chrome, grille, lamps, wipers, seats, a wheel to steer with"""
+    D_='black'; B=lambda c_,s,k,b=.04,ol=.5:(bx3(c_,s,b),k,None,ol); ln=lambda P,w=.022,k='black',ol=0.:(sweep(np.array(P,float),w,m=6,side=(0,1,0)),k,None,ol)
+    g=[loaf([(-5.15,1.05),(-5.48,1.35),(-5.50,2.55),(-5.15,3.02),(-3.7,3.22),(2.3,3.22),(4.5,2.98),(5.25,2.66),(5.50,2.20),(5.46,1.30),(5.15,1.05)],2.36,body,.24,1.25),loaf([(-3.42,4.80),(-3.25,5.02),(-2.70,5.20),(.40,5.27),(1.05,5.06),(1.24,4.86),(.9,4.92),(-3.0,4.90)],2.12,body,.12,1.0,.075,3.1),B((0,0,1.02),(8.6,3.9,.22),'black',.05,.3)]
+    lean=lambda z:1-.075*max(0,z-3.1)
+    for s in(-1,1):
+        Y=s*2.375; W_=lambda z:s*(2.12*lean(z)+.015)
+        for q in(((-3.62,3.40),(-2.98,4.72),(-2.55,4.86),(-1.45,4.90),(-1.45,3.40)),((-1.22,3.40),(-1.22,4.90),(.35,4.92),(.95,4.72),(2.02,3.40))):      # glass with a chrome frame
+            n=7; a=np.array(q); top=a[1:-1]; T_=np.array([[np.interp(t,np.linspace(0,1,len(top)),top[:,0]),np.interp(t,np.linspace(0,1,len(top)),top[:,1])] for t in np.linspace(0,1,n)]); Bt=np.stack([np.linspace(a[0,0],a[-1,0],n),np.full(n,3.40)],1); x0_=a[0,0]*.62+a[-1,0]*.38; g+=[(sheet(np.stack([np.array([[x0_+o_,W_(3.5),3.5],[x0_+o_+w_,W_(3.5),3.5]]),np.array([[x0_+o_+.62,W_(4.75),4.75],[x0_+o_+w_+.62,W_(4.75),4.75]])]),.012),'glassl',None,.0) for o_,w_ in((-.05,.26),(.36,.09))]; R_=np.concatenate([a,a[:1]]); g.append(ln([(x,W_(z)+s*.02,z) for x,z in R_],.045,'chrome',.25))
+        g+=[rod([(2.62,s*2.10,3.16),(1.22,s*1.84,5.0)],.11,body,.7),rod([(-1.33,s*2.10,3.16),(-1.33,s*1.86,5.05)],.12,body,.7),(sweep(np.array([[-4.02,s*2.06,3.16],[-3.62,s*1.98,4.1],[-3.22,s*1.85,4.95]]),[.20,.16,.14],[.10,.10,.10],10,side=(1,0,0)),body,None,.7)]
+        for a,b in((-3.05,-1.36),(-1.30,2.12)): g+=[ln([(a,Y,3.16),(a,Y,1.62),(a+.22,Y,1.22),(b-.22,Y,1.22),(b,Y,1.62),(b,Y,3.16)])]
+        for hx_ in(-2.62,-.72): g+=[(blob((hx_,Y,2.72),(.36,.02,.14),None,6,14),'black',None,.0),B((hx_,Y+s*.07,2.74),(.52,.09,.11),'chrome',.04,.4),(blob((hx_+.42,Y,2.60),(.045,.03,.045),None,6,8),'chrome',None,.0)]
+        g+=[ln([(-5.05,Y,2.22),(5.05,Y,2.22)],.05,'chrome',.25),ln([(-2.1,Y,1.10),(2.1,Y,1.10)],.07,'chrome',.25)]
+        for ax in(3.3,-3.3):
+            A=np.linspace(-.05,math.pi+.05,17); g+=[(sweep(np.array([[ax,s*1.9,1.02],[ax,s*2.385,1.02]]),1.20,m=34,side=(1,0,0),cap=(.03,.03)),'rubber',None,.0),(sweep(np.stack([ax+1.25*np.cos(A),np.full(17,s*2.40),1.02+1.25*np.sin(A)],1),.09,m=8,side=(0,1,0)),body,None,.6)]
+        g+=[(sweep(np.array([[1.80,s*2.10,3.38],[1.95,s*2.55,3.52]]),.05,m=8),'chrome',None,.3),(blob((1.98,s*2.78,3.62),(.16,.32,.25),None,12,18),body,None,.7),(blob((1.86,s*2.78,3.62),(.06,.25,.19),None,10,16),'glassb',None,.2)]
+        g+=[(sweep(np.array([[5.34,s*1.62,2.12],[5.60,s*1.62,2.12]]),.47,m=28,side=(0,1,0),cap=(.15,.1)),body,None,.7),ring3((5.60,s*1.62,2.12),.43,.065,'x',28,'chrome',.4),(blob((5.58,s*1.62,2.12),(.13,.37,.37),None,12,22),'glow',None,.3),(blob((5.69,s*1.62+.12,2.25),(.03,.08,.10),None,6,8),'white',None,.0),ln([(5.71,s*1.62-.30,2.12),(5.71,s*1.62+.30,2.12)],.012,'grey'),(blob((5.46,s*2.14,1.62),(.12,.17,.13),None,8,12),'amber',None,.4)]
+        g+=[B((-5.52,s*1.80,2.10),(.07,.52,.95),'chrome',.05,.4),B((-5.55,s*1.80,2.32),(.06,.42,.42),'redl',.04,.2),B((-5.55,s*1.80,1.88),(.06,.42,.18),'amber',.03,.1),B((-5.55,s*1.80,1.70),(.06,.42,.10),'white',.02,.1)]
+        g+=[ln([(4.55,s*1.70,2.99),(3.1,s*1.85,3.17),(2.3,s*1.9,3.24)]),ln([(4.55,s*1.70,2.99),(5.0,s*1.55,2.80)])]
+    # windscreens, wipers
+    g+=[panel([(2.52,y_,3.42),(2.52,y_+w_,3.42),(1.40,y_+w_+.55,4.84),(1.40,y_+.55,4.84)],.012,'glassl',.0) for y_,w_ in((-1.35,.42),(-.72,.14),(.55,.30))]+[ln([(2.62,-1.95,3.27),(2.62,1.95,3.27),(1.26,1.75,5.0),(1.26,-1.75,5.0),(2.62,-1.95,3.27)],.055,'chrome',.25),panel([(-4.08,1.1,3.42),(-4.08,.65,3.42),(-3.44,.15,4.62),(-3.44,.60,4.62)],.012,'glassl',.0),ln([(-4.14,-1.9,3.29),(-4.14,1.9,3.29),(-3.36,1.72,4.76),(-3.36,-1.72,4.76),(-4.14,-1.9,3.29)],.055,'chrome',.25)]
+    for y in(-1.15,.35): g+=[rod([(2.72,y,3.30),(2.10,y+.72,4.12)],.024,'rubber',.05,6),rod([(2.50,y+.10,3.60),(1.62,y+.92,4.66)],.020,'rubber',.05,5),bolt((2.74,y,3.31),.05)]
+    # grille, badge, bumpers with horns, plates, boot
+    g+=[loaf([(5.44,1.45),(5.44,2.52),(5.60,2.44),(5.60,1.50)],1.02,'chrome',.10,.6),B((5.605,0,1.98),(.04,1.82,.80),'black',.02,.0)]+[B((5.635,0,1.68+.12*i),(.03,1.80,.042),'chrome',.01,.0) for i in range(6)]+[B((5.64,0,1.98),(.035,.05,.80),'chrome',.01,.0),(blob((5.30,0,2.76),(.12,.09,.13),None,10,14),'chrome',None,.3),(blob((5.36,0,2.77),(.07,.05,.07),None,8,10),'redl',None,.0),ln([(3.0,0,3.235),(5.05,0,2.86)],.045,'chrome',.2)]
+    for X,s in((5.78,1),(-5.72,-1)): g+=[(sweep(np.array([[X-.42*s,-2.45,1.22],[X-.08*s,-2.15,1.22],[X,-1.4,1.22],[X,1.4,1.22],[X-.08*s,2.15,1.22],[X-.42*s,2.45,1.22]]),.09,.17,10,side=(1,0,0)),'chrome',None,.7)]+[(blob((X+.07*s,y,1.30),(.11,.10,.28),None,10,12),'chrome',None,.4) for y in(-1.05,1.05)]; p=page(1.35,.38,'cplate','white',0,(0,0,0),th=.02); g.append((p[0]@rot(0,0,math.pi/2 if s>0 else -math.pi/2).T+np.array([X+.13*s,0,1.24]),*p[1:]))
+    g+=[ln([(-5.0,-1.85,3.06),(-4.2,-1.85,3.20),(-4.2,1.85,3.20),(-5.0,1.85,3.06)]),ln([(-5.05,-1.9,3.02),(-5.53,-1.55,2.45),(-5.54,-1.40,1.60),(-5.54,1.40,1.60),(-5.53,1.55,2.45),(-5.05,1.9,3.02)]),B((-5.60,0,2.40),(.10,.60,.10),'chrome',.04,.3),rod([(-5.2,-1.45,.88),(-5.95,-1.45,.86)],.10,'chrome',.5),rod([(-2.6,0,5.2),(-3.0,.05,6.9)],.018,'rubber',.1,5)]
+    # inside
+    g+=[B((x,y,3.25),(.36,1.35,1.75),'seatb',.14,.6) for x in(-2.35,-.55) for y in(-.95,.95)]+[(blob((x,y,4.28),(.13,.38,.20),None,10,14),'seatd',None,.5) for x in(-2.35,-.55) for y in(-.95,.95)]+[B((1.95,0,3.22),(.55,3.5,.32),'black',.08,.3),(np.asarray(ring3((0,0,0),.44,.05,'x',22,'rubber',.4,8)[0])@rot(0,-.5,0).T+np.array([1.30,-.92,3.62]),'rubber',None,.4)]
+    return g
+def _cplate():
+    from PIL import Image as PI,ImageDraw; import sets
+    im=PI.new('RGB',(500,144),(250,248,240)); d=ImageDraw.Draw(im); d.rounded_rectangle((4,4,495,139),12,outline=(34,38,54),width=7); f=sets.FT('latin',92); t='KP 2041'; d.text((250-d.textlength(t,font=f)/2,20),t,font=f,fill=(34,38,54)); return im
+TEX.update(cplate=lambda:_pil(_cplate())); COL.update(cplate='#FAF8F0',glassl='#DFF2F8')
+for _i,_c in enumerate(('red','teal','autoy','cream','lav2')): BUILD['car%d'%(_i+1)]=(lambda c:(lambda:sedan(c)+moving.driver(-.35,-.92,3.05,('hairk','hairk','orange','hairk','hairk')[('red','teal','autoy','cream','lav2').index(c)],('blue','cream','teal2','redl','blue')[('red','teal','autoy','cream','lav2').index(c)],.72)))(_c)
+BUILD['wheel_car']=lambda:tyre2(moving.WH_R['car'][0],moving.WH_R['car'][1]+.12)
+def put(T,n,x,y,r,dist,z=0.,t=0.,s=1.,bump=1):
+    """every vehicle rocks on its springs: the body rises, dips and leans; the wheels stay on the road"""
+    k=moving.kind(n); a=dist*.42; b=(.05*S(a)+.035*S(a*2.7+1))*bump*(1 if k in('car','auto','bus') else .5); pit=(.010*S(a*1.3+.5)+.006*S(a*3.1))*bump; rol=.010*S(a*.9+2)*bump
+    T.P.t.put(n,Matrix.Translation((x,y,z+b))@Matrix.Rotation(r,4,'Z')@Matrix.Rotation(pit+.004*S(t*31),4,'Y')@Matrix.Rotation(rol,4,'X'),s)
+    for (wx,wy,wr,ww) in moving.WH.get(k,()): T.P.t.put('wheel_'+k,Matrix.Translation((x,y,z))@Matrix.Rotation(r,4,'Z')@Matrix.Translation((wx*s,wy*s,wr*s))@Matrix.Rotation(dist/(wr*s),4,'Y'),s)
+moving.put=put
