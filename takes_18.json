@@ -1,0 +1,37 @@
+{
+"c04": {
+"score": 0.95,
+"match": 1.0,
+"f0": 114,
+"dur": 2.56,
+"heard": " Something is holding your foot."
+},
+"e04": {
+"score": 0.94,
+"match": 0.94,
+"f0": 145,
+"dur": 3.2,
+"heard": " Rule number 2. Sarcasm counts."
+},
+"f04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 163,
+"dur": 2.08,
+"heard": " and nothing happens."
+},
+"g12": {
+"score": 0.91,
+"match": 1.0,
+"f0": 104,
+"dur": 2.08,
+"heard": " Don't look for me and eat something."
+},
+"i13": {
+"score": 1.0,
+"match": 1.0,
+"f0": 134,
+"dur": 4.48,
+"heard": " Because it isn't enough that you believe it.  She has to."
+}
+}
