@@ -1,0 +1,44 @@
+{
+"a01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 143,
+"dur": 3.52,
+"heard": " What if every single thing your mom said came true?"
+},
+"c06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 158,
+"dur": 6.56,
+"heard": " Then she opens the door. She sees the socks, the plates, the three glasses under the desk, and she says it."
+},
+"e06": {
+"score": 0.91,
+"match": 1.0,
+"f0": 0,
+"dur": 1.28,
+"heard": " It does now."
+},
+"f06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 154,
+"dur": 4.96,
+"heard": " They get angry and they go home and you get angry too because you want more."
+},
+"h01": {
+"score": 0.92,
+"match": 1.0,
+"f0": 105,
+"dur": 5.92,
+"heard": " There's only one place where nobody can hear you.  You can see it from your window.  It blinks."
+},
+"i15": {
+"score": 1.0,
+"match": 1.0,
+"f0": 144,
+"dur": 4.96,
+"heard": " Mom, you always said I'd be fine without you.  That's the only thing you ever got wrong."
+}
+}
