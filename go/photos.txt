@@ -1,5 +1,5 @@
-film=mom
-n=1
+film=drift
+n=10
 width=1920
-shots=89
-run=10
+shots=
+run=1

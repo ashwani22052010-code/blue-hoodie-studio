@@ -10,11 +10,11 @@ def want(a):
     return [s for s in SHOTS if s['line'] in o or s['i'] in o]
 def one(st,L,qs):
     pass
-    E=Ep(SHOTS,V,film.F+'/audio'); E.C=CAMS; Stage.qs=lambda T,s:[.5]; T=Stage(E,st); os.makedirs(OUT+'/ph',exist_ok=True); os.makedirs(OUT+'/st',exist_ok=True); W=int(os.environ['WIDTH'])
+    E=Ep(SHOTS,V,film.F+'/audio'); E.C=CAMS; Stage.qs=lambda T,s:[.5]; T=Stage(E,st); os.makedirs(photos.OUT,exist_ok=True); os.makedirs(OUT+'/st',exist_ok=True); W=int(os.environ['WIDTH'])
     for s in L:
         for j,x in enumerate(T.qs(s)):
             p=photos.name(st,s['su'],s['mood'],j)
-            if not os.path.exists(p): q=f'/tmp/lk{os.getpid()}.png'; T.plate(s,q,res=(W*11//10,W*11//10*9//16),spp=int(os.environ['SPP']),q=x); PI.open(q).convert('RGB').save(p,quality=92)
+            if not os.path.exists(p): q=f'/tmp/lk{os.getpid()}.png'; T.plate(s,q,res=(W*11//10,W*11//10*9//16),spp=int(os.environ['SPP']),q=x); tmp=f'{p}.{os.getpid()}.tmp'; PI.open(q).convert('RGB').save(tmp,format='JPEG',quality=92); os.replace(tmp,p)
     R=fast.Fast(T,W,W*9//16)
     for s in L:
         for q in qs:

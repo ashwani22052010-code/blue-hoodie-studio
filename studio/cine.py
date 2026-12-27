@@ -7,7 +7,7 @@ import film,json,os,hashlib; from film import *; import ep; from ep import Ep,PE
 PI_=math.pi; D_=math.radians; W_={'xcu':3.2,'cu':5.0,'mcu':7.2,'ms':10.,'mws':14.,'ws':21.,'xws':34.}
 v_=lambda a,k:a.get('sc',1)*(.62 if PEOPLE[k]['b'].get('form')=='kid' else 1.)
 CAMS={}; WORDS=json.load(open(film.F+'/words.json')) if os.path.exists(film.F+'/words.json') else {}
-INSIDE=dict(home=(-19,19.2,-15.2,11.2,.7,13.6),den=(-10.3,10.3,-12.3,9.3,.7,12.8),klas=(-14.3,14.3,-17.3,12.2,.7,13.3),coach=(-16.4,13.4,-4.2,4.2,.7,9.9),cottage=(-11.5,11.5,-10.5,8.5,.7,11.8),cell=(-7,7,-8.5,6.4,.6,10.9),bureau=(-17.4,17.4,-13.4,11.3,.7,12.9),ward=(-12.4,12.4,-11.4,8.3,.7,12.4))
+INSIDE=dict(home=(-19,19.2,-15.2,11.2,.7,13.6),den=(-10.3,10.3,-12.3,9.3,.7,12.8),klas=(-14.3,14.3,-17.3,12.2,.7,13.3),coach=(-16.4,13.4,-4.2,4.2,.7,9.9),cottage=(-11.5,11.5,-10.5,8.5,.7,11.8),cell=(-7,7,-8.5,6.4,.6,10.9),bureau=(-17.4,17.4,-13.4,11.3,.7,12.9),ward=(-12.4,12.4,-11.4,8.3,.7,12.4),cinema=(-18.2,18.2,-18.8,18.2,.9,16.0),observatory=(-13.8,13.8,-13.8,13.8,.9,16.0))
 _E=Ep([],{},'')
 def headof(s,k,q):
     a=s['cast'][k]; v=_E.head(s,k,q)[0]; r=_E.root(s,k,q*2,q)
