@@ -1,7 +1,8 @@
 # ================================================================ e: the rules, the greed, the moon
 KT=onhead('kitten','boy',(0,0,1.0),(0,0,-90),.66)
 SIT=(1.2,7.45)
-sitp=lambda f='thinking',**k: P(SIT,(0,-8),f,seat=2.3,**k)
+LAP=dict(aL=(-.85,-1.35,3.35),aR=(.85,-1.35,3.35),kL='relax',kR='relax',_arms=1)
+sitp=lambda f='thinking',**k: P(SIT,(0,-8),f,seat=2.3,**{**dict(p=LAP),**k})
 B('e01',('',lane(K('ws','boy',az=16,h=.9,move='push',lens=26,drop=1.2),{'boy':sitp('unimpressed',look=(-2,-6,5))},livefx=[KT,still('cat1s',(-3.4,5.2),-1.9,.58,.9),still('dogsit',(4.6,4.6),-2.2,0,1.05),cars(8)])),
  ('And you finally',lane(K('mcu','boy',az=-10,h=.3,move='push',lens=42,drop=-.45,k=1.18),{'boy':sitp('thinking',look=(-3,-7,8),k=[(.55,.12,'f:amazed')])},livefx=[KT])),post=.35)
 B('e02',('',lane(KA((-1.6,-4.6,5.0),(-.6,-4.0,5.2),(3.6,8.6,5.4),(3.8,8.8,5.6),27),{'boy':sitp('curious',look=(6.2,10.8,7)),'mother':P((5.4,10.0),(3,0),'singing',loop='dance',hold=[('cup','R','main',(0,0,90),1.)],p=dict(aR=(.7,-1.6,5.2),_arms=1),look=(4,2,6))},livefx=[KT])),
@@ -69,7 +70,7 @@ Q0=[('chef',(-2.0,-3.9)),('mayor',(1.2,-4.0)),('baldy',(4.2,-3.9)),('aunty1',(7.
 line_=lambda skip=(): {k:P(a,(a[0]-6,a[1]-.4),('happy','proud','curious','excited','bored','smile')[i%6],z=PV,look=(a[0]-7,a[1],6.4)) for i,(k,a) in enumerate(Q0) if k not in skip}
 MOMP=(-4.0,8.4); mp=lambda f='gentle',to=(-3.6,0),**k: P(MOMP,to,f,z=PORCH,**k)
 PHN=dict(on=['phones'])      # the boy hears nothing: remember that
-boyph=lambda f='content',**k: P((1.2,7.45),(0,-8),f,seat=2.3,**{**PHN,**dict(loop='dance'),**k})
+boyph=lambda f='content',**k: P((1.2,7.45),(0,-8),f,seat=2.3,**{**PHN,**dict(loop='dance'),**k,'p':{**LAP,**k.get('p',{})}})
 B('f01',('',lane(KA((-16,-15,10.5),(-12,-14,8.0),(3,0,4.6),(6,0,4.6),23),{**line_(),'mother':mp('surprised',look=(-2,-4,5)),'boy':boyph('smug',look=(4,-4,5))},livefx=[cars(9)])),post=.35)
 BUN=dict(hold=[('bun','LR',('main','other'),(0,0,0),1.05)],p=dict(aL=(-.6,-1.6,5.0),aR=(.6,-1.6,5.0),_arms=1))
 B('f02',('',lane(K('xws','mayor',az=62,h=1.2,move='truck',lens=30,k=.8),{**line_(),})),
@@ -79,7 +80,7 @@ B('f02',('',lane(K('xws','mayor',az=62,h=1.2,move='truck',lens=30,k=.8),{**line_
 B('f03',('',lane(K('ms',('mother','chef'),az=-18,h=.4,move='push',lens=34,rel=0),{'mother':mp('gentle',look='chef',talk='warm',yak=(0,1)),'chef':P((-6.9,3.6),(-4,8),'happy',look='mother',**BUN),'boy':boyph('content')})),
  ('She says',lane(KA((8.4,1.2,7.2),(7.4,1.0,7.0),(-1.0,7.6,6.8),(-1.6,7.6,6.8),30),{'mother':mp('loving',(-3.2,2),look='mayor',talk='warm',yak=(0,1)),'mayor':P((-3.0,3.0),(-4,8),'proud',look='mother'),'boy':boyph('singing')})),post=.35)
 B('f04',('',lane(KA((-9.2,-13,6.5),(-8,-12,6.2),(3,-1,4.6),None,26),{**{k:({**x,'f':'confused','look':(x['at'][0]-1,x['at'][1]-3,8)}) for k,x in line_().items()},'mother':mp('confused',look=(0,-4,6))})),
- (.55,lane(K('mcu','baldy',az=-6,h=.1,move='still'),{'baldy':P((-3.6,3.0),(-5,-6),'worried',look=(-6,-7,9),p=dict(aR=(.35,-.45,8.55),kR='flat',dR=(-.9,.1,.1),eR=(1,-.2,-.4),_arms=1),k=[(.5,.2,'f:sad')])})),post=.95)
+ (.55,lane(K('mcu','baldy',az=-6,h=.1,move='still'),{'baldy':P((-3.6,3.0),(-5,-6),'worried',look=(-6,-7,9),p=dict(aR=(.50,-.52,8.95),kR='flat',dR=(-.9,.05,-.10),eR=(1,-.2,-.4),_arms=1),k=[(.5,.2,'f:sad')])})),post=.95)
 B('f05',('',lane(K('mcu','mother',az=-14,h=.1,move='push',amt=.5),{'mother':mp('thoughtful',look=(-1,4,6),k=[(.45,.3,dict(ht=.12))]),'boy':boyph('content')})),
  ('Remember',lane(KA((-5.6,-2.0,5.6),(-4.0,.4,5.8),(1.2,7.4,6.2),None,38),{'boy':boyph('closed',p=dict(ms=.8,mw=.3))},livefx=[still('kitten',(3.6,7.8),-1.9,2.3,.9)])),post=.65)
 B('f06',('',lane(KA((-12,-16,7),(-10,-16.5,7.4),(4,-3,4.6),(8,-3,4.6),23),{'chef':W((0,-4.0),(-9,-4.4),'grumpy',z=PV,**{k:v_2 for k,v_2 in BUN.items()}),'mayor':W((3,-4.8),(13,-4.8),'angry',z=PV,walk='proud'),'baldy':W((5.4,-3.4),(14,-3.6),'sad',z=PV,walk='tired'),'uncle1':W((9,-5),(19,-5),'annoyed',z=PV),'netta':W((12,-3.8),(22,-3.8),'annoyed',z=PV),'mother':mp('sad',look=(4,-4,5)),'boy':P((1.4,2.0),(4,-6),'annoyed',look=(8,-6,6),p=dict(aL=(-.55,-1.15,5.0),aR=(.55,-1.15,4.8),kL='fist',kR='fist',_arms=1))},mood='gold',livefx=[cars(3)])),
@@ -192,7 +193,7 @@ B('i01',('',two(bl('amazed'),ml('sad',look='boy'))),('You can see',two(bl('tearf
 B('i02',('',two(bl('worried'),ml('sad',look='boy',yak=(0,1),talk='warm'),CM)),("But you can't",two(bl('confused',k=[(.4,.3,'f:tearful')]),ml('sad'),CB)),post=.50)
 B('i03',('',two(bl('thinking',look=(-2,-7,9),k=[(.55,.2,'f:surprised')]),ml('sad'),CB)),
  ('The baker',lane(K('mcu','chef',az=8,h=.2,move='push'),{'chef':P((-3.6,3.0),-.3,'confused',look=(-6,-4,10),**BUN)},**MG)),('The mayor',lane(K('mcu','mayor',az=-8,h=.1,move='push'),{'mayor':P((-3.6,3.0),(-7,-6),'confused',look=(-6,-6,9))},**MG)),
- ('The man',lane(K('mcu','baldy',az=6,h=.1,move='push'),{'baldy':P((-3.6,3.0),(-5,-6),'sad',look=(-5,-6,9),p=dict(aR=(.35,-.45,8.55),kR='flat',dR=(-.9,.1,.1),eR=(1,-.2,-.4),_arms=1))},**MG)),
+ ('The man',lane(K('mcu','baldy',az=6,h=.1,move='push'),{'baldy':P((-3.6,3.0),(-5,-6),'sad',look=(-5,-6,9),p=dict(aR=(.50,-.52,8.95),kR='flat',dR=(-.9,.05,-.10),eR=(1,-.2,-.4),_arms=1))},**MG)),
  ('It never',lane(KA((-5.6,-2.0,5.6),(-4.0,.4,5.8),(1.2,7.4,6.2),None,38),{'boy':boyph('closed',p=dict(ms=.8,mw=.3))},livefx=[still('kitten',(3.6,7.8),-1.9,2.3,.9)],**MG)),post=.45)
 B('i04',('',two(bl('shocked'),ml('sad'),CB)),('It was you',lantern(K('cu','boy',az=-14,h=.0,move='push',amt=.6),{'boy':bl('amazed',look=(-1,-8,6.8),k=[(.4,.3,'f:tearful')])},livefx=LAMPF)),post=.85)
 B('i05',('',two(bl('tearful'),ml('surprised',k=[(.4,.3,'f:tender')]))),('You always',two(bl('tender'),ml('tearful'),CM)),post=.55)

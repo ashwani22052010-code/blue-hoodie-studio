@@ -1,5 +1,5 @@
-film=light
-n=2
+film=mom
+n=18
 width=1920
-shots=18,23
-run=7
+shots=
+run=8
