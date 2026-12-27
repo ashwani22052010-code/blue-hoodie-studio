@@ -52,7 +52,7 @@ def job(k,n,ids=None):
     print('JOBDONE',k,flush=True)
 def job_lib(k,n,ids=None):
     """a film with a photo library (setups.py): only the live picture is made here, with the fast renderer. Photos: <film>/photos"""
-    import fast,photos,shots; E.C=shots.CAMS; cost=lambda s: 14+round((s['t1']-s['t0'])*24); L=[s for s in MINE if not ids or s['i'] in ids]
+    import fast,photos,shots; E.C=shots.CAMS; cost=lambda s: 14+round((s['t1']-s['t0'])*24*(1+len(s['cast'])*.25)); L=[s for s in MINE if not ids or s['i'] in ids]
     if not ids:
         L.sort(key=lambda s:(s['set'],s['mood'],s['i'])); tot=sum(map(cost,L)); acc=0; mine=[]
         for s in L:
