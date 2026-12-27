@@ -77,3 +77,10 @@ Pictures over the film: `hud=(inches before, after[, when])`, a tailor's tape in
 - People: tot (hero as a small child) gopi tiny oldie nurse lass rider mason late lover stiff youngpa gran boyg (gloves).
 - Things with a grip: cup glass plate rope bat cricketball pen pencil book openbook phone money note4 ticket key paperbag umbrella umbrellac tiffin tiffinc remote jar cookie shoe1 redshoe chalk satchel satchel2 briefbag brick stack kettle spool nib guitar teddy fish spoon football polep momhand.
 - Moving: car1-5 auto bike1-2 cycle cart bus railcoach, dog (sits, runs), cow, birds, kite, rain, dust, leaves.
+
+## Since the film `light` (2026-12-27)
+- Places (`engine/coast.py`): cape (harbour), cliff (road on the edge), spire (stairs of the lighthouse), lantern (lamp room; night, lamp, dawn), cottage (Grandpa's room with a fire), brine (open sea).
+- Vehicles and boats (`engine/vehicles.py`): Jeep (springs, lights, dust, seats: driver next back), car1-5 (doors, chrome, seats, driver), trawler trawler2 trawler3 skiff.
+- Living: sea, fog, beacon, fire, smoke, mist, splash, dustcloud, cloth, flag, gulls.
+- People: sailor (Father in oilskin), boys (hero with sooty hands), salt, skipper, netta.
+- Things: match, matchbox, lantern, swheel. Building stones: worn, rocky, slabs, tufts, treer, rope, coil, bollard, tyre, crate, net, netheap, barrel, tower.

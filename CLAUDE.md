@@ -24,6 +24,16 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
 - Order: script -> `go/voice.txt` -> places and shots while the voices bake -> `cut.py`, `align.py` -> `check.py` -> `go/photos.txt` -> `sound.py` -> `go/render.txt`.
 - A hung voice machine: run its lines again with `ids=` on another branch at once.
 
+## Hard rules since `light/` (owner, 2026-12-27, after the first English film)
+1. **Bodies are hard.** `engine/solid.py` runs after every pose: hands, forearms, held things, heads, other people, walls and tables stop at the skin. Never switch it off for a shot that shows hands. Two hands on one thing get two different places by themselves (`hands.pair`). Wrists have a limit. `studio/check.py` measures it (`SOLID` faults, depth in body units); 0 faults before a render.
+2. **Every piece has its own line** (`Fast.pieces`): finger from finger, arm from body, hand from cheek. This is what makes the reference look solid.
+3. **New pictures every time.** Read `USED.md` first: a place that was in an earlier film comes back only when the story needs exactly that place. Every film brings at least three places nobody has seen. The reference clips change the place every few seconds; so do we. Never copy their places.
+4. **Detail as if the camera went close**: vehicles from `engine/vehicles.py` (jeep, cars, boats), worn paint (`coast.worn`), stone (`coast.rocky`, `slabs`), trees leaf by leaf (`coast.treer`), nets, ropes, crates.
+5. **Nothing stands still**: sea, fog, beams, fire, smoke, dust (`engine/fx.py`: `sea=`, `fog=`, `fx.fire`, `fx.mist`, `fx.dustcloud`), flags, washing and curtains (`vehicles.cloth`, `flag`), boats on the swell (`vehicles.afloat`), springs (`Jeep`).
+6. **What the references do** (studied frame by frame): a pose is reached quickly and then held; the camera moves slowly while people act; big hand inserts; wide pictures with a crowd; the place tells half of the story.
+7. New ways to act: `stair=dict(k0=,k1=)` climbs real steps, `trip=dict(q=,h=,up=)` falls and gets up, `'in':(vehicle,seat)` rides or stands on a boat, `wind=` pulls at strings and hair.
+8. Before a big render: one shot through the whole chain on this machine (`photos.py`, then `render.py job 0/1` with `PART=list ALSO=<i>`).
+
 ## Map
 | file | what it is |
 |---|---|
