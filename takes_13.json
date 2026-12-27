@@ -1,0 +1,37 @@
+{
+"b06": {
+"score": 0.89,
+"match": 0.89,
+"f0": 162,
+"dur": 3.2,
+"heard": " and you blow out the candles, all 14 go out."
+},
+"d09": {
+"score": 0.91,
+"match": 1.0,
+"f0": 0,
+"dur": 3.04,
+"heard": " Oh, look at that! It's raining cats and dogs!"
+},
+"e19": {
+"score": 0.91,
+"match": 1.0,
+"f0": 103,
+"dur": 5.12,
+"heard": " and somewhere on that marble, there's one small window, with the light still on."
+},
+"g07": {
+"score": 0.99,
+"match": 1.0,
+"f0": 129,
+"dur": 3.68,
+"heard": " And that's how you fall asleep, holding onto her sleeve."
+},
+"i08": {
+"score": 0.99,
+"match": 1.0,
+"f0": 170,
+"dur": 5.92,
+"heard": " Your first bike, she said.  Don't worry, I've got you.  And she'd let go a long time ago."
+}
+}
