@@ -1,0 +1,44 @@
+{
+"b02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 134,
+"dur": 3.68,
+"heard": " Don't lean over the candles, she says. You'll burn your sleeve."
+},
+"d05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 161,
+"dur": 3.68,
+"heard": " and your jacket.  Where is your jacket?  You're going to freeze."
+},
+"e15": {
+"score": 1.0,
+"match": 1.0,
+"f0": 133,
+"dur": 8.0,
+"heard": " And that night, she tucks you in, she kisses your forehead, and she says it the way she  said it every single night since you were born."
+},
+"g03": {
+"score": 0.9,
+"match": 1.0,
+"f0": 101,
+"dur": 3.2,
+"heard": " and you can see the window through her."
+},
+"i04": {
+"score": 0.95,
+"match": 0.95,
+"f0": 138,
+"dur": 2.72,
+"heard": " Why it was never her voice.  It was you."
+},
+"j06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 149,
+"dur": 1.44,
+"heard": " Oh no."
+}
+}
