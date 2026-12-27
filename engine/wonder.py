@@ -21,7 +21,7 @@ def tiger(ph=0.,walk=1,roar=0.,low=0.):
         g+=[(blob(H(.86,s*.46,.22),(.26,.30,.30),None,12,20),'teye',None,.6),(blob(H(1.07,s*.46,.21),(.08,.09,.17),None,8,12),'black',None,.05),(sweep(np.array([H(.96,s*.16,.42),H(1.02,s*.46,.56),H(.84,s*.82,.72)]),[.05,.11,.05],m=8),'tigs',None,.2)]
         g+=[(blob(H(-.10,s*.90,.92),(.24,.42,.42),None,12,18),'tig',None,.9),(blob(H(.03,s*.90,.90),(.18,.26,.26),None,10,14),'tigl',None,.2)]
         for j,(a,q) in enumerate(((.62,.55),(.9,.15),(1.02,-.25))): g.append((sweep(np.array([H(.66-.2*j,s*(.86+.06*j),q+.02),H(.40-.2*j,s*(1.06+.04*j),q+.05),H(.05-.2*j,s*1.16,q+.12)]),[.03,.09,.02],m=8),'tigs',None,.1))
-        g+=[(sweep(np.array([H(1.16,s*.30,-.58),H(1.20,s*.30,-.98-.05*roar)]),[.09,.015],m=8),'white',None,.3),(sweep(np.array([H(1.02,s*.30,-.98-.55*roar),H(1.05,s*.30,-.72-.42*roar)]),[.07,.012],m=8),'white',None,.3)] if roar>.2 else []
+        g+=[(sweep(np.array([H(1.30,s*.30,-.44),H(1.44,s*.30,-.92-.06*roar)]),[.11,.015],m=8),'white',None,.3),(sweep(np.array([H(1.24,s*.27,-.98-.55*roar),H(1.38,s*.27,-.66-.50*roar)]),[.10,.014],m=8),'white',None,.3)] if roar>.2 else []
         for j in range(3): g.append((sweep(np.array([H(1.05,s*.50,-.34-.09*j),H(1.0,s*1.05,-.28-.17*j),H(.85,s*1.5,-.30-.26*j)]),[.02,.016,.008],m=5),'white',None,.05))
     for q in(-.24,0,.24): g.append((sweep(np.array([H(.70,q,.86),H(.42,q*1.3,1.05),H(.05,q*1.5,1.10)]),[.03,.09,.03],m=8),'tigs',None,.1))
     for i,(x,s) in enumerate(((1.75,-1),(1.75,1),(-2.2,-1),(-2.2,1))):
