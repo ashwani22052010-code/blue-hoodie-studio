@@ -136,3 +136,5 @@ The repository is public so that GitHub's machines are free and 20 run at once. 
 - **`FILM=x python studio/collide.py`** before every render: nobody inside people, bus (`solid=`) or furniture.
 - The clock on the wall must fit the story (`clock=(7,45)`), a face must not have closed eyes for a whole shot, and both faces of a talk must be seen: wide, over his shoulder, over hers.
 - Steps: story in ten lines -> one picture per scene -> first minute -> whole film after the owner's yes.
+
+**No trembling**: `solid.track()` works out every hand of a shot before it is rendered and smooths the way (render.py calls it). A still (`look.py`) does not show trembling: measure it (second difference of the hand from frame to frame; under .03 for somebody who stands).

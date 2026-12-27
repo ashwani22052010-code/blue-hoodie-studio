@@ -69,6 +69,7 @@ def job_lib(k,n,ids=None):
     print('JOBDONE',k,flush=True)
 def fast_shot(R,s,out):
     """the live frames of one shot with the fast renderer; grading and encoding run beside it"""
+    import solid; solid.track(R.T,s)
     import post,queue,threading; a,b=round(s['t0']*24),round(s['t1']*24); Q=queue.Queue(6); err=[]
     def work():
         try: post.encode(s,a,b,None,out,src=lambda f:Q.get())

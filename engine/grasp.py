@@ -112,7 +112,7 @@ def lean(c,p,A,pose):
     """the arm is too short: the body helps"""
     m=0.
     for _ in range(12):
-        g=[c.short[i] for i,d in A.items() if d['P'] is not None and d['w']>.02]
+        g=[c.short[i]*min(1.,d['w']*1.3)**1.5 for i,d in A.items() if d['P'] is not None and d['w']>.001]
         if not g: return 0.
         v=max(g,key=np.linalg.norm); m=float(np.linalg.norm(v))
         if m<.02: return m

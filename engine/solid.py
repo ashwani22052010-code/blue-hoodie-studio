@@ -124,6 +124,7 @@ def hits(T,s,k,c,b,i,TH_,others,near):
         A=b.I@q.M; hc=tf(A,q.hc[None])[0]; f=q.sc/b.sc; X=np.concatenate([P,TP]); rr=np.concatenate([r,np.zeros(len(TP))])
         if not len(X): continue
         d1,N1=ball_depth(hc,(q.hr+GAP)*f+rr,X); Y=tf(np.linalg.inv(A),X); d2,N2=torso_depth(q.c,Y,cloth(q.c)+GAP+.07*(rr>0).any()); d2=d2*f; N2=N2@A[:3,:3].T/f; m,D=worst([(d1,N1),(d2,N2)]); o[n]=(m,D)
+        if any(a_.get('touch')==k for a_ in q.c.aim.values()): continue      # who is being touched keeps still
         ca=[tuple((tf(A,a),tf(A,e),rd*f)) for a,e,rd in (q.arm(0),q.arm(1))]; cc=tuple(np.concatenate(x) for x in zip(*ca)); m,D=worst([caps_depth(cc,X,rr+GAP*.5)]); o[n+'_']=(m,D)
     return o
 def wall(T,b,i,i_free=True):
@@ -132,20 +133,27 @@ def wall(T,b,i,i_free=True):
     if w is None or not len(b.hand[i][0]): return 0.,np.zeros(3)
     S=b.up[i][0][0]; H=b.hand[i][1][:3].mean(0); a,e=Vector(tf(b.M,S[None])[0]),Vector(tf(b.M,H[None])[0]); d=e-a; L=d.length+.16*b.sc; h=w.ray_cast(a,d.normalized(),L)
     if h[0] is None: return 0.,np.zeros(3)
-    n=h[1] if h[1].dot(d)<0 else -h[1]; dep=(e+d.normalized()*.16*b.sc-h[0]).dot(-n)+.10*b.sc; return max(0.,dep/b.sc),np.array((b.I[:3,:3]@np.array(n))*b.sc)
+    n=h[1] if h[1].dot(d)<0 else -h[1]; dep=(e+d.normalized()*.16*b.sc-h[0]).dot(-n); return max(0.,dep/b.sc),np.array((b.I[:3,:3]@np.array(n))*b.sc)
 # ------------------------------------------------------------------ and out again
 ALLOW={}      # shot kw solidfree=1 switches the solver off for a shot
 def solve(T,s,k,c,p,TH,pose,first=True,n=13):
     """push the hands out of everything; returns how deep the worst place still is"""
     if s.get('solidfree') or s['cast'][k].get('bg') or s['cast'][k].get('ride'): return 0.
-    t=p.get('t',0); mem=getattr(c,'smem',None); same=mem is not None and mem[0]==s['i'] and 0<=t-mem[1]<.09
-    if first: c.push={i:(mem[2][i]*.80 if same else np.zeros(3)) for i in(0,1)}; c.elb={i:(mem[3][i]*.85 if same else np.zeros(3)) for i in(0,1)}; c.slip={i:(mem[4][i]*.85 if same else np.zeros(3)) for i in(0,1)}; c.tp=getattr(c,'tp',{}); pose() if same else None
+    t=p.get('t',0); tr=getattr(T,'tracks',{}).get(s['i'])
+    if tr is not None:      # the whole shot was worked out before: only follow the soft line
+        if not first or k not in tr: return 0.
+        ts,A=tr[k]; v=np.array([np.interp(t,ts,A[:,j]) for j in range(A.shape[1])]); c.push={0:v[0:3],1:v[3:6]}; c.elb={0:v[6:9],1:v[9:12]}; c.slip={0:v[12:15],1:v[15:18]}
+        for j,n_ in enumerate(('cp','py','hp','hy')): p[n_]=p.get(n_,0)+v[18+j]
+        pose(); carry(c,TH); turn_held(c,TH,pose); return 0.
+    if first: c.base={n_:p.get(n_,0) for n_ in('cp','py','hp','hy')}
+    mem=getattr(c,'smem',None); same=mem is not None and mem[0]==s['i'] and 0<=t-mem[1]<.09
+    if first: c.push={i:(mem[2][i]*.965 if same else np.zeros(3)) for i in(0,1)}; c.elb={i:(mem[3][i]*.965 if same else np.zeros(3)) for i in(0,1)}; c.slip={i:(mem[4][i]*.965 if same else np.zeros(3)) for i in(0,1)}; c.tp=getattr(c,'tp',{}); pose() if same else None
     left=0.; base=dict(cp=p.get('cp',0),py=p.get('py',0),hp=p.get('hp',0))
     for it in range(n):
         b=Body(c); TH_=held(c,TH); oth=[(m,Body(q)) for m,q in T.C.items() if m!=k and m in s['cast'] and getattr(q,'sewn',None)==(s['i'],t) and not s['cast'][m].get('bg') and (q.root.matrix_world.translation-c.root.matrix_world.translation).length<9*c.sc]; mv=False; left=0.
         for i in(0,1):
             am=c.aim.get(i); H=hits(T,s,k,c,b,i,TH_,oth,None); fix=am is not None and am['P'] is not None and am['w']>.6; rest=fix and not am.get('own',0); touch=am.get('touch') if am else None
-            m,D=wall(T,b,i)
+            m,D=wall(T,b,i) if not s['cast'][k].get('lie') else (0.,None)
             if m>.02 and not rest: H['wall']=(m,D)
             for name,(d,N) in H.items():
                 if name in('elbow',) : 
@@ -178,6 +186,17 @@ def solve(T,s,k,c,p,TH,pose,first=True,n=13):
                 if h[0]=='h': c.push[1-h[2]]=np.zeros(3)      # the second hand follows the first by itself
         if not mv: break
         pose(); carry(c,TH)
+    if same:      # nothing jumps: from one picture to the next a hand gives way only a little
+        ch=False
+        for D_,j_,lm in((c.push,2,.085),(c.elb,3,.16),(c.slip,4,.07)):
+            for i in(0,1):
+                d=D_[i]-mem[j_][i]; l=np.linalg.norm(d)
+                if l>lm: D_[i]=mem[j_][i]+d*lm/l; ch=True
+        if ch: pose(); carry(c,TH)
+    turn_held(c,TH,pose)
+    c.bk=[p.get(n_,0)-c.base[n_] for n_ in('cp','py','hp','hy')]
+    c.smem=(s['i'],t,{i:c.push[i].copy() for i in(0,1)},{i:c.elb[i].copy() for i in(0,1)},{i:c.slip[i].copy() for i in(0,1)}); return left
+def turn_held(c,TH,pose):
     for i in(0,1):      # what is held turns with the hand before the wrist breaks
         am=c.aim.get(i); own=[h for h in TH if h[0]=='w' and len(h)>5 and h[4]=='LR'[i] and h[1]!='guitar']
         if am and am.get('own') and not am.get('touch') and own and c.wrist[i]>1.30:
@@ -185,7 +204,21 @@ def solve(T,s,k,c,p,TH,pose,first=True,n=13):
             for h in own:
                 for j_ in(2,5): h[j_]=Matrix.Translation(wp)@Qw@Matrix.Translation(-wp)@h[j_]
             pose()
-    c.smem=(s['i'],t,{i:c.push[i].copy() for i in(0,1)},{i:c.elb[i].copy() for i in(0,1)},{i:c.slip[i].copy() for i in(0,1)}); return left
+def track(T,s,sg=1.9):
+    """before a shot is rendered: work out every hand of the whole shot, then smooth the way, so that nothing trembles"""
+    T.tracks=getattr(T,'tracks',{}); T.tracks.pop(s['i'],None)
+    if s.get('solidfree') or not s.get('solid',1): return
+    rec={}; n=max(3,int((s['t1']-s['t0'])*(24 if any(a_.get('mv') and not a_.get('bg') for a_ in s['cast'].values()) else 12))+2); ts=np.linspace(s['t0'],s['t1']-1e-4,n)
+    for t in ts:
+        T.apply(s,float(t))
+        for k,c in T.C.items():
+            if k in s['cast'] and not s['cast'][k].get('bg') and not s['cast'][k].get('ride') and getattr(c,'smem',None) and c.smem[0]==s['i'] and abs(c.smem[1]-t)<1e-6: rec.setdefault(k,[]).append((t,np.concatenate([c.push[0],c.push[1],c.elb[0],c.elb[1],c.slip[0],c.slip[1],c.bk])))
+    out={}
+    for k,L in rec.items():
+        if len(L)<3: continue
+        w=np.exp(-.5*(np.arange(-6,7)/(.60 if s['cast'][k].get('mv') else sg))**2); w/=w.sum()      # who runs swings the arms: follow closely
+        A=np.array([x[1] for x in L]); B=np.pad(A,((6,6),(0,0)),mode='edge'); out[k]=(np.array([x[0] for x in L]),np.stack([np.convolve(B[:,j],w,'valid') for j in range(A.shape[1])],1))
+    T.tracks[s['i']]=out
 def back(p,d):
     """the hand cannot give way (the thing stands on a table): the body does"""
     d=min(d,.4); p['cp']=p.get('cp',0)-d*.30; p['py']=p.get('py',0)+d*.45; p['hp']=p.get('hp',0)-d*.35; p['hy']=p.get('hy',0)+d*.25
@@ -202,7 +235,7 @@ def measure(T,s):
         if s['cast'][k].get('bg'): continue
         c=b.c; TH=getattr(c,'TH',[]); TH_=held(c,TH); oth=[(m,q) for m,q in Bs.items() if m!=k]
         for i in(0,1):
-            H=hits(T,s,k,c,b,i,TH_,oth,None); m,_=wall(T,b,i); H['wall']=(m*.7,0); c.wrist[i]>(1.45 if not (c.aim.get(i) and c.aim[i].get('touch')) else 1.85) and o.append((k,'LR'[i]+' wrist',round(c.wrist[i]*57.3)))
+            H=hits(T,s,k,c,b,i,TH_,oth,None); m,_=wall(T,b,i) if not s['cast'][k].get('lie') else (0.,0); H['wall']=(m*.7,0); c.wrist[i]>(1.45 if not (c.aim.get(i) and c.aim[i].get('touch')) else 1.85) and o.append((k,'LR'[i]+' wrist',round(c.wrist[i]*57.3)))
             for n,(d,N) in H.items():
                 lim={'elbow':.20,'cross':.09,'fhead':.07}.get(n,.07); am=c.aim.get(i)
                 if am and am.get('touch') and n.startswith(am['touch']): lim=.14

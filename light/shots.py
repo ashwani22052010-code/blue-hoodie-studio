@@ -49,8 +49,8 @@ B('c01',('',spire(KA((.9,.4,62.5),(.3,.9,59),(-.2,-.3,18),(.1,.2,18),15.5,roll=0
  (.66,spire(KA(pol(35.5,5.0,1.5),pol(37.0,5.0,1.7),pol(37.6,6.3,1.0),pol(39.6,6.3,1.1),26),{'boy':up(36,40.5)},livefx=LS)),post=.95)
 fall=dict(q=.40,h=1.25)
 B('c02',('',spire(KA(pol(52.0,7.0,4.6),pol(51.8,7.0,4.2),pol(46.2,6.3,4.0),pol(47.2,6.4,2.6),21),{'boy':dict(up(42,47.2),stair=dict(k0=42,k1=47.2,r=6.1,until=.42),trip=fall,k=[(.40,.08,'f:shocked'),(.62,.2,'f:closed')])},livefx=LS+[fx.dustcloud(pol(48.4,6.2,.1),1.36,.9,'#CFC4B0')])),
- ('you fall',spire(KA(pol(51.6,5.7,2.8),pol(51.2,5.8,2.6),pol(47.6,6.2,2.3),None,30),{'boy':dict(up(46,47.2),stair=dict(k0=46,k1=47.2,r=6.1,until=.01),trip=dict(q=-.9,h=1.25),k=[(.02,.05,'f:closed'),(.45,.3,'f:tearful')],pant=1)},livefx=LS)),post=.75)
-B('c03',('',spire(KA(pol(43.2,7.3,3.4),pol(43.8,7.2,4.0),pol(47.4,6.2,3.6),pol(48.0,6.2,5.0),24),{'boy':dict(up(46,47.2),stair=dict(k0=46,k1=47.2,r=6.1,until=.01),trip=dict(q=-.9,h=1.25,up=.10),k=[(.02,.05,'f:closed'),(.35,.2,'f:resolve')])},livefx=LS)),post=.55)
+ ('you fall',spire(KA(pol(51.6,5.7,2.8),pol(51.2,5.8,2.6),pol(47.6,6.2,2.3),None,30),{'boy':dict(up(46,47.2),stair=dict(k0=47.19,k1=47.2,r=6.1,until=.01),trip=dict(q=-.9,h=1.25),k=[(.02,.05,'f:closed'),(.45,.3,'f:tearful')],pant=1)},livefx=LS)),post=.75)
+B('c03',('',spire(KA(pol(43.2,7.3,3.4),pol(43.8,7.2,4.0),pol(47.4,6.2,3.6),pol(48.0,6.2,5.0),24),{'boy':dict(up(46,47.2),stair=dict(k0=47.19,k1=47.2,r=6.1,until=.01),trip=dict(q=-.9,h=1.25,up=.10),k=[(.02,.05,'f:closed'),(.35,.2,'f:resolve')])},livefx=LS)),post=.55)
 # ================================================================ d: three matches
 WIND=dict(wind=.9); RAG=[v.cloth('rag',(-1.7,-8.9,11.8),(1.6,-8.9,11.8),4.4,'hullw',1.25,lift=.62,dirn=(0,1,0)),v.cloth('rag2',(3.0,-8.5,8.8),(4.2,-8.0,8.8),2.6,'canv',1.0,seed=3,lift=.5,dirn=(-.3,1,0))]
 BD=(2.35,-4.75); by=lambda f='worried',**k: P(BD,(0,-4.45),f,**k)
