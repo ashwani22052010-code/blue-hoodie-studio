@@ -21,3 +21,7 @@ light/audio/*_raw.wav
 light/audio/takes*.json
 light/seg/
 light/photos/
+mom/audio/*_raw.wav
+mom/audio/takes*.json
+mom/seg/
+mom/photos/
