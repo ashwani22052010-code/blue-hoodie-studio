@@ -17,8 +17,14 @@ def trap(q,D,a,b):
     if q<t0: return v*q*q/(2*t0)
     if q>1-t1: r=1-q; return 1-v*r*r/(2*t1)
     return v*(q-t0/2)
+STEP=math.radians(22.5); RISE=.66      # the stairs of the lighthouse (coast.spire): one step
+def stairk(a,q,D):
+    """on which step (a broken number): stair=dict(k0=,k1=,r=way from the middle,until=when it stops)"""
+    c=a['stair']; u=c.get('until',1.); f=trap(min(1,q/u),D*u,a.get('start'),a.get('stop') or u<1); return c['k0']+(c['k1']-c['k0'])*f
 def way(a,q,D):
     """x, y, direction, metres gone, share of the full pace"""
+    if a.get('stair'):
+        c=a['stair']; r=c.get('r',5.9); k=stairk(a,q,D); g=k*STEP; e=.004; v=(stairk(a,min(1,q+e),D)-stairk(a,max(0,q-e),D))/((min(1,q+e)-max(0,q-e))*(c['k1']-c['k0'])/c.get('until',1.)); s_=1 if c['k1']>=c['k0'] else -1; return r*C(g),r*S(g),math.atan2(-S(g)*s_,-C(g)*s_),r*STEP*k*s_,cl(v,0,1)
     f=trap(q,D,a.get('start'),a.get('stop')) if (a.get('start') or a.get('stop')) else q; P=[a['at'],*a.get('via',[]),a['to']] if a.get('to') else None
     e=.004; pace=1.
     if a.get('start') or a.get('stop'): v=(trap(min(1,q+e),D,a.get('start'),a.get('stop'))-trap(max(0,q-e),D,a.get('start'),a.get('stop')))/(min(1,q+e)-max(0,q-e)); pace=cl(v,0,1)
@@ -46,6 +52,14 @@ def gait(p,k,a,q,D,i):
             if run: z=st['L']*max(0,S(math.pi*(u*.92+.08)))
         pit*=amp; up=(.80*S(pit) if pit>0 else .34*S(-pit))*ss; return y,z*amp+up/max(.4,o['b']['leg']),pit
     fr,fl=foot(ph),foot(ph+.5); w=ph*2*math.pi        # right foot lands at ph=0
+    if a.get('stair'):      # every foot finds the middle of a step; two steps for each stride
+        c=a['stair']; r=c.get('r',5.9); td=r*STEP; up_=1 if c['k1']>=c['k0'] else -1; kk=stairk(a,q,D); cyc=2*td; sf=.60 if not run else .46; Aw=cyc*sf/2; d0=kk*td*up_; amp=max(amp,.25)
+        def sfoot(o):
+            f=(d0+Aw-.5*td)/cyc+o; n=math.floor(f); u=f-n; tr=2*(n-o)+.5; lv=lambda p_:math.floor(up_*p_+1e-6)      # tr: the step it stands on, counted along the way
+            if u<sf: pos=tr; z=lv(tr); pit=.75*max(0,(u/sf-.72)/.28)**1.4
+            else: v=(u-sf)/(1-sf); m=sm(v); pos=tr+2*m; z0,z1=lv(tr),lv(tr+2); z=z0+(z1-z0)*(sm(v/.70) if up_>0 else sm((v-.25)/.75))+.60*S(math.pi*v); pit=.75*(1-sm(v/.5))-.10*S(math.pi*v)
+            y=-(pos*td-d0)/size; hz=(z*RISE-(kk-.5)*RISE)/size; return y,hz+.8*S(pit)*ss/max(.4,o_leg),pit
+        o_leg=o['b']['leg']; ph=(d0+Aw-.5*td)/cyc; fr,fl=sfoot(0.),sfoot(.5); w=ph*2*math.pi; A_=.55
     k_=C(w-.25); sp_=.40-.09*(1 if st is STYLE['proud'] else 0)
     p.update(fL=(-sp_,fl[0],fl[1]),fR=(sp_,fr[0],fr[1]),uL=fl[2],uR=fr[2],tL=-st['toe'],tR=st['toe'])
     b=st['bob']*amp; p['pz']=p.get('pz',0)-(.03+.17*(A_/1.0)**2)+b*(C(2*w-(2.3 if run else math.pi*.95+2*math.pi*sf*.5-1.2)))*1.0-(.06 if run else 0)

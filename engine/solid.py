@@ -135,7 +135,7 @@ def wall(T,b,i,i_free=True):
     n=h[1] if h[1].dot(d)<0 else -h[1]; dep=(e+d.normalized()*.16*b.sc-h[0]).dot(-n)+.10*b.sc; return max(0.,dep/b.sc),np.array((b.I[:3,:3]@np.array(n))*b.sc)
 # ------------------------------------------------------------------ and out again
 ALLOW={}      # shot kw solidfree=1 switches the solver off for a shot
-def solve(T,s,k,c,p,TH,pose,first=True,n=9):
+def solve(T,s,k,c,p,TH,pose,first=True,n=13):
     """push the hands out of everything; returns how deep the worst place still is"""
     if s.get('solidfree') or s['cast'][k].get('bg') or s['cast'][k].get('ride'): return 0.
     t=p.get('t',0); mem=getattr(c,'smem',None); same=mem is not None and mem[0]==s['i'] and 0<=t-mem[1]<.09
@@ -167,7 +167,7 @@ def solve(T,s,k,c,p,TH,pose,first=True,n=9):
                     if both:      # a small thing in two hands: the second hand lies over the first
                         if i==second: c.slip[i]=c.slip[i]+step*.9; l=np.linalg.norm(c.slip[i]); c.slip[i]=c.slip[i]*(.42/l if l>.42 else 1)
                         continue
-                    step=step*(.55 if not rest else 0)
+                    step=step*(.70 if not rest else 0)
                 if rest: back(p,d) if name in('head','body') else None
                 else: c.push[i]=c.push[i]+step; l=np.linalg.norm(c.push[i]); c.push[i]=c.push[i]*(1.6/l if l>1.6 else 1)
         # one thing in two hands: both hands and the thing go together

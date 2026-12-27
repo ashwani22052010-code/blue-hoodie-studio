@@ -350,7 +350,7 @@ def shoe_grids():
     # tongue
     g.append((blob((0,-.05,.76),(.17,.10,.17),rot(-.5,0,0),8,14),1)); return g
 
-POSE=dict(pitch=0,sc=1,x=0,y=0,z=0,rot=0,sq=0,px=0,py=0,pz=0,pp=0,pl=0,pt=0,cp=0,cl=0,ct=0,hp=0,hl=0,ht=0,hz=0,hx=0,hy=0,hsq=0,
+POSE=dict(pitch=0,roll=0,sc=1,x=0,y=0,z=0,rot=0,sq=0,px=0,py=0,pz=0,pp=0,pl=0,pt=0,cp=0,cl=0,ct=0,hp=0,hl=0,ht=0,hz=0,hx=0,hy=0,hsq=0,
   aL=(-1.27,-.26,3.87),aR=(1.27,-.26,3.87),eL=(-.6,.9,-.35),eR=(.6,.9,-.35),kL='relax',kR='relax',rL=0,rR=0,bL=0,bR=0,dL=None,dR=None,
   fL=(-.60,0,0),fR=(.60,0,0),tL=-.28,tR=.28,uL=0,uR=0,nL=(-.25,-1,0),nR=(.25,-1,0),sw=0,swy=0)
 PAL=dict(skin='#FFFFFF',skins='#C9CAE4',top='#1C66DF',pants='#222A42',shoe='#3579E6',string='#86C8F2',cloth='hoodie',hood=True,hair=None,hairc='#3A2418',hurt=0)

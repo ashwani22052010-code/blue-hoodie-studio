@@ -340,7 +340,7 @@ class Person(Char):
         b=c.b; t=np.array(t,float); s=1 if t[0]>=0 else -1; x=abs(t[0]); z=t[2]; near=np.clip((z-5.9)/.9,0,1); H=c.H; z1=float(np.interp(z,[0,3.82,5.92,6.75,7.75,8.75,9.75],[0,H,H+2.10*b.tor,c.hz0-1,c.hz0,c.hz0+1,c.hz0+1+b.arm])); xb=x*b.w if x<.72 else .72*b.w+(x-.72)*b.arm; belly=(b.d-1)*.66+max(b.belly,b.bust*.8); yb=t[1]*b.arm-belly*(1 if t[1]<-.3 else 0); return np.array([s*(xb*(1-near)+x*near),yb*(1-near)+t[1]*near,z1])
     def pose(c,**kw):
         p=dict(POSE); p.update({k:v for k,v in kw.items() if k in POSE}); P=type('P',(),p); r=c.root; c.P=P; b=c.b; o=c.o; K=c.K.index; sc=P.sc*c.sc; c.lk=lk=1.06/c.sc*(.82 if b.form=='kid' else 1)
-        r.location=(P.x,P.y,P.z); r.rotation_euler=(P.pitch,0,P.rot); r.scale=(sc*(1+P.sq*.45),sc*(1+P.sq*.45),sc*(1-P.sq)); bpy.context.view_layer.update()
+        r.location=(P.x,P.y,P.z); r.rotation_euler=(P.pitch,P.roll,P.rot); r.scale=(sc*(1+P.sq*.45),sc*(1+P.sq*.45),sc*(1-P.sq)); bpy.context.view_layer.update()
         H=c.H=3.82*b.leg; TL=2.62*b.tor; c.hz0=H+2.45*b.tor+b.neck; n=19; v=np.linspace(0,1,n); Rp=rot(P.pp,P.pl,P.pt); pos=np.array([P.px,P.py,H+P.pz*b.leg]); Q=[];F=[]
         for i in range(n): w=v[i]*v[i]*(3-2*v[i]); M=Rp@rot((P.cp+b.cp)*w,P.cl*w,P.ct*w); F.append(M); Q.append(pos.copy()); pos=pos+M@np.array([0,0,TL/(n-1)])
         Q=np.array(Q); F=np.array(F); c.Q,c.F,c.TL=Q,F,TL

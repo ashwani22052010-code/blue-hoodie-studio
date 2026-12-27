@@ -65,3 +65,16 @@ def alive(p,s,a,k,u,t,D,i):
     if a.get('g') or a.get('pose'):   # hands in the air are never quite still
         for q,o in(('aL',0),('aR',2.1)):
             if p.get(q) and p[q][2]>4.4+min(0,p.get('pz',0)): sp(p,q,.025*S(t*2.1+o+i),.02*S(t*1.7+o),.035*S(t*2.6+o+i))
+
+def trip(p,c,u,D,t):
+    """the foot catches, the body goes down on knees and hands, a breath, and up again. c: dict(q=when, h=how high the hands land (stairs in front), up=when he gets up or None)"""
+    v=u-c['q']*D; h=c.get('h',.2); sm=lambda x:(lambda x:x*x*(3-2*x))(max(0.,min(1.,x)))
+    if v<0: return
+    a=sm(v/.24); b=sm((v-.14)/.26); lnd=max(0.,v-.40); shk=math.exp(-7*lnd)*S(lnd*34) if lnd>0 else 0; up=0.
+    if c.get('up') is not None: up=sm((u-c['up']*D)/.95)
+    f=b*(1-up); g=a*(1-b)
+    mix=lambda k,z,w: p.__setitem__(k,tuple(x+(y-x)*w for x,y in zip(p.get(k) or z,z)))
+    p['cp']=p.get('cp',0)+.62*g+.98*f+.05*shk; p['pz']=p.get('pz',0)*(1-f)-2.35*f-.10*abs(shk)-.35*S(math.pi*up)*.6; p['py']=p.get('py',0)-.45*f; p['hp']=p.get('hp',0)-.25*g-.62*f*(.35+.65*sm((v-.75)/.5))+.10*shk
+    for n,sg in(('L',-1),('R',1)):
+        mix('a'+n,(sg*.95,-2.0,4.6),g); mix('a'+n,(sg*.72,-2.05,h+.55),f); p['k'+n]='open' if f<.6 else 'flat'; p['d'+n]=(-.05*sg,-.75,-.45) if f>.3 else (.1*sg,-1,.2); mix('f'+n,(sg*.42,(1.15 if n=='L' else .75),0.),f); p['u'+n]=p.get('u'+n,0)*(1-f)+(1.15)*f
+    p['_arms']=1

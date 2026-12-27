@@ -48,7 +48,6 @@ def jeepb():
     for y in(-.95,.95): g+=[B((-.35,y,2.35),(1.55,1.45,.42),'seatb',.14,.8),(sheet(np.stack([np.stack([np.full(5,-1.05),np.linspace(y-.68,y+.68,5),np.full(5,2.5)],1),np.stack([np.full(5,-1.28),np.linspace(y-.68,y+.68,5),np.full(5,3.6)],1),np.stack([np.full(5,-1.42),np.linspace(y-.58,y+.58,5),np.full(5,4.4)],1)]),.30),'seatb',None,.8)]+[rod([(-.98-.2*j*.0,y+q*.34,2.62),(-1.22,y+q*.34,4.25)],.022,'seatd',.05,6) for q in(-1,0,1) for j in(0,)]
     g+=[B((-3.3,0,2.45),(1.3,3.2,.40),'seatb',.12,.8),B((-4.0,0,3.2),(.30,3.2,1.2),'seatb',.12,.8),rod([(.35,0,1.7),(.15,.05,3.0)],.045,K_),(blob((.15,.05,3.08),(.13,.13,.13),None,10,14),'rubber',None,.4)]
     P=[(-1.75,-1.80,1.6),(-1.75,-1.80,5.4),(-1.75,-1.45,5.95),(-1.75,1.45,5.95),(-1.75,1.80,5.4),(-1.75,1.80,1.6)]; g+=[rod(P,.12,'iron2')]+[rod([(-1.75,s*1.5,5.85),(-4.7,s*1.6,3.6)],.10,'iron2') for s in(-1,1)]
-    n=9; g.append((sheet(np.stack([np.stack([np.full(n,x),np.linspace(-1.85,1.85,n),6.02+z-.10*np.cos(np.linspace(-1,1,n)*4)**2*.4],1) for x,z in((1.15,-.12),(.4,.0),(-.6,.04),(-1.75,.02))]),.07),'canv',None,.9))
     w=jwheel(1.12,.62); g+=[((np.asarray(a[0])@rot(0,0,math.pi/2).T)+np.array([-5.42,-.35,3.15]),*a[1:]) for a in w]; g+=[B((-5.28,1.45,2.75),(.42,.95,1.30),'jerry',.08,.8),B((-5.52,1.45,2.75),(.04,.62,.9),'jerry',.02,.3),rod([(-5.28,1.15,3.42),(-5.28,1.2,3.62),(-5.28,1.7,3.62),(-5.28,1.75,3.42)],.05,'jerry')]
     for s in(-1,1): g+=[B((-5.05,s*1.75,2.20),(.10,.34,.50),'redl',.03,.4),(blob((-5.11,s*1.75,2.10),(.03,.10,.10),None,6,8),'amber',None,.1),B((-4.75,s*2.27,1.15),(.05,.60,.85),'rubber2',.02,.3)]
     g+=[rod([(-3.2,-1.5,1.05),(-5.3,-1.55,1.0),(-5.7,-1.6,.92)],.12,'iron2'),rod([(1.7,1.9,3.8),(1.6,2.0,7.6)],.025,'rubber',.2,6),B((-5.0,0,1.55),(.30,4.4,.36),'iron2',.06,.7)]+[(sweep(np.stack([-3.2+.55*np.cos(np.linspace(0,TAU,17)),.95+.45*np.sin(np.linspace(0,TAU,17)),np.full(17,2.78+.13*i)],1),.075,m=7,cap=(0,0)),'canv',None,.35) for i in range(3)]
@@ -60,7 +59,7 @@ TEX.update(jplate=lambda:_pil(_plate())); COL.update(jplate='#F4F0E2')
 def swheel(): return [ring3((0,0,0),.62,.065,'z',30,'rubber',.6,10)]+[rod([(.10*C(a),.10*S(a),-.10),(.58*C(a),.58*S(a),0)],.035,'chrome',.3,6) for a in(.5,2.64,4.71)]+[(blob((0,0,-.10),(.17,.17,.09),None,10,16),'rubber',None,.4),rod([(0,0,-.12),(0,0,-1.1)],.06,'iron2')]
 BUILD.update(jeep=jeepb,jwheel=jwheel,swheel=swheel)
 import hands
-hands.G('swheel','a',p=(-.62,0,.0),n=(1,0,0),th=(0,1,.3),z=-.34); hands.G('swheel','b',p=(.62,0,.0),n=(-1,0,0),th=(0,1,.3),z=-.34)
+hands.G('swheel','a',p=(-.62,0,.0),n=(1,0,0),th=(0,-1,0),z=-.34); hands.G('swheel','b',p=(.62,0,.0),n=(-1,0,0),th=(0,-1,0),z=-.34)
 AX=((3.45,1.0),(-2.9,1.0))
 class Jeep:
     """drives from A to B. rough: how bad the road is"""
@@ -77,6 +76,9 @@ class Jeep:
         D=sh['t1']-sh['t0']; M,r,d=j.mat(q,D); T.P.t.put('jeep',M,j.s); x,y=j.at(q)
         for ax,_ in AX:
             for sd in(-1,1): st=getattr(j,'steer',0.)*S(t*1.4) if ax>0 else 0; T.P.t.put('jwheel',Matrix.Translation((x,y,j.z))@Matrix.Rotation(r,4,'Z')@Matrix.Translation((ax*j.s,sd*2.12*j.s,(1.28+j.bump(d+ax,sd))*j.s))@Matrix.Rotation(st,4,'Z')@Matrix.Rotation(d/(1.28*j.s),4,'Y'),j.s)
+        if getattr(j,'lights',0):
+            f3=M.to_3x3().normalized()
+            for sd in(-1,1): P=M@(Vector((5.7,sd*1.2,3.02))*j.s); T.beams.append(dict(o=tuple(P),d=tuple(f3@Vector((1,sd*.05,-.06))),a=.16,c=(1.,.92,.66),i=j.lights,fall=.05)); T.glows.append((tuple(P),(.75,.62,.36),1.3))
         if j.D>1 and getattr(j,'dust',1):
             import fx
             for i in range(14):
@@ -100,6 +102,9 @@ def hull(L,W,H,kout,kin,kedge,n=17,sheer=.28,bow=1.,wl=None):
 def skiff():
     """a rowing boat with its oars in it"""
     g,(x,w,top,bot)=hull(11.,4.0,1.9,'hullw','deckw','hullr'); g+=[(bx3((q,0,1.35),(.9,3.5 if q<2 else 2.7,.16),.04),'deckw',None,.7) for q in(-3.2,-.3,2.6)]+[rod([(-3.8,.5,1.55),(4.2,.9,1.75)],.08,'deckw'),(bx3((4.4,.92,1.78),(1.6,.36,.07),.02),'hullr',None,.5),rod([(-3.8,-.5,1.55),(4.0,-1.0,1.75)],.08,'deckw'),(bx3((4.2,-1.02,1.78),(1.6,.36,.07),.02),'hullr',None,.5)]+[rod([(-.9,s*1.85,2.0),(-.9,s*1.95,2.4)],.07,'iron2') for s in(-1,1)]+[ring3((-4.2+.0,0,.95+.16*i),.55,.08,'z',18,'canv',.4) for i in range(3)]; return g
+def nameuv(u):
+    """picture coordinates for a sheet of 3 rows: front side the picture, back side the same"""
+    G=sheet(np.stack([np.stack([u,u*0+v,u*0],1) for v in(0.,.5,1.)],0),.001); return np.stack([np.clip(G[...,0],.004,.996),np.clip(G[...,1],.004,.996)],-1)
 def trawler(c='hullr'):
     """Father's boat: wheelhouse with windows, mast with lamp, winch, nets, tyres along the side, its name on the bow"""
     g,(x,w,top,bot)=hull(22.,7.4,4.2,c,'deckw','hullw',n=21,sheer=.42); B=lambda c_,s,k,b=.08,ol=.9:(bx3(c_,s,b),k,None,ol)
@@ -112,11 +117,12 @@ def trawler(c='hullr'):
     g+=[(sweep(np.array([[-3.0,0,14.8],[-3.0,0,15.0],[-3.0,0,15.5],[-3.0,0,15.7]]),[.22,.30,.30,.16],m=18),'lampy',None,.5),(sweep(np.array([[-3.0,0,15.7],[-3.0,0,16.0]]),[.36,.06],m=18),'iron2',None,.5),rod([(-6.6,1.2,8.4),(-6.6,1.2,10.6)],.28,'iron2'),ring3((-6.6,1.2,10.6),.28,.06,'z',18,c,.4)]
     # winch, net on deck, crates, rail, tyres
     g+=[(sweep(np.array([[1.0,-1.1,3.5],[1.0,1.1,3.5]]),.62,m=24,side=(1,0,0),cap=(.1,.1)),'canv',None,.8)]+[(sweep(np.array([[1.0,s*1.15,3.5],[1.0,s*1.32,3.5]]),.95,m=24,side=(1,0,0),cap=(.1,.1)),'iron2',None,.8) for s in(-1,1)]+[rod([(1.0,-1.32,3.5),(1.0,-1.9,3.5),(1.6,-1.9,3.9)],.06,'iron2'),(blob((4.0,.6,3.25),(1.7,1.3,.62),None,14,24),'netg',None,.9)]+[(blob((4.0+1.45*C(a),.6+1.1*S(a),3.45+.2*S(a*3)),(.24,.24,.24),None,8,12),'flo' if i%2 else 'hully',None,.4) for i,a in enumerate(np.arange(8)*.785)]+[rod([(4.0+1.6*C(a)*.9,.6+1.25*S(a)*.9,3.4),(4.0+.8*C(a+.8),.6+.6*S(a+.8),3.92),(4.0-.9*C(a),.6-.7*S(a),3.6)],.03,'jeepd',.05,5) for a in np.arange(9)*.7]
-    g+=[B((-1.0,-1.9,3.15),(1.6,1.1,.75),'deckd',.05,.7),B((-1.0,-1.9,3.95),(1.6,1.1,.75),'hullb',.05,.7)]
+    g+=[B((-1.0,1.9,3.15),(1.6,1.1,.75),'deckd',.05,.7),B((-1.0,1.9,3.95),(1.6,1.1,.75),'hullb',.05,.7)]
     for s in(-1,1):
         P=np.stack([x[11:-2],s*w[11:-2],top[11:-2]],1); g+=[rod(P+np.array([0,0,1.15]),.06,'iron2',.5,8)]+[rod([p,p+np.array([0,0,1.15])],.05,'iron2',.4,6) for p in P[::2]]
         for q in(-7.5,-3.0,1.5): i=int(np.argmin(abs(x-q))); g+=[ring3((q,s*(w[i]+.24),top[i]-1.35),.62,.24,'y',20,'rubber',.7),rod([(q,s*(w[i]+.2),top[i]-.7),(q,s*w[i],top[i])],.03,'canv',.1,5)]
-        p=page(3.6,.95,'bname',c,0,(0,0,0),th=.012); i=int(np.argmin(abs(x-6.4))); a=math.atan2(w[i+2]-w[i-1],x[i+2]-x[i-1]); g.append(((np.asarray(p[0])@(rot(-.22,0,0)).T)@(rot(0,0,a) if s<0 else rot(0,0,math.pi-a)).T*1.+np.array([6.3,s*(w[i]*.93+.12),top[i]-1.05]),*p[1:])) if s<0 else g.append(((np.asarray(p[0])@(rot(-.22,0,0)).T)@rot(0,0,math.pi-a).T+np.array([6.3,(w[i]*.93+.12),top[i]-1.05]),*p[1:]))
+        i0=[int(np.argmin(abs(x-q))) for q in(4.6,8.6)]; X=np.linspace(4.9,8.5,9); Wd=np.interp(X,x,w); Tp=np.interp(X,x,top); Bt=np.interp(X,x,bot); r2=lambda f:s*(Wd*np.interp(f,[0,.35,.7,1],[.0,.62,.92,1.])+.05); zz=lambda f:Bt+(Tp-Bt)*np.interp(f,[0,.35,.7,1],[0,.10,.52,1.]); bow_=.10*22*np.maximum(0,0)
+        Gp=np.stack([np.stack([X,r2(f),zz(f)],1) for f in(.76,.83,.90)],0); u=np.linspace(0,1,9); u=u if s<0 else 1-u; q=page(3.6,.95,'bname',c,0,(0,0,0),th=.012); g.append((sheet(Gp,.02),'bname',nameuv(u),.0))
     return g
 def _bname():
     from PIL import Image as PI,ImageDraw; import sets
@@ -130,6 +136,7 @@ def swell(x,y,t,amp,wd=-.6):
     return z
 def afloat(n,x,y,r=0.,lev=-3.6,amp=.22,wd=-.5,s=1.,draft=1.1,to=None,wake=0,spray=0):
     """a boat on the water: rises, rolls and pitches with the waves"""
+    r_=r if isinstance(r,tuple) else (r,r)
     def f(T,sh,u,q,t):
         M=f.mat(q,t); T.P.t.put(n,M,s)
         import fx
@@ -139,8 +146,9 @@ def afloat(n,x,y,r=0.,lev=-3.6,amp=.22,wd=-.5,s=1.,draft=1.1,to=None,wake=0,spra
             if spray:
                 for i in range(20): v=((t+i*.031)%1.9); (v<1.) and fx.ember(T,X+fw*(L*.9)+Vector((fx.H(i)*2-1,fx.H(i,1)*5-2.5,0))*1.0+Vector((-fw.x*4*v,-fw.y*4*v,2.+(9+4*fx.H(i,2))*v-9*v*v)),.13+.10*fx.H(i,3),'#EAF7FF',.9)
     def mat(q,t):
+        r=r_[0]+(r_[1]-r_[0])*(q*q*(3-2*q))
         X,Y=(x+(to[0]-x)*q,y+(to[1]-y)*q) if to else (x,y); L=(8. if n!='skiff' else 4.)*s; W=(3. if n!='skiff' else 1.6)*s; h=lambda a,b:swell(X+a*C(r)-b*S(r),Y+a*S(r)+b*C(r),t,amp,wd); f0,b0,l0,r0=h(L,0),h(-L,0),h(0,W),h(0,-W); return Matrix.Translation((X,Y,lev-draft*s+(f0+b0+l0+r0)/4))@Matrix.Rotation(r,4,'Z')@Matrix.Rotation(-math.atan2(f0-b0,2*L)*.8,4,'Y')@Matrix.Rotation(math.atan2(l0-r0,2*W)*.55,4,'X')
-    f.mat=mat; f.size=(22,8); return f
+    f.mat=mat; f.afloat=1; f.size=(22,8); return f
 # ------------------------------------------------------------------ cloth that lives: flags, washing, curtains, a sail
 def cloth(name,P,Q,h,c,wind=1.,n=13,m=9,free=1,seed=0.,th=.05,lift=.35,pin=False,dirn=None):
     """hangs from P to Q (world), h long. wind 0..2; lift: how far it flies up; pin: also held below"""
@@ -164,4 +172,44 @@ def flag(p,h,l,c,wind=1.,ang=0.,seed=0.):
         if key not in T.P.t.o: e=things.empty('th_'+key[0]); a=Part(key[0],e,[T.P.t.mat(k) for k in cs]); a.root=e; T.P.t.o[key]=a
         a=T.P.t.o[key]; n,m=15,3*len(cs)+1; U,V=np.meshgrid(np.linspace(0,1,n),np.linspace(0,1,m)); ph=U*7.5-t*6.*(.5+.5*wind)+seed; sag=(1-min(1,wind*.9))*l*U**1.5*.8; nr=np.array([-d[1],d[0],0.]); G=np.array(p,float)+U[...,None]*d*l*(.96-.05*np.sin(ph)[...,None])+nr*(.16*l*U*np.sin(ph+V*.8))[...,None]+np.array([0,0,-1.])*(V*h+sag+.05*l*U*np.sin(ph*.7))[...,None]
         s=np.linspace(0,m-1,len(cs)+1).round().astype(int); a.set([(sheet(G[s[i]:s[i+1]+1],.035),i,None,.5) for i in range(len(cs))]); a.o.hide_render=False
+    return f
+
+# ------------------------------------------------------------------ small things of this place
+COL.update(mhead='#C8402F',mstick='#E8CFA0',mbox='#2F6FB0',mbox2='#F2C23C',gull='#FBFBFD',gullg='#AEB6C4',gullb='#F0A030')
+def match_(): return [rod([(0,0,-.22),(0,0,.40)],.026,'mstick',.45,8),(blob((0,0,.42),(.05,.05,.075),None,10,12),'mhead',None,.4)]
+def matchbox(): return [box((.62,.40,.17),(0,0,0),'mbox',b=.03,ex=8,ol=.7),box((.50,.415,.10),(0,0,0),'mbox2',b=.02,ex=8,ol=.2),box((.56,.02,.12),(0,-.205,0),'deckd',b=.01,ex=8,ol=.1)]
+def lantern_(): return [lathe([(.02,0),(.42,0),(.44,.10),(.34,.18)],'iron2',m=26,ol=.8),lathe([(.30,.18),(.37,.55),(.30,.92)],'lampy',m=24,ol=.6),lathe([(.40,.92),(.42,1.0),(.20,1.22),(.10,1.30),(.02,1.31)],'iron2',m=26,ol=.8)]+[rod([(.38*C(a),.38*S(a),.12),(.41*C(a),.41*S(a),.98)],.022,'iron2',.3,6) for a in(.4,1.97,3.54,5.11)]+[rod([(-.40,0,.95),(-.36,0,1.55),(0,0,1.82),(.36,0,1.55),(.40,0,.95)],.028,'iron2',.4,7)]
+def gull(up=0):
+    """a gull that stands; up: wings a little open"""
+    g=[(blob((0,0,1.05),(.62,.34,.36),rot(0,-.18,0),18,26),'gull',None,.8),(blob((.52,0,1.55),(.27,.24,.26),None,14,20),'gull',None,.8),(sweep(np.array([[.30,0,1.15],[.44,0,1.36],[.50,0,1.52]]),[.24,.19,.18],m=14),'gull',None,.5),(sweep(np.array([[.74,0,1.55],[.92,0,1.52],[1.02,0,1.44]]),[.075,.06,.02],m=10),'gullb',None,.5)]
+    for s in(-1,1): g+=[(blob((-.12,s*(.30+.10*up),1.12+.12*up),(.62,.09,.26),rot(s*.12,-.12,s*.10*up),14,20),'gullg',None,.6),(blob((-.72,s*.20,1.02),(.24,.05,.09),None,8,12),'ink2' if 0 else 'black',None,.3),(blob((.66,s*.16,1.62),(.045,.03,.055),None,8,10),'black',None,.05),rod([(.02,s*.14,.78),(.04,s*.14,.10)],.035,'gullb',.4,7),(blob((.12,s*.14,.05),(.17,.10,.04),None,6,12),'gullb',None,.4)]
+    return g
+BUILD.update(match=match_,matchbox=matchbox,lantern=lantern_,gull0=gull,gull1=lambda:gull(1))
+hands.G('match',p=(0,.03,-.06),n=(0,-1,0),th=(0,.25,1),z=-.68,d=.18,use=(1,1,.6,.5),start=.4); hands.G('matchbox',p=(0,.0,-.085),n=(0,0,1),th=(1,0,0),z=-.42,d=.02); hands.G('lantern',p=(0,0,1.80),n=(0,0,-1),th=(0,-1,0),z=-.38)
+def gulls(L,seed=1):
+    """standing gulls look about; L: [(x,y,z,direction)]"""
+    def f(T,sh,u,q,t):
+        for i,(x,y,z,r) in enumerate(L): h=math.sin(t*.9+i*2.1); T.P.t.put('gull1' if math.sin(t*1.7+i*3)>.86 else 'gull0',Matrix.Translation((x,y,z+.05*max(0,math.sin(t*2.3+i))))@Matrix.Rotation(r+.35*(1 if h>.3 else -1 if h<-.3 else 0),4,'Z'),1.)
+    return f
+def lit(n='match',s=1.,on=lambda q,t:1.,wind=0.,head=(0,0,.46),glow=1.,ember=1):
+    """the fire of a match or a lantern in somebody's hand"""
+    def f(T,sh,u,q,t):
+        import fx
+        if n not in T.P.t.at or n not in {k for k in T.P.t.i}: return
+        M,sz=T.P.t.at[n]; k=on(q,t); P=M@(Vector(head)*sz)
+        if k>0:
+            fx.flame(T,(P.x+wind*.10*math.sin(t*19),P.y,P.z+.30*s*k),.34*s*k*(1+.12*math.sin(t*23)),2.); T.glows.append((tuple(P),(.95*k*glow,.50*k*glow,.16*k*glow),2.6*s))
+        elif ember:
+            q0=next((j/40 for j in range(int(q*40),-1,-1) if on(j/40,t)>0),None)
+            if q0 is not None:
+                a=(q-q0)*(sh['t1']-sh['t0'])
+                for i in range(7): v=a-i*.10; (0<v<1.6) and fx.puff(T,(P.x+.18*math.sin(v*4+i),P.y,P.z+.1+1.1*v),.07+.28*v,'#B8B4BC',.55*(1-v/1.6),i,i)
+    return f
+def beacon(o,on=lambda q,t:1.,v=.55,n=2,ph=0.,a=.055,i=1.,c=(1.,.88,.58),tilt=-.02):
+    """the great light turns over the sea"""
+    def f(T,sh,u,q,t):
+        k=on(q,t)
+        if k<=.01: return
+        for j in range(n): g=ph+u*v+j*6.2832/n; T.beams.append(dict(o=o,d=(math.cos(g),math.sin(g),tilt),a=a,c=c,i=i*k,fall=.004))
+        T.glows.append((o,(1.*k,.80*k,.42*k),5.5))
     return f

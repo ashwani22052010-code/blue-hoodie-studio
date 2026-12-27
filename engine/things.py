@@ -286,7 +286,7 @@ BUILD['quilt']=quilt; BUILD.update(polep=lambda:[rod([(0,0,-1.1),(0,0,1.1)],.118
 BUILD.update(remote=remote,jar=jar,jaropen=lambda:jar(False),cookie=cookie,shoe1=shoe1,chalk=chalk,satchel=satchel,briefbag=briefbag,tiffinc=tiffinopen,tiffine=tiffinempty,brick=brickt,stack=bricks4,ticket=ticket_,note4=note4,spool=spool,kettle=kettle,momhand=momhand,shirtx=shirtx,nib=nib,steam_=lambda:[(blob((0,0,0),(.16,.16,.20),None,8,12),'white',None,.02)],cover=cover,**{'wisp%d'%i:(lambda i=i:wisp(i/10)) for i in range(10)},heart_=lambda:[(blob((q*.11,0,.06),(.16,.08,.17),rot(0,q*.5,0),10,14),'red',None,.5) for q in(-1,1)])
 class Things:
     """builds a thing the first time it is asked for"""
-    def __init__(t): t.o={}; t.mk={}; t.i={}
+    def __init__(t): t.at={}; t.o={}; t.mk={}; t.i={}
     def mat(t,k):
         if k not in t.mk: im=put_image(image('thx_'+k,8,8),TEX[k]()) if k in TEX else None; t.mk[k]=T_(k,COL[k],img=im)
         return t.mk[k]
@@ -298,7 +298,7 @@ class Things:
         for p in t.o.values(): p.o.hide_render=True
         t.i={}
     def put(t,name,M,s=1.):
-        i=t.i.get(name,0); t.i[name]=i+1; p=t.get(name,i); p.o.hide_render=False; p.root.matrix_world=M@Matrix.Diagonal((s,s,s,1)); return p
+        i=t.i.get(name,0); t.i[name]=i+1; p=t.get(name,i); p.o.hide_render=False; p.root.matrix_world=M@Matrix.Diagonal((s,s,s,1)); t.at[name]=(M,s); return p
     def all(t): return [p.o for p in t.o.values()]
 def MX(loc=(0,0,0),e=(0,0,0)): return Matrix.Translation(Vector(loc))@Euler(tuple(R(x) for x in e)).to_matrix().to_4x4()
 import acting

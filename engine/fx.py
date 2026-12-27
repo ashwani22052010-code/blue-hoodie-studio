@@ -37,7 +37,7 @@ float hm=mix(cam.z,P.z,.55);float hf=exp(-max(0.,hm-h0)/hh);vec2 q=mix(cam.xy,P.
 BFS_='''#version 330
 in vec2 u;out vec4 o;uniform sampler2D D;uniform mat4 IV;uniform vec3 cam;uniform int nb,ng;uniform vec3 bo[4],bd[4],bc[4];uniform vec2 ba[4];uniform vec4 gp[12];uniform vec3 gc[12];uniform float t;
 '''+NOISE+'''void main(){float z=texture(D,u).r;z=z<.02?700.:z;vec4 a=IV*vec4(u*2.-1.,1.,1.);vec3 d=normalize(a.xyz/a.w-cam);vec3 s=vec3(0);
-for(int b=0;b<nb;b++){vec3 w=cam-bo[b];float A=dot(d,bd[b]),B=dot(w,bd[b]),C=dot(d,w);float ta=clamp((A*B-C)/max(1.-A*A,1e-3),0.,min(z,400.));float acc=0.;float R=max(6.,ta*.35);float st=2.*R/14.;for(int i=0;i<14;i++){float x=ta-R+st*(float(i)+h1(gl_FragCoord.xy*.37+float(i)));if(x<0.||x>z)continue;vec3 p=cam+d*x-bo[b];float ax=dot(p,bd[b]);if(ax<0.3)continue;float r=length(p-bd[b]*ax),q=r/(ba[b].x*ax+.35);acc+=smoothstep(1.,.2,q)/(1.+ax*ba[b].y)*(.7+.6*vn(p.xy*.12+t*.5));}s+=bc[b]*acc*st*.16;}
+for(int b=0;b<nb;b++){vec3 w=cam-bo[b];float A=dot(d,bd[b]),B=dot(w,bd[b]),C=dot(d,w);float ta=clamp((A*B-C)/max(1.-A*A,1e-3),0.,min(z,400.));vec3 P=cam+d*ta-bo[b];float ax=dot(P,bd[b]);float acc=0.;if(ax>.05){float r=ba[b].x*ax+.32;float dm=length(P-bd[b]*ax);float q=dm/r;if(q<1.){float ch=min(2.*r*sqrt(1.-q*q)/sqrt(max(1.-A*A,.02)),46.);float vis=clamp((z-ta)/r*.5+.5,0.,1.);acc=ch*(1.-q*q)*(1.-q*.4)/(1.+ax*ba[b].y)*(.78+.44*vn(vec2(ax*.16-t*.7,q*3.)))*vis;}}s+=bc[b]*acc*.055;}
 for(int g=0;g<ng;g++){vec3 w=gp[g].xyz-cam;float ta=dot(w,d);float x=clamp(ta,0.,z);float r=length(cam+d*x-gp[g].xyz)/gp[g].w;s+=gc[g]*(.55*exp(-r*r*3.)+.20/(1.+r*r*9.)*smoothstep(3.,.6,r));}
 o=vec4(1.-exp(-s),1);}'''
 PVS_='''#version 330
@@ -46,7 +46,7 @@ PFS_='''#version 330
 in vec2 u;in vec4 C;in vec3 K;in float zv;out vec4 o;uniform sampler2D D;uniform vec2 px;uniform float t;
 '''+NOISE+'''void main(){float zs=texture(D,gl_FragCoord.xy*px).r;zs=zs<.02?900.:zs;float sf=clamp((zs-zv)/.7+.35,0.,1.);if(sf<=0.)discard;
 if(K.x<.5){float r=length(u);float b=.20*(fb(u*1.9+K.y*17.+t*.22)-.5)*2.;float e=r+b;float a=smoothstep(.92,.55,e);if(a<=.004)discard;float l=smoothstep(-.55,.75,dot(u,normalize(vec2(-.35,.9)))+(fb(u*2.7+K.y*5.)-.5)*.9);o=vec4(C.rgb*mix(.80,1.10,l),C.a*a*sf);}
-else if(K.x<1.5){float y=u.y*.5+.5;float x=u.x+(.42*(vn(vec2(u.x*1.2+K.y*9.,y*2.2-t*2.6))-.5)+.16*(vn(vec2(y*5.-t*4.3,K.y*3.))-.5))*y*1.5;float w=.80*pow(1.-y,.62)*smoothstep(-.02,.20,y);float e=abs(x)/max(w,.001);float tip=.95-.35*vn(vec2(t*3.1,K.y*7.));if(y>tip||e>1.)discard;float in_=max(e,y/tip*1.02);vec3 c=in_>.80?vec3(.98,.30,.05):in_>.56?vec3(1.,.56,.08):in_>.32?vec3(1.,.82,.22):vec3(1.,.97,.72);o=vec4(c,sf*C.a);}
+else if(K.x<1.5){float y=u.y*.5+.5;float x=u.x+(.42*(vn(vec2(u.x*1.2+K.y*9.,y*2.2-t*2.6))-.5)+.16*(vn(vec2(y*5.-t*4.3,K.y*3.))-.5))*y*1.5;float tip=1.-.28*vn(vec2(t*3.1,K.y*7.));float yy=y/tip;if(yy>1.)discard;float w=1.95*pow(yy,.60)*(1.-yy)*(1.-.18*yy);float e=abs(x)/max(w,.001);if(e>1.)discard;float in_=max(e,yy*yy*.98);vec3 c=in_>.80?vec3(.98,.30,.05):in_>.56?vec3(1.,.56,.08):in_>.32?vec3(1.,.82,.22):vec3(1.,.97,.72);o=vec4(c,sf*C.a);}
 else{float r=length(u);o=vec4(C.rgb,C.a*smoothstep(1.,.3,r)*sf);}}'''
 class FX:
     def __init__(s,R):

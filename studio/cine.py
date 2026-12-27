@@ -7,7 +7,7 @@ import film,json,os,hashlib; from film import *; import ep; from ep import Ep,PE
 PI_=math.pi; D_=math.radians; W_={'xcu':3.2,'cu':5.0,'mcu':7.2,'ms':10.,'mws':14.,'ws':21.,'xws':34.}
 v_=lambda a,k:a.get('sc',1)*(.62 if PEOPLE[k]['b'].get('form')=='kid' else 1.)
 CAMS={}; WORDS=json.load(open(film.F+'/words.json')) if os.path.exists(film.F+'/words.json') else {}
-INSIDE=dict(home=(-19,19.2,-15.2,11.2,.7,13.6),den=(-10.3,10.3,-12.3,9.3,.7,12.8),klas=(-14.3,14.3,-17.3,12.2,.7,13.3),coach=(-16.4,13.4,-4.2,4.2,.7,9.9),cell=(-7,7,-8.5,6.4,.6,10.9),bureau=(-17.4,17.4,-13.4,11.3,.7,12.9),ward=(-12.4,12.4,-11.4,8.3,.7,12.4))
+INSIDE=dict(home=(-19,19.2,-15.2,11.2,.7,13.6),den=(-10.3,10.3,-12.3,9.3,.7,12.8),klas=(-14.3,14.3,-17.3,12.2,.7,13.3),coach=(-16.4,13.4,-4.2,4.2,.7,9.9),cottage=(-11.5,11.5,-10.5,8.5,.7,11.8),cell=(-7,7,-8.5,6.4,.6,10.9),bureau=(-17.4,17.4,-13.4,11.3,.7,12.9),ward=(-12.4,12.4,-11.4,8.3,.7,12.4))
 _E=Ep([],{},'')
 def headof(s,k,q):
     a=s['cast'][k]; v=_E.head(s,k,q)[0]; r=_E.root(s,k,q*2,q)
@@ -15,7 +15,9 @@ def headof(s,k,q):
     if a.get('lie'): o=PEOPLE[k]; b=o['b']; h=(3.82*b['leg']+2.45*b['tor']+b.get('neck',1.3))*o['sc']*a.get('sc',1); v=Vector((r[0]-math.sin(r[3])*h,r[1]+math.cos(r[3])*h,r[2]+.6*o['sc']*a.get('sc',1))); return v,a.get('front',0.)
     return v,r[3]
 def K(size='ms',who=None,az=0,h=.4,move='push',off=0.,lens=None,rel=None,drop=None,k=1.,roll=0,q=.5,amt=None,dof=None,e=None,dz=0.): return dict(size=size,who=who,az=az,h=h,move=move,off=off,lens=lens,rel=rel,drop=drop,k=k,roll=roll,q=q,amt=amt,dof=dof,e=e,dz=dz)
+def KA(p0,p1,t0,t1=None,lens=28,lens1=None,roll=0,mid=None,e=None): return dict(size='ms',e=e,who=None,fix=(p0,p1,t0,t1 or t0,lens,lens1 or lens,mid),roll=roll,dof=None)      # a camera put by hand: from p0 to p1, looking from t0 to t1
 def camera(s,c):
+    if c.get('fix'): p0,p1,t0,t1,l0,l1,m=c['fix']; n=lambda v:tuple(round(float(x),3) for x in v); m=m or [(a+b)/2 for a,b in zip(p0,p1)]; s['hand']=.012; return dict(p=[n(p0),n(m),n(p1)],t=[n(t0),n(t1)],l=[l0,l1],fs=8.,roll=D_(c['roll']),**({'e':'l'} if c.get('e')=='l' else {}))
     w=W_[c['size']]*c['k'] if isinstance(c['size'],str) else c['size']*c['k']; who=c['who']; mv=c['move']; D=s['t1']-s['t0']
     def tgt(q):
         if isinstance(who,str): v,r=headof(s,who,q); return v,r

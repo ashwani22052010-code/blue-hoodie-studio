@@ -30,5 +30,9 @@ man('mason','#E8C060','tee','#5A5048','cap','#F2B21E',sc=1.20,tache='handle',col
 add('youngpa',b=dict(leg=.78,tor=.86,w=.90,d=.92),sc=1.24,top='#F2EFE6',cloth='shirt',slv='band',pants='#6A4A34',legs='straight',legt='trouser',shoe='#4A3428',feet='leather',hair='side',hairc=BLK,collar='shirt',shirt='#F2EFE6',glass='round',tache='handle',tachec=BLK,lay=dict(ey=-.04,by=.32,my=-.62,tz=-.42,er=.90,brow=.95))
 lady('gran','#E77FA0','#8E3A5E',None,'close',BLK,.82,None,1.14,'#F2D489')
 PEOPLE['boyg']=dict(PEOPLE['boy'],glove='#D9486E')
+# the people by the sea
+PEOPLE['sailor']=dict({k:v for k,v in PEOPLE['father'].items() if k not in('collar','shirt')},top='#F0B632',cloth='tee',slv='band',jacket='zip',jc='#F0B632',gap=(.16,.14,.13),slc='#F0B632',collar='flap',pants='#C98A1E',shoe='#2E5F55',feet='leather')      # Father in his oilskin
+PEOPLE['boys']=dict(PEOPLE['boy'],glove='#B9B2B4')      # the hero after a night at the lamp: soot on his hands
+man('salt','#F2EFE6','tee','#2F4F6F','beanie','#C8402F',sc=1.20,tache='walrus',w=1.02); man('skipper','#3E6A8A','sweater','#4A4034','cap','#2B3E5A',sc=1.22,tache='handle',cols=dict(strap='#E0A326',bill='#1D2B40')); lady('netta','#4F8FA0','#C96A3E',None,'close','#7A4A2C',.88,None,1.15,'#F2D489')
 for v in PEOPLE.values():
     for k in [k for k,x in v.items() if x is None]: del v[k]

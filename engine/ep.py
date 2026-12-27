@@ -8,6 +8,7 @@ from places import EXPO,OUTDOOR,LIGHTS
 import land,coast
 import fx,life,extras,hands,grasp,solid,walk,moving,vehicles
 from acting import LOOPS,alive,tread,grown,yak
+import acting as acting_
 from poses import POSES
 HERE=os.path.dirname(os.path.abspath(__file__))
 def ez(x,k='s'):
@@ -97,9 +98,11 @@ class Ep:
         if a.get('g'): base['_arms']=1
         D_=s['t1']-s['t0']; K=[(x[0]*D_ if x[0]<=1 and not a.get('sec') else x[0],*x[1:]) for x in a.get('k',[])]; p=track(base,K,u,sit,EXPR if new else None); i=sum(map(ord,k))
         if a.get('mv'):   # walks or runs from `at` to `to`
-            if new and s.get('life') and (a.get('v') or a.get('to')): walk.gait(p,k,a,q,D_,i)
+            if new and s.get('life') and (a.get('v') or a.get('to') or a.get('stair')): walk.gait(p,k,a,q,D_,i)
             else: gait(p,tread(s,a,k,u,D_) if new and (a.get('v') or a.get('to')) else t if not s.get('slow') else s['t0']+u*s['slow'],a['mv']=='run',i%6)
         if new and a.get('seat') is not None: walk.seat(p,k,a,q,D_)
+        if new and a.get('trip'): acting_.trip(p,a['trip'],u,D_,t)
+        if s.get('wind'): w_=s['wind']; p['_wind']=(.30*w_*(.7+.5*math.sin(t*5.3+i)),.35*w_*(.6+.4*math.sin(t*7.7+i)))
         for w in range(6):   # blinks, irregular
             tb=.5+w*(2.3+(i*(w+3)%7)*.27)+(i%5)*.22-(s['t0']*1.7%1.9)
             if tb<=u<tb+.17 and p.get('eye','open')=='open' and not s.get('slow') and D_>1.25: z=(.45,.02,.02,.55)[min(3,int((u-tb)*24+.01))]; p['oL']=min(p.get('oL',1),z); p['oR']=min(p.get('oR',1),z)
@@ -116,8 +119,16 @@ class Ep:
         elif not a.get('mv') and a.get('b','stand')=='stand': w=math.sin(t*.55+i*1.7); p['px']=p.get('px',0)+.13*w; p['cl']=p.get('cl',0)-.035*w; p['ct']=p.get('ct',0)+.05*math.sin(t*.4+i); p['pz']=p.get('pz',0)-.05*abs(w)
         br=2.6 if not a.get('pant') else 9.; am=.012 if not a.get('pant') else .035
         p['cp']=p.get('cp',0)+am*math.sin(t*br+i); p['hz']=p.get('hz',0)+am*math.sin(t*br-.5+i); p['hl']=p.get('hl',0)+.018*math.sin(t*1.3+i); p['t']=t; return p
+    def carrier(e,s,a,u,q):
+        """the place in or on something that moves, as a matrix"""
+        o,w=a['in']
+        if hasattr(o,'seat') and isinstance(w,str): return o.seat(w,q,s['t1']-s['t0'])[0]
+        M=o.mat(q,s['t0']+u) if hasattr(o,'afloat') or not hasattr(o,'seat') else o.mat(q,s['t1']-s['t0'])[0]; return M@Matrix.Translation(Vector(w))
     def root(e,s,k,u,q):
         a=s['cast'][k]; x,y=a.get('at',(0,0)); z=a.get('z',0); r=a.get('rot',0)
+        if a.get('in'):      # sits in a car, stands on a boat: 'in':(vehicle, seat name or (x,y,z))
+            M=e.carrier(s,a,u,q); v=M.translation; return v.x,v.y,v.z+a.get('z',0),math.atan2(M[1][0],M[0][0])+a.get('rot',math.pi/2)
+        if a.get('stair'): x,y,r_,_,_=walk.way(a,q,s['t1']-s['t0']); return x,y,a.get('z',0)+(walk.stairk(a,q,s['t1']-s['t0'])-.5)*walk.RISE,r_ if a.get('rot') is None else r
         if k in PEOPLE and a.get('mv') and s.get('life') and (a.get('v') or a.get('to')):
             x,y,r_,_,_=walk.way(a,q,s['t1']-s['t0']); r=r_ if a.get('rot') is None else r
         elif a.get('v'):   # walking at a steady pace, however long the line turns out
@@ -130,7 +141,7 @@ class Ep:
         if 'zto' in a: z+=(a['zto']-z)*ez(q,a.get('zease','s'))
         return x,y,z,r
     def head(e,s,k,q=.5):
-        a=s['cast'][k]; x,y,z,r=e.root(s,k,0,q); b=B.get(a.get('b','stand'),{}); h=7.75+b.get('pz',0); sc=a.get('sc',SC.get(k,1))
+        a=s['cast'][k]; x,y,z,r=e.root(s,k,q*(s.get('t1',1)-s.get('t0',0)),q); b=B.get(a.get('b','stand'),{}); h=7.75+b.get('pz',0); sc=a.get('sc',SC.get(k,1))
         if k in PEOPLE: o=PEOPLE[k]; q_=o['b']; h=3.82*q_['leg']+2.45*q_['tor']+q_.get('neck',1.30)+(b.get('pz',0) or (look_up(a['pose'],k)['p'].get('pz',0) if a.get('pose') else 0))*q_['leg']; sc=o['sc']*a.get('sc',1)
         return Vector((x+math.sin(r)*.2*0,y,z+h*sc)),r
     def cam(e,s,q,t=0):
@@ -224,12 +235,12 @@ class Stage:
     def apply(T,s,t,plate=False):
         e=T.ep; u=t-s['t0']; q=u/(s['t1']-s['t0']); loc,tgt,lens,o=e.cam(s,q,t); sh=s.get('hand',.012); loc=loc+Vector((sh*math.sin(t*1.9),sh*math.sin(t*1.3+1),sh*math.sin(t*1.6+2))); toon.CAM[0]=tuple(loc); toon.LW[0]=.055
         T.tgt=tuple(tgt); look(T.W['cam'],loc,tgt,lens,roll=o.get('roll',0)); cd=(loc-tgt).normalized(); side=s.get('L',{'cls':(-.42,.0,.62),'cor':(-.42,.0,.62),'bed':(-.55,-.15,.45),'str':(-.35,-.30,.70),**LIGHTS}[T.set]); set_light(cd*.80+Vector(side)); m=s.get('mood','day'); set_tint(s.get('tint',(.62,.70,.98) if m=='dark' else (.20,.22,.34) if m=='black' else (.80,.84,.98) if m in DIM else (.98,.92,.86) if m=='lamp' else (1,.95,.88) if m=='gold' else (1.,.90,.88) if m=='dusk' else (.92,.92,.97) if m=='sad' else (.78,.84,1.) if m=='night' else (1,1,1)))
-        P=T.P; P.hide(); D_=s['t1']-s['t0']; j=0; T.fx=[]; T.glows=list(s.get('glows',[]))
+        P=T.P; P.hide(); D_=s['t1']-s['t0']; j=0; T.fx=[]; T.beams=[]; T.glows=list(s.get('glows',[]))
         if 'clock' in T.W: P.clock(T.W,*s.get('clock',(10,14)),int(t*1.0)%60)   # a clock in the room always has its hands
         for k,c in sorted(T.C.items(),key=lambda x:(bool(s['cast'].get(x[0],{}).get('ride')),bool(s['cast'].get(x[0],{}).get('touch')))):   # who stands on a hand comes after the hand
             on=k in s['cast'] and not T.blocks(s,k,loc,q); c.vis(on)
             if not on: continue
-            a=s['cast'][k]; p=e.acting(s,k,u,q,t); p0=e.acting(s,k,max(0,u-.07),q,t-.07) if not plate else p; p['sw']=max(-.6,min(.6,-(p.get('cl',0)-p0.get('cl',0)+.5*(p.get('ct',0)-p0.get('ct',0)))*6+.05*math.sin(t*2.1))); p['swy']=max(-.5,min(.8,(p.get('cp',0)-p0.get('cp',0))*4)); x,y,z,r=e.root(s,k,u,q); p['z']=p.get('z',0)+z
+            a=s['cast'][k]; p=e.acting(s,k,u,q,t); p0=e.acting(s,k,max(0,u-.07),q,t-.07) if not plate else p; p['sw']=max(-.6,min(.6,-(p.get('cl',0)-p0.get('cl',0)+.5*(p.get('ct',0)-p0.get('ct',0)))*6+.05*math.sin(t*2.1))); p['swy']=max(-.5,min(.8,(p.get('cp',0)-p0.get('cp',0))*4)); wd_=p.pop('_wind',None); p.update(sw=max(-.9,min(.9,p['sw']+wd_[0])),swy=max(-.6,min(.9,p['swy']+wd_[1]))) if wd_ else None; x,y,z,r=e.root(s,k,u,q); p['z']=p.get('z',0)+z
             p.update(x=x,y=y,rot=r,sc=grown(a,u,q,D_) if k in PEOPLE else a.get('sc',SC.get(k,1))); zz=p['sc'] if k in PEOPLE else 1
             if a.get('ride'):   # standing on somebody's palm: ('mother','R',(dx,dy,dz))
                 w_,sd,off=a['ride']; g_=T.C[w_].grip(0 if sd=='L' else 1).translation; x,y,z=g_.x+off[0],g_.y+off[1],T.C[w_].top(0 if sd=='L' else 1,g_.x+off[0],g_.y+off[1])+off[2]; p.update(x=x,y=y); p['z']=z
@@ -237,6 +248,8 @@ class Stage:
             if k in PEOPLE:   # what they wear today and what their pose holds
                 ps=look_up(a['pose'],k) if a.get('pose') else None; c.on=set(PEOPLE[k].get('wear',[]))|({'glass'} if PEOPLE[k].get('glass') else set())|set(a.get('on',[]))|set(ps['on'] if ps else []); c.on-=set(a.get('off',[]))|({'neckphones'} if 'phones' in c.on else set()); p['rot']=r+(ps['p'].get('rot',0) if ps else 0); p['z']+=(ps['p'].get('z',0)*c.sc*zz if ps else 0)
             if k in PEOPLE:
+                if a.get('in'):      # leans with the car or the boat
+                    M=e.carrier(s,a,u,q); r3=M.to_3x3().normalized(); zz_=r3@Vector((0,0,1)); lx=Matrix.Rotation(-p['rot'],3,'Z')@zz_; f_=a.get('stiff',.75); p['pitch']=p.get('pitch',0)-math.asin(max(-1,min(1,lx.y)))*f_; p['roll']=math.asin(max(-1,min(1,lx.x)))*f_
                 if a.get('lie'): p['pitch']=-math.pi/2+a.get('prop',0); p['z']+=.60*p['sc']*c.sc      # on the back; at= the feet, the head lies in the direction opposite to rot
                 c.aim,TH=grasp.plan(T,s,k,c,a,p,q,D_) if a.get('take') or a.get('hold') or a.get('touch') else ({},[])
                 if s.get('life') and a.get('mv')!='run':

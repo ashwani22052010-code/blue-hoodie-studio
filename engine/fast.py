@@ -225,7 +225,7 @@ class Fast:
         VO=[x for k in T.C.values() for x in k.objs()]+T.P.all(); VO=[o for o in VO if not o.hide_render and not (o.name.startswith('bs') and o.data.materials[0].name=='shadowm')]
         if R.sun: R.cast(VO)
         co_=T.W['cam']; tg=getattr(T,'tgt',None); zf=(Vector(tg)-co_.matrix_world.translation).length if tg is not None else 14.; wide=zf*36/co_.data.lens; f_=max(.42,min(1.,wide/11.5)); R.thin=.055*(1-f_)*.62
-        sea=s.get('sea') or T.W.get('sea'); fog=s.get('fog'); beams=s.get('beams',[]); live=bool(sea or fog or beams or T.fx or T.glows); K_=s.get('dof'); K_=max(0.,min(1.,13.5/max(zf,1.)-.62)) if K_ is None else K_
+        sea=s.get('sea') or T.W.get('sea'); fog=s.get('fog'); beams=list(s.get('beams',[]))+list(getattr(T,'beams',[])); live=bool(sea or fog or beams or T.fx or T.glows); K_=s.get('dof'); K_=max(0.,min(1.,13.5/max(zf,1.)-.62)) if K_ is None else K_
         if live:
             if not hasattr(R,'fx'): R.fx=__import__('fx').FX(R)
             if isinstance(sea,dict): sea={**sea,**sea.get(s.get('mood','day'),{}),**(s.get('seamod') or {})}
