@@ -1,0 +1,37 @@
+{
+"c01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 145,
+"dur": 4.16,
+"heard": " Seven in the morning. You're not getting up. You are never getting up."
+},
+"e01": {
+"score": 0.98,
+"match": 1.0,
+"f0": 125,
+"dur": 4.32,
+"heard": " You sit on the steps with a kitten on your head,  and you finally understand."
+},
+"f01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 161,
+"dur": 2.24,
+"heard": " The next morning, there's a line in front of your house."
+},
+"g09": {
+"score": 0.98,
+"match": 1.0,
+"f0": 127,
+"dur": 3.2,
+"heard": " There's a note on the kitchen table.  Four lines."
+},
+"i10": {
+"score": 1.0,
+"match": 1.0,
+"f0": 139,
+"dur": 3.84,
+"heard": " So you take her hands, you can't feel them, you take them anyway."
+}
+}
