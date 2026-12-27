@@ -1,0 +1,44 @@
+{
+"a05": {
+"score": 0.97,
+"match": 1.0,
+"f0": 121,
+"dur": 2.72,
+"heard": " I love you to the moon and back."
+},
+"c10": {
+"score": 1.0,
+"match": 1.0,
+"f0": 135,
+"dur": 6.24,
+"heard": " You slam the door, you hold it shut with your back,  and your mom just says, did you brush your teeth?"
+},
+"e10": {
+"score": 0.91,
+"match": 1.0,
+"f0": 0,
+"dur": 1.44,
+"heard": " so you close them."
+},
+"f10": {
+"score": 0.99,
+"match": 1.0,
+"f0": 129,
+"dur": 2.24,
+"heard": " You know, one day, I won't be here."
+},
+"h05": {
+"score": 0.65,
+"match": 0.65,
+"f0": 146,
+"dur": 2.72,
+"heard": " 199 steps, you don't count them."
+},
+"j01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 147,
+"dur": 4.48,
+"heard": " Seven o'clock and nothing happens.  It's the best nothing you've ever seen."
+}
+}
