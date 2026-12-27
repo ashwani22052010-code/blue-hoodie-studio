@@ -1,0 +1,44 @@
+{
+"b01": {
+"score": 0.95,
+"match": 0.95,
+"f0": 156,
+"dur": 5.92,
+"heard": " It starts the night before, your birthday, one cake, 14 candles, and you're already  arguing."
+},
+"d04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 155,
+"dur": 5.92,
+"heard": " It stays like that in the hallway.  It stays like that in math class.  And of course, it's the day of the school photo."
+},
+"e14": {
+"score": 1.0,
+"match": 1.0,
+"f0": 146,
+"dur": 4.16,
+"heard": " It's nice up there, a bit cold, a pilot waves, you wave back."
+},
+"g02": {
+"score": 0.99,
+"match": 1.0,
+"f0": 129,
+"dur": 4.0,
+"heard": " Then she picks up a cup, and it falls right through her hand."
+},
+"i03": {
+"score": 0.98,
+"match": 1.0,
+"f0": 124,
+"dur": 7.68,
+"heard": " And that's when you finally understand.  The baker, the mayor, the man with no hair,  it never worked for them."
+},
+"j05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 140,
+"dur": 7.52,
+"heard": " That night, she tucks you in.  She looks at you for a long time, and she says,  You know what?  You'll always be my baby."
+}
+}
