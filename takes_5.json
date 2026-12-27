@@ -1,0 +1,44 @@
+{
+"a06": {
+"score": 0.91,
+"match": 1.0,
+"f0": 0,
+"dur": 1.12,
+"heard": " Bye."
+},
+"d01": {
+"score": 0.97,
+"match": 1.0,
+"f0": 122,
+"dur": 4.16,
+"heard": " At breakfast, you don't say a word, you just make a face."
+},
+"e11": {
+"score": 0.99,
+"match": 1.0,
+"f0": 168,
+"dur": 3.68,
+"heard": " Goal, goal, goal, you don't even know where the goal is."
+},
+"f11": {
+"score": 0.99,
+"match": 1.0,
+"f0": 130,
+"dur": 4.8,
+"heard": " and the clock on the wall stops, and then it starts to run backwards."
+},
+"h06": {
+"score": 0.91,
+"match": 1.0,
+"f0": 102,
+"dur": 5.92,
+"heard": " And at the top, by the window, there she is.  What's left of her?"
+},
+"j02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 146,
+"dur": 4.32,
+"heard": " You don't talk much on the way home, she's wearing the sweater, you're wearing the kitten."
+}
+}
