@@ -1,0 +1,44 @@
+{
+"a02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 149,
+"dur": 3.52,
+"heard": " And I don't mean eat your vegetables and you'll grow tall.  I mean everything."
+},
+"c07": {
+"score": 1.0,
+"match": 1.0,
+"f0": 147,
+"dur": 2.24,
+"heard": " This room is a jungle."
+},
+"e07": {
+"score": 0.98,
+"match": 1.0,
+"f0": 126,
+"dur": 4.0,
+"heard": " The whole street is out there, in slippers.  Your grandpa has brought a ladder."
+},
+"f07": {
+"score": 0.92,
+"match": 1.0,
+"f0": 203,
+"dur": 4.48,
+"heard": " Say I'm famous, say I'm the best in the world.  Come on, Mom, just say it."
+},
+"h02": {
+"score": 0.97,
+"match": 1.0,
+"f0": 121,
+"dur": 3.04,
+"heard": " Dad doesn't ask anything, he just starts the boat."
+},
+"i16": {
+"score": 0.91,
+"match": 0.98,
+"f0": 111,
+"dur": 5.12,
+"heard": " she looks at you, and for the first time, she's the one who believes every word."
+}
+}
