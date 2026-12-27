@@ -52,7 +52,7 @@ B('c02',('',spire(KA(pol(52.0,7.0,4.6),pol(51.8,7.0,4.2),pol(46.2,6.3,4.0),pol(4
  ('you fall',spire(KA(pol(51.6,5.7,2.8),pol(51.2,5.8,2.6),pol(47.6,6.2,2.3),None,30),{'boy':dict(up(46,47.2),stair=dict(k0=46,k1=47.2,r=6.1,until=.01),trip=dict(q=-.9,h=1.25),k=[(.02,.05,'f:closed'),(.45,.3,'f:tearful')],pant=1)},livefx=LS)),post=.75)
 B('c03',('',spire(KA(pol(43.2,7.3,3.4),pol(43.8,7.2,4.0),pol(47.4,6.2,3.6),pol(48.0,6.2,5.0),24),{'boy':dict(up(46,47.2),stair=dict(k0=46,k1=47.2,r=6.1,until=.01),trip=dict(q=-.9,h=1.25,up=.10),k=[(.02,.05,'f:closed'),(.35,.2,'f:resolve')])},livefx=LS)),post=.55)
 # ================================================================ d: three matches
-WIND=dict(wind=.9); RAG=[v.cloth('rag',(-1.7,-8.9,11.8),(1.6,-8.9,11.8),4.4,'hullw',1.25,lift=.62,dirn=(0,1,0)),v.cloth('rag2',(3.0,-8.5,8.8),(4.2,-8.0,8.8),2.6,'canv',1.0,seed=3,lift=.5,dirn=(-.3,1,0))]; PAP=[moving.leaves((0,-5),6,5,9)]
+WIND=dict(wind=.9); RAG=[v.cloth('rag',(-1.7,-8.9,11.8),(1.6,-8.9,11.8),4.4,'hullw',1.25,lift=.62,dirn=(0,1,0)),v.cloth('rag2',(3.0,-8.5,8.8),(4.2,-8.0,8.8),2.6,'canv',1.0,seed=3,lift=.5,dirn=(-.3,1,0))]
 BD=(2.35,-4.75); by=lambda f='worried',**k: P(BD,(0,-4.45),f,**k)
 mb_=('matchbox','L','main',(0,0,0),1.35); LH_=dict(aL=(-.40,-1.60,4.95),aR=(.62,-1.55,5.35),dL=(.75,-.65,.0),dR=(-.7,-.7,.1),_arms=1)
 B('d01',('',lantern(KA((-6.6,-5.6,7.0),(-5.6,-6.4,6.8),(2.6,-2.6,5.6),(2.2,-3.6,5.6),19),{'boy':W((6.6,-1.0),(3.1,-4.6),'tired',walk='tired',stop=1,pant=1,**lan)},livefx=RAG+[LIT]+[fx.mist((-7,7,-8,-3),3.,8,2.2,'#7A8AB8',.22,3.4)],**WIND)),
