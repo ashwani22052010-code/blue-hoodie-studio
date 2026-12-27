@@ -5,8 +5,8 @@ import toon, sets
 from people import Person,PEOPLE,EXPR
 from things import Things,place,MX
 from places import EXPO,OUTDOOR,LIGHTS
-import land,coast
-import fx,life,extras,hands,grasp,solid,walk,moving,vehicles
+import land,coast,dream
+import fx,life,extras,hands,grasp,solid,walk,moving,vehicles,wonder
 from acting import LOOPS,alive,tread,grown,yak
 import acting as acting_
 from poses import POSES

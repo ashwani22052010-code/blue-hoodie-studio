@@ -34,5 +34,11 @@ PEOPLE['boyg']=dict(PEOPLE['boy'],glove='#D9486E')
 PEOPLE['sailor']=dict({k:v for k,v in PEOPLE['father'].items() if k not in('collar','shirt')},top='#F0B632',cloth='tee',slv='band',jacket='zip',jc='#F0B632',gap=(.16,.14,.13),slc='#F0B632',collar='flap',pants='#C98A1E',shoe='#2E5F55',feet='leather')      # Father in his oilskin
 PEOPLE['boys']=dict(PEOPLE['boy'],glove='#B9B2B4')      # the hero after a night at the lamp: soot on his hands
 man('salt','#F2EFE6','tee','#2F4F6F','beanie','#C8402F',sc=1.20,tache='walrus',w=1.02); man('skipper','#3E6A8A','sweater','#4A4034','cap','#2B3E5A',sc=1.22,tache='handle',cols=dict(strap='#E0A326',bill='#1D2B40')); lady('netta','#4F8FA0','#C96A3E',None,'close','#7A4A2C',.88,None,1.15,'#F2D489')
+# the film where words come true
+PEOPLE['boyk']=dict(PEOPLE['boy'],feet='flat',shoe='#F4F5FA',sole='#D5D9E6',lace='#F4F5FA')      # the hero in his socks
+PEOPLE['motherb']=dict(PEOPLE['mother'],top='#F6E7C8')      # Mother without her red sweater
+add('babe',b=K_(leg=.30,tor=.36,w=.66,d=.70,arm=.44,hand=.50,shoe=.52,neck=1.02),sc=.98,top='#1C66DF',cloth='hoodie',pants='#222A42',legs='straight',feet='leather',shoe='#F4F5FA',string='#86C8F2',lay=dict(ey=-.16,by=.14,my=-.50)); PEOPLE['babe']['sole']='#D5D9E6'
+man('mayor','#2C3350','sweatervest','#2C3350','grandpa',GRY,sc=1.27,w=1.02,tache='walrus',collar='shirt',shirt='#F4F2EC',slc='#2C3350',scarf='#F0C040'); man('baldy','#6FA0C8','sweater','#6A5A48',None,BLK,sc=1.22)
+for i,(c,h) in enumerate((('#E8402F','short'),('#E8402F','curly'),('#E8402F','side'),('#1C66DF','curly'),('#1C66DF','short'),('#F2C23C','short'))): add('ply%d'%i,b=_b(leg=.80,w=.88),sc=1.08+.03*(i%3),top=c,cloth='tee',sleeve='short',pants='#F4F4F8' if i<3 else '#222A42',legs='straight',shoe='#2A2A34',hair=h,hairc=(BLK,DBR,BRN)[i%3])
 for v in PEOPLE.values():
     for k in [k for k,x in v.items() if x is None]: del v[k]

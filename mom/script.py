@@ -30,6 +30,9 @@ d01|sulky, comic|At breakfast, you don't say a word. You just make a face.
 d02|imitating a warning mom|Keep doing that, and your face will stay like that.
 d03|deadpan|It stays like that.
 d04|comic, rhythmic|It stays like that in the hallway. It stays like that in math class. And of course, it's the day of the school photo.
+q01|imitating an annoyed mom|That evening, she finds you on the sofa. Stop staring at that phone, she says. You'll get square eyes!
+q02|deadpan, slow|Square. Eyes.
+q03|dry, funny|The whole world looks like a video game now. An old one.
 d05|fast, imitating a mom running after a child|And your jacket! Where is your jacket? You're going to freeze!
 d06|deadpan, short|You freeze.
 d07|dry, funny|The bus driver honks twice. Then he just drives around you.
@@ -43,6 +46,9 @@ e04|explaining, grinning|Rule number two. Sarcasm counts.
 e05|sweet child, then a sarcastic mom|Mom, can I have some money? And she says, oh sure! I suppose money grows on trees now.
 e06|delighted, short|It does now.
 e07|amused|The whole street is out there, in slippers. Your grandpa has brought a ladder.
+r01|imitating a proud mom|Look at you, she says, and she measures you against the door. You're getting so big!
+r02|deadpan, short|You get so big.
+r03|playful, funny|You can see your school from here. You can also sit on it.
 e08|sly, whispering|So you get greedy. Tonight is the big final. And you know exactly what you need her to say.
 e09|imitating a proud mom|My son? she tells the neighbor. Oh, he could win that with his eyes closed.
 e10|cool, short|So you close them.
@@ -73,6 +79,7 @@ g02|slow, shocked|Then she picks up a cup. And it falls, right through her hand.
 g03|whisper|And you can see the window. Through her.
 g04|desperate|Mom, say you're staying. Say it! I'm staying, she says. And nothing happens.
 g05|more desperate|Say it again! I'm staying. I'm right here. Nothing. And now you can see the whole kitchen.
+g14|quiet, sad and a little funny|Your dad calls a doctor. The doctor looks at her for a long time. Or at least, he looks at the place where she should be.
 g06|fast, desperate|You try everything. You turn back every clock in the house. You lock the door. You hold on to her sleeve, the whole evening.
 g07|soft, tired|And that's how you fall asleep. Holding on to her sleeve.
 g08|slow, heartbroken|When you wake up, it's dark. And you're holding an empty sweater.
@@ -83,8 +90,10 @@ g12|imitating a gentle mom, tiny smile|Don't look for me. And eat something.
 g13|urgent, low|It's three in the morning. You have four hours left.
 h01|determined, quiet|There's only one place where nobody can hear you. You can see it from your window. It blinks.
 h02|low, warm|Dad doesn't ask anything. He just starts the boat.
+h07|quiet, warm|He looks at the red sweater in your hands. And he understands.
 h03|tense|The waves are as high as houses. And you hold her sweater so tight, that your hands hurt.
 h04|quiet, desperate|The sky is getting lighter. You've never hated a sunrise before.
+h08|very quiet, ashamed|You try to remember the last thing you said to her. And you do remember. You said, just say it.
 h05|breathless|One hundred and ninety nine steps. You don't count them.
 h06|very quiet|And at the top, by the window, there she is. What's left of her.
 i01|whisper, awe|She's almost made of light. You can see the sea through her.
@@ -100,6 +109,8 @@ i10|quiet|So you take her hands. You can't feel them. You take them anyway.
 i11|trembling, brave|Mom, you say. You're going to be here tomorrow. And the day after. You're going to be here when I'm old, and annoying, and I forget to call.
 i12|empty, quiet|And nothing happens.
 i13|slow, understanding|Because it isn't enough that you believe it. She has to.
+i19|tender, moved|And moms never do. They give you the last piece of cake, and they say, I'm not hungry. They sit by your bed all night, and they say, it was nothing.
+i20|very soft|She never once said, I'm the reason that you're okay.
 i14|whisper, tense|The sun comes up. One minute left.
 i15|breaking voice, honest|Mom. You always said I'd be fine without you. That's the only thing you ever got wrong.
 i16|very soft, moved|And she looks at you. And for the first time, she's the one who believes every word.

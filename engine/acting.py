@@ -48,8 +48,9 @@ def snore(p,t,i): w=S(t*2.4); p['cp']=p.get('cp',0)-.07*w; p['hz']=p.get('hz',0)
 def climb(p,t,i): w=S(t*6); p.update(aL=(-.55,-1.0,7.6+.9*w),aR=(.55,-1.0,7.6-.9*w),kL='grip',kR='grip',dL=(0,-.4,1),dR=(0,-.4,1),fL=(-.35,-.5,.6-.6*w),fR=(.35,-.5,.6+.6*w)); p['cl']=p.get('cl',0)+.08*w
 def clap(p,t,i):
     w=abs(S(t*8.5)); p.update(aL=(-.16-.62*w,-1.75,5.25),aR=(.16+.62*w,-1.75,5.25),kL='flat',kR='flat',dL=(.10,-.75,.65),dR=(-.10,-.75,.65),rL=0,rR=0); p['cp']=p.get('cp',0)+.04*w; p['hp']=p.get('hp',0)+.05*w
+def pedal(p,t,i): w=t*7.; p.update(fL=(-.42,-.55-.42*C(w),1.0+.42*S(w)),fR=(.42,-.55+.42*C(w),1.0-.42*S(w)),nL=(-.3,-1,.2),nR=(.3,-1,.2)); p['cl']=p.get('cl',0)+.05*S(w)
 def need(p,t,i): w=S(t*13); p['px']=p.get('px',0)+.10*w; p['cp']=p.get('cp',0)+.14; p['tL']=.45; p['tR']=-.45; p['pz']=p.get('pz',0)-.22-.05*abs(w)
-LOOPS=dict(clap=clap,need=need,snore=snore,climb=climb,toss=toss,wave=wave,strum=strum,drum=drum,dhol=dhol,knit=knit,stir=stir,laugh=laugh,dance=dance,roll=roll,sob=sob,talk=talk)
+LOOPS=dict(pedal=pedal,clap=clap,need=need,snore=snore,climb=climb,toss=toss,wave=wave,strum=strum,drum=drum,dhol=dhol,knit=knit,stir=stir,laugh=laugh,dance=dance,roll=roll,sob=sob,talk=talk)
 AUTO=dict(waving='wave',playing='strum',confident='strum',rockout='strum',onamp='strum',drumming='drum',knitting='knit',cooking='stir',frying='stir',dancing='dance',riding='roll',skating='roll',bellylaugh='laugh',giggling='laugh',chuckling='laugh')
 def alive(p,s,a,k,u,t,D,i):
     NOW[0]=t; f=LOOPS.get(a.get('loop') or AUTO.get(a.get('pose'),''))

@@ -219,8 +219,23 @@ class Fast:
     def weigh(R,q):
         Q=R.T.qq; n=len(Q); k=0 if n<3 or q<Q[1] else 1; ro=(k,k+1,2 if k==0 else 0) if n==3 else (0,0,0)
         return ro,([.02+max(0.,1-abs(q-Q[j])/(Q[1]-Q[0]))**1.5 if Q[0]<=q<=Q[-1] else .02+(1. if (j==0 and q<Q[0]) or (j==n-1 and q>Q[-1]) else 0) for j in ro[:2]] if n==3 else [1.,0.])
+    skip=()
     def frame(R,s,t):
-        T=R.T; c=R.c; T.apply(s,t); ro,wt=R.weigh((t-s['t0'])/(s['t1']-s['t0'])); bpy.context.view_layer.update(); co=T.W['cam']; cam=np.array(co.matrix_world.translation,'f4')
+        """ghost={'mother':how much of her is still here, 0..1 or f(q,t)}: people (and things) one can see through; glow= how much light is in them"""
+        g=s.get('ghost')
+        if not g: return R.frame1(s,t)
+        q=(t-s['t0'])/(s['t1']-s['t0']); A=R.frame1(s,t).astype('f4'); out=None; R.skip=tuple(g)
+        try: B=R.frame1(s,t).astype('f4')
+        finally: R.skip=()
+        a=[v(q,t) if callable(v) else v for v in g.values()]; a=sum(a)/len(a); m=np.clip(np.abs(A-B).max(2,keepdims=True)/18.,0,1); w=s.get('glow',0.); w=w(q,t) if callable(w) else w; A=A*(1-w)+np.array([255,236,196],'f4')*w; o=B+(A-B)*a*m
+        return np.clip(o+m*w*10,0,255).astype('u1')
+    def frame1(R,s,t):
+        T=R.T; c=R.c; T.apply(s,t)
+        for k in R.skip:
+            if k in T.C: T.C[k].vis(False)
+            for key,x in T.P.t.o.items():
+                if key[0]==k: x.o.hide_render=True
+        ro,wt=R.weigh((t-s['t0'])/(s['t1']-s['t0'])); bpy.context.view_layer.update(); co=T.W['cam']; cam=np.array(co.matrix_world.translation,'f4')
         VP=R.lens(co.matrix_world.normalized(),co.data.lens,R.w,R.h); vp=f4(VP)
         VO=[x for k in T.C.values() for x in k.objs()]+T.P.all(); VO=[o for o in VO if not o.hide_render and not (o.name.startswith('bs') and o.data.materials[0].name=='shadowm')]
         if R.sun: R.cast(VO)

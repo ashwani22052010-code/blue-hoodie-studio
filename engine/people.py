@@ -314,7 +314,7 @@ class Person(Char):
         for k,v in {'band':'#888888','tie':'#888888',**cols}.items(): tn(k,v)
         if o.get('hair')=='beanie': tn('cuff',hc,img=tex('cuff',_cuff(_s(hc))))
         tn('hat','#FFFFFF'); tn('ink2','#14141A'); tn('tache',o.get('tachec','#999999'),.72,img=tex('tache',hair_tex(_s(o.get('tachec','#999999')),20,5))); tn('frame','#3A3648' if o.get('glass')=='thick' else '#15151B'); tn('dark','#2B2B32'); tn('metal','#9A9CA6',.6); tn('lens','#26262C',img=tex('lens',lens_tex()))
-        sh=o['shoe']; tn('shoe',sh,.55,-.1); tn('sole','#EFEFF3' if not o.get('feet') else '#4A2E1E' if o['feet']!='flat' else sh,.6,-.1); tn('lace',o.get('lace','#F4F4F7'),.7,-.1)
+        sh=o['shoe']; tn('shoe',sh,.55,-.1); tn('sole',o['sole'] if o.get('sole') else '#EFEFF3' if not o.get('feet') else '#4A2E1E' if o['feet']!='flat' else sh,.6,-.1); tn('lace',o.get('lace','#F4F4F7'),.7,-.1)
         gl_=toon.toon('glv_'+n,h(o['glove']),toon.mul(h(o['glove']),(.62,.60,.74)) if hasattr(toon,'mul') else h('#8A2A4A'),.0,.05) if o.get('glove') else None; c.K=list(M); ms=list(M.values()); r=c.root; c.head=Part('head_'+n,r,[c.headm]); c.head.set([(blob((0,0,0),1.,n=40,m=64),0)]); c.torso=Part('torso_'+n,r,ms); c.arms=Part('arms_'+n,r,ms); c.legs=Part('legs_'+n,r,ms); c.hand=[Part('hand%d_%s'%(i,n),r,[M['skin'] if not o.get('glove') else gl_]) for i in(0,1)]; [c.hand[i].set(hands.grids('relax',i==0),.55) for i in(0,1)]; c.kh=['relax','relax']; c.aim={}; c.push={0:np.zeros(3),1:np.zeros(3)}; c.elb={0:np.zeros(3),1:np.zeros(3)}; c.sew=[None,None]; c.wrist=[0,0]; c.slip={0:np.zeros(3),1:np.zeros(3)}; c.short=[np.zeros(3)]*2
         ft=o.get('feet','sneaker'); sg=dict(sneaker=shoe_grids,leather=leather_grids,flat=flat_grids,low=lambda:flat_grids(False))[ft](); c.shoes=[Part('shoe%d_%s'%(i,n),r,[M['sole'] if ft=='sneaker' else M['skin'],M['shoe'],M['sole'],M['ink2'],M['lace']]) for i in(0,1)]
         if ft=='sneaker': sg=[(g[0],4 if 3<=i<=5 else g[1],*g[2:]) for i,g in enumerate(sg)]
@@ -351,7 +351,7 @@ class Person(Char):
         c.at,c.surf=at,surf; Rc=F[-1]; T=[]; add=lambda G,k,uv=None,ol=1.: T.append((G,K(k),uv,ol*lk))
         m=64; a=np.arange(m)/m*TAU-math.pi; VG=np.broadcast_to(v[:,None],(n,m)); G=surf(VG,a[None]); G=np.concatenate([(Q[0]+(G[0]-Q[0])*.02)[None],G]); uv=np.zeros((n+1,m,2)); uv[...,0]=np.arange(m)/m; uv[1:,:,1]=v[:,None]*.955; add(G,'top',uv)
         NB=at(2.45/2.62,0,-.02); hc=NB+Rc@np.array([P.hx,P.hy,b.neck+P.hz])+rot(P.hp*.6,P.hl*.6,0)@np.zeros(3)+np.array([math.sin(P.hl)*.35,math.sin(P.hp)*.30,0])
-        add(sweep(np.linspace(NB-Rc@np.array([0,0,.25]),NB*.45+hc*.55,6),b.nk,m=16),'skin')
+        nf=.55 if P.hz<1 else 1-.62/(b.neck+P.hz); add(sweep(np.linspace(NB-Rc@np.array([0,0,.25]),NB*(1-nf)+hc*nf,6 if P.hz<1 else 24),b.nk,m=16),'skin')
         c._clothes(P,at,surf,Rc,add,NB,hc)
         # hips
         pv=np.array([Q[0]+Rp@np.array([0,0,z*b.leg]) for z in(-.52,-.36,-.18,.05,.20)]); hw=b.w*b.hipw; k_='ovr2' if o.get('overall') else 'pants2' if not o.get('skirt') else 'skirt'; add(sweep(pv,np.array([.62,.80,.85,.84,.78])*hw*(.90 if o.get('skirt') else 1),np.array([.42,.54,.58,.57,.52])*b.d*(.90 if o.get('skirt') else 1)+b.seat,24,side=Rp@np.array([1.,0,0]),ex=2.3),k_)
