@@ -1,0 +1,37 @@
+{
+"b05": {
+"score": 0.98,
+"match": 1.0,
+"f0": 127,
+"dur": 4.64,
+"heard": " Fine, you say. Fine. You're right, Mom. You're always right. Happy?"
+},
+"d08": {
+"score": 0.98,
+"match": 1.0,
+"f0": 126,
+"dur": 6.72,
+"heard": " You've only just melted when she looks up at the sky.  You jump, you try to cover her mouth, but you're too late."
+},
+"e18": {
+"score": 0.96,
+"match": 1.0,
+"f0": 119,
+"dur": 11.84,
+"heard": " It's quiet on the moon.  No wind, no homework, just you in your socks  and the whole world hanging there, no bigger than a marble."
+},
+"g06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 150,
+"dur": 6.72,
+"heard": " You try everything.  You turn back every clock in the house.  You lock the door.  You hold onto her sleeve the whole evening."
+},
+"i07": {
+"score": 1.0,
+"match": 1.0,
+"f0": 144,
+"dur": 5.12,
+"heard": " your first day of school.  She said, you're going to be fine.  And you were."
+}
+}
