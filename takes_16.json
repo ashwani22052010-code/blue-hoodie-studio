@@ -1,0 +1,37 @@
+{
+"c02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 165,
+"dur": 2.88,
+"heard": " If you don't get out of that bed, you'll grow roots."
+},
+"e02": {
+"score": 0.96,
+"match": 1.0,
+"f0": 118,
+"dur": 9.12,
+"heard": " Everything she says comes true.  Word for word.  She has no idea.  And you, you have a lot of ideas."
+},
+"f02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 143,
+"dur": 9.44,
+"heard": " because the whole town has heard.  The baker wants her to say that his bread is the best in the world.  The mayor wants to be president, and one man just wants hair."
+},
+"g10": {
+"score": 0.92,
+"match": 1.0,
+"f0": 107,
+"dur": 3.36,
+"heard": " It only works when you're listening my love.  I noticed it with the baker."
+},
+"i11": {
+"score": 1.0,
+"match": 1.0,
+"f0": 135,
+"dur": 6.88,
+"heard": " Mom you say? You're going to be here tomorrow, and the day after, you're going to be here  when I'm old, and annoying, and I forget to call."
+}
+}
