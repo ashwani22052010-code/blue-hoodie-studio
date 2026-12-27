@@ -87,7 +87,7 @@ bday=lambda f='happy',**k: P((-9,3.9),0,f,seat=2.65,**{**dict(p=TBL),**k})
 EVE=dict(mood='lamp',clock=(20,10))
 # ---------------------------------------------------------------- his bed, the mess of his room
 def bedk(f='asleep',k_='boyk',**k): return P((.55,6.9),-PI_/2,f,z=2.42,lie=1,noblob=1,front=-.5,**{**dict(p=dict(aL=(-1.1,-.75,4.4),aR=(1.1,-.75,4.4),kL='relax',kR='relax',dL=(.2,-.3,-1),dR=(-.2,-.3,-1),ht=.35,_arms=1)),**k})
-def covers(dx=0.): return put('cover',(3.4+dx,6.9),2.42)
+def covers(dx=0.): return put('cover',(3.4+dx,6.9),2.60)
 edgek=lambda f='neutral',**k: P((7.0,4.9),.15,f,seat=2.55,**{**k,'p':{**dict(aL=(-1.25,-.55,3.5),aR=(1.25,-.55,3.5),kL='flat',kR='flat',_arms=1),**k.get('p',{})}})
 MESS=[put('sock',(-2.2,-2.6),.12,(0,0,30),1.25),put('sock',(-.6,-4.4),.12,(0,0,-50),1.25),put('sock',(2.6,1.0),.12,(0,0,100),1.25),put('sock',(4.6,-2.6),.12,(0,0,10),1.2),put('plate',(-3.6,-.2),.10,(0,0,0),1.1),put('plate',(-3.4,-.3),.20,(4,0,20),1.05),put('platefood',(1.6,-3.2),.10,(0,0,0),1.1),put('shirtx',(-.4,.8),.20,(0,0,30),1.5),put('shirtx',(3.4,-5.4),.20,(0,0,-60),1.4),put('glassw',(-7.6,6.2),.05,(0,0,0),1.6),put('glassw',(-6.9,6.5),.05,(0,0,0),1.6),put('glassw',(-6.3,6.0),.05,(0,0,0),1.6),put('football',(6.6,.2),.75,(0,0,0),1.),put('openbook',(-1.9,2.2),.16,(-90,0,20),1.1),put('paperbag',(5.4,2.2),.0,(0,0,40),1.1)]
 # ---------------------------------------------------------------- the neighbours in front of the house
@@ -122,5 +122,5 @@ def ballpath(P0,P1,h,q0,q1,s=1.):
     return f
 # ---------------------------------------------------------------- the top of the lighthouse
 BD=(2.35,-4.5); MD=(1.8,-7.9)
-bl=lambda f='tearful',at=BD,to=MD,**k: P(at,to,f,**{**dict(look='motherb'),**k}); ml=lambda f='sad',at=MD,to=BD,**k: P(at,to,f,**{**dict(look='boy'),**k})
+bl=lambda f='tearful',at=BD,to=(1.0,-8.),**k: P(at,to,f,**{**dict(look=(.5,-7.4,7.7)),**k}); ml=lambda f='sad',at=MD,to=(.9,-4.6),**k: P(at,to,f,**{**k,'look':(.5,-4.9,7.4) if k.get('look','boy')=='boy' else k['look']})
 LAMPF=[fx.fire((0,-4.35,4.0),.62,5,.12,True)]

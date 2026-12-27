@@ -85,6 +85,7 @@ def worst(L):
     l=np.linalg.norm(D); return m,D/l if l>1e-9 else np.array([0,-1.,0])
 def room(T):
     """the walls and furniture as one surface"""
+    if T.set=='above': return None      # clouds are soft
     from mathutils.bvhtree import BVHTree
     import bpy
     V=[];I=[];n=0; bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get()
