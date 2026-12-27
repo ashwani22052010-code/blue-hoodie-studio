@@ -1,0 +1,44 @@
+{
+"b03": {
+"score": 0.91,
+"match": 1.0,
+"f0": 0,
+"dur": 3.36,
+"heard": " You roll your eyes and your sleeve catches fire."
+},
+"d06": {
+"score": 0.99,
+"match": 1.0,
+"f0": 168,
+"dur": 1.12,
+"heard": " You freeze."
+},
+"e16": {
+"score": 1.0,
+"match": 1.0,
+"f0": 138,
+"dur": 2.24,
+"heard": " I love you to the moon and back."
+},
+"g04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 145,
+"dur": 6.08,
+"heard": " Mom, say you're staying.  Say it, I'm staying, she says, and nothing happens."
+},
+"i05": {
+"score": 0.98,
+"match": 1.0,
+"f0": 174,
+"dur": 4.8,
+"heard": " It only came true, because you believed her, every word, you always have."
+},
+"j07": {
+"score": 1.0,
+"match": 1.0,
+"f0": 153,
+"dur": 7.2,
+"heard": " So, what does your mom always say? Write it in the comments, and if she's in the next  room, go and tell her something nice, she might just believe you."
+}
+}
