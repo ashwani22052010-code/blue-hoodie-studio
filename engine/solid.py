@@ -136,7 +136,7 @@ def wall(T,b,i,i_free=True):
     n=h[1] if h[1].dot(d)<0 else -h[1]; dep=(e+d.normalized()*.16*b.sc-h[0]).dot(-n); return max(0.,dep/b.sc),np.array((b.I[:3,:3]@np.array(n))*b.sc)
 # ------------------------------------------------------------------ and out again
 ALLOW={}      # shot kw solidfree=1 switches the solver off for a shot
-def solve(T,s,k,c,p,TH,pose,first=True,n=13):
+def solve(T,s,k,c,p,TH,pose,first=True,n=14):
     """push the hands out of everything; returns how deep the worst place still is"""
     if s.get('solidfree') or s['cast'][k].get('bg') or s['cast'][k].get('ride'): return 0.
     t=p.get('t',0); tr=getattr(T,'tracks',{}).get(s['i'])
@@ -186,12 +186,13 @@ def solve(T,s,k,c,p,TH,pose,first=True,n=13):
                 if h[0]=='h': c.push[1-h[2]]=np.zeros(3)      # the second hand follows the first by itself
         if not mv: break
         pose(); carry(c,TH)
-    if same:      # nothing jumps: from one picture to the next a hand gives way only a little
+    if first: c.prev=mem if same and t>mem[1]+1e-6 else None
+    if c.prev:      # nothing jumps: from one picture to the next a hand gives way only a little
         ch=False
         for D_,j_,lm in((c.push,2,.085),(c.elb,3,.16),(c.slip,4,.07)):
             for i in(0,1):
-                d=D_[i]-mem[j_][i]; l=np.linalg.norm(d)
-                if l>lm: D_[i]=mem[j_][i]+d*lm/l; ch=True
+                d=D_[i]-c.prev[j_][i]; l=np.linalg.norm(d)
+                if l>lm: D_[i]=c.prev[j_][i]+d*lm/l; ch=True
         if ch: pose(); carry(c,TH)
     turn_held(c,TH,pose)
     c.bk=[p.get(n_,0)-c.base[n_] for n_ in('cp','py','hp','hy')]

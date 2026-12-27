@@ -273,7 +273,7 @@ class Stage:
         now=[(k,c) for k,c in T.C.items() if getattr(c,'sewn',None)==(s['i'],t) and k in s['cast'] and k in PEOPLE]
         if s.get('solid',1) and not plate:       # once more, now that everybody stands where they stand
             for k,c in now:
-                if not s['cast'][k].get('bg') and any(q is not c and not s['cast'][m].get('bg') and (q.root.matrix_world.translation-c.root.matrix_world.translation).length<7*c.sc for m,q in now): c.inside=solid.solve(T,s,k,c,c.p_,c.TH,c.go_,first=False,n=5)
+                if not s['cast'][k].get('bg') and any(q is not c and not s['cast'][m].get('bg') and (q.root.matrix_world.translation-c.root.matrix_world.translation).length<7*c.sc for m,q in now): c.inside=solid.solve(T,s,k,c,c.p_,c.TH,c.go_,first=False,n=8)
         for k,c in T.C.items():
             if k in PEOPLE and k in s['cast'] and hasattr(c,'TH') and not T.blocks(s,k,loc,q): grasp.put(T,c,c.p_,c.TH)
         if s.get('letter'):
