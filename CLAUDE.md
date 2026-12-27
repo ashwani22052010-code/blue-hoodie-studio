@@ -138,3 +138,10 @@ The repository is public so that GitHub's machines are free and 20 run at once. 
 - Steps: story in ten lines -> one picture per scene -> first minute -> whole film after the owner's yes.
 
 **No trembling**: `solid.track()` works out every hand of a shot before it is rendered and smooths the way (render.py calls it). A still (`look.py`) does not show trembling: measure it (second difference of the hand from frame to frame; under .03 for somebody who stands).
+
+**The way that worked best (`mom/`, 2026-12-27; the owner asked for titles and thumbnails in the manner of the big channel)**
+- Title first: family + one impossible sentence + one word in capitals ("What If EVERYTHING Your MOM Said Came TRUE?"). The thumbnail shows the sentence and its absurd result in one picture (`mom/thumb.py`: speech bubble, terrified hero, the impossible thing).
+- Hook: four worlds in the first five seconds, then a clock. Gags that grow. A twist that is planted early (his headphones) and explains everything at the end. The last gag after the hug.
+- `ckall.py`-style checking: split `SHOTS=` over four processes; look at EVERY shot at two moments (`look.py a01-b03 out.jpg .25,.85`), not one.
+- Cuts on words: the word must be the FIRST time it stands in the line ("You said, just", not "You said"), otherwise the cut comes far too early.
+- On a boat use `move='follow'`: the swell carries people out of a fixed picture.

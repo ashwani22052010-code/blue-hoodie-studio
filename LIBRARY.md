@@ -84,3 +84,11 @@ Pictures over the film: `hud=(inches before, after[, when])`, a tailor's tape in
 - Living: sea, fog, beacon, fire, smoke, mist, splash, dustcloud, cloth, flag, gulls.
 - People: sailor (Father in oilskin), boys (hero with sooty hands), salt, skipper, netta.
 - Things: match, matchbox, lantern, swheel. Building stones: worn, rocky, slabs, tufts, treer, rope, coil, bollard, tyre, crate, net, netheap, barrel, tower.
+
+## Since the film `mom` (2026-12-27)
+- Places (`engine/dream.py`): jungle (his room, overgrown: trees, vines, waterfall), lane (house with porch, garden, street; day grey gold night dawn), bank (the same with banknotes for leaves), moon (craters, the earth), arena (stadium, 50,000 people, boards), above (over the clouds; day gold).
+- Creatures and things (`engine/wonder.py`): tigw0-11 tigroar tigpeek, kitten cat1-3 cat1s cat3s, pup1-3, parrot, cake (14 candles), balr baly balb balg (balloons), iceb, plane (with pilot), photocam, bedp (a bed to drag), root1 root2, sweater, dummy, bun, bill_ note4g, star1, blade, sqeye (square eyes), ladder2, stool, slice, note1.
+- Live helpers: onhead, onhand (fire on a sleeve), candles, falling (cats and dogs), billrain, drops, backclock (a clock that runs backwards), tigerrun, busround, ballpath, flashes, Slide (somebody rides a bicycle).
+- People: boyk (hero in socks), motherb (Mother without her sweater), babe (hero as a baby), mayor, baldy, ply0-5 (players), doc.
+- **Somebody one can see through**: `ghost=dict(mother=.4)` on a shot (a number or f(q,t)), `glow=.42` makes the person shine like light. Also for things: `ghost={'iceb':.5}`.
+- A long neck: `k=[(.2,.7,dict(hz=26.))]`. A giant: `sc=4.2`.
