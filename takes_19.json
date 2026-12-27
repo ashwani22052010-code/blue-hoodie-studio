@@ -1,0 +1,37 @@
+{
+"c05": {
+"score": 0.99,
+"match": 1.0,
+"f0": 130,
+"dur": 2.4,
+"heard": " You pull, and the whole bed comes with you."
+},
+"e05": {
+"score": 0.97,
+"match": 1.0,
+"f0": 177,
+"dur": 5.92,
+"heard": " Mom, can I have some money?  And she says, oh, sure.  I suppose money grows on trees now."
+},
+"f05": {
+"score": 0.97,
+"match": 1.0,
+"f0": 122,
+"dur": 4.16,
+"heard": " Not once. Not for anybody. Remember that. It's important."
+},
+"g13": {
+"score": 0.99,
+"match": 1.0,
+"f0": 131,
+"dur": 2.88,
+"heard": " It's three in the morning.  You have four hours left."
+},
+"i14": {
+"score": 0.84,
+"match": 1.0,
+"f0": 86,
+"dur": 3.04,
+"heard": " The sun comes up.  One minute left."
+}
+}
