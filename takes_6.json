@@ -1,0 +1,44 @@
+{
+"a07": {
+"score": 1.0,
+"match": 1.0,
+"f0": 139,
+"dur": 8.16,
+"heard": " It's the funniest day of your life.  Until she says six words,  the same six words that every mom says,  and a clock starts ticking."
+},
+"d02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 165,
+"dur": 2.88,
+"heard": " Keep doing that and your face will stay like that."
+},
+"e12": {
+"score": 0.86,
+"match": 0.89,
+"f0": 179,
+"dur": 4.8,
+"heard": " 50,000 people are screaming your name and you can't see a single one of them."
+},
+"f12": {
+"score": 0.87,
+"match": 0.87,
+"f0": 132,
+"dur": 5.12,
+"heard": " One day, word for word, one day, that's 24 hours."
+},
+"i01": {
+"score": 0.89,
+"match": 1.0,
+"f0": 97,
+"dur": 4.64,
+"heard": " She's almost made of light. You can see the sea through her."
+},
+"j03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 151,
+"dur": 5.12,
+"heard": " The money tree is just a tree again.  Grandpa is still up there.  Nobody told him."
+}
+}
