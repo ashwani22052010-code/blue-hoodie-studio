@@ -1,0 +1,44 @@
+{
+"a04": {
+"score": 0.91,
+"match": 1.0,
+"f0": 0,
+"dur": 1.44,
+"heard": " Now it is."
+},
+"c09": {
+"score": 1.0,
+"match": 1.0,
+"f0": 155,
+"dur": 3.84,
+"heard": " You run. You run past a waterfall. You have a waterfall now."
+},
+"e09": {
+"score": 1.0,
+"match": 1.0,
+"f0": 148,
+"dur": 4.96,
+"heard": " My son? She tells the neighbor. Oh, he could win that with his eyes closed."
+},
+"f09": {
+"score": 0.9,
+"match": 1.0,
+"f0": 100,
+"dur": 4.8,
+"heard": " And she doesn't shout.  That's the worst part.  She says it softly."
+},
+"h04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 148,
+"dur": 4.64,
+"heard": " The sky is getting lighter.  You've never hated a sunrise before."
+},
+"i18": {
+"score": 0.95,
+"match": 1.0,
+"f0": 115,
+"dur": 2.08,
+"heard": " It's warm."
+}
+}
