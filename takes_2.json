@@ -1,0 +1,44 @@
+{
+"a03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 155,
+"dur": 2.08,
+"heard": " Your room is a jungle."
+},
+"c08": {
+"score": 1.0,
+"match": 1.0,
+"f0": 132,
+"dur": 4.0,
+"heard": " and somewhere behind your closet, something growls."
+},
+"e08": {
+"score": 0.94,
+"match": 1.0,
+"f0": 112,
+"dur": 6.88,
+"heard": " So you get greedy.  Tonight is the big final,  and you know exactly what you need her to say."
+},
+"f08": {
+"score": 0.97,
+"match": 0.97,
+"f0": 130,
+"dur": 6.56,
+"heard": " She's been on her feet since 5 in the morning.  Her hands are in the cold water, and she's so tired."
+},
+"h03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 135,
+"dur": 4.8,
+"heard": " The waves are as high as houses.  And you hold her sweater so tight that your hands hurt."
+},
+"i17": {
+"score": 0.93,
+"match": 1.0,
+"f0": 109,
+"dur": 2.56,
+"heard": " And then her hand squeezes back."
+}
+}
