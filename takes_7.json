@@ -1,0 +1,44 @@
+{
+"a08": {
+"score": 0.98,
+"match": 1.0,
+"f0": 124,
+"dur": 8.16,
+"heard": " By tonight, you'll beg her to stop talking, and by tomorrow, you'd give anything to  hear her voice, just one more time."
+},
+"d03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 144,
+"dur": 1.28,
+"heard": " It stays like that."
+},
+"e13": {
+"score": 0.99,
+"match": 1.0,
+"f0": 129,
+"dur": 5.76,
+"heard": " On the way home, she laughs.  Look at you, she says.  You've got your head in the clouds."
+},
+"g01": {
+"score": 0.92,
+"match": 1.0,
+"f0": 203,
+"dur": 3.84,
+"heard": " At first, you laugh. It's just something that moms say."
+},
+"i02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 135,
+"dur": 4.16,
+"heard": " Her lips are moving, but you can't hear a single word."
+},
+"j04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 146,
+"dur": 5.28,
+"heard": " And your mom? She's careful now. She thinks before she says something. Most of the time."
+}
+}
