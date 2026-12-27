@@ -70,7 +70,7 @@ jobs:
         if: needs.plan.outputs.from != ''
         run: |
           mkdir -p old
-          for id in ${FROM//,/ }; do gh run download "$id" -D "dl-$id"; find "dl-$id" -name '*.mp4' -exec cp {} old/ \;; rm -rf "dl-$id"; done; ls old | wc -l
+          for id in ${FROM//,/ }; do until [ "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$id --jq .status)" = completed ]; do sleep 20; done; gh run download "$id" -D "dl-$id"; find "dl-$id" -name '*.mp4' -exec cp {} old/ \;; rm -rf "dl-$id"; done; ls old | wc -l
       - name: clips of this run
         if: needs.plan.outputs.m != '[]'
         uses: actions/download-artifact@v4

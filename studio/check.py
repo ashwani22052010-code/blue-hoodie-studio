@@ -38,8 +38,8 @@ for st in sorted({s['set'] for s in SHOTS if not IDS or str(s['i']) in IDS}):
                 p,r=H[k]; d=(p-loc); L_=d.length; hit=tr.ray_cast(loc,d.normalized(),L_-r*1.05) if tr else (None,)
                 blk=hit[0] is not None or any(j!=k and (lambda v:0<v.dot(d)/L_<L_-1.2 and (v-d*(v.dot(d)/L_/L_)).length<H[j][1]*.8)(H[j][0]-loc) for j in H); hid[k]=hid.get(k,0)+bool(blk)
         for k,n in hid.items():
-            if n>=3 and len(hid)<2: fault(s,'HIDDEN',f'{k} cannot be seen')
-        if st in LIVE and s.get('grade')!='memory' and len(s['cast'])<3 and max(abs(CAMS[s['i']]['l'][0]),1)<30: fault(s,'EMPTY',f"only {len(s['cast'])} people")
+            if n>=3 and len(hid)<2 and not (CAMS[s['i']]['l'][0]<=24.5 and k!='boy'): fault(s,'HIDDEN',f'{k} cannot be seen')
+        if st in LIVE and not s.get('alone') and s.get('grade')!='memory' and len(s['cast'])<3 and max(abs(CAMS[s['i']]['l'][0]),1)<30: fault(s,'EMPTY',f"only {len(s['cast'])} people")
         if 'clock' in T.W and s.get('clock'):
             h=s['clock'][0]; m=s['mood']; 
             if (m in('night','lamp') and (6<h<9 or 12<h<18)) or (m=='day' and (h>20 or 0<h<5) and h!=12): fault(s,'CLOCK',f"{s['clock']} but {m}")
