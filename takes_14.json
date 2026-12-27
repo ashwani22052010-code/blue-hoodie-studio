@@ -1,0 +1,37 @@
+{
+"b07": {
+"score": 0.91,
+"match": 1.0,
+"f0": 102,
+"dur": 5.44,
+"heard": " and then all by themselves, they light up again.  Nobody notices."
+},
+"d10": {
+"score": 0.86,
+"match": 0.86,
+"f0": 132,
+"dur": 6.4,
+"heard": " 42 cats, 19 dogs, and one of them has decided that he lives with you now."
+},
+"e20": {
+"score": 0.98,
+"match": 1.0,
+"f0": 125,
+"dur": 3.2,
+"heard": " and back. Thank goodness,\" she said, and back."
+},
+"g08": {
+"score": 1.0,
+"match": 1.0,
+"f0": 133,
+"dur": 3.84,
+"heard": " When you wake up, it's dark, and you're holding an empty sweater."
+},
+"i09": {
+"score": 0.96,
+"match": 1.0,
+"f0": 117,
+"dur": 4.0,
+"heard": " There was never any magic in that candle.  It was there long before."
+}
+}
