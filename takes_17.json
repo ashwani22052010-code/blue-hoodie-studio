@@ -1,0 +1,37 @@
+{
+"c03": {
+"score": 0.88,
+"match": 0.94,
+"f0": 112,
+"dur": 3.36,
+"heard": " Haha, very funny mom.  Mom?"
+},
+"e03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 164,
+"dur": 7.2,
+"heard": " Rule number one, it has to come from her.  You try it yourself.  I'm going to be rich.  Nothing, not one coin."
+},
+"f03": {
+"score": 0.99,
+"match": 1.0,
+"f0": 129,
+"dur": 4.48,
+"heard": " And she's nice. She's always nice. She says it to every single one of them."
+},
+"g11": {
+"score": 1.0,
+"match": 1.0,
+"f0": 132,
+"dur": 4.8,
+"heard": " So I'm going where you can't hear me.  That way no word of mine can ever hurt you again."
+},
+"i12": {
+"score": 0.86,
+"match": 1.0,
+"f0": 89,
+"dur": 1.12,
+"heard": " and nothing happens."
+}
+}
