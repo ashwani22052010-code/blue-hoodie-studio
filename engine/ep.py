@@ -5,8 +5,8 @@ import toon, sets
 from people import Person,PEOPLE,EXPR
 from things import Things,place,MX
 from places import EXPO,OUTDOOR,LIGHTS
-import land
-import life,extras,hands,grasp,solid,walk,moving
+import land,coast
+import fx,life,extras,hands,grasp,solid,walk,moving,vehicles
 from acting import LOOPS,alive,tread,grown,yak
 from poses import POSES
 HERE=os.path.dirname(os.path.abspath(__file__))
@@ -224,7 +224,7 @@ class Stage:
     def apply(T,s,t,plate=False):
         e=T.ep; u=t-s['t0']; q=u/(s['t1']-s['t0']); loc,tgt,lens,o=e.cam(s,q,t); sh=s.get('hand',.012); loc=loc+Vector((sh*math.sin(t*1.9),sh*math.sin(t*1.3+1),sh*math.sin(t*1.6+2))); toon.CAM[0]=tuple(loc); toon.LW[0]=.055
         T.tgt=tuple(tgt); look(T.W['cam'],loc,tgt,lens,roll=o.get('roll',0)); cd=(loc-tgt).normalized(); side=s.get('L',{'cls':(-.42,.0,.62),'cor':(-.42,.0,.62),'bed':(-.55,-.15,.45),'str':(-.35,-.30,.70),**LIGHTS}[T.set]); set_light(cd*.80+Vector(side)); m=s.get('mood','day'); set_tint(s.get('tint',(.62,.70,.98) if m=='dark' else (.20,.22,.34) if m=='black' else (.80,.84,.98) if m in DIM else (.98,.92,.86) if m=='lamp' else (1,.95,.88) if m=='gold' else (1.,.90,.88) if m=='dusk' else (.92,.92,.97) if m=='sad' else (.78,.84,1.) if m=='night' else (1,1,1)))
-        P=T.P; P.hide(); D_=s['t1']-s['t0']; j=0
+        P=T.P; P.hide(); D_=s['t1']-s['t0']; j=0; T.fx=[]; T.glows=list(s.get('glows',[]))
         if 'clock' in T.W: P.clock(T.W,*s.get('clock',(10,14)),int(t*1.0)%60)   # a clock in the room always has its hands
         for k,c in sorted(T.C.items(),key=lambda x:(bool(s['cast'].get(x[0],{}).get('ride')),bool(s['cast'].get(x[0],{}).get('touch')))):   # who stands on a hand comes after the hand
             on=k in s['cast'] and not T.blocks(s,k,loc,q); c.vis(on)

@@ -225,6 +225,15 @@ class Fast:
         VO=[x for k in T.C.values() for x in k.objs()]+T.P.all(); VO=[o for o in VO if not o.hide_render and not (o.name.startswith('bs') and o.data.materials[0].name=='shadowm')]
         if R.sun: R.cast(VO)
         co_=T.W['cam']; tg=getattr(T,'tgt',None); zf=(Vector(tg)-co_.matrix_world.translation).length if tg is not None else 14.; wide=zf*36/co_.data.lens; f_=max(.42,min(1.,wide/11.5)); R.thin=.055*(1-f_)*.62
+        sea=s.get('sea') or T.W.get('sea'); fog=s.get('fog'); beams=s.get('beams',[]); live=bool(sea or fog or beams or T.fx or T.glows); K_=s.get('dof'); K_=max(0.,min(1.,13.5/max(zf,1.)-.62)) if K_ is None else K_
+        if live:
+            if not hasattr(R,'fx'): R.fx=__import__('fx').FX(R)
+            if isinstance(sea,dict): sea={**sea,**sea.get(s.get('mood','day'),{}),**(s.get('seamod') or {})}
+        if live or K_>.02:
+            R.df.use(); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND|moderngl.CULL_FACE); R.df.clear(); R.dp['VP'].write(vp)
+            for o in VO: g=R.mesh(o); R.dp['M'].write(f4(R.where(o))); R.va(g,R.dp).render()
+            R.dp['M'].write(f4(np.eye(4)))
+            for x in R.seen(R.wo['B'],VP,cam): R.wo['vd'].render(vertices=int(x[5]),first=int(x[4]))
         R.fb.use(); c.enable_direct(0x8DB9); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND|moderngl.CULL_FACE); R.fb.clear(*R.bg,1.); 
         # people and things first: what they hide of the room is then never painted
         D=[]; Sh=[]
@@ -253,18 +262,21 @@ class Fast:
         for j in range(3): Q,a,b=R.vw[ro[j]]; p['P%d'%j].write(f4(Q)); a.use(j); b.use(3+j)
         p['w']=tuple(wt); p['avg']=wt[1]/sum(wt)
         for x in R.seen(R.wo['B'],VP,cam): R.wo['va'].render(vertices=int(x[5]),first=int(x[4]))
+        if sea: R.fx.water(sea,vp,cam,t); R.fb.use()
         if Sh:      # soft contact shadows darken what is under them
             c.enable(moderngl.BLEND); c.blend_func=(moderngl.ZERO,moderngl.SRC_COLOR); R.fb.depth_mask=False
             for o in Sh: g=R.mesh(o); R.shp['M'].write(f4(R.where(o))); [R.va(g,R.shp).render(vertices=k,first=a) for _,a,k in g['rg']]
             R.fb.depth_mask=True; c.disable(moderngl.BLEND)
         c.disable_direct(0x8DB9); c.disable(moderngl.DEPTH_TEST); R.out.use(); R.col.use(0); R.rp['t']=0; R.rv.render(moderngl.TRIANGLES,vertices=3)
         R.pieces([o for o in VO if o.data.name.rstrip('0123456789') not in R.AIRY],vp,cam,VP)
+        if live:
+            if sea: R.df.use(); c.enable(moderngl.DEPTH_TEST); R.fx.water(sea,vp,cam,t,True); c.disable(moderngl.DEPTH_TEST)
+            R.out.use(); iv=f4(np.linalg.inv(VP)); Mc=np.array(co.matrix_world)
+            if fog: R.fx.fog(fog,iv,cam,t)
+            if beams or T.glows: R.fx.light(beams,T.glows,iv,cam,t)
+            R.fx.sprites(T.fx,vp,cam,Mc,t)
         out=R.out; K=s.get('dof'); K=max(0.,min(1.,13.5/max(zf,1.)-.62)) if K is None else K
         if K>.02:
-            R.df.use(); c.enable(moderngl.DEPTH_TEST); R.df.clear(); R.dp['VP'].write(vp)
-            for o in VO: g=R.mesh(o); R.dp['M'].write(f4(R.where(o))); R.va(g,R.dp).render()
-            R.dp['M'].write(f4(np.eye(4)))
-            for x in R.seen(R.wo['B'],VP,cam): R.wo['vd'].render(vertices=int(x[5]),first=int(x[4]))
             c.disable(moderngl.DEPTH_TEST); R.bt.use(); R.out.color_attachments[0].use(0); R.dt.use(1); b=R.bp; b['t'],b['d'],b['zf'],b['K'],b['mx'],b['px']=0,1,zf*(1+s.get('dofz',0.)),K*.022*R.w,K*.0095*R.w,(1/R.w,1/R.h); R.bv.render(moderngl.TRIANGLES,vertices=3); out=R.bt
         return np.frombuffer(out.read(components=3,alignment=1),'u1').reshape(R.h,R.w,3)[::-1]
     def where(R,o): return (o.parent.matrix_world if o.parent else Matrix())@o.matrix_parent_inverse@o.matrix_basis

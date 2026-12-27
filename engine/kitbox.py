@@ -196,4 +196,5 @@ def skydome(name,stops,emit=1.05,cl=None,seed=4,cap=None,stars=False,R=135,z1=95
     from places import sky_ring
     im=grad(stops); im=clouds(im,cl,seed,260,7,1.1) if cl else im
     if stars: d=ImageDraw.Draw(im); [d.ellipse((x,y,x+4,y+4),fill=(236,236,255)) for x,y in [(int(U(i,1)*2400),int(U(i,2)*560)) for i in range(260)]]; d.ellipse((1500,130,1590,220),fill=(252,248,226))
+    W0=im.width; n=260; A=np.asarray(im).astype('f4'); f=np.linspace(0,1,n)[None,:,None]; A[:,W0-n:]=A[:,W0-n:]*(1-f)+A[:,:n][:,::-1]*f; im=PI.fromarray(A.astype('u1'))      # the sky closes without a seam
     top=stops[0][1]; return sky_ring(name,im,emit,R,-10,z1,cap or '#%02x%02x%02x'%tuple(int(v) for v in top))
