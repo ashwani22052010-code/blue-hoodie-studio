@@ -202,7 +202,7 @@ def measure(T,s):
         if s['cast'][k].get('bg'): continue
         c=b.c; TH=getattr(c,'TH',[]); TH_=held(c,TH); oth=[(m,q) for m,q in Bs.items() if m!=k]
         for i in(0,1):
-            H=hits(T,s,k,c,b,i,TH_,oth,None); m,_=wall(T,b,i); H['wall']=(m*.7,0); c.wrist[i]>1.45 and o.append((k,'LR'[i]+' wrist',round(c.wrist[i]*57.3)))
+            H=hits(T,s,k,c,b,i,TH_,oth,None); m,_=wall(T,b,i); H['wall']=(m*.7,0); c.wrist[i]>(1.45 if not (c.aim.get(i) and c.aim[i].get('touch')) else 1.85) and o.append((k,'LR'[i]+' wrist',round(c.wrist[i]*57.3)))
             for n,(d,N) in H.items():
                 lim={'elbow':.20,'cross':.09,'fhead':.07}.get(n,.07); am=c.aim.get(i)
                 if am and am.get('touch') and n.startswith(am['touch']): lim=.14

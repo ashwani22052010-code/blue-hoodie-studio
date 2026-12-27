@@ -1,5 +1,5 @@
 film=light
-n=15
+n=2
 width=1920
-shots=
-run=6
+shots=18,23
+run=7

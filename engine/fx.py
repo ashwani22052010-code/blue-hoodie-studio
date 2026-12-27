@@ -118,5 +118,5 @@ def dustcloud(at,t0=.0,s=1.,c='#D9C4A0',n=14,d=1.3):
         v=u-t0
         if not 0<=v<d: return
         x,y,z=at(q,t) if callable(at) else at; k=v/d
-        for i in range(n): b=i/n*6.28; r=s*(.5+1.9*(1-(1-k)**3))*(.7+.6*H(i)); puff(T,(x+math.cos(b)*r,y+math.sin(b)*r*.5,z+s*(.15+.7*k*H(i,1))),s*(.35+.75*k),c,.75*(1-k)**1.3,i,i)
+        for i in range(n): b=i/n*6.28; r=s*(.5+1.9*(1-(1-k)**3))*(.15+1.05*H(i,7)**.6); puff(T,(x+math.cos(b)*r,y+math.sin(b)*r*.5,z+s*(.15+.7*k*H(i,1))),s*(.35+.75*k),c,.75*(1-k)**1.3,i,i)
     return f

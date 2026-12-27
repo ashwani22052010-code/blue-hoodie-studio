@@ -78,6 +78,38 @@ def rv(d,dec,sd): r=np.random.default_rng(sd); t=tt(d); return np.stack([lp(r.st
 room,hall,dream=rv(.4,.07,1),rv(1.0,.22,2),rv(2.2,.6,3)
 def speak(x,t,who,rev=None,g=1.):
     x=hp(x,80 if who=='n' else 130); x=x*g; x=x+.25*bp(x,2500,6000,1); x=np.tanh(x*1.5)/1.5; st=np.stack([x,x],1); imp,w=rev or ((room,.03) if who=='n' else (hall,.12)); wet=np.stack([fftconvolve(x,imp[:,c]) for c in(0,1)],1); wet*=w*np.sqrt((x**2).mean())/np.sqrt((wet**2).mean()+1e-9)*2; i=int(t*SR); n=min(len(wet),NN-i); vo[i:i+n]+=wet[:n]; n=min(len(st),NN-i); vo[i:i+n]+=st[:n]; act[i:i+n]=1
+# ------------------------------------------------ the air of places. lead: the sound of the next place comes a little before its picture
+def mask(f,lead=.0):
+    m=np.zeros(NN,'f4')
+    for s in SHOTS:
+        if f(s): m[max(0,int((s['t0']-lead)*SR)):min(NN,int((s['t1']-lead)*SR))]=1
+    return sm(m,.12+lead*.6)
+def air(x,m,g,pan=0): amb[:,0]+=x*m*g*(1-pan); amb[:,1]+=np.roll(x,700)*m*g*(1+pan)
+def lfo(lo,hi,per,seed=0): t=np.arange(NN)/SR; w=.5+.5*np.sin(2*np.pi*t/per+seed)*(.7+.3*np.sin(2*np.pi*t/(per*2.7)+seed*2)); return lo+(hi-lo)*w
+def sea_(rough=.3):
+    """waves that come and go; rough: hiss of the crests, weight of the water"""
+    a=lp(nz(NN/SR+.01)[:NN],500)*lfo(.35,1.,4.3)+bp(nz(NN/SR+.01)[:NN],700,5200)*lfo(.02,.5,4.3,.9)**2*(.4+rough); return a+(lp(nz(NN/SR+.01)[:NN],110,3)*lfo(.2,1.,3.1,2)*3.*rough)
+def wind_(howl=.5):
+    n=nz(NN/SR+.01)[:NN]; o=np.zeros(NN); t=np.arange(NN)/SR
+    for f,p,k in((330,5.1,0),(520,3.7,1),(810,2.9,2)): b=bp(n,f*.86,f*1.16,2); o+=b*lfo(.05,1.,p,k)*howl*3
+    return o+bp(n,120,900)*lfo(.3,1.,4.4,3)
+def gullcry(n,seed=3):
+    y=np.zeros(NN); r=np.random.default_rng(seed)
+    for _ in range(int(NN/SR/n)):
+        t0=r.uniform(0,NN/SR-2.2); f0=r.uniform(900,1300)
+        for k in range(r.integers(2,5)):
+            u=tt(.30); f=f0*(1.+.55*np.sin(np.pi*u/.30)-.25*u/.30); ph=np.cumsum(f)/SR; x=(np.sin(2*np.pi*ph)+.45*np.sin(4*np.pi*ph)+.2*np.sin(6*np.pi*ph))*np.hanning(len(u))**.6; j=int((t0+k*.36)*SR); m=min(len(u),NN-j)
+            if m>0: y[j:j+m]+=x[:m]*r.uniform(.5,1)
+    return y
+def motor(t,d,g=.3,f0=34,f1=52,p=0.):
+    """an old engine that works hard"""
+    u=tt(d); f=f0+(f1-f0)*np.clip(u/d,0,1)+4*np.sin(u*2.3); ph=np.cumsum(f)/SR; x=np.sign(np.sin(2*np.pi*ph))*.5+2*(ph*2%1)-1; x=lp(x,420)+.5*bp(nz(d),80,900)[:len(u)]*(.6+.4*np.sin(2*np.pi*ph)); put(fx,x[:len(u)]*np.minimum(1,np.minimum(u*8,(d-u)*8)),t,g,p)
+def strike(t,g=1.): put(fx,bp(nz(.34),2200,9500)*np.exp(-tt(.34)/.11)*np.minimum(1,tt(.34)*60),t,.5*g); put(fx,bp(nz(.5),300,2600)*np.exp(-tt(.5)/.16),t+.05,.42*g)
+def puffout(t,g=1.): whoosh(t-.10,.34,.55*g,180,1500,0,.35); put(fx,bp(nz(.5),2600,7000)*np.exp(-tt(.5)/.16),t+.05,.06*g)
+def flames(t,d,g=.2):
+    u=tt(d); put(fx,lp(nz(d),260)[:len(u)]*(.7+.3*np.sin(u*17))*np.minimum(1,np.minimum(u*5,(d-u)*5)),t,g)
+    for _ in range(int(d*7)): put(fx,bp(nz(.02),1500,8000)*np.exp(-tt(.02)/.004),t+rng.uniform(0,d),g*rng.uniform(.3,1.4))
+def foghorn(t,d=2.2,g=.3): u=tt(d); put(fx,(np.sin(2*np.pi*98*u)+.6*np.sin(2*np.pi*147*u)+.35*np.sin(2*np.pi*196*u)+.2*np.sin(2*np.pi*294*u))*np.minimum(1,np.minimum(u*3,(d-u)*2.2)),t,g)
 def finish(music,level=.034,spec={},gain={},curve=((0,1),),extraduck=(),voice0=None):
     """voices, ducking, mix, loudness; writes <film>/track.m4a"""
     for id,t in V.items(): x,_=sf.read(f'audio/{id}.wav'); w=WHO[id]; speak(x,t,w,spec.get(id),gain.get(id,1.02 if w=='n' else 1.08))
