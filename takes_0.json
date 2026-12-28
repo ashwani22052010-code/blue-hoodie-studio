@@ -1,0 +1,37 @@
+{
+"a01": {
+"score": 0.97,
+"match": 0.97,
+"f0": 146,
+"dur": 4.0,
+"heard": " What if your bedroom door opens somewhere new every single time?"
+},
+"d04": {
+"score": 0.98,
+"match": 1.0,
+"f0": 126,
+"dur": 8.96,
+"heard": " You twist. Pop. He hugs you. Flamingo and all. His name is Walter. Remember Walter. The  door really really likes Walter."
+},
+"e09": {
+"score": 0.99,
+"match": 1.0,
+"f0": 129,
+"dur": 9.76,
+"heard": " The film is great. Things explode. You laugh so hard that popcorn comes out of your nose.  And when you fall asleep, the mitten slips behind the bed."
+},
+"h02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 149,
+"dur": 6.56,
+"heard": " You grab the handle.  You think of snow as hard as you can.  You open the door.  Walter."
+},
+"i14": {
+"score": 1.0,
+"match": 1.0,
+"f0": 133,
+"dur": 4.96,
+"heard": " You pull off your goggles and hold them up into the light,  and the glass throws it back."
+}
+}
