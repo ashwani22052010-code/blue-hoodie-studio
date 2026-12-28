@@ -1,0 +1,37 @@
+{
+"b06": {
+"score": 0.91,
+"match": 1.0,
+"f0": 0,
+"dur": 0.8,
+"heard": " Sand!"
+},
+"d14": {
+"score": 1.0,
+"match": 1.0,
+"f0": 143,
+"dur": 2.72,
+"heard": " and you get Walter, Pop, and Walter, Pop."
+},
+"g02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 158,
+"dur": 2.72,
+"heard": " You open the door and it's your own living room?"
+},
+"i04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 153,
+"dur": 6.88,
+"heard": " You call, the wind eats it, you reach into your pocket, the bell, you ring it, until your arm hurts."
+},
+"j05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 149,
+"dur": 3.36,
+"heard": " Shoes says grandma, you're bringing the snow in."
+}
+}
