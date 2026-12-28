@@ -1,0 +1,37 @@
+{
+"b07": {
+"score": 1.0,
+"match": 1.0,
+"f0": 132,
+"dur": 6.72,
+"heard": " He looks at the bowl.  He looks at you.  Are you going to fill that up again?  He says, or do I write to somebody?"
+},
+"d07": {
+"score": 0.98,
+"match": 0.99,
+"f0": 170,
+"dur": 7.04,
+"heard": " You turn red.  Then you turn a color that hasn't got a name yet,  and then you walk into a lamp post."
+},
+"f10": {
+"score": 0.94,
+"match": 1.0,
+"f0": 112,
+"dur": 3.84,
+"heard": " and you look down, and the little light is in your hand."
+},
+"i01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 146,
+"dur": 4.64,
+"heard": " You run. The rain is like gravel. The street is turning into a river."
+},
+"j07": {
+"score": 0.93,
+"match": 0.97,
+"f0": 181,
+"dur": 12.16,
+"heard": " Hi-y-y-y, and he thinks about it, for a long time.  Then he puts his head on your knee and he says,  there he is my boy!"
+}
+}
