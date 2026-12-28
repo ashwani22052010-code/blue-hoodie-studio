@@ -1,0 +1,37 @@
+{
+"b05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 139,
+"dur": 4.0,
+"heard": " That night, you want a glass of water, so you open the door."
+},
+"d13": {
+"score": 0.97,
+"match": 1.0,
+"f0": 176,
+"dur": 3.84,
+"heard": " You get the penguin.  Nobody ever explains the penguin."
+},
+"g01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 137,
+"dur": 6.08,
+"heard": " Then one night, you're ready for anything.  Goggles, rope, maybe a volcano."
+},
+"i03": {
+"score": 0.99,
+"match": 1.0,
+"f0": 129,
+"dur": 6.56,
+"heard": " She got tired of waiting, so she's walking home, and nobody told her about the night train."
+},
+"j04": {
+"score": 0.93,
+"match": 1.0,
+"f0": 110,
+"dur": 5.92,
+"heard": " The picture is back on its nail.  The coats are off the chair,  and at the chessboard, there are two of them."
+}
+}
