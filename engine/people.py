@@ -78,6 +78,7 @@ def vneck(k,shirt,z0,wd=.44,edge=None,band=.0,bcol=None):
     k.poly([(-wd,2.7),(0,z0),(wd,2.7)],shirt,10); k.line([(0,2.62),(0,z0+.02)],6,(*INKC,.7)); [k.dot(.035,z,6,lt(shirt,.3),3) for z in(2.30,2.05) if z>z0+.12]
 def weave(c,w,h,base,step=9):
     """the knit of the cloth: only seen from close"""
+    return      # off since 2026-12-28: the owner wants clean, smooth cloth; from afar the knit shimmered
     c.save(); c.set_line_width(2.2); c.set_line_cap(1)
     for col,o_ in(((*dk(base,.72),.055),0),((*lt(base,.30),.03),step/2)):
         c.set_source_rgba(*col)
@@ -221,7 +222,7 @@ def head_parts(o,L):
     """returns {'fix': grids that move with the head, 'pony': grids that swing, 'pivot': where they swing}"""
     h=o.get('hair'); f=[]; pony=[]; piv=(0,.6,.7); add=lambda *x:f.append(x)
     w='hair'
-    def edge(a,H,k): q=np.append(np.arange(len(a)),0); P=np.stack([k*np.sin(H)*np.sin(a),-k*np.sin(H)*np.cos(a),k*np.cos(H)],1)[q]; m_=np.abs(np.append(a,math.pi))<1.9; add(sweep(P[m_],.021,m=6),'ink2',None,.05)
+    def edge(a,H,k): pass      # lines.py draws the line where the hair begins; the old tube came through the head in dashes
     if h=='flick':          # rocker: bald ball with three flicks in front
         for P,r in(([(.10,-.42,.90),(.20,-.50,1.10),(.42,-.52,1.22)],(.15,.13,.02)),([(.26,-.50,.82),(.42,-.58,1.0),(.66,-.56,1.06)],(.15,.12,.02)),([(.36,-.58,.72),(.56,-.64,.80),(.74,-.60,.84)],(.12,.09,.015))): add(tip(P,r,12,14),w,None,1)
     if h in('short','side','curly'):      # everybody else in town
@@ -264,7 +265,7 @@ def head_parts(o,L):
         for P in([(-.10,.28,1.34),(-.74,.10,1.20)],[(.02,.30,1.40),(.50,.18,1.80)]): add(sweep(np.linspace(*P,5),.026,m=8),'pin',None,.55)
         pt,md=flower((-.86,.05,1.18),(-.35,-1,.1),.20); [add(x,'petal',None,.6) for x in pt]; add(md,'pin',None,.5); add(blob((.52,.17,1.83),(.06,.06,.06),None,8,10),'pin',None,.6)
     if h in('dad','grandpa'):    # a horseshoe of hair, bald on top
-        a=np.linspace(R(74),R(286),46); u=np.linspace(0,1,9); fl=h=='grandpa'; ab=np.abs(a-math.pi); t0=np.interp(ab,[0,.9,1.5,1.85],[R(70),R(62),R(56),R(60)]); t1=np.interp(ab,[0,.8,1.25,1.5,1.72,1.85],[R(122),R(120),R(112),R(96),R(92),R(84)]); t=t0[:,None]+(t1-t0)[:,None]*u; k=1.0+(.115+(.04*np.abs(np.sin(a*7))[:,None] if fl else 0))*np.sin(u*math.pi)**.45*np.sin(np.clip((1.85-ab)/.25,0,1)*math.pi/2)[:,None]**.6+.012; S=np.stack([k*np.sin(t)*np.sin(a)[:,None],-k*np.sin(t)*np.cos(a)[:,None],k*np.cos(t)],-1); add(sheet(S,.05),w,suv(np.broadcast_to(np.linspace(0,1,46)[:,None],t.shape),np.broadcast_to(u,t.shape)),1)
+        a=np.linspace(R(74),R(286),46); u=np.linspace(0,1,9); fl=h=='grandpa'; ab=np.abs(a-math.pi); t0=np.interp(ab,[0,.9,1.5,1.85],[R(70),R(62),R(56),R(60)]); t1=np.interp(ab,[0,.8,1.25,1.5,1.72,1.85],[R(122),R(120),R(112),R(96),R(92),R(84)]); sm_=lambda v:[v:=np.convolve(np.pad(v,2,mode='edge'),(.1,.2,.4,.2,.1),'valid') for _ in range(4)][-1]; t0,t1=sm_(t0),sm_(t1); t=t0[:,None]+(t1-t0)[:,None]*u; k=1.0+(.115+(.04*np.abs(np.sin(a*7))[:,None] if fl else 0))*np.sin(u*math.pi)**.45*np.sin(np.clip((1.85-ab)/.25,0,1)*math.pi/2)[:,None]**.6+.012; S=np.stack([k*np.sin(t)*np.sin(a)[:,None],-k*np.sin(t)*np.cos(a)[:,None],k*np.cos(t)],-1); add(sheet(S,.05),w,suv(np.broadcast_to(np.linspace(0,1,46)[:,None],t.shape),np.broadcast_to(u,t.shape)),1)
         add(blob((0,-1.0,L['ey']-.235),(.105,.13,.10),None,12,18),'skin',None,.42)
         for sd in(-1,1): add(blob((sd*1.0,.10,-.12),(.075,.11,.15),rot(0,0,sd*.3),10,16),'skin',None,.7)
     if h=='beanie':
@@ -327,6 +328,40 @@ def phones(on='head'):
     for sd in(-1,1): M=rot(0,sd*math.pi/2,0); g+= [(blob((sd*1.10,.02,.0),(.115,.27,.31),None,14,22),'dark',None,1),(blob((sd*1.19,.02,.0),(.085,.20,.235),None,12,20),'metal',None,.8),(sweep(np.array([[sd*1.12,.02,.42],[sd*1.14,.02,.22]]),.07,.10,10,side=(0,1,0)),'metal',None,.7)]
     return g
 # ================================================================== feet
+def sneaker_grids():
+    """a real trainer: thick rubber sole with a line round it, toe cap, padded collar, tongue, crossed laces with a bow, a stripe on both sides, heel tab. 0 rubber, 1 cloth, 2 sole, 3 ink, 4 lace"""
+    y=np.array([.44,.36,.22,.05,-.12,-.30,-.48,-.66,-.82,-.94]); W=np.array([.235,.268,.285,.290,.300,.322,.340,.335,.292,.215]); Hh=np.array([.50,.54,.56,.55,.50,.425,.35,.29,.235,.17])
+    w=lambda q:np.interp(-np.asarray(q,float),-y,W); h=lambda q:np.interp(-np.asarray(q,float),-y,Hh); z0=.20
+    def sm(f,q): q=np.asarray(q,float); return sum(f(q+d)*k for d,k in((-.09,.25),(0,.5),(.09,.25)))
+    def on(q,a,gr=0.):      # a: 0 top, +-1.57 the sides where the sole begins
+        q=np.asarray(q,float); a=np.asarray(a,float); ww=sm(w,q)+gr; hh=sm(h,q)+gr; s,c=np.sin(a),np.cos(a); return np.stack([ww*np.sign(s)*abs(s)**.86,q,z0+hh*np.sign(c)*abs(c)**.86],-1)
+    A=np.arange(28)/28*math.tau-math.pi; g=[]
+    def shell(q0,q1,n,gr=0.,cap0=.10,cap1=.10):
+        q=np.linspace(q0,q1,n); G=np.stack([on(np.full(28,v),A,gr) for v in q]); G[...,2]=np.where(G[...,2]<z0,z0+(G[...,2]-z0)*.10,G[...,2])
+        def end(R,d,cap):
+            c=np.array([0,R[0,1],z0+.10]); o=[]
+            for t in(.35,.7,1.05,1.35,1.56): X=c+(R-c)*math.cos(t); X[:,1]=R[0,1]+d*cap*math.sin(t); o.append(X)
+            return np.stack(o)
+        d=np.sign(q1-q0); return np.concatenate([end(G[0],-d,cap0)[::-1],G,end(G[-1],d,cap1)])
+    ys=np.linspace(.40,-.90,18); P=np.stack([ys*0,ys,ys*0+.115],1); ws=sm(w,ys)
+    g.append((sweep(P,ws+.050,np.full(18,.115),32,side=(1,0,0),cap=(1.3,1.5),ex=3.6),0))                                    # the rubber
+    B=g[0][0]*np.array([1.035,1.022,1.]); B[...,2]=.135+(B[...,2]-.115)*.20; g.append((B,1,None,.05))   # a coloured line round the rubber
+    g.append((shell(.36,-.84,20),1))                                                                                       # the cloth
+    g.append((shell(-.66,-.88,6,.022,.02,.115),0))                                                                         # toe cap
+    q=np.linspace(-.66,-.95,2)
+    a=np.linspace(0,math.tau,29)[:-1]; C=np.stack([.205*np.sin(a),.155+.235*np.cos(a),.735+.055*np.cos(a)],1); T=np.stack([np.stack([C[:,0]*(1+.30*math.cos(b)),.155+(C[:,1]-.155)*(1+.26*math.cos(b)),C[:,2]+.070*math.sin(b)],1) for b in np.linspace(0,math.tau,11)]); g.append((T,1))      # padded collar
+    g.append((blob((0,-.115,.80),(.135,.055,.19),rot(.42,0,0),12,20),1))                                                   # tongue
+    for sd in(-1,1):
+        for k,(q0,q1) in enumerate(((.12,-.30),(.02,-.40))): t=np.linspace(0,1,14); g.append((sweep(on(q0+(q1-q0)*t,sd*(1.36-.78*t**1.3),.006),.026,.014,8,side=(0,0,1),cap=(.8,.8)),4,None,.05))      # two stripes
+    g.append((blob((0,.475,.60),(.075,.040,.135),None,10,16),0))                                                           # heel tab
+    for i in range(4):
+        q0=-.17-.115*i; q1=q0-.075
+        for sd in((1,-1) if i<3 else (1,)): t=np.linspace(-1,1,11); g.append((sweep(on((q0+q1)/2+sd*(q1-q0)/2*t*(1 if i<3 else 0),t*.62,.030-.012*abs(t)+(.012 if sd>0 else 0)),.026,m=10,cap=(.9,.9)),4,None,.6))
+    c=on(-.155,0.,.055)
+    for sd in(-1,1):
+        t=np.linspace(0,1,16); L=np.stack([sd*(.02+.21*np.sin(np.pi*t)**.8),c[1]-.02-.13*np.sin(np.pi*t*.9)*t,c[2]+.02+.075*np.sin(np.pi*t)*(1-t*.9)],1); g.append((sweep(L,.022,m=10,cap=(.9,.9)),4,None,.6))      # the bow
+        E=np.stack([sd*(.02+.10*t),c[1]-.02-.17*t,c[2]+.02-.11*t**1.4],1); g.append((sweep(E,.019,m=8,cap=(1,1)),4,None,.6))
+    g.append((blob(c+[0,-.02,.025],(.045,.036,.034),None,10,16),4)); return g
 def leather_grids():
     g=shoe_grids(); s=[(g[0][0]*np.array([.94,.98,.72]),2),(g[1][0]*np.array([1.,1.,.92])-[0,0,.03],1),(g[2][0]*np.array([1.01,1.,1.0])-[0,0,.02],1)]
     for i in range(3): x=np.linspace(-.14,.14,7); yy=-.24-.13*i; hh=np.interp(yy,[-1.02,-.85,-.55,-.2,.05],[.17,.25,.34,.50,.60])*.92+.155; s.append((sweep(np.stack([x,yy+0*x,hh+.02-.6*x**2],1),.020,m=6),3,None,.05))
@@ -384,7 +419,7 @@ class Person(Char):
         tn('hat','#FFFFFF'); tn('ink2','#14141A'); tn('tache',o.get('tachec','#999999'),.72,img=tex('tache',hair_tex(_s(o.get('tachec','#999999')),20,5))); tn('frame','#3A3648' if o.get('glass')=='thick' else '#15151B'); tn('dark','#2B2B32'); tn('metal','#9A9CA6',.6); tn('lens','#26262C',img=tex('lens',lens_tex()))
         sh=o['shoe']; tn('shoe',sh,.55,-.1); tn('sole',o['sole'] if o.get('sole') else '#EFEFF3' if not o.get('feet') else '#4A2E1E' if o['feet']!='flat' else sh,.6,-.1); tn('lace',o.get('lace','#F4F4F7'),.7,-.1)
         gl_=toon.toon('glv_'+n,h(o['glove']),toon.mul(h(o['glove']),(.62,.60,.74)) if hasattr(toon,'mul') else h('#8A2A4A'),.0,.05) if o.get('glove') else None; c.K=list(M); ms=list(M.values()); r=c.root; c.head=Part('head_'+n,r,[c.headm]); c.head.set([(blob((0,0,0),1.,n=40,m=64),0)]); c.torso=Part('torso_'+n,r,ms); c.arms=Part('arms_'+n,r,ms); c.legs=Part('legs_'+n,r,ms); c.hand=[Part('hand%d_%s'%(i,n),r,[M['skin'] if not o.get('glove') or i not in o.get('gloved',(0,1)) else gl_]) for i in(0,1)]; [c.hand[i].set(hands.grids('relax',i==0),.55) for i in(0,1)]; c.kh=['relax','relax']; c.aim={}; c.push={0:np.zeros(3),1:np.zeros(3)}; c.elb={0:np.zeros(3),1:np.zeros(3)}; c.sew=[None,None]; c.wrist=[0,0]; c.slip={0:np.zeros(3),1:np.zeros(3)}; c.short=[np.zeros(3)]*2
-        ft=o.get('feet','sneaker'); sg=dict(sneaker=shoe_grids,leather=leather_grids,flat=flat_grids,low=lambda:flat_grids(False))[ft](); c.shoes=[Part('shoe%d_%s'%(i,n),r,[M['sole'] if ft=='sneaker' else M['skin'],M['shoe'],M['sole'],M['ink2'],M['lace']]) for i in(0,1)]
+        ft=o.get('feet','sneaker'); sg=dict(sneaker=sneaker_grids,leather=leather_grids,flat=flat_grids,low=lambda:flat_grids(False))[ft](); c.shoes=[Part('shoe%d_%s'%(i,n),r,[M['sole'] if ft=='sneaker' else M['skin'],M['shoe'],M['sole'],M['ink2'],M['lace']]) for i in(0,1)]
         if ft=='sneaker': sg=[(g[0],4 if 3<=i<=5 else g[1],*g[2:]) for i,g in enumerate(sg)]
         [s.set(sg,.9) for s in c.shoes]
         hp=head_parts(o,c.lay); c.hairp=None; c.pony=None; q=lambda L:[(g[0],c.K.index(g[1]),*g[2:]) for g in L]

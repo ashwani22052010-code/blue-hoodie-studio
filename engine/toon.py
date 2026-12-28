@@ -90,11 +90,28 @@ def unfold(G):
     T/=L; k=np.gradient(T,axis=0)/L; k[0]=k[-1]=0; k=np.apply_along_axis(lambda v:np.convolve(np.pad(v,1,mode='edge'),(.25,.5,.25),'valid'),0,k); K=np.linalg.norm(k,axis=1)
     o=G-c[:,None]; d=(o*k[:,None]).sum(2); ex=np.maximum(0,d-.80); return G-k[:,None]*(ex/np.maximum(K,1e-6)[:,None]**2)[...,None] if ex.any() else G
 PIDS={}
+GRD={}      # mesh name -> its grids, twice as fine: fast.py draws these
+def finer(G):
+    """twice as many points both ways, on a smooth curve through the old ones; a real corner (a box, a hem) stays a corner"""
+    def mid(z,a,b,c,ok):
+        e0,e1,e2=a-z,b-a,c-b; n=lambda x:np.linalg.norm(x,axis=-1,keepdims=True); l0,l1,l2=n(e0),n(e1),n(e2); k=.72
+        s=((e0*e1).sum(-1,keepdims=True)>k*l0*l1)&((e1*e2).sum(-1,keepdims=True)>k*l1*l2)&(l0>.25*l1)&(l2>.25*l1)&(l0<4*l1)&(l2<4*l1)&ok
+        return np.where(s,(9*(a+b)-z-c)/16,(a+b)/2)
+    if G.shape[1]>=8: b=np.roll(G,-1,1); M=mid(np.roll(G,1,1),G,b,np.roll(G,-2,1),True); H=np.empty((G.shape[0],G.shape[1]*2,G.shape[2])); H[:,::2]=G; H[:,1::2]=M; G=H
+    n=len(G)
+    if n>=5: z=np.concatenate([G[:1],G[:-2]]); c=np.concatenate([G[2:],G[-1:]]); ok=np.ones((n-1,1,1),bool); ok[0]=ok[-1]=False; M=mid(z,G[:-1],G[1:],c,ok); H=np.empty((2*n-1,)+G.shape[1:]); H[::2]=G; H[1::2]=M; G=H
+    return G
+def normals(G,sg):
+    """every corner looks where its four faces look together"""
+    n,m,_=G.shape; R=np.roll(G,-1,1); f=np.cross(G[1:]-R[:-1],R[1:]-G[:-1])*sg; f=f+np.roll(f,1,1); N=np.zeros_like(G); N[:-1]+=f; N[1:]+=f
+    for e in(0,n-1):
+        if np.ptp(G[e],axis=0).max()<2e-2: N[e]=N[e].sum(0)
+    return N/np.maximum(np.linalg.norm(N,axis=2,keepdims=True),1e-12)
 class Part:
     """One mesh object made of closed (n rings x m) grids; carries its own inverted-hull outline."""
     def __init__(s,name,parent,mats): s.name=name; s.par=parent; s.mats=mats; s.o=None
     def set(s,grids,lw=1.,bias=0.):
-        C=None
+        C=None; GR=[]
         if bias and CAM[0] is not None: C=np.array(s.par.matrix_world.inverted()@Vector(CAM[0]))   # grids: list of (G[n,m,3], material index, UV[n,m,2] or None, outline?)
         V=[];off=0; first=s.o is None; F=[];MI=[];UV=[]; PG=[]
         for g in grids:
@@ -102,7 +119,7 @@ class Part:
             if s.name.startswith('arms_') and G.shape[0]>6: G=unfold(G)
             n,m,_=G.shape; du=np.gradient(G,axis=0); dv=np.roll(G,-1,1)-np.roll(G,1,1); nr=np.cross(du,dv); ln=np.linalg.norm(nr,axis=2,keepdims=True); 
             c=G.mean(1,keepdims=True); ax=np.gradient(c,axis=0); bad=ln[...,0]<1e-9; nr=nr/np.maximum(ln,1e-9)
-            sg=np.sign((nr*(G-c)).sum()) or 1.; nr*=sg
+            sg=np.sign((nr*(G-c)).sum()) or 1.; nr*=sg; GR.append((G,mi,uv,sg,ol))
             # pole rings: use the axis direction
             for e,d in((0,-1),(n-1,1)):
                 if np.ptp(G[e],axis=0).max()<2e-2:
@@ -136,6 +153,7 @@ class Part:
             for x in s.mats: me.materials.append(x)
             me.materials.append(ink()); s.o=link(D.objects.new(s.name,me),s.par); PIDS[me.name]=np.concatenate(PG)
         else: s.o.data.vertices.foreach_set('co',V.ravel()); s.o.data.update()
+        GRD[s.o.data.name]=GR
         VER[s.o.data.name]=VER.get(s.o.data.name,0)+1
         return s
 def frames(P,side):

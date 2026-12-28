@@ -4,7 +4,7 @@ neighbours differ, a line starts (EDGE). Then the distance to the nearest start 
 width becomes ink. So corners are round, the width is the same everywhere and nothing is ragged, however close the camera is.
 How wide: WIDE of the picture's height for a head that fills a quarter of it, thinner for people far away."""
 import numpy as np
-WIDE=.0098
+WIDE=.0080
 GVS="""#version 330
 uniform mat4 VP,M;uniform mat3 NM;in vec3 p;in vec3 n;in float g;out vec3 N;out float z;flat out float k;uniform float id;
 void main(){N=NM*n;gl_Position=VP*(M*vec4(p,1));z=gl_Position.w;k=id+g;}"""
@@ -37,6 +37,7 @@ float edge(vec4 a,vec4 b){
  if(ka==4.)return (dz>max(.07,px*4.)||c<.70)?1.:0.;
  if(ka==7.)return .62;
  if(ka==9.)return dz>.05?.5:0.;
+ if(ka==1.&&(ga<100.)!=(gb<100.))return .8;                                                     // where the hair begins
  if(ka==1.)return (dz>st||c<.80)?.8:0.;
  return (dz>st||c<.88)?.85:0.;}
 float width(vec4 a){float r=clamp(fp/max(a.y,.05)/(.25*H),.02,1.25);return pow(r,.55);}

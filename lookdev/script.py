@@ -4,3 +4,4 @@ L=[dict(id=f't{i}',who='e',how='',tx='one two three four five six seven eight ni
 VOICES={}; PITCH={}; SPEED=dict(e=1.); PAUSE={}
 L+=[dict(id=f'g{i}',who='e',how='',tx='one two three four five six seven eight nine ten') for i in range(1,9)]      # g: how things are gripped
 L+=[dict(id=f'c{i}',who='e',how='',tx='one two three four five six seven eight nine ten') for i in range(1,5)]      # c: the other people
+L+=[dict(id=f's{i}',who='e',how='',tx='one two three four five six seven eight nine ten') for i in range(1,3)]      # s: shoes from near

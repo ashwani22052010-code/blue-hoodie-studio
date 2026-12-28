@@ -4,8 +4,9 @@ import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/..
 S_=lambda i:sh0[i]; X=lambda i:sh1[i]; at=lambda i,k:nth(i,k)['t0']; D_=lambda s:s['t1']-s['t0']; Z=lambda l,k,q:at(l,k)+q*D_(nth(l,k)); N_=lambda l:len([s for s in SHOTS if s['line']==l]); LAST=SHOTS[-1]
 FLU,HRN,TIMP,VIB,GLK,GTR,SIT,MBOX,PADW,TRP,TUBA,ACC=73,60,47,11,9,24,104,10,89,56,58,21
 MEL=((0,74,1),(1,79,1.5),(2.5,78,.5),(3,76,1),(4,74,1.5),(5.5,71,.5),(6,69,2),(8,71,1),(9,76,1.5),(10.5,74,.5),(11,71,1),(12,69,1),(13,71,.5),(13.5,69,.5),(14,67,2)); CH=((43,(59,62,67)),(38,(57,62,66)),(40,(55,59,64)),(38,(57,60,66)))
+TUNES=[]; PADS=[]
 def tune(a,b,bpm,pr,v,acc=None,av=30,tr=0,oct_=0,leg=1.15,start=0,bass=0):
-    bt=60/bpm; t=a-start*bt
+    bt=60/bpm; t=a-start*bt; TUNES.append((a,b,t,bt,tr))
     while t<b-.3:
         [note(pr,t+o*bt,min(d*bt*leg,b-t-o*bt+.1),p+tr+12*oct_,v) for o,p,d in MEL if a-.02<=t+o*bt<b-.18]
         for c in range(4):
@@ -30,7 +31,19 @@ def run_(a,b,bpm=152,v=1.,ps=(40,40,43,40,46,45,43,38)):
 def drums(a,b,bpm=138,v0=40,v1=84):
     bt=60/bpm*.5
     for i,t in enumerate(np.arange(a,b-.05,bt)): f=(t-a)/(b-a); hit(t,(41,43,41,45)[i%4],(v0+(v1-v0)*f)*(1. if i%4==0 else .7)); i%8==0 and note(TIMP,t,.5,38,v0+(v1-v0)*f)
-pad=lambda a,b,ps,v=26,pr=STR: drone(a,b,ps,v,pr)
+pad=lambda a,b,ps,v=26,pr=STR: PADS.append((a,b,ps,v,pr))
+VO_={0:[43,55,59,62,67],1:[38,54,57,62,66],2:[40,55,59,64,67],3:[38,54,60,62,66]}
+def lay_pads():
+    """a long chord under the tune changes with the tune (one chord held against it sounded wrong, owner 2026-12-28); alone it stays as written"""
+    for a,b,ps,v,pr in PADS:
+        ts=[x for x in TUNES if min(b,x[1])-max(a,x[0])>.6]
+        if not ts: drone(a,b,ps,v,pr); continue
+        cut=sorted({a,b}|{q for x in ts for q in [max(a,x[0]),min(b,x[1])]+[x[2]+k*4*x[3] for k in range(400) if max(a,x[0])<x[2]+k*4*x[3]<min(b,x[1])]})
+        for p,q in zip(cut,cut[1:]):
+            if q-p<.12: continue
+            m=(p+q)/2; x=[x for x in ts if x[0]<=m<x[1]]
+            if x: x=x[-1]; drone(p,q+.12,[n+x[4] for n in VO_[int((m-x[2])/(4*x[3]))%4]][:max(3,len(ps))],v*.72,pr)
+            else: drone(p,q,ps,v,pr)
 gliss=lambda t,ps,v=38,d=.06,pr=HARP: [note(pr,t+d*i,2.,p,v+i) for i,p in enumerate(ps)]
 drops=lambda t,ps,gap=.9,v=36,pr=PNO,d=3.: [note(pr,t+gap*i,d,p,v) for i,p in enumerate(ps)]
 UP=(55,62,67,71,74,79,83,86); G__,D__,E__,C__=[43,55,62,67,71],[38,57,62,66],[40,55,59,64],[36,55,60,64]; COLDC=[40,47,54,59]
@@ -89,7 +102,7 @@ note(PNO,X('h07')-1.0,3.6,59,32); pad(S_('h08'),X('h08')+.3,G__,34); pad(at('h08
 # ---- i: the storm
 note(PNO,S_('i01')+1.0,4.,59,32); pad(S_('i02'),X('i02'),[40,47,52],32,TREM); drops(at('i02',1)+.4,(74,71,69),1.1,36,VIB); pad(S_('i03'),X('i03')+.2,[40,41,47],30,CELLO); note(BASS,at('i03',1)+.3,3.,28,62); pad(S_('i04'),X('i04'),[42,49,54],32,TREM)
 drops(at('i05',1)+.3,(79,78,74),.8,40,CEL); tune(S_('i06')+.2,X('i06')+.2,72,CEL,44,HARP,26); pad(S_('i06'),X('i06')+.2,G__,26); drops(S_('i07')+.5,(74,71),1.5,32); note(CELLO,S_('i08')+.4,3.,52,36); note(CELLO,S_('i08')+3.2,3.4,47,38)
-drops(S_('i09')+.4,(74,79,78),1.1,36); tune(at('i09',1)+.3,X('i10')+.4,66,PNO,54,HARP,32); pad(S_('i10'),X('i10')+.4,G__,38); pad(at('i10',2),X('i10')+.3,[55,62,67,71,74],40); tune(at('i10',2),X('i10')+.3,66,STR,52,start=8)
+drops(S_('i09')+.4,(74,79,78),1.1,36); tune(at('i09',1)+.3,at('i10',2)-.05,66,PNO,54,HARP,32); pad(S_('i10'),X('i10')+.4,G__,38); pad(at('i10',2),X('i10')+.3,[55,62,67,71,74],40); tune(at('i10',2),X('i10')+.3,66,STR,52,start=8)
 pad(at('i11',1),X('i12'),[40,41,47],36,TREM); drums(S_('i12'),X('i13'),132,34,66); run_(S_('i13'),at('i13',2),156); pad(S_('i13'),at('i13',2),[42,48,54],42,TREM); gliss(at('i13',2)+.35,UP,46,.05); pad(S_('i14'),X('i14')+.2,[43,55,62,67,71,74],50); chord(BRASS,at('i14',1)+.05,2.2,[43,50,55,62,67],62)
 drums(S_('i15'),at('i16',1),150,56,92); run_(S_('i15'),at('i16',1),150,1.2,(38,38,41,38,45,43,41,37)); chord(BRASS,at('i15',2)+.05,1.4,[38,50,57,60,66],72); pad(S_('i16'),at('i16',1),[42,48,54,60],50,TREM); chord(BRASS,S_('i16')+.05,1.6,[37,49,55,61],70)      # it stops: nothing
 drops(at('i16',2)+1.6,(67,71),.3,40,PIZ,.3); tune(S_('i17')+.1,X('i17')+.2,92,CLAR,48,HARP,32); pad(at('i17',4),X('i17')+.3,G__,34)
@@ -101,9 +114,9 @@ tune(S_('j06')+.05,X('j06')+.3,72,STR,62,HARP,36,start=8); pad(S_('j06'),X('j06'
 drops(S_('j08')+1.6,(71,69),1.5,32); pad(at('j08',2),X('j08')+.4,G__,40); tune(at('j08',2)+.05,X('j08')+.4,66,PNO,54,HARP,30); pad(at('j08',3),X('j08')+.4,[55,62,67,71,74],44)
 gliss(S_('j09')+.2,UP,38,.12,CEL); drops(at('j09',1)+.4,(74,79,78),.7,40,CEL); chord(PIZ,X('j09')-.9,.3,[55,59,62,67],50)
 # ---- k
-tune(S_('k01'),X('k02'),120,CLAR,54,PIZ,40,bass=54); groove(S_('k01'),X('k01'),120,.6); walter(at('k01',1)+.05,.8); pad(S_('k02'),X('k02')+.2,G__,34); tune(at('k02',1),X('k02')+.2,120,STR,48,start=8)
+tune(S_('k01'),at('k02',1)-.05,120,CLAR,54,PIZ,40,bass=54); groove(S_('k01'),X('k01'),120,.6); walter(at('k01',1)+.05,.8); pad(S_('k02'),X('k02')+.2,G__,34); tune(at('k02',1),X('k02')+.2,120,STR,48,start=8)
 drops(S_('k03')+.2,(62,),1,44,PIZ,.3); drops(S_('k03')+1.1,(61,),1,44,PIZ,.3); walk_(S_('k04'),X('k04'),100,.8); chord(BRASS,S_('k05')+.05,1.2,[31,43,50,55,61],76); hit(S_('k05')+.04,49,72); note(BSN,Z('k05',1,.30),.4,43,56); note(BSN,Z('k05',1,.30)+.45,.8,38,54); chord(PIZ,END-1.0,.5,[43,55,59,62,67],62)
-MP=os.environ.get('MUSIC'); music=np.load(MP) if MP and os.path.exists(MP) else render(list(ev))      # MUSIC=file.npy keeps the played music while the noises are worked on
+lay_pads(); MP=os.environ.get('MUSIC'); music=np.load(MP) if MP and os.path.exists(MP) else render(list(ev))      # MUSIC=file.npy keeps the played music while the noises are worked on
 if MP and not os.path.exists(MP): np.save(MP,music)
 # ================================================================ the air of the places
 n0=nz(NN/SR+.01)[:NN]; ms=lambda f:mask(f,.10); st=lambda n,m=None:(lambda s:s['set']==n and (m is None or s['mood']==m))
@@ -117,10 +130,10 @@ def crackle(rate=26,seed=4):
     y=np.zeros(NN); r=np.random.default_rng(seed)
     for t in r.uniform(0,NN/SR-.1,int(NN/SR*rate)): q=int(r.uniform(.002,.012)*SR); j=int(t*SR); y[j:j+q]+=r.standard_normal(q)*np.exp(-np.arange(q)/q*4)*r.uniform(.1,1)**2
     return hp(y,900)+.5*lp(n0,240)
-CR=crackle(20,9); CH_=chirps(.8,3)
-air(wind_(.35),ms(st('dune')),.045,.15); air(wind_(.8),ms(st('snowstop','night')),.050,-.1); air(hp(n0,5000)*lfo(.3,1.,2.7),ms(st('snowstop','night')),.004)
-STO=ms(st('snowstop','storm')); air(wind_(1.),STO,.070,-.1); air(bp(n0,700,3200)*lfo(.25,1.,1.9),STO,.016,.2); air(lp(n0,180),STO,.036)
-air(CH_,ms(st('teahill')),.022,.3); air(wind_(.25),ms(st('teahill')),.030); air(lp(n0,320),ms(st('toyshop')),.014); air(lp(n0,300),ms(st('study')),.011); air(CR,ms(lambda s:s['set']=='study' and s['mood']!='cold'),.042,.35); air(wind_(.3),ms(st('study','cold')),.014)
+CR=lp(crackle(7,9),5200); CH_=chirps(.8,3)
+air(wind_(.35),ms(st('dune')),.045,.15); air(wind_(.15),ms(st('snowstop','night')),.026,-.1); air(hp(n0,5000)*lfo(.3,1.,2.7),ms(st('snowstop','night')),.004)
+STO=ms(st('snowstop','storm'))*np.interp(np.arange(NN)/SR,[at('i16',1),at('i16',2)+1.],[1.,.28]); air(wind_(.12),STO,.046,-.1); air(lp(bp(n0,500,2400),3000)*lfo(.25,1.,1.9),STO,.008,.2); air(lp(n0,180),STO,.030)
+air(CH_,ms(st('teahill')),.022,.3); air(wind_(.25),ms(st('teahill')),.030); air(lp(n0,320),ms(st('toyshop')),.014); air(lp(n0,300),ms(st('study')),.011); air(CR,ms(lambda s:s['set']=='study' and s['mood']!='cold'),.011,.35); air(wind_(.3),ms(st('study','cold')),.014)
 air(lp(n0,320),ms(st('den')),.011); air(lp(n0,320),ms(lambda s:s['set'] in('home','pickles')),.012); air(CH_,ms(lambda s:s['set']=='home' and s['mood']!='lamp'),.006,.4); air(lp(n0,140)+.02*bp(n0,900,1100)*lfo(.4,1,3.),ms(st('orbit')),.040); air(wind_(.6),ms(st('floe')),.050); air(sea_(.35),ms(st('floe')),.030); air(CR,ms(st('crater')),.09); air(lp(n0,95),ms(st('crater')),.12)
 def bubbling(a,b,g=.10):
     for t in np.arange(a,b-.1,.11): f=rng.uniform(240,520); u=tt(.07); put(fx,np.sin(2*np.pi*(f*u+1800*u*u))*np.hanning(len(u)),t+rng.uniform(0,.08),g*rng.uniform(.3,1),.2)
@@ -140,11 +153,11 @@ def bell_(t,g=.4,n=1,gap=.17): [put(fx,modes(1175,((1,1,.7),(2.01,.6,.5),(2.76,.
 def honk(t,g=.3,f=250): u=tt(.42); F=f*(1+.10*np.sin(2*np.pi*22*u)); ph=np.cumsum(F)/SR; put(fx,bp(2*(ph%1)-1,300,2600)*np.sin(np.pi*u/.42)**.5,t,g)
 def chuff(a,b,per0,per1,g0,g1,pan=0):
     t=a
-    while t<b-.1: f=(t-a)/(b-a); g=g0+(g1-g0)*f; put(fx,bp(nz(.26),90,1500)*np.exp(-tt(.26)/.07),t,g,pan); put(fx,lp(nz(.2),130)*np.exp(-tt(.2)/.05),t,g*2.6,pan); t+=per0+(per1-per0)*f
+    while t<b-.1: f=(t-a)/(b-a); g=(g0+(g1-g0)*f)*.62; put(fx,bp(nz(.26),90,1500)*np.exp(-tt(.26)/.07),t,g,pan); put(fx,lp(nz(.2),130)*np.exp(-tt(.2)/.05),t,g*2.6,pan); t+=per0+(per1-per0)*f
 def whistle(t,d=1.3,g=.2):
     u=tt(d); e=np.minimum(1,np.minimum(u*9,(d-u)*5)); put(fx,sum(a*np.sin(2*np.pi*f*u*(1+.0015*np.sin(30*u))) for f,a in((554,1),(659,.8),(831,.7),(1108,.25)))*e+.35*bp(nz(d),900,4000)[:len(u)]*e,t,g)
 def screech(t,d,g=.25): u=tt(d); f=2700-700*u/d+60*np.sin(2*np.pi*9*u); put(fx,(np.sin(2*np.pi*np.cumsum(f)/SR)+.6*np.sin(2*np.pi*np.cumsum(f*1.51)/SR)+.8*bp(nz(d),1800,7000)[:len(u)])*np.minimum(1,np.minimum(u*12,(d-u)*3)),t,g)
-def rumble(a,b,g0,g1): d=b-a; put(fx,lp(nz(d),110,3)*np.linspace(g0,g1,int(d*SR))[:len(nz(d))],a,1.)
+def rumble(a,b,g0,g1): g0*=.38; g1*=.38; d=b-a; put(fx,lp(nz(d),110,3)*np.linspace(g0,g1,int(d*SR))[:len(nz(d))],a,1.)
 shutd=lambda t,g=.7: slam(t,g)
 # a
 [(opened(Z('a01',0,k/3+.01),.25,.8),shutd(Z('a01',0,k/3+.31),.45)) for k in range(3)]; opened(S_('a02')+.05,.35); whoosh(at('a02',1)-.1,.7,.35,300,3000); honk(at('a02',2)+.25,.32); latch(S_('a03')+.25,.6); opened(at('a03',1),.4,.7); latch(S_('a04')+.05,.2); creak(at('a04',2)+.2,.8,.10)
@@ -175,12 +188,12 @@ put(fx,bp(nz(1.1),300,1500)*np.hanning(int(1.1*SR)),at('h04',1)+.1,.16); [put(fx
 [crunch(t,.10) for t in np.arange(at('i02',2)+.2,X('i02'),.5)]; [crunch(t,.10) for t in np.arange(S_('i03')+.2,at('i03',1),.55)]; s=nth('i03',1); chuff(s['t0'],s['t1'],.34,.30,.10,.30); whistle(s['t0']+.5,1.1,.05); bell_(at('i04',1)+.6,.25,2); bell_(at('i04',2)+.05,.42,int((X('i04')-at('i04',2))/.17)); shimmer(Z('i06',3,.3),.05)
 rumble(S_('i11'),X('i11'),.6,2.2); u=tt(X('i11')-S_('i11')); put(fx,(np.sin(2*np.pi*392*u)+.5*np.sin(2*np.pi*587*u))*np.minimum(1,u*.8)*(.7+.3*np.sin(2*np.pi*11*u)),S_('i11'),.035); chuff(S_('i12'),X('i12'),.42,.30,.12,.38); rumble(S_('i12'),X('i12'),2.2,3.2); whistle(at('i12',1)+.2,1.2,.10); chuff(S_('i13'),X('i14'),.30,.24,.34,.55); rumble(S_('i13'),X('i14'),3.,4.4); put(fx,modes(300,((1,1,.1),(2.4,.6,.08)),.12,.5),at('i12',3)+.2,.5)
 bell_(S_('i13')+.05,.38,int((at('i13',1)-S_('i13'))/.17)); shimmer(at('i14',1)+.15,.22); shimmer(at('i14',1)+.7,.14); chuff(S_('i15'),at('i15',2)+.3,.24,.22,.60,.70); rumble(S_('i15'),at('i16',1),4.4,5.5); whistle(at('i15',1)+.1,1.5,.16); latch(at('i15',2)+.3,1.2); screech(at('i15',2)+.4,at('i16',1)-at('i15',2)-.3,.24); whistle(S_('i16')+.1,D_(nth('i16',0)),.12); boom(at('i16',1)+.02,.9); put(fx,bp(nz(1.6),1500,8000)*np.exp(-tt(1.6)/.5),at('i16',1)+.15,.35)
-[put(fx,modes(420,((1,1,.18),(2.3,.6,.12),(3.9,.4,.08)),.2,.4),Z('i16',2,q),.5) for q in(.25,.62)]; put(fx,lp(nz(.2),500)*np.exp(-tt(.2)/.04),S_('i17')+.9,1.2); chuff(S_('i19')+.1,X('i19')+.6,.62,.36,.40,.16,.2); whistle(at('i19',2)+.4,1.4,.06)
+[put(fx,modes(420,((1,1,.18),(2.3,.6,.12),(3.9,.4,.08)),.2,.4),Z('i16',2,q),.5) for q in(.25,.62)]; put(fx,lp(nz(.2),500)*np.exp(-tt(.2)/.04),S_('i17')+.9,1.2); chuff(S_('i19')+.1,X('i19')+.6,.62,.40,.24,.10,.2); whistle(at('i19',2)+.4,1.4,.035)
 # j, k
-shutd(Z('j01',0,.75),.7); [put(fx,modes(rng.uniform(900,1500),((1,1,.05),),.04,.2),t,.07) for t in np.arange(at('j01',1)+.3,nth('j01',1)['t1'],.37)]; [put(fx,wood(rng.uniform(150,200),.15),at('j03',1)+.1+.13*i,.6) for i in range(3)]; boom(X('j03')-.32,.35); step(X('j03')-.3,1.2); [put(fx,wood(690,.08),at('j04',2)+q,.3) for q in(.8,1.9)]; put(fx,bp(nz(.3),500,2400)*np.hanning(int(.3*SR)),S_('j06')+.25,.3); put(fx,modes(2400,((1,1,.06),(1.5,.6,.05)),.06,.3),S_('j06')+.6,.14)
+shutd(Z('j01',0,.75),.4); [put(fx,modes(rng.uniform(900,1500),((1,1,.05),),.04,.2),t,.07) for t in np.arange(at('j01',1)+.3,nth('j01',1)['t1'],.37)]; [put(fx,wood(rng.uniform(150,200),.15),at('j03',1)+.1+.13*i,.6) for i in range(3)]; step(X('j03')-.3,.7); [put(fx,wood(690,.08),at('j04',2)+q,.3) for q in(.8,1.9)]; put(fx,bp(nz(.3),500,2400)*np.hanning(int(.3*SR)),S_('j06')+.25,.3); put(fx,modes(2400,((1,1,.06),(1.5,.6,.05)),.06,.3),S_('j06')+.6,.14)
 chuff(at('j08',2),nth('j08',2)['t1'],.5,.4,.12,.06); shimmer(S_('j09')+.5,.08); shimmer(X('j09')-.55,.07); latch(S_('k01')+.4,.7); put(fx,wood(690,.08),Z('k02',2,.5),.35); opened(at('k04',1)+.35,.7,.9); rumble(S_('k05'),END-1.2,3.,3.); flames(S_('k05'),D_(nth('k05',0))+D_(nth('k05',1))*.7,.5); boom(S_('k05')+.05,.7); creak(Z('k05',1,.62),.9,.16); slam(Z('k05',1,.93),1.)
 hall_=lambda ids,g:{i:(hall,g) for i in ids.split()}
 C_=[(0,1.15)]
 def lv(l,v): C_.append((S_(l),v))
-for l,v in dict(a03=.9,a05=.8,b01=1.05,b03=.9,b06=1.2,c01=1.05,d01=1.1,d06=.9,d07=1.1,d08=1.,d09=.95,d14=1.,d15=1.2,e01=1.,e02=.85,e05=.8,e07=.85,e09=1.05,f01=.7,f06=1.05,f08=.85,g01=1.15,g04=.7,g07=.6,g08=.75,g09=.8,g10=1.,h01=1.1,h04=.8,h05=.75,h07=.6,h08=1.1,i01=.7,i02=.9,i06=.85,i07=.65,i10=1.05,i11=.8,i12=1.05,i14=1.2,i17=.9,i18=.85,i19=1.15,j01=.6,j02=.9,j04=1.2,j06=1.15,j07=.75,j08=.85,j09=.9,k01=1.,k04=.8,k05=1.1).items(): lv(l,v)
+for l,v in dict(a03=.9,a05=.8,b01=1.05,b03=.9,b06=1.2,c01=1.05,d01=1.1,d06=.9,d07=1.1,d08=1.,d09=.95,d14=1.,d15=1.2,e01=1.,e02=.85,e05=.8,e07=.85,e09=1.05,f01=.7,f06=1.05,f08=.85,g01=1.15,g04=.7,g07=.6,g08=.75,g09=.8,g10=1.,h01=1.1,h04=.8,h05=.75,h07=.6,h08=1.1,i01=.7,i02=.9,i06=.85,i07=.65,i10=1.05,i11=.8,i12=1.05,i14=1.2,i17=1.,i18=1.15,i19=1.15,j01=.6,j02=.9,j04=1.2,j06=1.15,j07=.75,j08=.85,j09=.9,k01=1.,k04=.8,k05=1.1).items(): lv(l,v)
 finish(music,.036,spec=hall_('a05 e07 g05 g07 g08 g09 g10 h04 h06 h07 i01 i07 i08 i10 j08',.055),curve=sorted(C_)+[(END-.8,1.1),(END,.9)])

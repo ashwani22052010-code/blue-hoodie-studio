@@ -16,6 +16,8 @@ LIN='vec3 lin(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3
 SUNF='''uniform sampler2D SW,SP;uniform mat4 LW,LP;uniform float sun;
 float pcf(sampler2D m,vec3 q,float r,float b){if(any(lessThan(q.xy,vec2(.002)))||any(greaterThan(q.xy,vec2(.998)))||q.z>.999)return 1.;float s=0.;vec2 px=r/vec2(textureSize(m,0));
 for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)s+=step(q.z-b,texture(m,q.xy+vec2(i,j)*px*.5).r);return s/25.;}
+float soft(sampler2D m,vec3 q,float b){if(any(lessThan(q.xy,vec2(.01)))||any(greaterThan(q.xy,vec2(.99)))||q.z>.999)return 1.;float s=0.;vec2 px=9./vec2(textureSize(m,0));
+for(int i=0;i<32;i++){float a=float(i)*2.39996,r=sqrt((float(i)+.5)/32.);s+=step(q.z-b,texture(m,q.xy+vec2(cos(a),sin(a))*r*px).r);}return s/32.;}
 vec3 inl(mat4 L,vec3 w){vec4 q=L*vec4(w,1);return q.xyz*.5+.5;}
 '''
 FS_='''#version 330
@@ -40,7 +42,7 @@ t=texture(tex,U,-.25);
 #endif
 if(t.a>0.)c=mix(c,lin(clamp(t.rgb/t.a,0.,1.)),t.a);
 #endif
-if(sun>0.){float a=pcf(SW,inl(LW,W),2.2,.0035),b=pcf(SP,inl(LP,W+n*.06),1.8,.006);b=mix(1.,b,skin>.5?.45:.8);c*=mix(dim,vec3(1),min(a,.35+.65*b));}
+if(sun>0.){float a=pcf(SW,inl(LW,W),2.2,.0035),b=soft(SP,inl(LP,W+n*.16),.010);b=mix(1.,b,skin>.5?.25:.42);c*=mix(dim,vec3(1),min(a,.35+.65*b));}
 o=vec4(c*(skin>.5?mix(tint,vec3(1),.55):tint),1);}'''
 IVS='''#version 330
 uniform mat4 VP,M;uniform mat3 NM;uniform float thin;in vec3 p;in vec3 n;in vec2 uv;out vec3 W,N,O;out vec2 U;
@@ -90,8 +92,8 @@ class Fast:
         R.gb.use(); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND|moderngl.CULL_FACE); R.gb.clear(); g_=R.gp; g_['VP'].write(vp); who={}; R.wz['VP'].write(vp)
         for o in VO:
             nm=o.name; pre,_,rest=nm.partition('_'); kind={'head':1,'hair':1,'pony':1,'glass':9,'shades':9,'phones':1,'neckphones':2,'torso':2,'arms':3,'legs':4,'hand0':5,'hand1':6,'shoe0':7,'shoe1':7}.get(pre) if o.parent and not o.parent.name.startswith('th_') else None; key=rest.split('.')[0] if kind else nm; i=who.setdefault(key,len(who)+1); g=R.mesh(o); Mw=R.where(o)
-            if id(g_) not in g['va']: pid=toon.PIDS.get(o.data.name); pid=np.ones(g['n'],'f4') if pid is None else pid; g['pb']=c.buffer(pid[g['lv']].astype('f4').tobytes()); g['va'][id(g_)]=c.vertex_array(g_,[(g['vb'],'3f 3f','p','n'),(g['pb'],'1f','g')],g['ib'],skip_errors=True)
-            g_['M'].write(f4(np.array(Mw))); g_['NM'].write(np.array(Mw.to_3x3().inverted_safe(),'f4').tobytes()); g_['id']=i*4096.+(kind or 8)*256.
+            if id(g_) not in g['va']: pid=g.get('pid') if 'pid' in g else toon.PIDS.get(o.data.name); pid=np.ones(g['n'],'f4') if pid is None else pid; g['pb']=c.buffer(pid[g['lv']].astype('f4').tobytes()); g['va'][id(g_)]=c.vertex_array(g_,[(g['vb'],'3f 3f','p','n'),(g['pb'],'1f','g')],g['ib'],skip_errors=True)
+            g_['M'].write(f4(np.array(Mw))); g_['NM'].write(np.array(Mw.to_3x3().inverted_safe(),'f4').tobytes()); g_['id']=i*4096.+(kind or 8)*256.+(100. if pre in('hair','pony') else 0.)
             for name,a,k in g['rg']:
                 if name!='ink': g['va'][id(g_)].render(vertices=k,first=a)
         for x in R.seen(R.wo['B'],VP,cam): R.wo['vg'].render(vertices=int(x[5]),first=int(x[4]))      # the room hides people, but gets no line itself
@@ -121,6 +123,7 @@ class Fast:
     def mesh(R,o):
         """vertices once, pictures' coordinates split only where they differ, triangles sorted by paint"""
         m=o.data; g=R.me.get(m.name)
+        if m.name in toon.GRD and m.name.rstrip('0123456789') not in R.AIRY: return R.fine(m,g)
         if g is None:
             m.calc_loop_triangles(); nl,nt=len(m.loops),len(m.loop_triangles); lv=np.empty(nl,'i4'); m.loops.foreach_get('vertex_index',lv); tl=np.empty(nt*3,'i4'); m.loop_triangles.foreach_get('loops',tl); mi=np.empty(nt,'i4'); m.loop_triangles.foreach_get('material_index',mi)
             uv=np.zeros(nl*2,'f4'); m.uv_layers and m.uv_layers[0].data.foreach_get('uv',uv); uv=uv.reshape(-1,2); key=np.empty(nl,'i8'); q=np.round(uv*8192).astype('i8')+40000; key=(lv.astype('i8')<<36)|(q[:,0]<<18)|q[:,1]; _,first,inv=np.unique(key,return_index=True,return_inverse=True); inv=inv.reshape(-1)
@@ -131,6 +134,25 @@ class Fast:
         if g['ver']!=v:
             co=np.empty(g['n']*3,'f4'); m.vertices.foreach_get('co',co); no=np.empty(g['n']*3,'f4'); m.vertex_normals.foreach_get('vector',no); g['vb'].write(np.concatenate([co.reshape(-1,3),no.reshape(-1,3)],1)[g['lv']].tobytes()); g['ver']=v
         return g
+    def fine(R,m,g):
+        """people and things: drawn from their own grids, twice as fine and smooth (toon.finer); no corners in a round sleeve, no steps in the line"""
+        v=toon.VER.get(m.name,0)
+        if g is not None and g['ver']==v: return g
+        W=[]; L=toon.GRD[m.name]
+        for G,mi,uv,sg,ol in L: G=toon.finer(G); N=toon.normals(G,sg); W.append(np.concatenate([np.concatenate([G,G[:,:1]],1),np.concatenate([N,N[:,:1]],1)],2).reshape(-1,6))
+        W=np.concatenate(W).astype('f4')
+        if g is None:
+            U=[];I=[];P=[];K=[]; off=0
+            for k,(G,mi,uv,sg,ol) in enumerate(L):
+                n,q=G.shape[:2]; a=2*n-1 if n>=5 else n; b=2*q if q>=8 else q; uv=np.zeros((n,q,2)) if uv is None else np.asarray(uv,float); e=uv[:,:1].copy(); d=uv[:,-1:,0]-e[...,0]; e[...,0]+=np.where(abs(d)>.5,np.sign(d),0); uv=np.concatenate([uv,e],1)
+                if b>q: x=np.empty((n,b+1,2)); x[:,::2]=uv; x[:,1::2]=(uv[:,1:]+uv[:,:-1])/2; uv=x
+                if a>n: x=np.empty((a,b+1,2)); x[::2]=uv; x[1::2]=(uv[1:]+uv[:-1])/2; uv=x
+                i,j=np.meshgrid(np.arange(a-1),np.arange(b),indexing='ij'); A=i*(b+1)+j+off; B=A+b+1; t=np.stack([A,B,B+1,A,B+1,A+1],-1).reshape(-1,3); t=t[:,::-1] if sg<0 else t
+                U.append(uv.reshape(-1,2)); I.append(t); K+=[mi]*len(t); P.append(np.full(a*(b+1),min(255,k+1),'f4')); off+=a*(b+1)
+            K=np.array(K); od=np.argsort(K,kind='stable'); T=np.concatenate(I)[od]; K=K[od]; rg=[]
+            for k in np.unique(K): a,b=np.searchsorted(K,[k,k+1]); rg.append((m.materials[int(k)].name,int(a)*3,int(b-a)*3))
+            c=R.c; g=R.me[m.name]=dict(lv=np.arange(off),n=off,pid=np.concatenate(P),rg=rg,vb=c.buffer(reserve=off*24,dynamic=True),ub=c.buffer(np.concatenate(U).astype('f4').tobytes()),ib=c.buffer(T.astype('u4').tobytes()),va={},ver=-1)
+        g['vb'].write(W.tobytes()); g['ver']=v; return g
     def va(R,g,p):
         if id(p) not in g['va']: g['va'][id(p)]=R.c.vertex_array(p,[(g['vb'],'3f 3f','p','n'),(g['ub'],'2f','uv')],g['ib'],skip_errors=True)
         return g['va'][id(p)]
@@ -288,7 +310,7 @@ class Fast:
             R.fx.sprites(T.fx,vp,cam,Mc,t)
         out=R.out; K=s.get('dof'); K=max(0.,min(1.,13.5/max(zf,1.)-.62)) if K is None else K
         if K>.02:
-            c.disable(moderngl.DEPTH_TEST); R.bt.use(); R.out.color_attachments[0].use(0); R.dt.use(1); b=R.bp; b['t'],b['d'],b['zf'],b['K'],b['mx'],b['px']=0,1,zf*(1+s.get('dofz',0.)),K*.022*R.w,K*.0095*R.w,(1/R.w,1/R.h); R.bv.render(moderngl.TRIANGLES,vertices=3); out=R.bt
+            c.disable(moderngl.DEPTH_TEST); R.bt.use(); R.out.color_attachments[0].use(0); R.dt.use(1); b=R.bp; b['t'],b['d'],b['zf'],b['K'],b['mx'],b['px']=0,1,zf*(1+s.get('dofz',0.)),K*.011*R.w,K*.0042*R.w,(1/R.w,1/R.h); R.bv.render(moderngl.TRIANGLES,vertices=3); out=R.bt
         return np.frombuffer(out.read(components=3,alignment=1),'u1').reshape(R.h,R.w,3)[::-1]
     def where(R,o): return (o.parent.matrix_world if o.parent else Matrix())@o.matrix_parent_inverse@o.matrix_basis
     def view(R,p,vp,cam):
