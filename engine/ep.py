@@ -5,7 +5,7 @@ import toon, sets
 from people import Person,PEOPLE,EXPR
 from things import Things,place,MX
 from places import EXPO,OUTDOOR,LIGHTS
-import wonder,doorway,land,coast,dream,skyworld,farland
+import wonder,doorway,waitkit,land,coast,dream,skyworld,farland,waitland
 import fx,life,extras,hands,grasp,solid,walk,moving,vehicles,wonder
 from acting import LOOPS,alive,tread,grown,yak
 import acting as acting_

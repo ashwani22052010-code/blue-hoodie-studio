@@ -127,6 +127,8 @@ def snowstop():
     W['skies']=dict(night=skydome('snn',[(0,(8,14,46)),(.6,(24,40,96)),(1,(70,96,156))],1.05,None,14,R=270,z1=170,stars=True),dawn=skydome('snd',[(0,(92,132,206)),(.55,(236,190,196)),(1,(255,222,176))],1.1,(255,226,220),17,R=270,z1=170))
     sun(W,(-.42,.40,-.62),1.5,(.60,.72,1.)); [_lamp(W,'lp%d'%i,'POINT',(x,5.9,10.6),(0,0,0),1500,(1.,.66,.30),(.5,)) for i,x in enumerate((-24.5,11.5))]; _lamp(W,'win','AREA',(X,Y-d_/2-1.6,6),(math.radians(-68),0,0),900,(1.,.64,.28),(18,4)); return _finish(W,(.26,.36,.70),.62)
 def l_snow(W,m):
+    if m=='storm': _pick(W,'night'); _set(W,'sun',1.1,(.62,.74,1.)); [_set(W,k,0) for k in('lp0','lp1','win')]; _bg(W,(.30,.40,.70),.62); D.materials['snwin'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.0; return
+    D.materials['snwin'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1.5
     d=m=='dawn'; _pick(W,'dawn' if d else 'night'); _set(W,'sun',3.4 if d else 1.5,(1.,.78,.62) if d else (.60,.72,1.)); [_set(W,k,v*(.35 if d else 1)) for k,v in(('lp0',1500),('lp1',1500),('win',900))]; _bg(W,(.66,.70,.92) if d else (.26,.36,.70),.85 if d else .62)
 # ================================================================ 3. tea above the clouds
 def tez(x,y):
@@ -242,5 +244,7 @@ def study():
     [frame(-13.95,y,z,w,h,im,'E','#8A5A30') for y,z,w,h,im in((.6,8.4,2.4,1.9,famphoto(2)),(4.0,8.7,2.2,1.8,art(1)))]; box('bm',(28,.6,.7),w1,(0,-3,H-.35),bev=.05); box('bm',(28,.6,.7),w1,(0,4.4,H-.35),bev=.05)
     W['skies']=dict(lamp=outside('sk_st1',town_img(True,((14,18,52),(48,44,96)),33),.9),day=outside('sk_st2',town_img(False,seed=33),1.25))
     _lamp(W,'sun','SUN',(0,0,30),Vector((-.35,-.62,-.55)).to_track_quat('-Z','Y').to_euler(),0,(1,.82,.6)); _lamp(W,'fire','POINT',(11.0,fy,2.2),(0,0,0),1100,(1,.48,.18),(1.,)); _lamp(W,'stand','POINT',(-8.4,3.6,7.0),(0,0,0),1000,(1,.72,.40),(.6,)); _lamp(W,'fill','AREA',(0,-4,12.4),(0,0,0),520,(1,.80,.62),(20,14)); _lamp(W,'win','AREA',(4.6,9.4,7.4),(math.pi/2,0,0),200,(.55,.64,1.),(5,6)); return _finish(W,(.42,.44,.70),.30)
-def l_study(W,m): d=m=='day'; _pick(W,'day' if d else 'lamp'); _set(W,'sun',6 if d else 0); _set(W,'fill',1100 if d else 520); _set(W,'fire',300 if d else 1100); _set(W,'stand',0 if d else 1000)
+def l_study(W,m):
+    if m=='cold': _pick(W,'lamp'); _set(W,'sun',0); _set(W,'fill',330,(.74,.80,1.)); _set(W,'fire',0); _set(W,'stand',560); _bg(W,(.34,.40,.70),.30); return
+    _set(W,'fill',520,(1,.80,.62)); _bg(W,(.42,.44,.70),.30); d=m=='day'; _pick(W,'day' if d else 'lamp'); _set(W,'sun',6 if d else 0); _set(W,'fill',1100 if d else 520); _set(W,'fire',300 if d else 1100); _set(W,'stand',0 if d else 1000)
 _add('dune',dune,l_dune,-.05,1); _add('snowstop',snowstop,l_snow,-.05,1); _add('teahill',teahill,l_tea,-.05,1); _add('toyshop',toyshop,l_toy); _add('study',study,l_study)

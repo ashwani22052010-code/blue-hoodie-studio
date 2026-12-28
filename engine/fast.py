@@ -95,6 +95,7 @@ class Fast:
             for name,a,k in g['rg']:
                 if name!='ink': g['va'][id(g_)].render(vertices=k,first=a)
         for x in R.seen(R.wo['B'],VP,cam): R.wo['vg'].render(vertices=int(x[5]),first=int(x[4]))      # the room hides people, but gets no line itself
+        R.who=who
         c.disable(moderngl.DEPTH_TEST); R.ef.use(); R.gt.use(0); e=R.ep; e['t']=0; e['fp']=R.T.W['cam'].data.lens/36*R.w*2; e['H']=R.h*2.; 
         if 'wide' in e: e['wide']=0.
         R.ev.render(moderngl.TRIANGLES,vertices=3); E=np.frombuffer(R.ef.read(components=1,alignment=1),'u1').reshape(R.h*2,R.w*2); A=lines.ink(E,R.h); R.it.write(A.tobytes())

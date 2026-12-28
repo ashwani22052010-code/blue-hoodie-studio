@@ -7,7 +7,7 @@ import film,json,os,hashlib; from film import *; import ep; from ep import Ep,PE
 PI_=math.pi; D_=math.radians; W_={'xcu':3.2,'cu':5.0,'mcu':7.2,'ms':10.,'mws':14.,'ws':21.,'xws':34.}
 v_=lambda a,k:a.get('sc',1)*(.62 if PEOPLE[k]['b'].get('form')=='kid' else 1.)
 CAMS={}; WORDS=json.load(open(film.F+'/words.json')) if os.path.exists(film.F+'/words.json') else {}
-INSIDE=dict(home=(-19,19.2,-15.2,11.2,.7,13.6),den=(-10.3,10.3,-12.3,9.3,.7,12.8),klas=(-14.3,14.3,-17.3,12.2,.7,13.3),coach=(-16.4,13.4,-4.2,4.2,.7,9.9),cottage=(-11.5,11.5,-10.5,8.5,.7,11.8),cell=(-7,7,-8.5,6.4,.6,10.9),bureau=(-17.4,17.4,-13.4,11.3,.7,12.9),ward=(-12.4,12.4,-11.4,8.3,.7,12.4),cinema=(-18.2,18.2,-18.8,18.2,.9,16.0),toyshop=(-13.4,13.4,-12.4,9.4,.7,12.6),study=(-13.4,13.4,-12.4,9.4,.7,12.4),observatory=(-13.8,13.8,-13.8,13.8,.9,16.0))
+INSIDE=dict(home=(-19,19.2,-15.2,11.2,.7,13.6),den=(-10.3,10.3,-12.3,9.3,.7,12.8),klas=(-14.3,14.3,-17.3,12.2,.7,13.3),coach=(-16.4,13.4,-4.2,4.2,.7,9.9),cottage=(-11.5,11.5,-10.5,8.5,.7,11.8),cell=(-7,7,-8.5,6.4,.6,10.9),bureau=(-17.4,17.4,-13.4,11.3,.7,12.9),ward=(-12.4,12.4,-11.4,8.3,.7,12.4),cinema=(-18.2,18.2,-18.8,18.2,.9,16.0),orbit=(-12.4,12.4,-14,5.4,.9,13.0),pickles=(-9.4,9.4,-10.4,6.9,.7,11.4),toyshop=(-13.4,13.4,-12.4,9.4,.7,12.6),study=(-13.4,13.4,-12.4,9.4,.7,12.4),observatory=(-13.8,13.8,-13.8,13.8,.9,16.0))
 _E=Ep([],{},'')
 def headof(s,k,q):
     a=s['cast'][k]; v=_E.head(s,k,q)[0]; r=_E.root(s,k,q*2,q)
@@ -63,7 +63,7 @@ def B(line,*cuts,pre=.14,post=.34,d=None):
     at.append(L)
     for (w,(st,mood,c,cast,kw)),a,b in zip(cuts,at[:-1],at[1:]):
         s=dict(set=st,mood=mood,cam=('abs',),lib=1,life=1,cast={k:dict(v) for k,v in cast.items()},line=line,i=len(SHOTS),t0=Q(t0+a),t1=Q(t0+b),**kw)
-        cm=camera(s,c); s['su']=hashlib.md5(json.dumps([st,mood,cm['p'],cm['t'],cm['l'],cm['roll']]).encode()).hexdigest()[:9]; CAMS[s['i']]=cm; MARK[s['su']]=cm
+        cm=camera(s,c); s['su']=hashlib.md5(json.dumps([st,mood,cm['p'],cm['t'],cm['l'],cm['roll']]).encode()).hexdigest()[:9]; cm['size']=c['size']; cm['who']=([c['who']] if isinstance(c['who'],str) else list(c['who']) if c['who'] and isinstance(c['who'][0],str) else None); CAMS[s['i']]=cm; MARK[s['su']]=cm
         if c['dof'] is not None: s['dof']=c['dof']
         for k in [k for k,v in s['cast'].items() if v.get('bg')]:      # nobody of the crowd stands in the way of the camera
             for g in(0,.25,.5,.75,1.):
