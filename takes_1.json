@@ -1,0 +1,44 @@
+{
+"a02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 143,
+"dur": 6.72,
+"heard": " The rain stops in the air.  The bus stops.  The dog stops in the middle of a jump.  Everything stops.  Except you."
+},
+"c06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 147,
+"dur": 2.08,
+"heard": " Rocky is still wet."
+},
+"e02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 149,
+"dur": 6.08,
+"heard": " It's your parents' wedding.  Everybody is laughing, and your grandpa is standing right there.  His hair is black."
+},
+"g01": {
+"score": 0.85,
+"match": 0.92,
+"f0": 198,
+"dur": 1.6,
+"heard": " And the other 10, you ask."
+},
+"g21": {
+"score": 1.0,
+"match": 1.0,
+"f0": 136,
+"dur": 5.6,
+"heard": " One hour later somebody took a photograph, and nobody understood why his hair was white."
+},
+"i02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 149,
+"dur": 5.92,
+"heard": " He looks at you.  He looks at your sleeves.  They're much too short.  How much did you use?  He asks."
+}
+}
