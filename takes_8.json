@@ -1,0 +1,37 @@
+{
+"b03": {
+"score": 0.99,
+"match": 1.0,
+"f0": 129,
+"dur": 6.08,
+"heard": " your foot goes in, your legs go up, and your face goes exactly where your foot just was."
+},
+"d03": {
+"score": 0.95,
+"match": 0.95,
+"f0": 143,
+"dur": 3.84,
+"heard": " Mia says hi.  You wanna say something clever, you say weather."
+},
+"f06": {
+"score": 0.91,
+"match": 1.0,
+"f0": 102,
+"dur": 6.72,
+"heard": " He looks at you, for a long time.  No, he says.  You only look like him."
+},
+"h06": {
+"score": 0.97,
+"match": 1.0,
+"f0": 179,
+"dur": 4.32,
+"heard": " Somewhere outside, a pigeon falls off a roof laughing."
+},
+"j03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 152,
+"dur": 4.48,
+"heard": " At home, the bowl is still in the hall, the same way out, as in."
+}
+}
