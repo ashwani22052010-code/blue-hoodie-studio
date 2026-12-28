@@ -1,0 +1,37 @@
+{
+"b03": {
+"score": 0.98,
+"match": 1.0,
+"f0": 126,
+"dur": 8.48,
+"heard": " Grandpa holds the screws.  Grandma holds grandpa.  And when it's done, she straightens your blue hoodie  and looks at you a little too long."
+},
+"d11": {
+"score": 0.98,
+"match": 1.0,
+"f0": 126,
+"dur": 1.76,
+"heard": " You get Walter, Pop."
+},
+"f07": {
+"score": 1.0,
+"match": 1.0,
+"f0": 145,
+"dur": 4.8,
+"heard": " The camel has a cousin.  The astronaut has another itch.  Walter, Walter, Walter."
+},
+"i01": {
+"score": 0.96,
+"match": 1.0,
+"f0": 185,
+"dur": 1.76,
+"heard": " The bench is empty."
+},
+"j02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 139,
+"dur": 2.72,
+"heard": " and then you smell it.  Onions."
+}
+}
