@@ -1,0 +1,37 @@
+{
+"b02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 136,
+"dur": 7.68,
+"heard": " So your grandma orders a new one.  Nobody knows from where.  It's red, it has a brass star,  and it weighs more than your dad."
+},
+"d10": {
+"score": 0.97,
+"match": 1.0,
+"f0": 176,
+"dur": 4.0,
+"heard": " You scratch it. A tear floats past. It isn't yours."
+},
+"f06": {
+"score": 0.95,
+"match": 1.0,
+"f0": 188,
+"dur": 3.2,
+"heard": " You shrug, you put on your goggles, people need you."
+},
+"h08": {
+"score": 1.0,
+"match": 1.0,
+"f0": 135,
+"dur": 7.04,
+"heard": " The brass star gets warm, the handle turns all by itself,  and there's snow on your carpet."
+},
+"j01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 135,
+"dur": 6.08,
+"heard": " You step back into your room.  The snow melts on the carpet.  You don't dare to go downstairs."
+}
+}
