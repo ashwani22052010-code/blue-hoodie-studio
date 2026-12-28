@@ -105,7 +105,7 @@ bs=lambda f='warm',**k:P((3.75,1.4),-PI_/2,f,**{**dict(seat=2.8,look='dada'),**k
 CB2=put('chess',(0,1.4),3.6,(0,0,0),.98)
 B('g01',
  ('',study(KA((-2.2,-9.2,5.8),(-1.6,-8.2,5.6),(0,1.4,4.9),(0,1.4,5.0),27),dict(dada=da('surprised',look='boy',k=[(.45,.3,'f:loving')]),boy=bs('warm',sit=(.0,.42),p=A_(aL=(-.8,-1.4,4.4),aR=(.8,-1.4,4.4),kL='relax',kR='relax'))),livefx=[CB2,GUP[0]]+FI,clock=(21,20),**ST)),
- ('It just took',study(K('mcu','dada',az=-38,h=.1,move='push',lens=42),dict(dada=da('loving',look='boy',talk='warm',yak=(.1,.7)),boy=bs('happy')),livefx=[CB2,GUP[0]]+FI,clock=(21,21),**ST)),
+ ('It just took',study(K('mcu','dada',az=-38,h=.1,move='push',lens=42),dict(dada=da('loving',look='boy',k=[(.25,.35,dict(cp=.05,ht=.07))]),boy=bs('happy')),livefx=[CB2,GUP[0]]+FI,clock=(21,21),**ST)),
  ('the long way',study(KA((-10.0,-6.4,5.8),(-11.6,-7.6,6.2),(0,1.6,4.4),(0,1.6,4.6),25),dict(dada=da('laughing',look='boy',loop='laugh'),boy=bs('laughing',p=A_(aL=(-.8,-1.7,4.6),aR=(.45,-2.1,4.6),kR='pre',kL='relax'))),livefx=[CB2,GUP[0]]+FI,clock=(21,24),**ST)),pre=.35,post=.35)
 B(None,('',study(KA((-13.1,-4.9,6.0),(-13.75,-4.95,6.0),(0,1.0,4.9),(0,.6,5.0),23),dict(dada=da('chuckling',look=(0,1.4,4.)),boy=bs('happy',look=(0,1.4,4.),p=A_(aL=(-.8,-1.7,4.6),aR=(.45,-2.1,4.6),kR='pre',kL='relax'))),livefx=[door(GD,r=BR_,a=ramp_(.18,.86,1.,.0),deep=2),CB2,GUP[0]]+FI,clock=(21,40),**ST)),d=3.4)
 START=0; END=T[0]; KEY=set(); HITS=[]
