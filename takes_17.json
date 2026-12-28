@@ -1,0 +1,37 @@
+{
+"d01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 152,
+"dur": 7.04,
+"heard": " The next day, you're ready.  Sunglasses, flippers, a rubber flamingo.  You think of a beach as hard as you can."
+},
+"e06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 151,
+"dur": 1.6,
+"heard": " I'll be right back, you say?"
+},
+"g09": {
+"score": 0.94,
+"match": 1.0,
+"f0": 113,
+"dur": 2.72,
+"heard": " and everything in you stops."
+},
+"i11": {
+"score": 0.88,
+"match": 1.0,
+"f0": 95,
+"dur": 3.36,
+"heard": " and then the rails begin to hum."
+},
+"k03": {
+"score": 0.98,
+"match": 1.0,
+"f0": 172,
+"dur": 2.24,
+"heard": " Oh, and the volcano?"
+}
+}
