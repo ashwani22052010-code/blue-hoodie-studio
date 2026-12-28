@@ -75,7 +75,7 @@ B('c06',('',dune(KA((3.0,-9.0,5.0),(3.8,-7.6,5.2),(10.2,9,5.4),None,29),dict(boy
  ('And your socks',den(KA((-2.8,-4.6,3.6),(-2.0,-3.6,3.4),(1.6,4.0,2.9),None,32),dict(boyk=P((1.9,3.5),-.35,'unimpressed',seat=2.55,look=(1.6,1.4,1.0),p=A_(aL=(-.5,-1.6,3.9),aR=(.55,-1.5,4.0),kL='relax',kR='relax'))),livefx=[put('sandp',(1.2,1.5),.05,(0,0,0),1.35),put('sandp',(3.0,1.9),.05,(0,0,40),.8),fx.dustcloud((1.2,1.6,.8),.2,.5,'#EFBE78')],**NIG(22,22),ok='CUT')),post=.7)
 # ================================================================ d: who needs you
 FLM=lambda T,s,u,q,t:T.P.t.put('flamingo',T.C['boy'].root.matrix_world.normalized()@Matrix.Translation((0,0,3.55)),1.1)
-FLP=onfeet('flipper','boy',.95); BEA=A_(aL=(-1.75,-.4,5.2),aR=(1.75,-.4,5.2),kL='fist',kR='fist')
+FLP=onfeet('flipper','boy',1.2); BEA=A_(aL=(-1.75,-.4,5.2),aR=(1.75,-.4,5.2),kL='fist',kR='fist')
 D2=dict(clock=(11,0),alone=1)
 B('d01',('',den(D_HERO(),dict(boy=P((6.4,-6.6),-.45,'confident',on=['shades'],look=(2,-12,6),p=BEA)),livefx=[bdoor(),FLM,FLP],**D2)),
  ('Sunglasses',den(K('cu','boy',az=6,h=.0,move='push',lens=46),dict(boy=P((6.4,-6.6),-.45,'cool',on=['shades'],look=(3,-14,7))),livefx=[bdoor()],**D2)),
@@ -83,7 +83,7 @@ B('d01',('',den(D_HERO(),dict(boy=P((6.4,-6.6),-.45,'confident',on=['shades'],lo
  ('A rubber',den(K('ms','boy',az=-26,h=.2,move='orbit',lens=32),dict(boy=P((6.4,-6.6),-.45,'grin',on=['shades'],look=(3,-14,7),p=BEA)),livefx=[bdoor(),FLM],**D2)),
  ('You think of',den(K('mcu','boy',az=14,h=.1,move='push',lens=44,amt=.4),dict(boy=P((6.4,-6.6),-.45,'concentrating',shake=.5,look=(4,-12,10),p=A_(aL=(-.95,-.75,7.9),aR=(.95,-.75,7.9),kL='point',kR='point',dL=(.7,.2,.3),dR=(-.7,.2,.3)))),livefx=[bdoor(),FLM],**D2)),post=.45)
 B('d02',('',den(D_THRU(),dict(boy=P((4.6,-5.4),(10,-7),'excited',on=['shades'],look=(10,-7,5.5),p=BEA)),livefx=[bdoor('walter',ramp_(.10,.60)),FLM],**D2,ok='AWAY')),
- ('A kitchen',pick(P_DOOR(),dict(boy=P((-9.9,-5.4),H2,'unimpressed',on=['shades'],look=(0,-5,6),p=BEA)),livefx=[pdoor(1.,1),FLM],**PK)),post=.75)
+ ('A kitchen',pick(P_DOOR(),dict(boy=P((-9.5,-5.4),H2,'unimpressed',on=['shades'],look=(0,-5,6),p=A_(aL=(-1.15,-.5,4.5),aR=(1.15,-.5,4.5)))),livefx=[pdoor(1.,1),FLM],**PK)),post=.75)
 B('d03',('',pick(KA((4.8,-9.8,6.2),(4.0,-9.4,6.0),(-1.0,-2.6,5.0),None,28),walt('sad',(-.8,-3.4),.25,look=(5,-10,6),**JH),**PK)),
  ('He has tried hot',pick(KA((-1.8,-3.6,6.8),(-2.2,-2.8,6.6),(-5.4,5.4,5.4),None,30),walt('determined',(-5.6,3.3),2.75,look=(-5.2,5.4,5),**JH),livefx=[fx.smoke((-5.8,5.0,4.6),.7,'#F6F8FC',12,4.,.3,.6,(.1,0))],**PK,ok='AWAY')),
  ('He has tried a hammer',pick(K('ms','walter',az=-14,h=.3,move='push',lens=32),walt('furious',(-2.0,-3.6),.2,look=(-2,-6,4),hold=[('hammer','R','main',(0,0,0),1.)],p=A_(aR=(1.35,-.6,7.6),aL=(-.7,-1.4,4.6),kL='open'),k=[(.45,.10,dict(aR=(.55,-1.9,5.2))),(.75,.15,dict(aR=(1.35,-.6,7.6)))],shake=.4),livefx=[fx.dustcloud((-2,-5.6,3.5),.6,.3)],**PK)),
@@ -91,7 +91,7 @@ B('d03',('',pick(KA((4.8,-9.8,6.2),(4.0,-9.4,6.0),(-1.0,-2.6,5.0),None,28),walt(
 BV=(1.9,-4.6)
 B('d04',('',pick(K('ms','boy',az=10,h=.2,move='push',lens=36),dict(boy=P(BV,.1,'determined',look=(1.6,-6.4,4.6),**JB)),livefx=[],**PK)),
  ('Pop',pick(K('mcu','boy',az=10,h=.2,move='still',lens=36),dict(boy=P(BV,.1,'surprised',look=(2,-6,9),hold=[('pjaro','L','main',(0,0,0),1.05)],p=A_(aL=(-.45,-1.45,4.9),aR=(1.35,-1.0,6.4),kR='open'))),livefx=[lidfly((1.6,-6.2,6.3),.02,10.)],**PK)),
- ('He hugs you',pick(KA((4.4,-10.6,5.6),(3.4,-10.4,5.6),(.3,-4.1,5.3),None,22),dict(boy=P((1.5,-4.2),-H2,'shocked',on=['shades'],look=(4,-10,6),p=A_(aL=(-1.5,-.3,5.0),aR=(1.5,-.3,5.0),kL='open',kR='open')),walter=P((-1.05,-3.8),H2,'loving',look=(3,-8,7),p=dict(cp=.12),touch=[dict(hand='L',who='boy',at='back',side=-1,on=(0,1)),dict(hand='R',who='boy',at='back',side=1,on=(0,1))])),livefx=[FLM],**PK,ok='HIDE AWAY')),
+ ('He hugs you',pick(KA((4.4,-10.6,5.6),(3.4,-10.4,5.6),(.3,-4.1,5.3),None,22),dict(boy=P((1.5,-4.2),-H2,'shocked',on=['shades'],look=(4,-10,6),p=A_(aL=(-1.5,-.3,5.0),aR=(1.5,-.3,5.0),kL='open',kR='open')),walter=P((-1.0,-3.8),H2,'loving',look=(3,-8,7),p=A_(cp=.12,aL=(-1.35,-1.7,5.6),aR=(1.35,-1.7,5.6),kL='flat',kR='flat',dL=(.7,-.7,0),dR=(-.7,-.7,0)))),livefx=[FLM],**PK,ok='HIDE AWAY')),
  ('His name',pick(K('mcu','walter',az=-12,h=.0,move='push',lens=42),walt('happy',(-1.0,-3.8),.2,look=(1.4,-10,6.6),hold=[('pjaro','R','main',(0,0,0),1.05)],p=A_(aR=(.65,-1.35,5.5),aL=(-1.0,-.5,4.4))),**PK)),
  ('The door really',pick(KA((-.5,-5.6,7.0),(.6,-3.8,7.6),(-5.4,7,7.0),(-4.6,7,8.6),30),{},**PK)),post=.45)
 B('d05',('',pick(K('mcu','boy',az=4,h=.0,move='push',lens=42),dict(boy=P((2.4,-5.4),.0,'mischievous',look=(2.5,-14,6.6),p=A_(aR=(.62,-1.15,6.6),kR='flat',dR=(-.35,-.1,1),aL=(-1.0,-.4,4.2)))),**PK)),
@@ -135,7 +135,7 @@ helper=lambda f='gentle':P((-2.1,5.6),(-.2,3.9),f,look=(DP[0]-.6,DP[1],5.9),p=di
 B('d12',('',toys(KA((9.6,-8.6,8.2),(8.6,-7.2,7.6),(-1.2,5.0,4.9),(-.8,5.0,5.1),23),dict(toyman=old('concentrating'),boy=W((-10.8,2.2),(-7.0,4.4),'curious',look='toyman',stop=1)),livefx=[PUP(),door((-13.0,2.6),r=H2,a=1.),GUP()],**LMP(10))),
  ('hands shake',toys(KA((-4.6,.7,6.3),(-3.9,1.0,6.2),(.7,4.1,5.7),(.7,4.1,5.7),40),dict(toyman=old('worried',shk(14,.13))),livefx=[PUP()],**LMP(10))),
  ('So you hold',toys(KA((-5.0,-2.6,6.6),(-4.6,-2.0,6.5),(.0,4.4,5.9),None,30),dict(toyman=old('gentle',DRAW),boy=helper()),livefx=[PUP(ramp_(.08,.70)),GUP()],**LMP(13),ok='CUT HIDE')),
- ('He gives you',toys(KA((-1.0,-9.6,5.8),(-1.4,-9.0,5.7),(-2.0,-1.0,5.2),None,26),dict(toyman=P((-.2,-1.2),-.75,'gentle',look='boy',p=A_(aL=(-1.1,-1.3,5.2),kL='open',dL=(-.4,-.8,.1),aR=(1.0,-.5,4.2))),boy=P((-3.9,-1.4),.6,'happy',look='toyman',hold=[('pup10','LR',('main','other'),(0,0,0),.60)],p=A_(aL=(-.42,-1.45,4.7),aR=(.42,-1.45,4.7)))),livefx=[GUP()],**LMP(20))),
+ ('He gives you',toys(KA((-1.0,-9.6,5.8),(-1.4,-9.0,5.7),(-2.0,-1.0,5.2),None,26),dict(toyman=P((.1,-1.2),-.75,'gentle',look='boy',p=A_(aL=(-1.1,-1.3,5.2),kL='open',dL=(-.4,-.8,.1),aR=(1.0,-.5,4.2))),boy=P((-3.9,-1.4),.6,'happy',look='toyman',hold=[('pup10','LR',('main','other'),(0,0,0),.60)],p=A_(aL=(-.42,-1.45,4.7),aR=(.42,-1.45,4.7)))),livefx=[GUP()],**LMP(20))),
  ('For somebody',toys(K('mcu','toyman',az=10,h=.0,move='push',lens=42),dict(toyman=P((-.2,-1.2),-.35,'gentle',look=(-2.6,-4,6.2),talk='warm',yak=(0,1))),**LMP(20))),post=.5)
 B('d13',('',ice(KA((-.6,-12.4,4.4),(-.6,-11.4,4.4),(-.6,-1,4.6),None,26),dict(boy=P((-3.3,-1.6),H2-.12,'confused',look=(2,-1.6,4.4))),livefx=[pengu((2.3,-1.6),-H2+.25,.05,1.05),GUP()],**IC)),
  ('Nobody ever',ice(KA((2.4,-15.0,8.6),(2.0,-16.4,9.6),(-.4,1,2.6),None,25),dict(boy=P((-1.6,-1.6),0,'nervous',look=(4,-4,4))),livefx=[GUP()]+[pengu((x,y),math.atan2(-1.6-x,-(-1.6-y)),.05,1.+.06*(i%3),do='flap' if i%4==1 else None) for i,(x,y) in enumerate(((2.8,-1.4),(-5.8,-2.6),(1.4,3.0),(-4.4,2.6),(5.8,1.4),(-8.8,1.0),(4.6,-5.2),(-3.4,-6.2),(-7.6,-5.8),(8.4,-2.4),(-1.2,6.2),(6.6,5.6)))],**IC)),post=.75)

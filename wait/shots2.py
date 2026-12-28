@@ -237,10 +237,10 @@ B('j04',('',study(S_PIC(),{},livefx=[GP],**WARM(20,5))),
 B('j05',('',study(GMA('mcu',az=40),dict(grandma=ma('stern',look=(-1.5,-3,5.6),p=dict(mo=.4))),livefx=[CB],**WARM(20,6))),
  ("You're bringing",study(KA((-3.4,-11.4,5.4),(-3.7,-10.8,5.4),(-6.0,-4.6,5.6),None,24),dict(boy=P((-6.0,-4.8),.55,'tearful',look=(3,-1.6,5.6),k=[(.4,.3,'f:happy')],p=A_(aL=(-1.0,-.4,4.1),aR=(1.0,-.4,4.1)))),livefx=[FI,GUP(),put('drift',(-6.0,-5.4),-.06,(0,0,0),.22)],**WARM(20,6))),post=.55)
 HG=(1.6,-4.4)
-hugB=lambda f='content',**k:P((HG[0]-.95,HG[1]),H2,f,**{**dict(p=dict(cp=.05),touch=[dict(hand='L',who='grandma',at='back',side=-1,on=(0,1)),dict(hand='R',who='grandma',at='back',side=1,on=(0,1))]),**k})
-hugG=lambda f='content',**k:P((HG[0]+.95,HG[1]+.9),-H2,f,**{**dict(look=(-6,-8,6),p=A_(aL=(-1.1,-1.6,5.4),aR=(1.1,-1.6,5.4),kL='flat',kR='flat',dL=(.7,-.7,0),dR=(-.7,-.7,0))),**k})
+hugB=lambda f='content',**k:P((HG[0]-.8,HG[1]),H2,f,**{**dict(look=(8,-7,6),p=A_(cp=.2,aL=(-1.2,-1.7,5.2),aR=(1.35,-1.5,5.0),kL='flat',kR='flat',dL=(.8,-.5,0),dR=(-.8,-.5,0))),**k})
+hugG=lambda f='content',**k:P((HG[0]+.8,HG[1]+1.1),-H2,f,**{**dict(look=(-6,-8,6),p=A_(aL=(-1.1,-1.6,5.4),aR=(1.1,-1.6,5.4),kL='flat',kR='flat',dL=(.7,-.7,0),dR=(-.7,-.7,0))),**k})
 B('j06',('',study(KA((1.4,-12.2,5.8),(1.5,-11.8,5.7),(1.7,-4.2,5.6),None,26),dict(boy=hugB('tearful'),grandma=hugG('surprised',k=[(.35,.3,'f:loving')])),livefx=[FI,GUP()],**WARM(20,7),ok='HIDE AWAY')),
- ('She smells',study(KA((9.6,-7.4,7.0),(9.0,-7.0,6.9),(2.8,-3.9,6.2),None,33),dict(boy=hugB('content'),grandma=hugG('content')),livefx=[FI,GUP()],**WARM(20,7),ok='HIDE AWAY CUT')),post=.8)
+ ('She smells',study(KA((4.0,-11.8,6.7),(3.7,-11.3,6.7),(1.75,-4.0,6.5),None,39),dict(boy=hugB('content'),grandma=hugG('content')),livefx=[FI,GUP()],**WARM(20,7),ok='HIDE AWAY CUT')),post=.8)
 FACE=dict(grandma=P((HG[0]+1.4,HG[1]),-H2,'gentle',look='boy',p=A_(aL=(-.85,-1.9,8.3),aR=(.85,-1.9,8.3),kL='flat',kR='flat',dL=(.1,-.5,.9),dR=(-.1,-.5,.9),cp=.06)),boy=P((HG[0]-1.4,HG[1]),H2,'tearful',look='grandma',p=dict(cp=.12)))
 B('j07',('',study(GPA('ms',az=-40,lens=36),dict(grandpa=da('confused',look=(2.4,-3.4,5.6),talk='warm',yak=(0,1))),livefx=[CB,FI],**WARM(20,8))),
  ('But Grandma',study(KA((1.8,-12.0,6.0),(1.7,-11.4,5.9),(1.6,-4.4,5.6),None,26),FACE,livefx=[FI,GUP()],**WARM(20,8),ok='AWAY')),post=.9)

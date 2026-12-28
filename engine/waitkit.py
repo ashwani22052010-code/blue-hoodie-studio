@@ -139,7 +139,7 @@ def prints(A,B,n=14,z=0.):
         for i in range(n): k=i/(n-1); sd=1 if i%2 else -1; T.P.t.put('fprint',Matrix.Translation((A[0]+(B[0]-A[0])*k-S(a)*.32*sd,A[1]+(B[1]-A[1])*k+C(a)*.32*sd,z+.03))@Matrix.Rotation(a+math.pi/2,4,'Z'),1.)
     return f
 def onfeet(n,k,s=1.):
-    def f(T,sh,u,q,t): [T.P.t.put(n,(c_.o.matrix_world).normalized(),s*T.C[k].sc) for c_ in T.C[k].shoes]
+    def f(T,sh,u,q,t): bpy.context.view_layer.update(); [T.P.t.put(n,(c_.o.matrix_world).normalized(),s*T.C[k].sc) for c_ in T.C[k].shoes]
     return f
 # ------------------------------------------------------------------ a few more
 COL.update(popw='#FBF8F0',popr='#C82E3A',popy='#F7DA78',sandc='#EFBE78',seatr='#A81F32',tearc='#BFE6FA',drv='#D9483A')

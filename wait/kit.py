@@ -73,7 +73,7 @@ N_GIRL=lambda sz='mcu',k='rosie',az=-18,**a:K(sz,k,az=az,h=.2,**{**dict(move='pu
 W_=(-1.4,-4.4)
 walt=lambda f='sad',at=W_,r=.0,**a:{'walter':P(at,r,f,**a)}
 JH=dict(hold=[('pjar','LR',('main','other'),(0,0,0),1.05)],p=A_(aL=(-.42,-1.5,5.0),aR=(.42,-1.5,5.0)))
-JB=dict(hold=[('pjar','LR',('main','lid'),(0,0,0),1.05)],p=A_(aL=(-.45,-1.45,4.8),aR=(.05,-1.5,5.7)))
+JB=dict(hold=[('pjar','LR',('main','lid'),(0,0,0),1.05)],p=A_(aL=(-.65,-1.35,5.6),aR=(.45,-1.5,6.3)))
 P_WIDE=lambda:KA((3.4,-10.2,6.8),(2.6,-10.0,6.6),(-2.4,-1.0,4.9),None,21)
 P_DOOR=lambda:KA((3.2,-7.2,5.8),(2.2,-6.9,5.8),(-8.6,-5.3,5.5),None,27)
 def lidfly(at,q0=.12,v=9.):
