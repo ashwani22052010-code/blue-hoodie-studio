@@ -1,0 +1,37 @@
+{
+"b10": {
+"score": 0.88,
+"match": 0.97,
+"f0": 102,
+"dur": 6.4,
+"heard": " 6. What? You ask? And Biscuit turns his face to the wall. I'm not allowed to say."
+},
+"e02": {
+"score": 0.98,
+"match": 1.0,
+"f0": 127,
+"dur": 2.08,
+"heard": " You laugh.  Nobody else does."
+},
+"g03": {
+"score": 0.88,
+"match": 1.0,
+"f0": 94,
+"dur": 3.2,
+"heard": " He's old and animals always know."
+},
+"i04": {
+"score": 0.98,
+"match": 0.98,
+"f0": 143,
+"dur": 11.68,
+"heard": " For one second, there's only rain, and then the roofs answer.  North, scream the pigeons.  The old mill, scream the crows.  And a small voice, down in the drain, hurried."
+},
+"k01": {
+"score": 0.98,
+"match": 1.0,
+"f0": 171,
+"dur": 6.72,
+"heard": " Are you drinking out of the dog bowl? says somebody behind you.  It's Mia and you understand every word."
+}
+}
