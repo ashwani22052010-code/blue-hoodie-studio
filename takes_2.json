@@ -1,0 +1,37 @@
+{
+"a03": {
+"score": 0.93,
+"match": 1.0,
+"f0": 111,
+"dur": 6.24,
+"heard": " There's only one rule.  It never opens where you want.  It opens where somebody needs you."
+},
+"d06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 141,
+"dur": 6.24,
+"heard": " So that's how it works.  It takes you to somebody who needs you,  and it only takes you home when they don't."
+},
+"f02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 135,
+"dur": 4.96,
+"heard": " There's no soup on the stove.  Dad is making pancakes.  The pancakes are on fire."
+},
+"h04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 145,
+"dur": 4.8,
+"heard": " It never opens where you want, and you slide down the door, and you cry like you're five."
+},
+"i16": {
+"score": 1.0,
+"match": 1.0,
+"f0": 164,
+"dur": 9.44,
+"heard": " The train screams, the snow flies, and it stops so close that she can knock on it. So she does."
+}
+}
