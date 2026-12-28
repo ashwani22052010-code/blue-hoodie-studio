@@ -1,0 +1,44 @@
+{
+"a01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 146,
+"dur": 8.16,
+"heard": " What if, at three in the morning, every dog in your city started to scream?  And tonight, for the first time, you understood them."
+},
+"c05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 147,
+"dur": 7.84,
+"heard": " At the zoo, the camel wants to speak to the manager, and the penguin says,  Stop tapping on the glass. Do I come to your bathroom?"
+},
+"e07": {
+"score": 0.91,
+"match": 1.0,
+"f0": 104,
+"dur": 10.08,
+"heard": " That evening, your mom sits down on your bed.  She says something, it's short,  and you can see that it matters,  and all you hear is the sea."
+},
+"g08": {
+"score": 0.9,
+"match": 0.99,
+"f0": 102,
+"dur": 15.04,
+"heard": " You look down, please, you whisper, what did she say?  And Luna for once is quiet.  She says she likes you, says Luna.  She's been practicing for three weeks, and you're looking at the dog."
+},
+"i09": {
+"score": 0.98,
+"match": 1.0,
+"f0": 124,
+"dur": 10.08,
+"heard": " and then the water gets quiet, because something is standing in it.  six cows, side by side, like a wall.  we're still angry about the milk says the big one.  now go."
+},
+"k06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 154,
+"dur": 6.24,
+"heard": " Now, there's just one thing left.  The bowl.  In the middle of the hall, where it had never been before."
+}
+}
