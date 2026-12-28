@@ -123,6 +123,8 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
   - `engine/fast.py` draws people from their own grids twice as fine (`toon.finer`); soft shadows of people on people; the background stays clear.
   - Music: a long chord under the tune must change with the tune (`lay_pads` in `wait/sound.py`); no howling wind, no noise as loud as the voice.
   - Still open: rooms and things with more detail, more cinematic pictures (big places, crowds, extreme angles, fast cuts). He will send more reference recordings.
+- 2026-12-28, night: topic 1 of his choice, `hear/` (What if you could hear what ANIMALS really say?). His wishes: hook, suspense and twist at a crazy level, cinematic camera, fast cuts, **2K**, English for everybody (it will be dubbed: French, Spanish, German, Italian, Portuguese, so no jokes that only work in English), a girl friend whose dog tells the hero that she likes him, objects built once and kept in the library, a narrator's voice that may be used commercially.
+- **Checking happens on GitHub, not in the chat** (it costs him credit): push `go/check.txt` (film=, shots=) -> branch `checks` with `report.txt` and sheets of every shot. `go/align.txt` finds the time of the words there too -> branch `words-<film>`. When a machine stops, repair and start it again without asking.
 - No speech model at hand? `studio/pauses.py` finds the time of the words from the breaths.
 
 ## Continuity: check before rendering

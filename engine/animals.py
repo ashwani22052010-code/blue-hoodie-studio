@@ -40,7 +40,7 @@ class Hd:
     def eye(h,x,y,z,r,A,skin,ic='iri',lash=0,big=1.):
         """r (depth, width, height); A: gaze (side, up), lid 0..1"""
         gy,gz=A['gy'],A['gz']; dx,ry,rz=r; l=min(1.,max(.02,A['lid']))
-        h.b((x,y,z),r,'scl',.6); h.b((x+dx*.62,y+gy*ry*.42,z+gz*rz*.35),(dx*.62,ry*.70*big,rz*.74*big),ic,.05); hi=dx*(1.08 if l<.8 else -.6); h.b((x+hi,y+gy*ry*.42+ry*.20,z+gz*rz*.35+rz*.30),(dx*.24,ry*.20,rz*.20),'scl',0,None,8,10); h.b((x+hi,y+gy*ry*.42-ry*.18,z+gz*rz*.35-rz*.28),(dx*.16,ry*.10,rz*.10),'scl',0,None,6,8)
+        h.b((x,y,z),r,'scl',.6); h.b((x+dx*.62,y+gy*ry*.42,z+gz*rz*.35),(dx*.62,ry*.70*big,rz*.74*big),ic,.05); edge=.80-2.02*l; hi=lambda o:dx*(1.08 if gz*.35+o<edge else -.6); h.b((x+hi(.32),y+gy*ry*.42+ry*.20,z+gz*rz*.35+rz*.30),(dx*.24,ry*.20,rz*.20),'scl',0,None,8,10); h.b((x+hi(-.20),y+gy*ry*.42-ry*.18,z+gz*rz*.35-rz*.28),(dx*.16,ry*.10,rz*.10),'scl',0,None,6,8)
         h.b((x+dx*.10,y,z+rz*(1.02-.98*l)),(dx*1.22,ry*1.16,rz*(.16+1.04*l)),skin,.55)
         cx=x+dx*1.34 if l>.8 else x-dx; h.w([(cx-dx*.35,y-ry*.95,z+rz*.02),(cx,y-ry*.45,z-rz*.30),(cx+dx*.03,y,z-rz*.40),(cx,y+ry*.45,z-rz*.30),(cx-dx*.35,y+ry*.95,z+rz*.02)],.022,'nos',.0,m=6)      # shut: one soft line
         if lash: s=1 if y>0 else -1; [h.w([(x+dx*.6,y+s*ry*(.7+.15*j),z+rz*(.55-.30*j)),(x+dx*.5,y+s*ry*(1.5+.1*j),z+rz*(.95-.35*j))],[.028,.006],'nos',.05,m=6) for j in range(2)]
