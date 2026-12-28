@@ -1,0 +1,37 @@
+{
+"c04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 151,
+"dur": 4.8,
+"heard": " You hold it out, and she stands up so quickly  that her owner stays in the air for a moment."
+},
+"e03": {
+"score": 0.95,
+"match": 1.0,
+"f0": 116,
+"dur": 8.96,
+"heard": " Are you hurt? No. Are you lost? No. Then what do you need? She doesn't answer. She just  moves over a little, on the bench."
+},
+"g06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 132,
+"dur": 3.52,
+"heard": " So you sit down.  It's the first time you've sat down in weeks."
+},
+"i08": {
+"score": 1.0,
+"match": 1.0,
+"f0": 146,
+"dur": 4.48,
+"heard": " I know, you say. I'm late. I'm so sorry."
+},
+"j09": {
+"score": 0.97,
+"match": 0.97,
+"f0": 138,
+"dur": 4.8,
+"heard": " you think of a red door. That she ordered, and nobody knew from where."
+}
+}
