@@ -1,0 +1,37 @@
+{
+"b06": {
+"score": 0.99,
+"match": 0.99,
+"f0": 132,
+"dur": 6.4,
+"heard": " There's nobody here.  Just biscuit.  Your dog.  Eleven years old.  One and a half years."
+},
+"d06": {
+"score": 0.96,
+"match": 0.96,
+"f0": 148,
+"dur": 7.36,
+"heard": " Your name is in her notebook says Luna, 41 times, with hearts, and she talks about your  blue hoodie, at night, I'm trying to sleep."
+},
+"f09": {
+"score": 0.88,
+"match": 1.0,
+"f0": 94,
+"dur": 5.12,
+"heard": " That was two years ago.  So I'm waiting, he says.  It's only a minute."
+},
+"h09": {
+"score": 0.96,
+"match": 0.98,
+"f0": 127,
+"dur": 6.24,
+"heard": " biscuit does, and his ears go flat. Luna's gone, he says. The river is coming over, and it's zero."
+},
+"j06": {
+"score": 0.92,
+"match": 1.0,
+"f0": 107,
+"dur": 3.04,
+"heard": " Say something, you say. One last thing."
+}
+}
