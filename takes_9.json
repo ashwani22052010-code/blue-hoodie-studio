@@ -1,0 +1,37 @@
+{
+"b04": {
+"score": 0.9,
+"match": 1.0,
+"f0": 101,
+"dur": 6.4,
+"heard": " You swallow a lot. It tastes like an old tennis ball."
+},
+"d04": {
+"score": 0.97,
+"match": 1.0,
+"f0": 177,
+"dur": 5.12,
+"heard": " Luna looks at you, she looks at Mia.  Oh, for heaven's sake, she says, she likes you."
+},
+"f07": {
+"score": 1.0,
+"match": 1.0,
+"f0": 140,
+"dur": 8.16,
+"heard": " My boy came to this door, every night, at nine, he had a red ball, he ran, as if his  shoes were on fire, and he told me everything."
+},
+"h07": {
+"score": 0.93,
+"match": 0.93,
+"f0": 132,
+"dur": 6.56,
+"heard": " ONA, you say?  LUNA, he says?  And for the first time in 11 years, your dog is embarrassed."
+},
+"j04": {
+"score": 0.92,
+"match": 1.0,
+"f0": 107,
+"dur": 3.2,
+"heard": " But then I'll never hear you again, you say."
+}
+}
