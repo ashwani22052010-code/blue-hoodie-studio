@@ -1,0 +1,37 @@
+{
+"c01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 135,
+"dur": 3.52,
+"heard": " On Tuesday, you wake up in the loudest city in the world."
+},
+"e03": {
+"score": 0.98,
+"match": 0.98,
+"f0": 137,
+"dur": 6.4,
+"heard": " Then it's your best friend. He tells you something for 10 minutes. And all you hear is rain."
+},
+"g04": {
+"score": 0.89,
+"match": 0.99,
+"f0": 100,
+"dur": 6.88,
+"heard": " What happens on Sunday?  You ask him, and he puts his gray nose on your shoe.  Everything changes, he says."
+},
+"i05": {
+"score": 0.91,
+"match": 1.0,
+"f0": 103,
+"dur": 7.2,
+"heard": " Even the cat comes out, in the rain, for a dog.  We will never speak about this, she says."
+},
+"k02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 134,
+"dur": 6.56,
+"heard": " Say something you say, say anything, and Mia turns red up to her ears. Weather, she says."
+}
+}
