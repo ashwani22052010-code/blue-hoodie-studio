@@ -45,6 +45,10 @@ for st in sorted({s['set'] for s in SHOTS if not IDS or str(s['i']) in IDS}):
             for k in near:
                 p,r=H[k]; d=(p-loc); L_=d.length; hit=tr.ray_cast(loc,d.normalized(),L_-r*1.05) if tr else (None,)
                 blk=hit[0] is not None or any(j!=k and (lambda v:0<v.dot(d)/L_<L_-1.2 and (v-d*(v.dot(d)/L_/L_)).length<H[j][1]*.8)(H[j][0]-loc) for j in H); hid[k]=hid.get(k,0)+bool(blk)
+        if tr:      # a lens that touches a wall, a pole or a roof tears the photograph of the place to pieces
+            for q in(0,.17,.33,.5,.67,.83,1.):
+                loc,tg,l,o=E.cam(s,q); h_=tr.find_nearest(Vector(loc),.40)
+                if h_[0] is not None and (h_[0]-Vector(loc)).dot((Vector(tg)-Vector(loc)).normalized())>-.15: fault(s,'LENS',f'the camera is {h_[3]:.2f} from the scenery at {q}'); break
         for k,n in hid.items():
             if n>=3 and len(hid)<2 and not (CAMS[s['i']]['l'][0]<=24.5 and k!='boy'): fault(s,'HIDDEN',f'{k} cannot be seen')
         if st in LIVE and not s.get('alone') and s.get('grade')!='memory' and len(s['cast'])<3 and max(abs(CAMS[s['i']]['l'][0]),1)<30: fault(s,'EMPTY',f"only {len(s['cast'])} people")

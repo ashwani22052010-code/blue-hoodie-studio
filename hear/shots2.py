@@ -17,7 +17,7 @@ B('e05',('',town(KA((-15.6,-6.4,4.6),(-14.6,-7.6,5.0),(-9.0,-14,6.4),None,28),di
 WS=(-9.2,0.); 
 B('e06',('',den(K('ms','boy',az=14,h=.0,move='push',lens=34),dict(boy=P((-7.6,1.4),1.0,'pouting',look=(-10,-4,5),p=A_(aL=(-.45,-1.1,5.2),aR=(.45,-1.15,5.1),kL='flat',kR='flat',dL=(.9,-.2,.2),dR=(-.9,-.2,.2)))),mood='dawn',clock=(18,40),alone=1)),
  ('But then a sparrow',den(KA((-4.4,-2.6,5.2),(-5.6,-1.8,5.2),(-10.4,.6,4.9),None,40),{},livefx=[bird_('sparrow',(-10.3,.6),E_,z=4.28,s=1.35,look='cam',talk=(.55,1),f='shy')],mood='dawn',clock=(18,41),alone=1)),
- ('And nobody else',den(KA((-5.6,-4.8,5.0),(-6.2,-3.9,5.1),(-9.2,1.0,5.3),None,38),dict(boy=P((-7.6,1.4),-H2+.35,'tearful',look=(-10.3,.6,5.4))),livefx=[bird_('sparrow',(-10.3,.6),E_,z=4.28,s=1.35,look='boy')],mood='dawn',clock=(18,41),alone=1,ok='AWAY')),post=.7)
+ ('And nobody else',den(KA((-5.0,-5.6,5.6),(-5.6,-4.7,5.6),(-8.9,1.0,5.8),None,29),dict(boy=P((-7.6,1.4),-H2+.35,'tearful',look=(-10.3,.6,5.4))),livefx=[bird_('sparrow',(-10.3,.6),E_,z=4.28,s=1.35,look='boy')],mood='dawn',clock=(18,41),alone=1,ok='AWAY')),post=.7)
 BMOM=lambda f='tearful',**k:P((4.8,3.5),-.45,f,seat=2.55,**{**dict(look='boy'),**k}); BBOY=lambda f='confused',**k:P((.8,3.5),.45,f,seat=2.55,**{**dict(look='mother'),**k}); LM=dict(mood='lamp',clock=(20,30),alone=1)
 B('e07',('',den(KA((-3.0,-5.4,5.0),(-1.6,-4.6,5.0),(2.6,3.6,4.7),None,30),dict(mother=BMOM('worried'),boy=BBOY('tired')),**LM)),
  ('She says something',den(K('mcu','mother',az=-18,h=.0,move='push',lens=46,amt=.4),dict(mother=BMOM(yak=(.05,.55))),**LM)),
@@ -40,12 +40,12 @@ B('f03',('',FO(F_TWO(),SB('gentle'),BI(),**F9)),post=.75)
 B('f04',('',FO(F_FACE(40,.9),{},BI((0,9.4,3.4),talk=(.05,.45),f='sad'),**F9)),post=.95)
 B('f05',('',FO(KA((3.6,8.2,4.4),(2.8,8.2,4.2),(-2.3,3.3,4.7),None,40),SB('laughing'),**F9)),
  ("I'm right here",FO(F_TWO(32),SB('happy',p=A_(aL=(-.35,-1.0,4.4),kL='flat',aR=(1.1,-.6,3.4))),BI([(0,(0,9,3.4)),(.5,'boy')]),**F9)),post=.75)
-B('f06',('',FO(KA((-3.4,7.9,3.7),(-3,7.6,3.6),(0.5,4,3.5),None,48),{},BI([(0,'cam')],f='calm'),**F9)),
- ('No, he says',FO(KA((-2.7,8.1,3.7),(-2.3,7.9,3.6),(0.4,4.2,3.6),None,54),{},BI('cam',talk=(0,.2),f='sad'),**F9)),
+B('f06',('',FO(KA((-2.2,8.0,3.8),(-1.9,7.8,3.7),(0.5,4,3.5),None,48),{},BI([(0,'cam')],f='calm'),**F9)),
+ ('No, he says',FO(KA((-1.8,8.1,3.8),(-1.4,7.9,3.7),(0.4,4.2,3.6),None,54),{},BI('cam',talk=(0,.2),f='sad'),**F9)),
  ('You only look',FO(KA((3.4,8.2,4.4),(2.2,8.2,4.3),(-2.3,3.3,4.8),None,46),SB('surprised',beat=[(.45,dict(f='sad'))]),**F9)),post=1.0)
 ME=dict(grade='memory'); BALL=lambda z=5.0:dict(hold=[('rball','R','main',(0,0,0),1.)],p=A_(aR=(1.1,-1.3,z),aL=(-1.1,-.6,4.6)))
-B('f07',('',FO(KA((-3.0,-3.8,2.4),(-2.6,-2.6,2.4),(.4,8,3.6),None,26),dict(boy=dict(W((0,13.0),(.3,7.6),'laughing',mv='run',look=(1,4,3),**BALL(6.0)),sc=.86)),bis((1.8,3.4),N_,look='boy',f='happy',hop=.35,pose='stand'),door=1.,m='day',h=(21,0),**ME)),
- ('He had a red ball',FO(KA((3.4,.6,4.0),(3.0,1.4,4.2),(.3,8,5.2),None,28),dict(boy=P((.3,8.0),0,'excited',sc=.86,look=(1,3,3),hold=[('rball','R','main',(0,0,0),1.15)],p=A_(aR=(.7,-1.7,5.8),aL=(-1.2,-.7,5.0)))),door=1.,m='day',**ME,ok='CUT')),
+B('f07',('',FO(KA((-3.0,-3.8,2.4),(-2.6,-2.6,2.4),(.4,8,3.6),None,26),dict(boy=dict(W((0,13.0),(.3,7.6),'laughing',mv='run',look=(1,4,3),**BALL(6.0)),sc=.86)),bis((1.8,3.4),N_,look='boy',f='happy',hop=.35,pose='stand'),door=1.,m='lamp',h=(21,0),**ME)),
+ ('He had a red ball',FO(KA((3.4,.6,4.0),(3.0,1.4,4.2),(.3,8,5.2),None,28),dict(boy=P((.3,8.0),0,'excited',sc=.86,look=(1,3,3),hold=[('rball','R','main',(0,0,0),1.15)],p=A_(aR=(.7,-1.7,5.8),aL=(-1.2,-.7,5.0)))),door=1.,m='lamp',**ME,ok='CUT')),
  ('He ran, as if',riv(K('mws','boy',az=16,h=-1.4,move='follow',lens=20),dict(boy=dict(W((-12,.4),(4,.4),'laughing',mv='run',look=(12,-1,4)),sc=.86)),livefx=[bis((-13,-2.2),0.,to=(3.4,-2.2),pose='run',f='happy'),put('rball',(0,0),-9)],mood='gold',alone=1,**ME)),
  ('And he told',riv(KA((1.4,-6.6,4.6),(2.2,-5.4,4.4),(5.4,7,3.6),None,29),dict(boy=P((4.2,5.9),0,'happy',sc=.86,seat=2.5,look=(6.6,4.0,3.4),talk='lively',yak=(0,1))),livefx=[bis((7.0,4.4),S__-.7,look='boy',f='love')],mood='gold',alone=1,**ME)),post=.65)
 GLOW=lambda p,k=1.1:[(p,(.60,.78,1.),k)]
@@ -65,13 +65,13 @@ B('g02',('',town(KA((-6.4,-13.6,15.8),(-5.8,-12.4,15.8),(-4.2,-3,15.8),None,38),
  ('And he needs',FO(KA((2.4,-10.2,5.0),(1.6,-9.4,5.0),(-7.6,-2.8,4.6),None,27),dict(boy=P((-4.4,-.4),-1.7,'sad',look=(-9.4,-3,4))),bis((-9.4,-4.6),N_,z=2.7,pose='stand',look=(-9.4,4,8),f='tired',lid=.6),m='lamp',h=(20,10),ok='AWAY')),post=.6)
 B('g03',('',FO(K(4.4,(1.6,-1.0,1.3),az=-20,h=1.2,move='push',rel=0,lens=46),{},bis((0,-.6),0.001,pose='sleep',lid=1.,f='tired'),m='lamp',h=(20,40))),
  ('And animals always',FO(K('cu','boy',az=6,h=.1,move='push',lens=48),dict(boy=P((1.4,-4.6),2.9,'tearful',seat=.62,legs='tuck',look=(1.6,-1,1.4))),m='lamp',h=(20,40))),post=.9)
-B('g04',('',FO(KA((-5.8,-6.0,3.8),(-5.0,-5.2,3.6),(.6,-1.4,2.4),None,30),dict(boy=P((2.6,-2.0),-.9,'worried',seat=.62,legs='cross',look=(.2,-1,2.4),yak=(0,.5))),bis((-1.6,-.8),.1,pose='lie',look='boy',f='calm'),m='lamp',h=(20,45))),
+B('g04',('',FO(KA((-5.8,-7.8,4.8),(-5.0,-7.0,4.6),(.7,-1.4,3.5),None,28),dict(boy=P((2.6,-2.0),-.9,'worried',seat=.62,legs='cross',look=(.2,-1,2.4),yak=(0,.5))),bis((-1.6,-.8),.1,pose='lie',look='boy',f='calm'),m='lamp',h=(20,45))),
  ('And he puts',FO(KA((-2.8,-6.4,1.9),(-2.2,-5.8,1.7),(.9,-1.6,1.1),None,36),dict(boy=P((2.7,-2.0),-1.1,'sad',seat=.62,legs='cross',look=(.6,-1.4,1.0))),bis((-1.5,-1.3),-.05,pose='sleep',lid=[(0,.4),(.5,.3)],f='sad'),m='lamp',h=(20,45),ok='CUT')),
  ('Everything changes',FO(K(3.4,(.4,-1.5,1.4),az=-16,h=.5,move='push',rel=0,lens=50),{},bis((-1.5,-1.3),-.25,pose='sleep',lid=.3,talk=(0,.7),f='sad'),m='lamp',h=(20,45))),post=.9)
 B('g05',('',den(KA((-5.2,-3.4,6.6),(-6.0,-2.4,6.4),(-6.9,7.6,4.6),None,34),dict(boy=P((-6.8,5.0),PI_,'determined',look=(-6.8,8,4.2),hold=[('phone1','R','main',(0,0,0),.62)],p=A_(aR=(.5,-1.8,4.6),aL=(-.9,-1.2,4.4)))),clock=(7,30),alone=1,ok='AWAY')),
  ('And you look',home(KA((-1.6,-6.8,3.6),(-2.4,-6.0,3.2),(-6.4,1.8,2.6),None,28),dict(boy=P((-6.4,2.2),-1.2,'determined',seat=.62,legs='tuck',look=(-9,0,.6),p=A_(cp=.6,aL=(-.7,-2.0,2.2),aR=(.7,-1.9,2.2),kL='open',kR='open'))),clock=(7,40),alone=1,ok='CUT AWAY HIDE')),
  ("It's behind",home(K(2.6,(-9.4,.4,.5),az=20,h=.8,move='push',rel=0,lens=50),{},livefx=[put('rball',(-9.4,.4),.44,(20,30,0),1.05),fx.dustcloud((-9.4,.2,.3),.15,.7,'#C8C2B8')],clock=(7,41),alone=1)),post=.55)
-B('g06',('',FO(KA((-3.8,-5.2,2.4),(-3.2,-4.6,2.3),(1.2,1.2,2.2),None,29),dict(boy=P((-1.2,1.4),1.1,'happy',seat=.62,legs='cross',look=(1.8,1.2,2))),bis((2.8,1.2),W__,look=(.8,1.2,.4),talk=1,f='happy'),put('dbowle',(1.0,1.2),.12),m='day',h=(8,0))),
+B('g06',('',FO(KA((-3.4,-7.4,3.8),(-2.9,-6.6,3.7),(.8,1.2,3.3),None,28),dict(boy=P((-1.2,1.4),1.1,'happy',seat=.62,legs='cross',look=(1.8,1.2,2))),bis((2.8,1.2),W__,look=(.8,1.2,.4),talk=1,f='happy'),put('dbowle',(1.0,1.2),.12),m='day',h=(8,0))),
  ('The river. The whole',riv(KA((-34,-8,10),(-26,-10,8),(-4,3,4),(2,4,4),23),dict(boy=W((-16,-.4),(-4,-.4),'laughing',mv='run')),livefx=[bis((-18,-2.6),0.,to=(-6,-2.6),pose='run',f='happy'),moving.birds((10,40),7,16,24)],alone=1)),
  ('You run, as',riv(K('mws','boy',az=-15,h=-1.8,move='follow',lens=19),dict(boy=W((-6,.4),(8,.4),'laughing',mv='run',look=(20,-2,5),hold=[('rball','R','main',(0,0,0),1.)])),livefx=[bis((-6.4,-2.2),0.,to=(8.0,-2.2),pose='run',f='happy')],alone=1)),
  ('And for ten',riv(KA((13,-5.2,1.3),(16,-5.2,1.3),(6,-1.4,2.8),(9,-1.4,2.8),34),{},livefx=[bis((-4,-1.4),0.,to=(9,-1.4),pose='run',f='happy'),lambda T,s,u,q,t:T.P.t.put('rball',M_((0+13*q,-1.0,.5+2.4*abs(math.sin(q*9))),(t*400,0,0)),1.)],alone=1)),post=.6)
@@ -82,17 +82,17 @@ B('g07',('',riv(KA((-18.6,-13,7.4),(-17.4,-12,7.0),(-16.2,2,4.0),None,27),{**bmi
  ('Her ears',riv(K('cu','mia',az=12,h=.0,move='push',lens=50,amt=.4),bmia('blushing',yak=(0,1)),**GD)),
  ('And all you hear',riv(K('cu','boy',az=-14,h=.0,move='push',lens=48,amt=.5),bboy('worried'),wind=1.2,livefx=[moving.leaves((-17,-2),16,7.)],**GD)),post=.9)
 B('g08',('',riv(KA((-13.4,-5.6,3.6),(-13.8,-5.2,3.6),(-17.0,.2,4.6),None,22),{**bboy('worried',look=(-16,-.8,3.4))},livefx=[lun(BL,S__+.1,look='boy')],**GD)),
- ('And Luna, for',riv(K(3.0,(-16,-1.3,3.6),az=6,h=.0,move='push',rel=0,lens=36),{},livefx=[lun(BL,S__,look=[(0,(-14,1,7)),(.5,'cam')],f='shy')],**GD)),
- ('She says she likes',riv(K(2.7,(-16,-1.4,3.6),az=-6,h=.0,move='push',rel=0,lens=38),{},livefx=[lun(BL,S__,look='cam',talk=(0,.75),f='love')],**GD)),
+ ('And Luna, for',riv(K(3.0,(-16,-1.3,3.6),az=6,h=.0,move='push',rel=0,lens=27),{},livefx=[lun(BL,S__,look=[(0,(-14,1,7)),(.5,'cam')],f='shy')],**GD)),
+ ('She says she likes',riv(K(2.7,(-16,-1.4,3.6),az=-6,h=.0,move='push',rel=0,lens=27),{},livefx=[lun(BL,S__,look='cam',talk=(0,.75),f='love')],**GD)),
  ("She's been",riv(K('mcu','mia',az=24,h=-.2,move='push',lens=44),bmia('tearful'),**GD)),
- ("And you're looking",riv(KA((-21.4,-7.4,4.4),(-20.6,-6.4,4.4),(-15.6,1,4.6),None,32),{**bmia('sad'),**bboy('gentle',look=(-16,-.8,3))},livefx=[lun(BL,S__+.1,look=[(0,'boy'),(.6,'mia')],f='sad')],**GD)),post=.8)
+ ("And you're looking",riv(KA((-20.6,-7.6,5.6),(-19.8,-6.8,5.5),(-16.0,1,5.2),None,26),{**bmia('sad'),**bboy('gentle',look=(-16,-.8,3))},livefx=[lun(BL,S__+.1,look=[(0,'boy'),(.6,'mia')],f='sad')],**GD)),post=.8)
 B('g09',('',riv(K('cu','boy',az=-10,h=.0,move='push',lens=46),bboy('shocked',look=(-14,2,6)),**GD)),
- ('But Mia',riv(KA((-21.6,-4.8,5.2),(-22.6,-6.0,5.8),(-14,3,4.4),None,28),{'mia':W((-11.6,-.6),(-3.0,-.6),'sad',look=(8,-1,3)),'boy':P(BB_,H2,'sad',look='mia')},livefx=[dog_('luna',(-13.6,-2.4),0.,to=(-5.4,-2.4),pose='walk',look=(-17,0,5),f='sad')],**GD,ok='AWAY')),post=.9)
+ ('But Mia',riv(KA((-22.6,-5.4,5.8),(-23.4,-6.2,6.2),(-14,2,4.8),None,26),{'mia':W((-11.6,-.6),(-3.0,-.6),'sad',look=(8,-1,3)),'boy':P(BB_,H2,'sad',look='mia')},livefx=[dog_('luna',(-13.6,-2.4),0.,to=(-5.4,-2.4),pose='walk',look=(-17,0,5),f='sad')],**GD,ok='AWAY')),post=.9)
 B('g10',('',tn(KA((-24,-15,16),(-20,-14,13),(0,4,6),None,24),{},livefx=HOWL,**T3)),post=.8)
 # ================================================================ h: zero
 SU=dict(m='storm',h=(20,58)); QL=put('dquilt',(3.4,-.6),0.,(0,0,10),.0) if 0 else None; TIS=[put('tissue',(x,y),.12,(0,0,a),1.) for x,y,a in((-3.6,-.8,20),(-4.4,.6,-30),(-2.4,-1.8,70),(4.6,-1.6,10),(5.4,.2,50))]
 B('h01',('',riv(KA((-22,-14,3.2),(-19,-14.6,3.8),(6,20,13),None,22),{},mood='gold',alone=1,grade='memory') if 0 else town(KA((-20,-14,3),(-16,-14.6,3.6),(4,14,17),None,22),{},livefx=[moving.leaves((-6,4),20,16.)],mood='rain',alone=1)),
- ("You don't leave",FO(KA((-6.4,-9.0,5.0),(-5.4,-8.0,4.6),(.4,-1.2,2.4),None,28),dict(boy=P((-1.6,-1.4),.9,'worried',seat=.62,legs='cross',look=(1.6,-1,2))),bis((1.4,-1.2),S__-.5,pose='lie',look='cam',f='calm'),*TIS,m='storm',h=(16,0))),
+ ("You don't leave",FO(KA((-4.8,-8.6,5.2),(-4.2,-7.8,4.8),(.4,-1.2,2.4),None,28),dict(boy=P((-1.6,-1.4),.9,'worried',seat=.62,legs='cross',look=(1.6,-1,2))),bis((1.4,-1.2),S__-.5,pose='lie',look='cam',f='calm'),*TIS,m='storm',h=(16,0))),
  ('You have a blanket',FO(K('ms','boy',az=8,h=.4,move='push',lens=36),dict(boy=P((-1.6,-1.4),.6,'crying',seat=.62,legs='cross',look=(1.4,-2.6,2),hold=[('tissue','LR',('main','other'),(0,0,0),1.) ] if 0 else [])),bis((1.6,-1.2),S__-.3,pose='lie',look='boy',f='sly'),put('dquilt',(1.45,-.15),.35,(0,0,95),1.),*TIS,m='storm',h=(18,0))),post=.55)
 B('h02',('',FO(KA((3.0,3.4,8.0),(3.3,3.8,8.1),(4.45,8.9,8.3),None,46),{},**{**SU,'h':(21,0)})),
  ('He gets up',FO(KA((-4.2,-.6,1.4),(-3.6,.4,1.6),(1.6,1.0,2.2),(.6,3.6,2.6),27),{},bis((3.2,-3.2),0.,to=(.2,3.2),pose='walk',look=(0,9,3),f='tired',v=.7),m='storm',h=(21,0))),
@@ -160,7 +160,7 @@ B('i10',('',fld(KA((3.0,4,6.6),(4.4,8,7.0),(17.8,9,6.2),(17.8,16,6.4),24),dict(b
 LUN=lambda **k:lun((-2.6,3.4),-.55,pose='lie',**{**dict(look=(1.2,1.8,.8),f='love'),**k})
 PUPS=[dog_('pup%d'%i,p,r,pose='sleep' if i%2==0 else 'lie',z=.12,f='happy',shake=.4) for i,(p,r) in enumerate((((2.6,3.6),2.9),((3.3,2.0),2.9),((2.0,.8),2.3),((.2,.1),1.9),((4.4,3.2),2.8)))]
 LF=dict(mood='storm',alone=1)
-B('i11',('',lof(KA((5.6,-8.8,6.8),(4.4,-7.4,6.0),(-1.6,2,3.0),None,24),dict(boy=P((-3.8,-3.0),2.5,'amazed',look=(.6,2.4,1.6),p=OPEN)),livefx=[LUN(),*PUPS],**LF,ok='AWAY')),
+B('i11',('',lof(KA((5.8,-9.4,6.8),(4.8,-8.6,6.2),(-1.9,.6,3.4),None,21),dict(boy=P((-3.8,-3.0),2.5,'amazed',look=(.6,2.4,1.6),p=OPEN)),livefx=[LUN(),*PUPS],**LF,ok='AWAY')),
  ('is Luna',lof(K(4.4,(-1.1,2.8,2.0),az=-10,h=.5,move='push',rel=0,lens=46),{},livefx=[LUN(look='cam',f='tired'),PUPS[0]],**LF)),
  ('And one',lof(KA((1.4,-3.6,3.0),(2.0,-3.0,2.8),(1.0,2.0,1.2),(2.3,1.9,1.1),34),{},livefx=[LUN(),*PUPS],**LF)),
  ('Five',lof(K('cu','boy',az=-8,h=-.3,move='push',lens=46),dict(boy=P((-2.2,-3.2),2.5,'tearful',seat=.62,legs='tuck',look=(1,2,1))),**LF)),
@@ -169,7 +169,7 @@ LEAN=lambda k:dict(K('ms','boy',az=6,h=.1,move='push',lens=34),roll=k)
 B('i12',('',lof(K('ms','boy',az=10,h=.1,move='push',lens=34),dict(boy=P((1.4,-3.0),.0,'happy',look=(1.4,-5,3),p=A_(aL=(-.95,-1.45,3.9),aR=(.95,-1.45,3.9),kL='flat',kR='flat',dL=(.7,-.4,-.2),dR=(-.7,-.4,-.2)))),livefx=[pups_(),LUN(look='boy')],**LF)),
  ('It has never',lof(K('cu','boy',az=-4,h=-1.2,move='push',lens=42),dict(boy=P((1.4,-3.0),.0,'laughing',look=(1.4,-5,3))),livefx=[pups_()],**LF)),
  ('And then the floor',lof(dict(KA((3.0,-9.4,5.4),(3.6,-9.0,4.6),(0,1,4.2),None,23),roll=-11),dict(boy=P((1.0,-2.4),.2,'shocked',look=(-4,-6,8),p=dict(OPEN,cl=.18))),livefx=[pups_(),bis((-3.4,-1.2),S__,look=(3,-6,8),f='shocked'),lun((3.6,.4),S__-.4,pose='stand',look=(-4,-6,8),f='shocked'),fx.dustcloud((2,3,9),.1,1.4,'#C9A878'),broken_((3,5,9.5),.25,5,1.)],**LF)),post=.3)
-B('i13',('',lof(dict(KA((-2.2,-11.0,4.6),(-3.2,-10.8,4.0),(-7.0,-5.6,3.6),None,28),roll=10),dict(boy=dict(W((-1.8,-4.4),(-6.8,-6.0),'panicked',mv='run'))),livefx=[pups_(),bis((-3.4,-6.6),0.,to=(-8.4,-6.8),pose='run'),fx.dustcloud((-5,-3,8),.0,1.4,'#C9A878'),broken_((-5,-2,9),.0,8,1.)],**LF)),
+B('i13',('',lof(dict(KA((-2.2,-11.0,4.6),(-3.2,-10.8,4.0),(-6.6,-5.6,4.9),None,23),roll=10),dict(boy=dict(W((-1.8,-4.4),(-6.8,-6.0),'panicked',mv='run'))),livefx=[pups_(),bis((-3.4,-6.6),0.,to=(-8.4,-6.8),pose='run'),fx.dustcloud((-5,-3,8),.0,1.4,'#C9A878'),broken_((-5,-2,9),.0,8,1.)],**LF)),
  ('Over the cows',fld(KA((3,12,6.0),(4.4,9,6.4),(18,18,5.8),(18,10.5,5.8),25),dict(boy=W((17.8,22.0),(17.8,10.0),'panicked',mv='run',z=RUNZ)),livefx=[pups_(),bis((17.7,16),0.,z=RUNZ+.1,to=(17.7,4.6),pose='run'),lun((17.7,19),0.,z=RUNZ+.1,to=(17.7,7.4),pose='run'),*herd(look=(6,10,5)),RAIN(14,10,220)],**ST)),
  ('And behind',fld(KA((8.6,12.0,6.4),(9.8,13.4,5.8),(18.2,20.6,5.8),None,23),dict(boy=W((18.2,24.4),(17.8,15.6),'terror',mv='run',z=RUNZ)),livefx=[pups_(),broken_((18.4,24.6,2.2),.05,12,9.),SPL(18.4,24.4,.05,2.2),*herd()[3:5],RAIN(16,18,160)],**ST,ok='CUT HIDE AWAY')),post=.25)
 B('i14',('',flx(KA((-14,-8,7),(-10,-7,6),(20,30,8),(23,30,5),25),{},livefx=[millfall_(),SPL(26,28,1.0,3.),fx.splash((30,28,1.),1.7,5.,40),fx.splash((36,28,1.),2.0,5.,40),fx.splash((24,24,1.),2.2,4.,40),RAIN(4,4,280),flash_([.2,1.5],(50,90,24))],**ST)),

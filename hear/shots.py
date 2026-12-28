@@ -53,7 +53,7 @@ B('b07',('',FO(K(5.2,(3.4,1.2,2.6),az=-20,h=.4,move='push',rel=0,lens=40),{},bis
  ('or do I',FO(K('mcu','boy',az=-20,h=.0,move='still',lens=42),FLR('shocked',look=(4,1.2,3.6)),door=1.,**AFT)),post=.5)
 B('b08',('',FO(K('cu','boy',az=4,h=.0,move='push',lens=40,amt=.6),FLR('terror',look=(2,-6,5),shake=1.2),door=1.,**AFT)),
  ('He sighs',FO(KA((-.8,-2.6,3.5),(-.4,-2.0,3.5),(3.8,1.3,3.3),None,38),{},bis(BY,W__+.6,look=[(0,(0,-4,6)),(.35,'cam')],talk=(.4,1),lid=.6),door=1.,**AFT)),post=.55)
-B('b09',('',den(KA((-8.4,-9.6,8.2),(-6.8,-8.2,7.4),(2.4,5,4.2),None,23),dict(boy=P(BED,-.35,'sleepy',seat=2.55,look=(-9,0,7))),livefx=[bis((-3.2,.4),S__+.6,pose='lie',look=(-10,0,7),f='sad')],**NIG(3,0))),
+B('b09',('',den(KA((-6.4,-9.8,8.2),(-5.4,-8.6,7.4),(2.4,5,4.2),None,23),dict(boy=P(BED,-.35,'sleepy',seat=2.55,look=(-9,0,7))),livefx=[bis((-3.2,.4),S__+.6,pose='lie',look=(-10,0,7),f='sad')],**NIG(3,0))),
  ('One dog',tn(K('ms',(-3.2,3.6,4.2),az=-20,h=-1.2,move='push',rel=0,lens=30),{},livefx=[dog_('stray1',(-3.5,3.4),-H2+.5,look=(0,-8,30),talk=1)],**T3)),
  ('Then ten',tn(KA((-24,-15,6),(-22,-14,8),(0,2,4),None,24),{},livefx=HOWL,**T3)),
  ('Six. Six',den(KA((-9.9,-3.0,6.3),(-9.8,-2.4,6.3),(-6.2,0,6.3),None,36),dict(boy=P((-6.2,-.2),-H2,'scared',look=(-11,0,7),p=A_(aL=(-.8,-1.1,6.4),aR=(.8,-1.1,6.4),kL='flat',kR='flat'))),**NIG(3,1),free=1)),post=.45)
@@ -98,7 +98,7 @@ B('c10',('',town(KA((-18,-6,3.4),(-14,-7.6,4.0),(-9.6,-14,6.6),None,28),dict(boy
 GO=dict(mood='gold'); MI=(2.7,11.0); BO=(-2.3,11.0); LU=(.4,10.2)
 B('d01',('',town(K('mws','mia',az=30,h=-.2,move='follow',lens=34),dict(mia=dict(W((-4,-10.6),(5,-10.6),'happy',z=G,look=(8,-14,6))),**street(11,av=[(-4,-10.6),(0,-10.6),(5,-10.6)],n=5,south=0)),livefx=[dog_('luna',(-6,-12.2),0.,z=G,to=(3.4,-12.2),pose='walk',f='happy')],**GO)),
  ('She laughs',town(K('cu','mia',az=-10,h=.0,move='orbit',lens=48),dict(mia=P((2,-10.6),.1,'laughing',z=G,look=(6,-16,6),loop='laugh')),alone=1,**GO)),
- ("You've known",town(K('ms','boy',az=14,h=.0,move='push',lens=36),dict(boy=P((1.4,-10.4),.5,'shy',z=G,look=(9,-12,6),p=A_(aL=(-.3,-1.2,4.8),aR=(.3,-1.25,4.7),kL='relax',kR='relax'))),alone=1,**GO)),
+ ("You've known",town(K('ms','boy',az=-38,h=.0,move='push',lens=24),dict(boy=P((1.4,-10.4),.5,'shy',z=G,look=(9,-12,6),p=A_(aL=(-.3,-1.2,4.8),aR=(.3,-1.25,4.7),kL='relax',kR='relax'))),alone=1,**GO)),
  ("you've said, hi",town(K('mws',('boy','mia'),az=0,h=.1,move='still',lens=22,rel=0),dict(boy=P((-1.6,-10.4),H2-.5,'nervous',z=G,look='mia',p=A_(aR=(1.1,-1.0,6.2),kR='open',aL=(-1,-.4,4.1)),beat=[(.75,dict(aR=(1.1,-.4,4.2),kR='relax'))]),mia=P((3.0,-10.4),-H2+.5,'smile',z=G,look='boy')),alone=1,**GO)),post=.5)
 B('d02',('',town(KA((4.9,3.6,1.6),(3.5,4.6,1.8),(0.5,10.2,3),None,32),{},livefx=[lun(LU,S__+.1,z=G,look='cam',f='happy')],**GO,alone=1)),
  ('very, very direct',town(K(3.0,(.4,9.7,3.9),az=4,h=.0,move='push',rel=0,lens=50),{},livefx=[lun(LU,S__,z=G,look='cam',f='sly',lid=.35)],**GO,alone=1)),post=.45)
