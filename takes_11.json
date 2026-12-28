@@ -1,0 +1,37 @@
+{
+"c01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 143,
+"dur": 5.28,
+"heard": " so much sand, and in the middle of it, a man is begging a camel to stand up."
+},
+"d15": {
+"score": 0.99,
+"match": 1.0,
+"f0": 168,
+"dur": 7.04,
+"heard": " Your pockets are full. Your shelf is full.  You're the most needed person in the world.  You feel about three meters tall."
+},
+"g03": {
+"score": 0.96,
+"match": 1.0,
+"f0": 185,
+"dur": 3.52,
+"heard": " You close it, you open it, living room, you kick it, living room."
+},
+"i05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 136,
+"dur": 4.0,
+"heard": " And far away, a small voice says, is that a camel?"
+},
+"j06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 162,
+"dur": 6.4,
+"heard": " You hug her so hard that her glasses jump, she smells of wool and onions and everything."
+}
+}
