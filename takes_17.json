@@ -1,0 +1,37 @@
+{
+"c02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 134,
+"dur": 8.8,
+"heard": " click, you get up, you stretch, you walk over to the smartest kid in class, and you take  a good long look. You even fix one of his mistakes."
+},
+"d06": {
+"score": 0.94,
+"match": 1.0,
+"f0": 113,
+"dur": 3.04,
+"heard": " That's the price.  You pay with your own."
+},
+"f09": {
+"score": 0.99,
+"match": 1.0,
+"f0": 130,
+"dur": 5.44,
+"heard": " He walked on the water for nine days, and one by one, he carried them home."
+},
+"g17": {
+"score": 0.89,
+"match": 1.0,
+"f0": 98,
+"dur": 14.24,
+"heard": " But she put on her good dress. She lay down in the same bed, in the same room,  where it was still the same afternoon. She held his hand."
+},
+"h16": {
+"score": 1.0,
+"match": 1.0,
+"f0": 132,
+"dur": 2.24,
+"heard": " Please, you say.  Click."
+}
+}
