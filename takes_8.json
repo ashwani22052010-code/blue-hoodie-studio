@@ -1,0 +1,37 @@
+{
+"b04": {
+"score": 0.97,
+"match": 1.0,
+"f0": 121,
+"dur": 5.28,
+"heard": " Don't be late, she says. Late for what? But she's already back at her soup."
+},
+"d12": {
+"score": 1.0,
+"match": 1.0,
+"f0": 147,
+"dur": 9.6,
+"heard": " You get an old toy maker whose hands shake too much to paint the last smile.  So you hold them steady.  He gives you the doll.  For somebody who's scared he says."
+},
+"f08": {
+"score": 0.97,
+"match": 1.0,
+"f0": 121,
+"dur": 6.4,
+"heard": " But every time you come home, the house is a little colder,  and your grandpa is a little quieter."
+},
+"i02": {
+"score": 0.98,
+"match": 1.0,
+"f0": 127,
+"dur": 8.96,
+"heard": " The lamp is out. The storm is so loud, you can't hear your own voice.  But there are footprints, small ones. They follow the rails into the dark."
+},
+"j03": {
+"score": 0.84,
+"match": 1.0,
+"f0": 251,
+"dur": 2.4,
+"heard": " You don't take the stairs, you take about three of them."
+}
+}
