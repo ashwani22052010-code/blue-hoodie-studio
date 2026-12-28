@@ -1,0 +1,37 @@
+{
+"a06": {
+"score": 0.99,
+"match": 1.0,
+"f0": 131,
+"dur": 8.16,
+"heard": " and your own dog sits at the front door.  Every night, at nine, he's waiting for somebody.  And when you finally ask him who, you'll wish you hadn't."
+},
+"c10": {
+"score": 1.0,
+"match": 1.0,
+"f0": 132,
+"dur": 12.8,
+"heard": " But all of them, sooner or later, stop in the middle of a sentence, and say a number.  Four says the cat.  Four says the camel.  Hello says the fish.  I'm Gerald, four."
+},
+"f03": {
+"score": 0.98,
+"match": 1.0,
+"f0": 175,
+"dur": 1.92,
+"heard": " Who are you waiting for, you say?"
+},
+"h03": {
+"score": 0.9,
+"match": 1.0,
+"f0": 101,
+"dur": 6.24,
+"heard": " The clock ticks, his eyes close.  You hold his paw, and you can't breathe."
+},
+"i14": {
+"score": 0.96,
+"match": 1.0,
+"f0": 118,
+"dur": 4.8,
+"heard": " and the old mill lies down in the river, like somebody who is very tired."
+}
+}
