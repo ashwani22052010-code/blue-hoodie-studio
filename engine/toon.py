@@ -109,6 +109,7 @@ def normals(G,sg):
     return N/np.maximum(np.linalg.norm(N,axis=2,keepdims=True),1e-12)
 class Part:
     """One mesh object made of closed (n rings x m) grids; carries its own inverted-hull outline."""
+    plain=False      # arms of two straight pieces need no unfolding
     num=None      # own numbers for the grids (lines.py), else 1,2,3...
     def __init__(s,name,parent,mats): s.name=name; s.par=parent; s.mats=mats; s.o=None
     def set(s,grids,lw=1.,bias=0.):
@@ -117,7 +118,7 @@ class Part:
         V=[];off=0; first=s.o is None; F=[];MI=[];UV=[]; PG=[]
         for g in grids:
             G,mi,uv=g[0],g[1],g[2] if len(g)>2 else None; ol=(g[3] or -.2) if len(g)>3 else 1.
-            if s.name.startswith('arms_') and G.shape[0]>6: G=unfold(G)
+            if s.name.startswith('arms_') and G.shape[0]>6 and not s.plain: G=unfold(G)
             n,m,_=G.shape; du=np.gradient(G,axis=0); dv=np.roll(G,-1,1)-np.roll(G,1,1); nr=np.cross(du,dv); ln=np.linalg.norm(nr,axis=2,keepdims=True); 
             c=G.mean(1,keepdims=True); ax=np.gradient(c,axis=0); bad=ln[...,0]<1e-9; nr=nr/np.maximum(ln,1e-9)
             sg=np.sign((nr*(G-c)).sum()) or 1.; nr*=sg; GR.append((G,mi,uv,sg,ol))

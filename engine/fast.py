@@ -21,7 +21,7 @@ for(int i=0;i<32;i++){float a=float(i)*2.39996,r=sqrt((float(i)+.5)/32.);s+=step
 vec3 inl(mat4 L,vec3 w){vec4 q=L*vec4(w,1);return q.xyz*.5+.5;}
 '''
 FS_='''#version 330
-in vec3 W,N,O;in vec2 U;out vec4 o;uniform vec3 base,shade,hi,tint,L,cam;uniform vec2 ts;uniform float streak,skin,neg;uniform sampler2D tex;const float FS=1.35;
+in vec3 W,N,O;in vec2 U;out vec4 o;uniform vec3 base,shade,hi,tint,L,cam;uniform vec2 ts;uniform float streak,skin,neg;uniform sampler2D tex;uniform vec3 sunv;const float FS=1.35;
 '''+LIN+SUNF+'''uniform vec3 dim;
 void main(){vec3 n=normalize(N);if(gl_FrontFacing==(neg>.5))n=-n;vec3 v=normalize(cam-W);
 // the light people are drawn with: from the side of the lamp, but always a little from the camera, so that every face is bright and the shadow is a clean crescent
@@ -43,7 +43,7 @@ t=texture(tex,U,-.25);
 #endif
 if(t.a>0.)c=mix(c,lin(clamp(t.rgb/t.a,0.,1.)),t.a);
 #endif
-if(sun>0.){float a=pcf(SW,inl(LW,W),2.2,.0035),b=soft(SP,inl(LP,W+n*.16),.010);b=mix(1.,b,skin>.5?.0:.42);c*=mix(dim,vec3(1),min(a,.35+.65*b));}
+if(sun>0.){float a=pcf(SW,inl(LW,W),2.2,.0035),b=mix(1.,soft(SP,inl(LP,W+n*.16),.010),smoothstep(.02,.40,-dot(n,sunv)));b=mix(1.,b,skin>.5?.0:.42);c*=mix(dim,vec3(1),min(a,.35+.65*b));}
 o=vec4(c*(skin>.5?mix(tint,vec3(1),.55):tint),1);}'''
 IVS='''#version 330
 uniform mat4 VP,M;uniform mat3 NM;uniform float thin;in vec3 p;in vec3 n;in vec2 uv;out vec3 W,N,O;out vec2 U;
@@ -223,7 +223,7 @@ class Fast:
             if k in p: p[k]=v
         for k,v in(('LW',R.lw),('LP',R.lp)):
             if k in p: p[k].write(f4(v))
-        for k,v in(('amb',R.amb),('dim',R.dim),('sd',R.sd)):
+        for k,v in(('amb',R.amb),('dim',R.dim),('sd',R.sd),('sunv',R.sd)):
             if k in p: p[k]=tuple(v)
     def weigh(R,q):
         Q=R.T.qq; n=len(Q); k=0 if n<3 or q<Q[1] else 1; ro=(k,k+1,2 if k==0 else 0) if n==3 else (0,0,0)

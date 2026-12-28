@@ -32,8 +32,7 @@ def hand_caps(F,flip):
     if k not in _cap:
         if len(_cap)>4000: _cap.clear()
         A=[];B=[];R=[]
-        if hands.VER==2: A.append(hands.BALL+[0,0,.004]); B.append(hands.BALL-[0,0,.004]); R.append(hands.BR*.98)
-        for x in(-.13,0,.13) if hands.VER<2 else (): A.append((x,.0,-.02 if x else .10)); B.append((x*1.25,.0,-.36)); R.append(.098)
+        for x in(-.095,0,.095): A.append((x,.0,-.03 if x else .10)); B.append((x*1.25,.0,-.285)); R.append(.088)
         for i in range(hands.N): P=hands.finger(F,i); A+=list(P[:-1]); B+=list(P[1:]); R+=[hands.R_]*3
         T=hands.thumb(F); A+=list(T[:-1]); B+=list(T[1:]); R+=[hands.RT]*3; A,B,R=np.array(A,float),np.array(B,float),np.array(R)
         if flip: A,B=A*[-1,1,1],B*[-1,1,1]
@@ -48,7 +47,7 @@ class Body:
         s.c=c; b=c.b; s.hc=np.array(c.hc,float); s.hr=1.0; s.hand=[];s.fore=[];s.up=[]
         for i in(0,1):
             o=c.hand[i].o; hs=o.scale[0]; Rm=np.array(o.rotation_quaternion.to_matrix()); L=np.array(o.location); A,B,R=hand_caps(hands.shape(c.kh[i]) if c.kh[i] is not None else hands.shape('relax'),i==0); s.hand.append((A@Rm.T*hs+L,B@Rm.T*hs+L,R*hs) if hs>.1 else (np.zeros((0,3)),)*2+(np.zeros(0),))
-            S,E,W=c.sew[i]; q=np.array([S+(E-S)*t for t in(.35,.68,1.)]+[E+(W-E)*t for t in(.33,.66,1.)]); r=np.array([.30,.295,.285,.275,.235,.185])*b.aw*(1. if c.o.get('sleeve','long')=='long' else .72); s.up.append((q[:2],q[1:3],r[1:3])); s.fore.append((q[2:5],q[3:6],r[3:6]))
+            S,E,W=c.sew[i]; q=np.array([S+(E-S)*t for t in(.35,.68,1.)]+[E+(W-E)*t for t in(.33,.66,1.)]); r=np.array([.30,.295,.285,.28,.275,.25])*b.aw*(1. if c.o.get('sleeve','long')=='long' else .72); s.up.append((q[:2],q[1:3],r[1:3])); s.fore.append((q[2:5],q[3:6],r[3:6]))
         s.leg=(np.array([x for H,K,A in c.J for x in(H,K)]),np.array([y for H,K,A in c.J for y in(K,A)]),np.array([.345,.335]*2)*b.lw)
         s.R=c.root.matrix_world; s.M=hom(s.R); s.I=np.linalg.inv(s.M); s.sc=np.linalg.norm(s.M[:3,0])
     def arm(s,i): return tuple(np.concatenate([a,b,d]) for a,b,d in zip(s.up[i],s.fore[i],s.hand[i]))
@@ -202,7 +201,7 @@ def solve(T,s,k,c,p,TH,pose,first=True,n=14):
     c.smem=(s['i'],t,{i:c.push[i].copy() for i in(0,1)},{i:c.elb[i].copy() for i in(0,1)},{i:c.slip[i].copy() for i in(0,1)}); return left
 def turn_held(c,TH,pose):
     for i in(0,1):      # what is held turns with the hand before the wrist breaks
-        am=c.aim.get(i); own=[h for h in TH if h[0]=='w' and len(h)>5 and h[4]=='LR'[i] and h[1]!='guitar']
+        am=c.aim.get(i); own=[h for h in TH if h[0]=='w' and len(h)>5 and h[4]=='LR'[i] and h[1] not in('guitar','finger')]
         if am and am.get('own') and not am.get('touch') and own and c.wrist[i]>1.30:
             S,E,W=c.sew[i]; fo=(W-E)/(np.linalg.norm(W-E)+1e-9); po=-am['R'][:,2]; x_=np.cross(po,fo); x_/=np.linalg.norm(x_)+1e-9; Q=Matrix.Rotation(min(.9,c.wrist[i]-1.22)*own[0][6],3,Vector(x_)); am['R']=np.array(Q)@am['R']; Rr=c.root.matrix_world.to_3x3().normalized(); wp=c.root.matrix_world@Vector(W); Qw=(Rr@Q@Rr.inverted()).to_4x4()
             for h in own:

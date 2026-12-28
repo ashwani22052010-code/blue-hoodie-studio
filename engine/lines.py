@@ -25,7 +25,7 @@ float edge(vec4 a,vec4 b){
  float pa=floor(a.x/4096.),pb=floor(b.x/4096.);if(pa!=pb)return 1.;
  float qa=mod(a.x,4096.),qb=mod(b.x,4096.),ka=floor(qa/256.),kb=floor(qb/256.),ga=mod(qa,256.),gb=mod(qb,256.);
  float lo=min(ka,kb),hi=max(ka,kb),c=dot(dec(a.zw),dec(b.zw)),st=max(.05,px*3.);
- if(ka==kb&&(ka==5.||ka==6.)){float fa=ga>=8.?ga-5.:ga,fb=gb>=8.?gb-5.:gb;if(fa==fb)return (dz>max(.06,px*4.)||c<.74)?.62:0.;float l=min(fa,fb),h=max(fa,fb);      // the two halves of a finger: a line only where it bends
+ if(ka==kb&&(ka==5.||ka==6.)){float fa=ga>=8.?ga-5.:ga,fb=gb>=8.?gb-5.:gb;if(fa==fb)return (dz>max(.06,px*4.)||c<.62)?.55:0.;float l=min(fa,fb),h=max(fa,fb);      // the two halves of a finger: a line only where it bends
   if(h==2.||(l==2.&&h==7.))return dz>max(.09,px*5.)?.85:0.;                                      // palm and ball of the thumb are one skin
   if(l==1.)return (dz>max(.08,px*6.)||c<-.25)?.85:0.;                                            // a finger grows out of the palm without a line
   return .85;}

@@ -39,7 +39,7 @@ def focus(e,s,k,a,q,D,sc):
     return o
 def weight(d,q,D):
     """how far the hand is on its way, how far the fingers are closed"""
-    q0,q1=d.get('on',(0,1)); t=d.get('t',.45); u=q*D; a=1. if q0<=0 else sm((u-(q0*D-t))/t); c=1. if q0<=0 else sm((u-(q0*D-.10))/.16)
+    q0,q1=d.get('on',(0,1)); t=d.get('t',.45); u=q*D; a=1. if q0<=0 else sm((u-(q0*D-t))/t); c=1. if q0<=0 else sm((u-(q0*D-.10))/d.get('ct',.16))      # ct: seconds in which the fingers close (longer in a close-up: one sees them wind round)
     if q1<1: a*=1-sm((u-q1*D-.10)/t); c*=1-sm((u-q1*D)/.16)
     return a,c
 def spot(T,c,at,sd,off):
@@ -60,6 +60,7 @@ _yaw={}
 def turned(T,s,k,c,d,j,D,sc,hs,B):
     """how far the thing is turned round itself so that no wrist has to break: once for the whole shot"""
     if 'yaw' in d: return R(d['yaw'])
+    if d['th']=='finger': return 0.      # a finger, a rope, a pole that stays where it is
     key=(id(T),s['i'],k,j)
     if key in _yaw: return _yaw[key]
     q0=d.get('on',(0,1))[0]; q1=min(1.,d.get('on',(0,1))[1]); Q=[q0+(q1-q0)*f for f in(.03,.35,.7,1.)]; H_=d.get('hand','R'); gr=d.get('grip','main'); gr=gr if isinstance(gr,(tuple,list)) else (gr,)*2; gr=hands.pair(d['th'],gr) if len(H_)==2 else gr; S_=d.get('s',1.); size=S_*(sc if d.get('own',1) else 1)/1.1; lim=180 if d['th'] in ROUND else 25 if d['th'] in FLAT else 60; best=None; b=c.b; Hh=3.82*b.leg
@@ -116,7 +117,7 @@ def plan(T,s,k,c,a,p,q,D):
         me=Mr.translation; op=o.root.matrix_world.translation; sd=d.get('side'); 
         if sd is None: v=o.root.matrix_world.inverted()@me; sd=1 if v.x>=0 else -1
         P,n=spot(T,o,d['at'],sd,d.get('off',(0,0,0))); n=Vector(d['n']).normalized() if d.get('n') else n; f=Vector(d.get('fing',(0,0,1))) if d['at'] in('cheek',) else (P-me).to_3d(); f=f-n*f.dot(n); f=f.normalized() if f.length>1e-3 else Vector((0,0,1)); yy=n; zz=-f; xx=yy.cross(zz); Rw=Matrix((xx,yy,zz)).transposed()     # palm (-y) looks into the skin, fingers go along f
-        rub=d.get('rub',0)*math.sin(q*D*5.5); org=P+n*(hands.palm_off(-.30)*hs)-Rw@Vector((0,0,-.36*hs))+Rw@Vector((rub*hs,0,0)); kind=d.get('k',{'cheek':'cup','shoulder':'cup','back':'flat','head':'cup','hand':'wrap','arm':'cup','forehead':'flat'}.get(d['at'],'flat')); L=Mi@org
+        rub=d.get('rub',0)*math.sin(q*D*5.5); org=P+n*((hands.PALM+.010)*hs)-Rw@Vector((0,0,hands.zmap(-.36)*hs))+Rw@Vector((rub*hs,0,0)); kind=d.get('k',{'cheek':'cup','shoulder':'cup','back':'flat','head':'cup','hand':'wrap','arm':'cup','forehead':'flat'}.get(d['at'],'flat')); L=Mi@org
         A[i]=dict(P=np.array(L)/sc,R=np.array(Mi.to_3x3()@Rw),w=w,F=(lambda i=i,kind=kind,w=w:hands.shape(hands.mixed(hands.shape(p['kL' if i==0 else 'kR']),hands.shape(kind),w))),must=w>=.999,own=1,touch=d['who'])
     return A,TH
 def lean(c,p,A,pose):

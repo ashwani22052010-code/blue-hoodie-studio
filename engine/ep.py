@@ -278,7 +278,7 @@ class Stage:
                         if w_ not in c.aim and k in MAINS: F_=np.array(hands.shape(p[h_])); F_[:12]+=np.repeat([.07*math.sin(t*1.7+w_*2+j*.8+len(k)) for j in range(4)],3); p[h_]=F_
             if k in PEOPLE:      # is this shot close enough to see the skin of a hand? decided once for the shot
                 nk_=(s['i'],k,s['t0']); T.nearh=getattr(T,'nearh',{})
-                if nk_ not in T.nearh: l0,_,ln_,_=T.pcam(s,.5); T.nearh[nk_]=1.0*c.b.hand*c.sc*zz/max(.5,(Vector(l0)-Vector((x,y,z+3.6*c.sc*zz))).length)*ln_/36*16/9>s.get('nearhand',.42)
+                if nk_ not in T.nearh: l0,_,ln_,_=T.pcam(s,.5); T.nearh[nk_]=1.0*c.b.hand*c.sc*zz/max(.5,(Vector(l0)-Vector((x,y,z+3.6*c.sc*zz))).length)*ln_/36*16/9>s.get('nearhand',.30)
                 c.near=T.nearh[nk_]; h_=s.get('clock',(10,10)); c.clockt=(h_[0]%12,h_[1],36)
             if k in PEOPLE: c.push={0:np.zeros(3),1:np.zeros(3)}; c.elb={0:np.zeros(3),1:np.zeros(3)}; c.slip={0:np.zeros(3),1:np.zeros(3)}
             c.pose(**p)

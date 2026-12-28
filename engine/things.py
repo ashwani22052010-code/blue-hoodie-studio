@@ -314,4 +314,4 @@ def place(T,A,th,q=None):
         else: M=base@Matrix.Translation(Vector(loc)*(k if n not in('rockingchair','armchair','bench','amp') else 1))@E_
         T.put(n,M,s*k/1.1)
 BUILD['finger']=lambda:[(sweep(np.array([[-1.2,0,0],[0,0,0],[1.2,0,0]]),.10,.10,18,side=(0,1,0)),'white',None,.1)]      # stands for a finger that somebody else holds: th='finger', size = width of that finger in the world / .20
-import hands as _h; _h.G('finger',p=(0,.10,0),n=(0,-1,0),th=(1,0,0),z=-.34); _h.G('finger','front',p=(0,-.10,0),n=(0,1,0),th=(1,0,0),z=-.34)
+import hands as _h; _h.G('finger',p=(0,.10,0),n=(0,-1,0),th=(1,0,0),z=-.34); _h.G('finger','front',p=(0,-.10,0),n=(0,1,0),th=(1,0,0),z=-.34); _h.G('finger','right',p=(0,0,-.10),n=(0,0,1),th=(1,0,0),z=-.34); _h.G('finger','left',p=(0,0,.10),n=(0,0,-1),th=(1,0,0),z=-.34)      # a pole or a rope that stands upright, turned (0,-90,where the person looks): the palm from the side, the fingers round the front

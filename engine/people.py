@@ -354,7 +354,7 @@ def close_fit(PEOPLE):
     """everybody: a short neck, small shoes, arms and legs like tubes, nothing that blows up round the body (owner, 2026-12-28)"""
     for o in PEOPLE.values():
         if o.get('fit'): continue
-        o['fit']=1; b=o['b']=dict(o['b']); b['neck']=min(b.get('neck',1.30),1.05); b['shoe']=b.get('shoe',.92)*.80; b['belly']=b.get('belly',0.)*.45; b['bust']=b.get('bust',0.)*.7; b['seat']=0.; b['hand']=b.get('hand',.95)*.88
+        o['fit']=1; b=o['b']=dict(o['b']); b['neck']=min(b.get('neck',1.30),1.05); b['shoe']=b.get('shoe',.92)*.80; b['belly']=b.get('belly',0.)*.45; b['bust']=b.get('bust',0.)*.7; b['seat']=0.
         o.pop('shawl',None)
         if o.get('skirt'): k=o['skirt']=dict(o['skirt']); k['hem']=.62+(k['hem']-1.)*.35; k['top']=.80      # a skirt falls straight down
 PEOPLE=dict(
@@ -419,7 +419,7 @@ class Person(Char):
         if o.get('hair')=='beanie': tn('cuff',hc,img=tex('cuff',_cuff(_s(hc))))
         tn('hat','#FFFFFF'); tn('ink2','#14141A'); tn('tache',o.get('tachec','#999999'),.72,img=tex('tache',hair_tex(_s(o.get('tachec','#999999')),20,5))); tn('frame','#3A3648' if o.get('glass')=='thick' else '#15151B'); tn('dark','#2B2B32'); tn('metal','#9A9CA6',.6); tn('lens','#26262C',img=tex('lens',lens_tex()))
         sh=o['shoe']; tn('shoe',sh,.55,-.1); tn('sole',o['sole'] if o.get('sole') else '#EFEFF3' if not o.get('feet') else '#4A2E1E' if o['feet']!='flat' else sh,.6,-.1); tn('lace',o.get('lace','#F4F4F7'),.7,-.1)
-        gl_=toon.toon('glv_'+n,h(o['glove']),toon.mul(h(o['glove']),(.62,.60,.74)) if hasattr(toon,'mul') else h('#8A2A4A'),.0,.05) if o.get('glove') else None; c.K=list(M); ms=list(M.values()); r=c.root; c.head=Part('head_'+n,r,[c.headm]); c.head.set([(blob((0,0,0),1.,n=40,m=64),0)]); c.torso=Part('torso_'+n,r,ms); c.arms=Part('arms_'+n,r,ms); c.legs=Part('legs_'+n,r,ms); c.hand=[Part('hand%d_%s'%(i,n),r,[M['skin'] if not o.get('glove') or i not in o.get('gloved',(0,1)) else gl_]) for i in(0,1)]; [setattr(x,'num',hands.FNUM if hands.VER==2 else None) for x in c.hand]; [c.hand[i].set(hands.grids('relax',i==0),.55) for i in(0,1)]; c.kh=['relax','relax']; crs=toon.toon('fold_'+n,h('#A59BC8'),h('#A59BC8'),-.9,.05) if not o.get('glove') else M['skin']; nl_=toon.toon('nail_'+n,h('#FFF4F8'),h('#EBD9EC'),-.30,.35) if not o.get('glove') else M['skin']; c.handn=[Part('hand%d_%s'%(i,n),r,[toon.toon('skin_near_'+n,h('#FEFCFF'),h('#B9A9E4'),-.30,.62) if not o.get('glove') or i not in o.get('gloved',(0,1)) else c.hand[i].mats[0],crs,nl_]) for i in(0,1)]; [setattr(x,'num',hands.NUM) for x in c.handn]; [c.handn[i].set(hands.near('relax',i==0),.55) for i in(0,1)]; c.khn=['relax','relax']; c.near=False; c.aim={}; c.push={0:np.zeros(3),1:np.zeros(3)}; c.elb={0:np.zeros(3),1:np.zeros(3)}; c.sew=[None,None]; c.wrist=[0,0]; c.slip={0:np.zeros(3),1:np.zeros(3)}; c.short=[np.zeros(3)]*2
+        gl_=toon.toon('glv_'+n,h(o['glove']),toon.mul(h(o['glove']),(.62,.60,.74)) if hasattr(toon,'mul') else h('#8A2A4A'),.0,.05) if o.get('glove') else None; c.K=list(M); ms=list(M.values()); r=c.root; c.head=Part('head_'+n,r,[c.headm]); c.head.set([(blob((0,0,0),1.,n=40,m=64),0)]); c.torso=Part('torso_'+n,r,ms); c.arms=Part('arms_'+n,r,ms); c.legs=Part('legs_'+n,r,ms); c.arms.plain=True; c.hand=[Part('hand%d_%s'%(i,n),r,[M['skin'] if not o.get('glove') or i not in o.get('gloved',(0,1)) else gl_]) for i in(0,1)]; [c.hand[i].set(hands.grids('relax',i==0),.55) for i in(0,1)]; c.kh=['relax','relax']; c.handn=[Part('hand%d_%s'%(i,n),r,[toon.toon('skin_near_'+n,h('#FEFCFF'),h('#CBBEEC'),-.30,.62) if not o.get('glove') or i not in o.get('gloved',(0,1)) else c.hand[i].mats[0]]) for i in(0,1)]; [setattr(x,'num',hands.NUM) for x in c.handn]; [c.handn[i].set(hands.near('relax',i==0),.55) for i in(0,1)]; c.khn=['relax','relax']; c.near=False; c.aim={}; c.push={0:np.zeros(3),1:np.zeros(3)}; c.elb={0:np.zeros(3),1:np.zeros(3)}; c.sew=[None,None]; c.wrist=[0,0]; c.slip={0:np.zeros(3),1:np.zeros(3)}; c.short=[np.zeros(3)]*2
         ft=o.get('feet','sneaker'); sg=dict(sneaker=small_grids,leather=leather_grids,flat=flat_grids,low=lambda:flat_grids(False))[ft](); c.shoes=[Part('shoe%d_%s'%(i,n),r,[M['sole'] if ft=='sneaker' else M['skin'],M['shoe'],M['sole'],M['ink2'],M['lace']]) for i in(0,1)]
         [s.set(sg,.9) for s in c.shoes]
         hp=head_parts(o,c.lay); c.hairp=None; c.pony=None; q=lambda L:[(g[0],c.K.index(g[1]),*g[2:]) for g in L]
@@ -438,7 +438,7 @@ class Person(Char):
         for x in(c.head,c.torso,c.arms,c.legs,*c.hand,*c.shoes,c.hairp,c.pony):
             if x: x.o.hide_render=not on
         if c.watch: c.watch.o.hide_render=not(on and 'watch' in c.on)
-        for i in(0,1): c.hand[i].o.hide_render=not on or c.near; c.handn[i].o.hide_render=not on or not c.near      # from far and from close it is another drawing
+        for i in(0,1): c.hand[i].o.hide_render=not on or c.near; c.handn[i].o.hide_render=not on or not c.near     # from far and from close it is another drawing
         for k,x in c.spec.items(): x.o.hide_render=not(on and c.worn(k))
         if on and not head:
             for x in(c.head,c.hairp,c.pony,*c.spec.values()):
@@ -449,6 +449,8 @@ class Person(Char):
         b=c.b; t=np.array(t,float); s=1 if t[0]>=0 else -1; x=abs(t[0]); z=t[2]; near=np.clip((z-5.9)/.9,0,1); H=c.H; z1=float(np.interp(z,[0,3.82,5.92,6.75,7.75,8.75,9.75],[0,H,H+2.10*b.tor,c.hz0-1,c.hz0,c.hz0+1,c.hz0+1+b.arm])); xb=x*b.w if x<.72 else .72*b.w+(x-.72)*b.arm; belly=(b.d-1)*.66+max(b.belly,b.bust*.8); yb=t[1]*b.arm-belly*(1 if t[1]<-.3 else 0); return np.array([s*(xb*(1-near)+x*near),yb*(1-near)+t[1]*near,z1])
     def pose(c,**kw):
         p=dict(POSE); p.update({k:v for k,v in kw.items() if k in POSE}); P=type('P',(),p); r=c.root; c.P=P; b=c.b; o=c.o; K=c.K.index; sc=P.sc*c.sc; c.lk=lk=1.06/c.sc*(.82 if b.form=='kid' else 1)
+        if not kw.get('raw'):      # an arm never moves alone: who reaches forward with one hand turns that shoulder to the front, who lifts one arm lifts that side
+            cl_=lambda v:max(0.,min(1.,v)); fw=[cl_((-a_[1]-.7)/1.3) for a_ in(P.aL,P.aR)]; hi=[cl_((a_[2]-5.7)/1.9) for a_ in(P.aL,P.aR)]; P.ct=P.ct-.20*(fw[1]-fw[0]); P.cl=P.cl-.09*(hi[1]-hi[0]); P.cp=P.cp-.05*min(hi)
         r.location=(P.x,P.y,P.z); r.rotation_euler=(P.pitch,P.roll,P.rot); r.scale=(sc*(1+P.sq*.45),sc*(1+P.sq*.45),sc*(1-P.sq)); bpy.context.view_layer.update()
         H=c.H=3.82*b.leg; TL=2.62*b.tor; c.hz0=H+2.45*b.tor+b.neck; n=19; v=np.linspace(0,1,n); Rp=rot(P.pp,P.pl,P.pt); pos=np.array([P.px,P.py,H+P.pz*b.leg]); Q=[];F=[]
         for i in range(n): w=v[i]*v[i]*(3-2*v[i]); M=Rp@rot((P.cp+b.cp)*w,P.cl*w,P.ct*w); F.append(M); Q.append(pos.copy()); pos=pos+M@np.array([0,0,TL/(n-1)])
@@ -497,36 +499,43 @@ class Person(Char):
         # arms
         A=[]; aad=lambda G,k,uv=None,ol=1.: A.append((G,K(k),uv,ol*lk)); c.wr=[]; sty=o.get('sleeve','long')
         for i,sd in enumerate((-1,1)):
-            S=at(.835,sd*(c.rx(.80)+.070*b.w),-.10*b.d); W=c.fit(np.array(P.aL if sd<0 else P.aR)-[0,0,P.pz])+[0,0,P.pz*b.leg] if not kw.get('raw') else np.array(P.aL if sd<0 else P.aR,float); W=W+(at(.80,0,0)-np.array([0,0,H+.80*TL]))*(kw.get('ride',0)); 
+            W=c.fit(np.array(P.aL if sd<0 else P.aR)-[0,0,P.pz])+[0,0,P.pz*b.leg] if not kw.get('raw') else np.array(P.aL if sd<0 else P.aR,float); W=W+(at(.80,0,0)-np.array([0,0,H+.80*TL]))*(kw.get('ride',0))
             if c.aim.get(i) and c.aim[i]['P'] is not None: W=W+(c.aim[i]['P']-W)*c.aim[i]['w']
             W=W+c.push[i]+c.slip[i]
-            W0=W; e_=np.array(P.eL if sd<0 else P.eR,float); e_=e_/(np.linalg.norm(e_)+1e-9); am=c.aim.get(i)
+            S0=at(.835,sd*(c.rx(.80)+.070*b.w),-.10*b.d); v_=Rc.T@(W-S0)/(2.16*b.arm); l_=np.linalg.norm(v_); cl_=lambda x:max(0.,min(1.,x)); v1=v_/max(l_,1e-6); ox=v1[0]*sd      # where the hand wants to go, seen from the chest
+            # the shoulder is no nail in the body: it rises with the arm, comes forward, gives way to the middle, and helps a hand that has far to go
+            sh_=np.array([sd*(.05*cl_(ox)-.15*cl_(-ox*1.2)-.05*cl_(v1[2])),-.15*cl_(-v1[1])+.07*cl_(v1[1]),.19*cl_(v1[2]*1.1)*cl_(l_*1.6)])*min(1.,l_*1.3)+v1*.16*cl_((l_-.84)/.25); S=S0+Rc@(sh_*b.arm)
+            W0=W; e_=np.array(P.eL if sd<0 else P.eR,float); am=c.aim.get(i)
+            if tuple(np.round(e_,3))==tuple(np.round(POSE['eL' if sd<0 else 'eR'],3)):      # nobody said where the elbow goes: down and out in front of the body, out and low under a raised arm, back beside a hanging one
+                up_a=cl_(v1[2]/.55); fr_a=cl_((-v1[1]-.25)/.45)*(1-up_a); cr_a=cl_(-ox/.45)*(1-up_a); e_=Rc@(np.array([sd*.42,.92,-.22])*(1-up_a)*(1-max(fr_a,cr_a))+np.array([sd*.60,.18,-.85])*fr_a+np.array([sd*.95,-.05,-.55])*cr_a+np.array([sd*.90,.30,-.45])*up_a)
+            e_=e_/(np.linalg.norm(e_)+1e-9)
             if am and am['w']>.02:      # the elbow goes where the wrist does not have to break
                 f_=-am['R'][:,2]; ax=W-S; ax=ax/(np.linalg.norm(ax)+1e-9); q_=W-f_*1.07*b.arm-S; q_=q_-ax*(q_@ax); l_=np.linalg.norm(q_)
                 if l_>.05: q_=q_/l_; q_=q_*np.array([1,1,1. if q_[2]<.2 else .45]); q_[0]=q_[0] if q_[0]*sd>-.25 else -.25*sd; e_=e_*(1-.80*am['w'])+q_*(.80*am['w']*min(1,l_*1.6))
             E,W=ik(S,W,1.09*b.arm,1.07*b.arm,e_+c.elb[i]); c.short[i]=np.array(W0)-W; c.sew[i]=(S,E,W); pts=limb(S,E,W,44,9); u=np.linspace(0,1,len(pts)); fl=(lambda q:q) if sd>0 else (lambda q:np.stack([1-q[...,0],q[...,1]],-1)); aw=b.aw
+            # the wrist: a round joint. The hand looks along dL/dR, or along the forearm; how it is rolled comes from nature when nobody says it: palms to the thighs when the arms hang,
+            # to the ground in front, to the people when they are raised
+            fo=W-E; fo=fo/(np.linalg.norm(fo)+1e-9); hd=P.dL if sd<0 else P.dR; d=fo.copy() if hd is None else np.array(hd,float); d/=np.linalg.norm(d); am=c.aim.get(i); ro,be=(P.rL,P.bL) if sd<0 else (P.rR,P.bR)
+            q=Vector(d).to_track_quat('-Z','Y'); wn=1. if hd is None else cl_((-d[2]-.50)/.35) if abs(ro)<1e-3 else 0.
+            if wn>0:
+                u_=cl_((d[2]-.05)/.45); n_=np.array([-sd,.18,0.])*max(.22,-d[2])*(1-u_)+np.array([0,0,-1.])*(1-abs(d[2]))*1.1*(1-u_)+np.array([0,-1.,0])*u_; n_=n_-d*(n_@d); n_/=np.linalg.norm(n_)+1e-9; q=q.slerp(Matrix(np.stack([np.cross(-n_,-d),-n_,-d],1)).to_quaternion(),wn)
+            q=q@Euler((be,0,ro)).to_quaternion(); Hd=c.hand[i]; kd=P.kL if sd<0 else P.kR; pk=isinstance(kd,str) and kd=='pocket'; kd='flat' if pk else kd
+            if am: q=q.slerp(Matrix(am['R']).to_quaternion(),am['w']) if am['w']<1 else Matrix(am['R']).to_quaternion(); kd=am['F']()
+            po=np.array(q.to_matrix())@np.array([0,0,-1.]); an=math.acos(max(-1,min(1,float(fo@po)))); lim=1.20; c.wrist[i]=an
+            if an>lim and not(am and am['P'] is not None and am['w']>.5): x_=np.cross(po,fo); x_=x_/(np.linalg.norm(x_)+1e-9); q=Matrix.Rotation(an-lim,3,Vector(x_)).to_quaternion()@q; c.wrist[i]=lim       # no wrist bends further
+            yh=np.array(q.to_matrix())[:,1]*sd; yh=yh-fo*(yh@fo); tw=np.array([1.,0,0])*.40+yh*.60; tw=tw if np.linalg.norm(tw-fo*(tw@fo))>.12 else np.array([1.,0,0]); hq=q      # the forearm turns more than half of the way with the hand
             wat=i==0 and 'watch' in c.on; c0=E+(W-E)*(1-.31/max(.6,np.linalg.norm(W-E))); cu=c0 if wat else W      # the sleeve leaves room for the watch
-            if i==0: aad(sweep(np.linspace(c0-(W-E)*.10,W-(W-E)*(0 if wat else .08),5),.126*b.hand,m=20,cap=(.2,.2)),'skin')      # the wrist itself; without a watch it stays inside the sleeve
+            if i==0: aad(sweep(np.linspace(c0-(W-E)*.10,W-(W-E)*(0 if wat else .08),5),.128*b.hand,m=20,cap=(.2,.2)),'skin')      # the wrist itself; without a watch it stays inside the sleeve
             if sty=='long':
-                ua=np.linspace(S,E,16); fa=np.linspace(E,cu,18); G=sweep(ua,np.interp(np.linspace(0,1,16),[0,.35,1],[.300,.300,.278])*aw,m=36,side=(1,0,0),cap=(1,1)); aad(G,'slv',fl(np.clip(uvgrid(G,-.10,.50),0.,.996))); G=sweep(fa,np.interp(np.linspace(0,1,18),[0,.30,.62,.80,.86,1],[.280,.278,.240,.202,.180,.184])*aw,m=36,side=(1,0,0),cap=(1,.22)); aad(G,'slv',fl(np.clip(uvgrid(G,.42,1.03),0.,.996)))
+                ua=np.linspace(S,E,16); fa=np.linspace(E,cu,18); G=sweep(ua,np.interp(np.linspace(0,1,16),[0,.35,1],[.300,.300,.278])*aw,m=36,side=(1,0,0),cap=(1,1)); aad(G,'slv',fl(np.clip(uvgrid(G,-.10,.50),0.,.996))); G=sweep(fa,np.interp(np.linspace(0,1,18),[0,.30,.80,.85,.88,1],[.280,.280,.268,.256,.238,.240])*aw,m=36,side=tw,cap=(1,.16)); aad(G,'slv',fl(np.clip(uvgrid(G,.42,1.03),0.,.996)))
             else:
                 cut=.46 if sty=='short' else .60; aad(sweep(pts,np.interp(u,[0,.5,1],[.24,.215,.18])*aw*(1.05 if sty=='rolled' else 1),m=16),'skin'); j=max(4,int(len(pts)*cut)); q=pts[:j]; t=np.linspace(0,1,j); G=sweep(q,np.interp(t,[0,.2,1],[.30,.35,.37 if sty=='short' else .33])*aw*(1.05 if sty=='short' else 1),m=22,cap=(1,.05)); aad(G,'top2')
                 if sty=='rolled': d=q[-1]-q[-3]; d/=np.linalg.norm(d); aad(sweep(np.linspace(q[-1]-d*.16,q[-1]+d*.05,4),.375*aw,m=22,cap=(.3,.3)),'top2')
-            d=pts[-1]-pts[-4]; d/=np.linalg.norm(d); hd=P.dL if sd<0 else P.dR; am=c.aim.get(i)
-            if hd is not None: d=np.array(hd,float); d/=np.linalg.norm(d)
-            ro,be=(P.rL,P.bL) if sd<0 else (P.rR,P.bR); q=Vector(d).to_track_quat('-Z','Y')
-            if hd is None and d[2]>.15:      # a raised hand shows its palm to whoever stands in front
-                y_=np.array([0,1.,0])-d*d[1]; y_/=np.linalg.norm(y_)+1e-9; z_=-d; q=q.slerp(Matrix(np.stack([np.cross(y_,z_),y_,z_],1)).to_quaternion(),min(1.,(d[2]-.15)/.35))
-            q=q@Euler((be,0,ro)).to_quaternion(); Hd=c.hand[i]; kd=P.kL if sd<0 else P.kR
-            pk=isinstance(kd,str) and kd=='pocket'; kd='flat' if pk else kd
-            if am: q=q.slerp(Matrix(am['R']).to_quaternion(),am['w']) if am['w']<1 else Matrix(am['R']).to_quaternion(); kd=am['F']()
-            fo=W-E; fo=fo/(np.linalg.norm(fo)+1e-9); po=np.array(q.to_matrix())@np.array([0,0,-1.]); an=math.acos(max(-1,min(1,float(fo@po)))); lim=1.15; c.wrist[i]=an
-            if an>lim and not(am and am['P'] is not None and am['w']>.5): x_=np.cross(po,fo); x_=x_/(np.linalg.norm(x_)+1e-9); q=Matrix.Rotation(an-lim,3,Vector(x_)).to_quaternion()@q; c.wrist[i]=lim       # no wrist bends further
-            kd=('relax','relax2','loose')[(sum(map(ord,c.name))+i*2+int(P.rot*3))%3] if isinstance(kd,str) and kd=='relax' and hands.N==3 else kd; ky=kd if isinstance(kd,(str,tuple)) else tuple(np.round(kd,3))
+            q=hq; kd=('relax','relax2','loose')[(sum(map(ord,c.name))+i*2+int(P.rot*3))%3] if isinstance(kd,str) and kd=='relax' and hands.N==3 else kd; ky=kd if isinstance(kd,(str,tuple)) else tuple(np.round(kd,3))
             if ky!=c.kh[i]: Hd.set(hands.grids(kd,sd<0),.55); c.kh[i]=ky
-            Hd.o.location=pts[-1]+(pts[-1]-pts[-3])/np.linalg.norm(pts[-1]-pts[-3])*(.05*b.hand if not (am and am['P'] is not None) else 0); Hd.o.rotation_mode='QUATERNION'; Hd.o.rotation_quaternion=q; Hd.o.scale=(1.08*b.hand if not pk else .02,)*3; c.wr.append((np.array(Hd.o.location),np.array(q.to_matrix())))
+            Hd.o.location=W+(fo*.075*b.hand if not (am and am['P'] is not None) else 0); Hd.o.rotation_mode='QUATERNION'; Hd.o.rotation_quaternion=q; Hd.o.scale=(1.08*b.hand if not pk else .02,)*3; c.wr.append((np.array(Hd.o.location),np.array(q.to_matrix())))
             if wat:
-                c.wear_watch(getattr(c,'clockt',(10,10,36))); z_=(W-E)/np.linalg.norm(W-E); y_=np.array(q.to_matrix())[:,1]; y_=y_-z_*(y_@z_); y_/=np.linalg.norm(y_)+1e-9; w_=c.watch.o; w_.location=W-z_*.115; w_.rotation_mode='QUATERNION'; w_.rotation_quaternion=Matrix(np.stack([np.cross(y_,z_),y_,z_],1)).to_quaternion(); w_.scale=(.95*b.hand,)*3
+                c.wear_watch(getattr(c,'clockt',(10,10,36))); z_=(W-E)/np.linalg.norm(W-E); y_=np.array(q.to_matrix())[:,1]; y_=y_-z_*(y_@z_); y_/=np.linalg.norm(y_)+1e-9; w_=c.watch.o; w_.location=W-z_*.115; w_.rotation_mode='QUATERNION'; w_.rotation_quaternion=Matrix(np.stack([np.cross(y_,z_),y_,z_],1)).to_quaternion(); w_.scale=(.94*b.hand,)*3
             if c.near:
                 N_=c.handn[i]
                 if ky!=c.khn[i]: N_.set(hands.near(kd,sd<0),.55); c.khn[i]=ky
