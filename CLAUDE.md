@@ -98,6 +98,11 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
   - The Boy: bigger head, shorter soft body, thicker round fingers, big glossy eyes (`er=1.42`). The other 12 have the new lines, light and hands, but still their old bodies until the owner says yes.
   - `lookdev/` is the test studio (t: pictures, g: grips, c: the cast). Run it after every change to people: `FILM=lookdev DRAFT=1 WIDTH=1280 python studio/look.py t1-c4 out.jpg`.
 
+- 2026-12-28, after the pictures of the new Boy: **his look is approved, keep it.** A thing must be held as a real human holds it, no arm turned the wrong way (the book and the bat were wrong). `grasp.twist` measures it, `studio/check.py` reports `TWIST`. A closed book: `('book',hand,'main')` = fingers behind it, thumb in front; `'side'` = carried under the arm. A bat: blade up (`(180,18,0)`).
+- 2026-12-28: **the 12 other sheet people are only examples of a type.** Make new people for every story (see the end of `extras.py`), do not work on the old ones, do not use exactly the same person again and again.
+- 2026-12-28: new topic, new places every time, built so that a later long film can use them. First 1-minute film: `door/` (example of the newest way).
+- No speech model at hand? `studio/pauses.py` finds the time of the words from the breaths.
+
 ## Continuity: check before rendering
 Go through the shots in order and write down, for each person: shoes and clothes, what is in which hand, tears or injuries, where they stand. After something is lost, given or stolen it must be so in every later shot. Clock time (`clock=(h,m)` in a shot) must fit the scene. Anything thrown, played or held moves together with the hand (`loop=`). Look at three moments of every shot, not one.
 

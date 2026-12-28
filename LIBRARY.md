@@ -92,3 +92,12 @@ Pictures over the film: `hud=(inches before, after[, when])`, a tailor's tape in
 - People: boyk (hero in socks), motherb (Mother without her sweater), babe (hero as a baby), mayor, baldy, ply0-5 (players), doc.
 - **Somebody one can see through**: `ghost=dict(mother=.4)` on a shot (a number or f(q,t)), `glow=.42` makes the person shine like light. Also for things: `ghost={'iceb':.5}`.
 - A long neck: `k=[(.2,.7,dict(hz=26.))]`. A giant: `sc=4.2`.
+
+## Behind the red door (film `door`, 2026-12-28)
+![places](library/place_door.jpg)
+
+Places in `engine/farland.py` (set / moods): `dune` desert camp with tent, oasis, palms (day gold night) · `snowstop` a little station in deep snow (night dawn) · `teahill` tea terraces above the clouds; look to the south (dawn day) · `toyshop` a toymaker's workshop (lamp day) · `study` sitting room with a fire, two armchairs, a chess table (lamp day). `stat(name,...)` puts any thing of `things.py` into a place for good.
+
+People in `extras.py`, made like the new Boy: `trader` (turban, beard), `snowkid` (bobble hat, braids, mittens), `toyman` (old toymaker), `dada` (grandfather, flat cap, grey beard), `picker picker2 picker3` (tea pickers). New hair: `turban bobble flatcap kerchief tufts`, and `beard='short|full'`.
+
+Things and helpers in `engine/doorway.py`: `door(at,r=,a=how far open,deep=1)` the red door with his bedroom behind it (`deep=1` for somebody who stands in it) · `camel_(at,up=(q0,q1))` a camel that chews, kneels, gets up · `snowfall()` · `onback(thing,who)` · `paint()` a doll whose smile is painted · things `toast goggles ropecoil brush chess kingw kingb knightw pawnw basketb saddle camst`.

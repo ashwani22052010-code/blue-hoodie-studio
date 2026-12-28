@@ -2,6 +2,7 @@
 Every chat reads this before making a film and works towards it without being told. `[ ]` open, `[x]` shown in the film `touch/` and checked there (the owner's word counts more), `[~]` only partly, see the end. When the owner names a fault, add it here **and** as a check in `studio/`, so that it cannot come back.
 
 **A Hands**: [x] 1 each finger bends on its own until it touches the thing, never through it, never in the air · [x] 2 the thumb presses from the other side · [x] 3 an own grip for cup, plate, rope, ball, bat, pen, book, phone, bag, umbrella · [x] 4 holding a hand, hand on a shoulder, wiping a tear, a hug · [x] 5 the thing turns with the hand · [x] 6 reach, open, close, lift; and put down · [x] 7 two hands, weight · [x] 8 empty hands live, shapes blend, no jumps
+· [x] 8b no wrung wrist or forearm, things are held as people hold them (owner, 2026-12-28; check `TWIST`)
 **B Head and face**: [x] 9 soft turns, nods · [x] 10 eyes on what the hand takes · [x] 11 lips, brows and cheeks speak together
 **C Body**: [x] 12 shoulders, hips and knees move with the arms · [~] 13 the whole way of sitting down, getting up, bending, turning · [~] 14 cloth, hair and bag swing
 **D Walk**: [x] 15 heel, then toe, no sliding · [x] 16 everybody has an own walk (child, grandpa, mother, sad, happy, late) · [x] 17 start, stop, turn, stairs

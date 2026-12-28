@@ -9,7 +9,8 @@
 | light | **harbour (day, dusk, night, dawn), cliff road, lighthouse stairs, lamp room, keeper's cottage, open sea at night** |
 | mom | **jungle bedroom, the moon, a stadium at night, above the clouds, the family's house and lane (day, grey, gold, night), the lane with the money tree**; again: home, bedroom, school yard, classroom, harbour, open sea, lighthouse (the story needed them) |
 | drift | **old cinema, hilltop windmill (gold, dusk), starry observatory (night)**; again: bedroom (`den`) |
+| door | **desert camp (day, night), snow station (night), tea terraces above the clouds, a sitting room with a fire**; again: bedroom (`den`, the door stands in it) |
 
 In the reference clips (never build these): alpine games with a climbing wall and a water course, cable car, sports track, autumn avenue, flea market, bathroom and staircase of a town house, school bus with a destination board, container port, boardroom, manor study, limousine, street of hat shops, school toilets.
 
-Ideas nobody has used yet: airport and cockpit, night train in the snow, desert with a caravan, jungle tree house, underwater wreck, hot air balloons, ice rink, circus behind the curtain, tea garden in the hills, salt lake, river boat market, toy workshop, volcano, planetarium, space station.
+Ideas nobody has used yet: airport and cockpit, jungle tree house, underwater wreck, hot air balloons, ice rink, circus behind the curtain, salt lake, river boat market, volcano, planetarium, space station.
