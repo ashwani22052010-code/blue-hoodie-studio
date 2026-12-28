@@ -1,0 +1,44 @@
+{
+"b05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 154,
+"dur": 6.56,
+"heard": " In the box, there's a watch.  It doesn't tick, the hands don't move,  but there's a little button on top."
+},
+"c14": {
+"score": 0.91,
+"match": 1.0,
+"f0": 0,
+"dur": 1.28,
+"heard": " Click Goal."
+},
+"f01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 137,
+"dur": 8.96,
+"heard": " He was young when he found it.  And at first, he did exactly what you did.  Cake, naps.  Once, he stole an apple.  He felt bad about it for a week."
+},
+"g09": {
+"score": 0.96,
+"match": 0.96,
+"f0": 164,
+"dur": 2.72,
+"heard": " They had one hour, and he made it last 10 years."
+},
+"h08": {
+"score": 0.93,
+"match": 1.0,
+"f0": 110,
+"dur": 0.64,
+"heard": " click."
+},
+"j02": {
+"score": 0.98,
+"match": 1.0,
+"f0": 171,
+"dur": 1.6,
+"heard": " Sit with me for a minute."
+}
+}
