@@ -1,0 +1,37 @@
+{
+"c03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 139,
+"dur": 3.84,
+"heard": " The camel looks at you.  Then she looks at your birthday apple."
+},
+"e02": {
+"score": 0.99,
+"match": 1.0,
+"f0": 128,
+"dur": 9.12,
+"heard": " Snow, a little station in the mountains, one lamp, one bench, and a girl in a yellow hat  who missed the last train."
+},
+"g05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 134,
+"dur": 10.08,
+"heard": " Who are you playing with? you ask.  He looks at the empty chair for a long time.  I don't know, he says.  But I set it for two.  Every single night."
+},
+"i07": {
+"score": 1.0,
+"match": 1.0,
+"f0": 136,
+"dur": 2.72,
+"heard": " You said you'd be right back, she says."
+},
+"j08": {
+"score": 0.97,
+"match": 1.0,
+"f0": 123,
+"dur": 7.36,
+"heard": " Eleven minutes, she says.  You were eleven minutes late.  I've waited fifty years to tell you that."
+}
+}
