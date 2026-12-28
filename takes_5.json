@@ -1,0 +1,37 @@
+{
+"b01": {
+"score": 0.97,
+"match": 0.97,
+"f0": 147,
+"dur": 7.36,
+"heard": " It starts on your 12th birthday.  Your old bedroom door has a hole in it.  The hole has the exact shape of your little sister."
+},
+"d09": {
+"score": 0.94,
+"match": 0.94,
+"f0": 148,
+"dur": 7.52,
+"heard": " You get an astronaut. He's been alone up there for 200 days. Both his hands are full,  and his nose is itching."
+},
+"f05": {
+"score": 0.98,
+"match": 1.0,
+"f0": 125,
+"dur": 4.32,
+"heard": " There was a word for it.  It's on the tip of your tongue.  It smells of onions."
+},
+"h07": {
+"score": 0.97,
+"match": 1.0,
+"f0": 123,
+"dur": 5.6,
+"heard": " He puts his hand on the red door, and he says it out loud,  I need you, please, find her."
+},
+"i19": {
+"score": 1.0,
+"match": 1.0,
+"f0": 137,
+"dur": 7.84,
+"heard": " The train is already moving. So she doesn't ask your name.  She just looks at your blue hoodie, as if she wants to learn it by heart."
+}
+}
