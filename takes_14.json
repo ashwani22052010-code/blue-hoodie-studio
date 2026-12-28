@@ -1,0 +1,44 @@
+{
+"b10": {
+"score": 1.0,
+"match": 1.0,
+"f0": 152,
+"dur": 6.72,
+"heard": " You press again, click, the tea lands in the cup, your sister lands on the floor, and she  screams, who tickled me?"
+},
+"d03": {
+"score": 0.95,
+"match": 0.97,
+"f0": 123,
+"dur": 12.16,
+"heard": " So you sit on your bed, and you add it up, the 9 hours of sleep, the long walks, all the  afternoons when you stop the world, just because you didn't feel like homework."
+},
+"f06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 132,
+"dur": 6.56,
+"heard": " Then came the night of the big storm.  A boat was sinking, far out at sea.  Nobody could reach it."
+},
+"g14": {
+"score": 0.89,
+"match": 1.0,
+"f0": 97,
+"dur": 8.16,
+"heard": " Until one evening, she stopped, and she took his face in her hands.  It's enough now my love, she said.  They're all waiting for us."
+},
+"h13": {
+"score": 1.0,
+"match": 1.0,
+"f0": 150,
+"dur": 6.88,
+"heard": " Your hands hurt? Your shoes don't fit anymore.  You don't count the days? You don't care what it costs?"
+},
+"j07": {
+"score": 1.0,
+"match": 1.0,
+"f0": 163,
+"dur": 3.68,
+"heard": " And the kitten? The kitten has found a small wooden box."
+}
+}
