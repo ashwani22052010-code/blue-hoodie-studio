@@ -1,0 +1,37 @@
+{
+"a05": {
+"score": 0.92,
+"match": 1.0,
+"f0": 107,
+"dur": 8.16,
+"heard": " You'll forget it.  And in the morning, somebody you love will be gone.  And nobody in your house will remember  that she was ever there."
+},
+"d08": {
+"score": 0.96,
+"match": 0.96,
+"f0": 138,
+"dur": 10.08,
+"heard": " You get a tea picker whose basket is bigger than she is.  You carry it up all 400 steps.  At the top, she gives you a tin of tea.  For somebody who's cold, she says."
+},
+"f04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 143,
+"dur": 7.36,
+"heard": " There's a nail in the wall where a picture should be.  There's a chair with coats on it that nobody ever sits in."
+},
+"h06": {
+"score": 0.98,
+"match": 1.0,
+"f0": 126,
+"dur": 7.36,
+"heard": " Your grandpa has never asked anybody for anything, not for help, not even for the salt."
+},
+"i18": {
+"score": 0.99,
+"match": 1.0,
+"f0": 130,
+"dur": 8.48,
+"heard": " He helps her up. She turns round.  Aren't you coming?  You shake your head.  We'll meet, you say.  Just not for a while."
+}
+}
