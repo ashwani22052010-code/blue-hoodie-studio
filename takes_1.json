@@ -1,0 +1,44 @@
+{
+"a02": {
+"score": 0.91,
+"match": 1.0,
+"f0": 105,
+"dur": 4.0,
+"heard": " They're all screaming the same word.  Six."
+},
+"c06": {
+"score": 0.96,
+"match": 1.0,
+"f0": 119,
+"dur": 6.08,
+"heard": " The cows are lovely.  The cows have only one question.  Where does all the milk go?"
+},
+"e08": {
+"score": 1.0,
+"match": 1.0,
+"f0": 143,
+"dur": 2.4,
+"heard": " You nod. It's the wrong answer."
+},
+"g09": {
+"score": 1.0,
+"match": 1.0,
+"f0": 140,
+"dur": 3.68,
+"heard": " You look up, but Mia is already walking away."
+},
+"i10": {
+"score": 0.95,
+"match": 1.0,
+"f0": 189,
+"dur": 5.6,
+"heard": " You run across their backs.  Sorry, sorry, sorry.  Mind my hip, says number four."
+},
+"k07": {
+"score": 0.95,
+"match": 1.0,
+"f0": 114,
+"dur": 10.08,
+"heard": " That Monday, an old dog heard your steps on the path.  He looked at the bowl and very slowly,  with his nose, he pushed it.  Exactly there."
+}
+}
