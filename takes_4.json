@@ -1,0 +1,44 @@
+{
+"a05": {
+"score": 0.98,
+"match": 1.0,
+"f0": 127,
+"dur": 7.52,
+"heard": " And when you find out what your grandpa did with that watch, you will never again say  these four words.  I don't have time."
+},
+"c09": {
+"score": 0.9,
+"match": 1.0,
+"f0": 100,
+"dur": 6.24,
+"heard": " It's beautiful and it's so quiet that the only sound in the whole city is you."
+},
+"e05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 148,
+"dur": 2.56,
+"heard": " You found it, says a voice behind you."
+},
+"g04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 144,
+"dur": 6.08,
+"heard": " She wasn't afraid. She only looked at him, and she said, I just wish we'd had a little  more time."
+},
+"h03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 153,
+"dur": 6.72,
+"heard": " Sit with me for a minute. He's asked you every single Sunday, and every single Sunday you didn't have time."
+},
+"i05": {
+"score": 0.87,
+"match": 1.0,
+"f0": 93,
+"dur": 3.2,
+"heard": " No, you say that was cheap."
+}
+}
