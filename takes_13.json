@@ -1,0 +1,44 @@
+{
+"b09": {
+"score": 1.0,
+"match": 1.0,
+"f0": 148,
+"dur": 4.16,
+"heard": " You walk around her, twice.  You tickle her foot, nothing."
+},
+"d02": {
+"score": 0.99,
+"match": 1.0,
+"f0": 130,
+"dur": 7.84,
+"heard": " Your mom measures you against the door.  Then she measures you again.  That's not possible, she says.  You were this tall last week."
+},
+"f05": {
+"score": 0.91,
+"match": 0.98,
+"f0": 110,
+"dur": 7.68,
+"heard": " he sat down on the pavement, and he shook, for three hours. That little boy, was your dad.  And your dad never knew."
+},
+"g13": {
+"score": 1.0,
+"match": 1.0,
+"f0": 146,
+"dur": 2.88,
+"heard": " and they grew old together, and that's all she'd ever wanted."
+},
+"h12": {
+"score": 1.0,
+"match": 1.0,
+"f0": 134,
+"dur": 7.2,
+"heard": " You talk to him the whole way.  You tell him everything.  School, the match, the kitten, all the things he'd asked about, every Sunday."
+},
+"j06": {
+"score": 0.89,
+"match": 0.95,
+"f0": 109,
+"dur": 4.64,
+"heard": " The huck on the wall is ticking.  You've never liked that sound so much."
+}
+}
