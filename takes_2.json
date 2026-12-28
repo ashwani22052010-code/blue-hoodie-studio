@@ -1,0 +1,44 @@
+{
+"a03": {
+"score": 0.99,
+"match": 1.0,
+"f0": 128,
+"dur": 5.44,
+"heard": " You could win every game, you could eat every cake, and you could finally get enough sleep before school."
+},
+"c07": {
+"score": 0.99,
+"match": 1.0,
+"f0": 131,
+"dur": 7.04,
+"heard": " At seven, your alarm rings.  Click.  You sleep for nine more hours.  Click.  It's still seven o'clock."
+},
+"e03": {
+"score": 0.97,
+"match": 1.0,
+"f0": 122,
+"dur": 8.8,
+"heard": " The second photo, the same wedding, the same suit,  one hour later, and his hair is white."
+},
+"g02": {
+"score": 0.99,
+"match": 1.0,
+"f0": 129,
+"dur": 3.2,
+"heard": " He doesn't answer.  He looks at the empty chair by the window."
+},
+"h01": {
+"score": 0.93,
+"match": 1.0,
+"f0": 110,
+"dur": 4.64,
+"heard": " you don't say anything for a long time."
+},
+"i03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 145,
+"dur": 2.24,
+"heard": " Two weeks, you say?  Maybe three?"
+}
+}
