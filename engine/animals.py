@@ -40,8 +40,9 @@ class Hd:
     def eye(h,x,y,z,r,A,skin,ic='iri',lash=0,big=1.):
         """r (depth, width, height); A: gaze (side, up), lid 0..1"""
         gy,gz=A['gy'],A['gz']; dx,ry,rz=r; l=min(1.,max(.02,A['lid']))
-        h.b((x,y,z),r,'scl',.6); h.b((x+dx*.62,y+gy*ry*.42,z+gz*rz*.35),(dx*.62,ry*.70*big,rz*.74*big),ic,.05); h.b((x+dx*1.08,y+gy*ry*.42+ry*.20,z+gz*rz*.35+rz*.30),(dx*.24,ry*.20,rz*.20),'scl',0,None,8,10); h.b((x+dx*1.10,y+gy*ry*.42-ry*.18,z+gz*rz*.35-rz*.28),(dx*.16,ry*.10,rz*.10),'scl',0,None,6,8)
+        h.b((x,y,z),r,'scl',.6); h.b((x+dx*.62,y+gy*ry*.42,z+gz*rz*.35),(dx*.62,ry*.70*big,rz*.74*big),ic,.05); hi=dx*(1.08 if l<.8 else -.6); h.b((x+hi,y+gy*ry*.42+ry*.20,z+gz*rz*.35+rz*.30),(dx*.24,ry*.20,rz*.20),'scl',0,None,8,10); h.b((x+hi,y+gy*ry*.42-ry*.18,z+gz*rz*.35-rz*.28),(dx*.16,ry*.10,rz*.10),'scl',0,None,6,8)
         h.b((x+dx*.10,y,z+rz*(1.02-.98*l)),(dx*1.22,ry*1.16,rz*(.16+1.04*l)),skin,.55)
+        cx=x+dx*1.34 if l>.8 else x-dx; h.w([(cx-dx*.35,y-ry*.95,z+rz*.02),(cx,y-ry*.45,z-rz*.30),(cx+dx*.03,y,z-rz*.40),(cx,y+ry*.45,z-rz*.30),(cx-dx*.35,y+ry*.95,z+rz*.02)],.022,'nos',.0,m=6)      # shut: one soft line
         if lash: s=1 if y>0 else -1; [h.w([(x+dx*.6,y+s*ry*(.7+.15*j),z+rz*(.55-.30*j)),(x+dx*.5,y+s*ry*(1.5+.1*j),z+rz*(.95-.35*j))],[.028,.006],'nos',.05,m=6) for j in range(2)]
 def legs4(F,z,ph,amp,lf,col,paw,k,gal=0,wide=.30):
     """F: (x,side) of the four hips; walking or galloping"""
@@ -100,7 +101,7 @@ def catg(P,pose='sit',ph=0.,A=None):
     if j>.06: h.b((.56,0,-.33-.06*j),(.13,.12,.03+.12*j),'mou',.4); h.b((.60,0,-.38-.12*j),(.09,.08,.03),'tong',.1)
     h.b((.46,0,-.40-.16*j),(.20,.17,.08),l,.45)
     for q in(-1,1):
-        h.eye(.47,q*.27,.12,(.12,.175,.185),A,c,'nos'); h.b((.525,q*.27+A['gy']*.05,.12),(.072,.138,.150),P['i'],.05); h.b((.590,q*.27+A['gy']*.06,.12),(.035,.055,.125),'nos',.0); h.b((.625,q*.27+.05,.18),(.015,.032,.035),'scl',0,None,6,8); l_=min(1.,max(.02,A['lid'])); h.b((.51,q*.27,.12+.185*(1.02-.98*l_)),(.158,.21,.185*(.16+1.04*l_)),c,.55)
+        h.eye(.47,q*.27,.12,(.12,.175,.185),A,c,'nos'); h.b((.525,q*.27+A['gy']*.05,.12),(.072,.138,.150),P['i'],.05); sh=0. if A['lid']<.8 else -.2; h.b((.590+sh,q*.27+A['gy']*.06,.12),(.035,.055,.125),'nos',.0); h.b((.625+sh,q*.27+.05,.18),(.015,.032,.035),'scl',0,None,6,8); l_=min(1.,max(.02,A['lid'])); h.b((.51,q*.27,.12+.185*(1.02-.98*l_)),(.158,.21,.185*(.16+1.04*l_)),c,.55)
         h.w([(-.08,q*.40,.34),(-.06,q*.48,.70),(-.04,q*.50,.98)],[.25,.16,.02],c,.8,[.11,.08,.02],12); h.w([(.03,q*.41,.38),(.03,q*.48,.68),(.02,q*.50,.86)],[.15,.09,.015],'ros',.1,[.05,.04,.01],10); h.b((.44,q*.29,.40+.4*A['brow']),(.03,.12,.020),e,.12,Rm(0,0,-q*A['slope']))
         [h.w([(.54,q*.24,-.15-.05*i),(.48,q*.70,-.10-.13*i),(.34,q*1.05,-.12-.22*i)],[.014,.012,.005],'scl' if c!='lun' else 'nos',.03,m=5) for i in range(3)]
     return g+h.g
@@ -205,7 +206,7 @@ def act(kind,fn,neck):
             j=_talk(talk,q,t) if jaw is None else jaw; A['jaw']=max(j,.42+.12*S(t*13) if ps=='run' and kind=='dog' else 0); A['yaw']+=.02*S(t*23)*shake; bl=1. if (t*.31+sd*.137)%1<.030 else 0.; A['lid']=max(bl,min(1.,(P.get('lid',.15) if lid is None else 0)+(fb[2] if lid is None else keyed(lid,q,float)))); wg=dict(happy=1.,love=.8,proud=.5,run=.5).get(f if isinstance(f,str) else 'calm',.12) if wag is None else wag; A['wag']=(t*15+sd) if wg>.4 else S(t*2+sd)*wg*3; A['flap']=(.32+.22*S(d*3.1/K)) if ps=='run' else .02*S(t*5)
             H=hop*abs(S(t*9)); k_=ph(q) if callable(ph) else (d/((4.6 if ps=='run' else 2.3)*K) if ps in('run','walk','swim') else t*(3.6 if v==1. else 3.6*v)+sd*.17); g=fn(P,ps,k_,A)
             live(T,who or kind,g,Matrix.Translation((x+shake*.03*S(t*41),y,zz+H))@Matrix.Rotation(rr,4,'Z')@Matrix.Rotation(-lean,4,'Y'),K)
-        fx.afloat=1; return fx
+        p0=pose if isinstance(pose,str) else (pose[-1][1] if pose else 'sit'); at0=(to if to else at(.5) if callable(at) else at); K=s*P.get('s',1.); hx,hz=neck.get(p0,neck['*']); r0=(r(.5) if callable(r) else r) if not to else math.atan2(to[1]-at[1],to[0]-at[0]); fx.afloat=1; fx.kind=kind; fx.head=(at0[0]+hx*K*C(r0),at0[1]+hx*K*S(r0),(z(.5) if callable(z) else z)+hz*K); fx.k=K; return fx
     return make
 def keyed_pose(p,q):
     if isinstance(p,str): return p

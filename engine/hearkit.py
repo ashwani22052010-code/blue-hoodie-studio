@@ -11,17 +11,16 @@ from PIL import Image as PIMG,ImageDraw as ID_
 S,C=math.sin,math.cos
 add('mia',b=_g(leg=.72,tor=.76,w=.80),sc=1.06,top='#F2715C',cloth='sweater',slv='rib',pants='#3F6EA8',legs='straight',shoe='#F6F4FA',hair='mother',hairc='#7A3B2A',plain=1,cols=dict(tie='#F2C23C',clip='#F2C23C',bow='#7A3B2A',petal='#F2C23C',pin='#F2C23C',band='#7A3B2A'),lay=L1(lash=1,cx=.55,cy=-.34,bl=1.))
 close_fit(PEOPLE)
-COL.update(hdr='#2F7F86',hdr2='#256A72',hgl='#BFE0EE',brs='#E3AC3A',dbw='#D9383A',dbw2='#F6EFE0',wat='#9AD4EE',watd='#5FB0D8',rbl='#E2342E',rbl2='#FBE3DA',ntc='#8E6AD8',hrtc='#F2506A',key1='#E3AC3A',key2='#B8C0CC',tee='#FFFFFF',gum='#F08C98',tis='#5FB0C8',qlt='#5F8FD0',qlt2='#F2D489',brk1='#C98468',brk2='#B06C54',cap1='#E8DCC8',wirec='#2A2A36',jui='#F2A23C',jui2='#7FBF4E',strr='#F2506A',lsh='#8E6AD8',goldt='#F0B93A')
+COL.update(hdr='#2F7F86',hdr2='#256A72',hgl='#BFE0EE',brs='#E3AC3A',dbw='#D9383A',dbw2='#F6EFE0',dbi='#8E2230',wat='#9AD4EE',watd='#5FB0D8',rbl='#E2342E',rbl2='#FBE3DA',ntc='#8E6AD8',hrtc='#F2506A',key1='#E3AC3A',key2='#B8C0CC',tee='#FFFFFF',gum='#F08C98',tis='#5FB0C8',qlt='#5F8FD0',qlt2='#F2D489',brk1='#C98468',brk2='#B06C54',cap1='#E8DCC8',wirec='#2A2A36',jui='#F2A23C',jui2='#7FBF4E',strr='#F2506A',lsh='#8E6AD8',goldt='#F0B93A')
 def _name():
     from places import FT
-    im=PIMG.new('RGB',(1024,160),(217,56,58)); d=ID_.Draw(im)
-    for k in(0,512): d.text((k+256,78),'BISCUIT',font=FT('latin',104),fill=(255,246,226),anchor='mm')
+    im=PIMG.new('RGB',(1024,200),(217,56,58)); d=ID_.Draw(im); d.text((512,98),'BISCUIT',font=FT('latin',150),fill=(255,246,226),anchor='mm')
     return im
 def _note():
     im=PIMG.new('RGB',(900,640),(252,248,236)); d=ID_.Draw(im); r=np.random.default_rng(2); [d.line((20,y,880,y),fill=(196,214,236),width=3) for y in range(60,620,44)]
     for i in range(41): x,y=60+(i%7)*122+r.uniform(-8,8),70+(i//7)*94+r.uniform(-8,8); d.line([(x+j*9,y+18*S(j*1.7+i)) for j in range(7)],fill=(58,42,110),width=6); q=(x+76,y-6); d.ellipse((q[0]-12,q[1]-12,q[0]+2,q[1]+2),fill=(242,80,106)); d.ellipse((q[0]-2,q[1]-12,q[0]+12,q[1]+2),fill=(242,80,106)); d.polygon([(q[0]-12,q[1]-3),(q[0]+12,q[1]-3),(q[0],q[1]+14)],fill=(242,80,106))
     return im
-TEX.update(bname=lambda:_pil(_name()),hpage=lambda:_pil(_note())); COL.update(bname='#D9383A',hpage='#FCF8EC')
+TEX.update(bowlnm=lambda:_pil(_name()),hpage=lambda:_pil(_note())); COL.update(bowlnm='#D9383A',hpage='#FCF8EC')
 def hdoor():
     """the leaf: hinge at x=0, opens to +x 4.9 wide, 10.1 high; brass knob, a small window, a letter slot"""
     g=[box((4.86,.36,10.1),(2.45,0,5.08),'hdr',b=.06,ol=1.)]
@@ -30,8 +29,8 @@ def hdoor():
         g+=[(sweep(np.array([[4.35,y,4.9],[4.35,y+s*.30,4.9]]),.09,m=12),'brs',None,.4),(blob((4.35,y+s*.42,4.9),(.24,.20,.24),None,14,20),'brs',None,.7)]
     return g
 def dbowl(water=1):
-    g=[lathe([(.02,0),(1.02,0),(1.10,.05),(.86,.62),(.80,.66),(.72,.60),(.66,.20),(.02,.16)],'dbw',m=48,ol=1.)]; a=np.linspace(0,TAU,49); G=np.stack([np.stack([r*np.sin(a),-r*np.cos(a),a*0+z],1) for r,z in((1.052,.14),(.955,.38),(.905,.52))]); uv=np.stack([np.broadcast_to(a/TAU,(3,49)),np.array([[.06]*49,[.55]*49,[.94]*49])],-1); g.append((G,'bname',uv,.1))
-    if water: g.append(lathe([(.02,.50),(.71,.50)],'wat',m=36,ol=.3)); g.append((blob((-.22,-.2,.51),(.24,.07,.02),None,8,14),'dbw2',None,0))
+    g=[lathe([(.02,0),(1.02,0),(1.10,.05),(.86,.62),(.80,.66),(.74,.66)],'dbw',m=48,ol=1.),(blob((0,0,.655),(.70,.70,.035),None,14,40),'dbi',None,.5)]; x=np.linspace(-1,1,25); z=np.linspace(.13,.53,5); X,Z=np.meshgrid(x,z); R_=1.10-(Z-.05)*.421+.016; Q=np.stack([R_*np.sin(X*1.05),-R_*np.cos(X*1.05),Z],-1); g.append((sheet(Q[:,::-1],.012),'bowlnm',suv(np.clip(X/2+.5,.004,.996)[:,::-1],np.clip((Z-.13)/.40,.004,.996),flip=False,inner=(.02,.02)),.1))
+    if water: g.append((blob((0,0,.672),(.65,.65,.035),None,14,40),'wat',None,.3)); g.append((blob((-.22,-.2,.70),(.24,.07,.014),None,8,14),'dbw2',None,0))
     return g
 def rball(): return [(blob((0,0,0),(.42,.42,.42),None,24,36),'rbl',None,.9),(sweep(np.stack([.425*np.sin(np.linspace(0,TAU,41)),.425*np.cos(np.linspace(0,TAU,41)),np.zeros(41)],1),.035,.05,8,side=(0,0,1),cap=(0,0)),'rbl2',None,.1)]
 def hnote(): return [box((2.3,.10,1.6),(0,.06,0),'ntc',b=.06),page(2.2,1.5,'hpage','cream',.05,(0,-.02,0))]
@@ -56,7 +55,7 @@ def cwall():
         for i in range(8):
             if r.random()<.42: x=-4.2+i*1.16+(j%2)*.5; x<4.2 and g.append(box((1.02,.08,.42),(x,-.45,.32+j*.53),('brk2','brk1')[int(r.random()<.3)],b=.04,ol=.25))
     return g
-def wirep(): return [(sweep(np.array([[-1,0,0],[0,0,0],[1,0,0]]),.05,m=8),'wirec',None,.4)]
+def wirep(): return [(sweep(np.array([[-1,0,0],[0,0,0],[1,0,0]]),.085,m=10,side=(0,1,0)),'wirec',None,.5)]
 def juice(): return [box((.62,.44,.95),(0,0,0),'jui',b=.05,ex=8),box((.64,.46,.26),(0,0,-.18),'jui2',b=.04,ex=8,ol=.3),(blob((0,-.235,.18),(.17,.02,.17),None,10,16),'white',None,.2),(sweep(np.array([[.12,0,.45],[.14,0,.85],[.30,0,1.02]]),.045,m=8),'strr',None,.4)]
 def bigstraw(): return [(sweep(spl([(0,0,0),(0,0,1.7),(.05,0,2.0),(.65,0,2.25)],14),.07,m=10),'strr',None,.6)]
 def bolt(): return [(sheet(np.array([[[-.6,0,14],[.4,0,14]],[[.4,0,8.5],[1.2,0,8.6]],[[-.5,0,8.0],[.1,0,8.2]],[[.6,0,3.5],[1.0,0,3.6]],[[-.1,0,3.1],[.2,0,3.2]],[[.9,0,-2],[.92,0,-2]]],float),.05),'scl',None,0)]

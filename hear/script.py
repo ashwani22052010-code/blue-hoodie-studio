@@ -96,8 +96,8 @@ j03|quiet|At home, the bowl is still in the hall. The same way out, as in.
 j04|small, trembling|But then I'll never hear you again, you say.
 j05|old, warm, dry humour|You had eleven years, says Biscuit. For nine of them, you understood me very well. You don't need ears for that. You need a ball. And nine o'clock.
 j06|choked, whispering|Say something, you say. One last thing.
-j07|very slow, old, tender, the most important line|And he thinks about it, for a long time. Then he puts his head on your knee. And he says: there he is. My boy.
-j08|crying and laughing|You drink. It still tastes like an old tennis ball.
+j07|very slow, old, tender, the most important line|He thinks about it, for a long time. Then he puts his head on your knee. And he says: there he is. My boy.
+j08|storyteller, moved, dry|You drink. And it still tastes like an old tennis ball.
 j09|hushed, warm|And then it's quiet. He opens his mouth. And it's only a bark. And you know exactly, what it means.
 k01|bright, funny|Are you drinking, out of the dog bowl? says somebody behind you. It's Mia. And you understand every word!
 k02|breathless, then shy|Say something, you say. Say anything! And Mia turns red, up to her ears. Weather, she says.
