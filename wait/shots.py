@@ -23,8 +23,8 @@ MCAM=lambda:KA((6.4,.6,5.4),(6.9,1.8,5.2),(7.6,8.4,3.0),None,38)
 BEDB=lambda **k:{'boyk':P((.9,6.9),-H2,'asleep',lie=1,z=2.42,front=-.5,noblob=1,p=A_(aL=(-1.1,-.75,4.4),aR=(1.1,-.75,4.4),kL='relax',kR='relax',dL=(.2,-.3,-1),dR=(-.2,-.3,-1),ht=.35),**k)}
 B('a05',('',den(MCAM(),{},livefx=[MITF()],**NIG(23,10))),
  ('And in the morning',study(S_WIDE(),dict(grandpa=da('laughing',look='grandma'),grandma=ma('happy',look='grandpa')),livefx=HOMEY,**WARM())),
- ('will be gone',study(S_WIDE(),dict(grandpa=da('sad')),livefx=GONE,**COLD())),
- ('And nobody',study(S_PIC(),{},livefx=[when_(0,.42,GP),when_(.42,1.1,NL)],**COLD())),post=.75)
+ ('will be gone',study(S_WIDE(),dict(grandpa=da('sad')),livefx=GONE,**DULL())),
+ ('And nobody',study(S_PIC(),{},livefx=[when_(0,.42,GP),when_(.42,1.1,NL)],**DULL())),post=.75)
 # ================================================================ b: the new door
 HD_=put('holedoor',BD,0.,(0,0,-90)); UP2=A_(aL=(-1.45,-.35,8.3),aR=(1.45,-.35,8.3),kL='open',kR='open',dL=(-.1,-.1,1),dR=(.1,-.1,1),fL=(-.55,0,0),fR=(.55,0,0))
 B('b01',('',den(KA((-4.4,-6.4,5.8),(-3.4,-6.2,5.8),(5.6,-5.6,5.6),None,25),dict(boyk=P((4.4,-6.0),-1.0,'happy',look=(-3,-7,6),p=A_(aL=(-1.4,-.7,7.6),aR=(1.4,-.7,7.6),kL='fist',kR='fist'))),livefx=[HD_],clock=(8,0),alone=1)),
@@ -43,7 +43,7 @@ B('b03',('',den(KA((1.0,-12.0,7.4),(1.9,-11.6,7.4),(8.6,-7.4,7.0),None,30),dict(
  ('and looks at you',den(K('mcu','grandma',az=-30,h=.0,move='push',lens=46,amt=.4),dict(grandma=P((6.6,-7.2),-H2,'nostalgic',look=(3.6,-8.2,6.8))),livefx=[bdoor()],clock=(15,40),alone=1)),post=.85)
 B('b04',('',den(KA((2.0,-12.2,6.4),(2.5,-12.0,6.4),(5.7,-7.2,5.9),None,25),dict(grandma=P((6.6,-7.2),-H2,'loving',look='boy',talk='warm',yak=(0,1)),boy=P((3.9,-7.2),H2,'smile',look='grandma')),livefx=[bdoor()],clock=(15,41),alone=1)),
  ('Late for',den(K('mcu','boy',az=-26,h=.0,move='push',lens=42),dict(boy=P((3.9,-7.2),.5,'confused',look=(7,-9.6,6.4),k=[(.2,.3,dict(ht=.16))])),livefx=[bdoor()],clock=(15,41),alone=1)),
- ('But she',home(H_STOVE(),dict(grandma=P(STV,2.55,'singing',look=(-8,2,6),hold=[],p=A_(aL=(-.7,-1.4,5.2),aR=(.8,-1.3,5.0),kL='grip',kR='relax'))),livefx=[POT,steam()],**HM(16,0),alone=1)),post=.55)
+ ('But she',home(H_STOVE(),dict(grandma=P(STV,2.55,'singing',look=(-8,2,6),hold=[],p=A_(aL=(-.7,-1.4,5.4),aR=(.95,-.9,5.5),kL='grip',kR='relax'))),livefx=[POT,steam()],**HM(16,0),alone=1)),post=.55)
 B('b05',('',den(D_WIDE(),dict(boyk=W((3.0,-1.0),(6.6,-6.6),'sleepy',look=(10,-7,5),stop=1)),livefx=[bdoor()],**NIG(22,10))),
  ('So you open',den(D_KNOB(),at_door('boyk','sleepy'),livefx=[bdoor('sand',ramp_(.55,1.4,0,.5))],**NIG(22,10),ok='AWAY CUT HIDE NONE WALL SMALL')),pre=.2,post=.25)
 B('b06',('',den(D_THRU(),near('boyk','shocked',(4.4,-5.0),p=A_(aL=(-1.2,-.7,5.2),aR=(1.2,-.7,5.2),kL='open',kR='open')),livefx=[bdoor('sand',ramp_(-.1,.30)),put('sandp',(8.9,-7.6),0.,(0,0,0),1.5),fx.dustcloud((8.6,-7.2,.3),.25,1.6,'#EFBE78')],**NIG(22,10),ok='AWAY')),pre=.5,post=1.0)
@@ -99,14 +99,14 @@ B('d05',('',pick(K('mcu','boy',az=4,h=.0,move='push',lens=42),dict(boy=P((2.4,-5
  ('Walter buys',pick(KA((1.0,-10.4,3.0),(.6,-10.6,3.2),(3.6,-3.0,5.6),(3.6,-3.0,6.2),20),walt('proud',(1.2,-2.8),.75,look=(5,-6,10),g='hips'),livefx=[tower(24,41)],**PK)),post=.5)
 B('d06',('',den(K('ms','boy',az=18,h=.2,move='push',lens=34),dict(boy=P((5.6,-6.8),-.5,'thoughtful',look=(4.6,-9,5.4),hold=[('bell','L','main',(0,0,0),1.1)],p=A_(aL=(-.6,-1.5,5.6),aR=(1.0,-.5,4.2)))),livefx=[bdoor()],**NIG(20,0))),
  ('It takes you',den(D_THRU(),{},livefx=[bdoor(lambda q:('tea','space','snow')[min(2,int(q*3))],swing3)],**NIG(20,0))),
- ('And it only',pick(KA((4.6,-9.6,6.4),(4.0,-9.4,6.4),(-5.2,-4.6,5.0),None,24),dict(boy=P((-5.4,-5.6),-H2+.9,'happy',look='walter',p=A_(aR=(1.4,-.7,7.2),kR='open',dR=(.1,-.2,1),aL=(-1,-.4,4.1))),walter=P((-.4,-3.8),-H2+.5,'happy',look='boy',p=A_(aL=(-1.4,-.7,7.4),kL='open',dL=(-.1,-.2,1),aR=(1.0,-.5,4.2)))),livefx=[pdoor(ramp_(.05,.55))],**PK)),post=.4)
+ ('And it only',pick(KA((4.4,-9.8,6.4),(3.8,-9.6,6.4),(-5.2,-4.6,5.0),None,24),dict(boy=P((-5.4,-5.6),-H2+.9,'happy',look='walter',p=A_(aR=(1.4,-.7,7.2),kR='open',dR=(.1,-.2,1),aL=(-1,-.4,4.1))),walter=P((-.4,-3.8),-H2+.5,'happy',look='boy',p=A_(aL=(-1.4,-.7,7.4),kL='open',dL=(-.1,-.2,1),aR=(1.0,-.5,4.2)))),livefx=[pdoor(ramp_(.05,.55))],**PK)),post=.4)
 B('d07',('',den(K('mcu','boy',az=-6,h=.0,move='push',lens=42),dict(boy=P((6.2,-6.4),-.35,'confident',look=(4,-12,8),p=A_(aL=(-1.12,-.75,7.9),aR=(1.12,-.75,7.9),kL='grip',kR='grip',dL=(.4,-.2,.8),dR=(-.4,-.2,.8)))),livefx=[bdoor(),GON()],**NIG(21,0))),
  ('You check',den(K('ms','boy',az=16,h=.1,move='push',lens=36),dict(boy=P((6.2,-6.4),-.35,'smile',look=(5.6,-8.4,4),p=A_(aL=(-.5,-1.05,4.35),aR=(.5,-1.05,4.35),kL='flat',kR='flat',dL=(.6,.2,-.7),dR=(-.6,.2,-.7)))),livefx=[bdoor(),GUP()],**NIG(21,0))),
  ('And you hope',den(D_SIDE(),dict(boy=P((6.9,-7.5),H2-.55,'excited',look=(9,-3,8),p=KNOB)),livefx=[bdoor(),GUP()],glows=[((9.4,-7,1.),(1.,.45,.12),1.1)],**NIG(21,1),ok='CUT')),post=.45)
 BK=lambda k,s=1.9,z=4.6:onback('basketb',k,(0,1.25,z),(0,0,0),s)
 B('d08',('',tea(KA((6.8,11.8,7.6),(5.6,11.2,7.0),(.6,1.0,4.2),None,29),dict(picker=dict(W((3.4,1.6),(-.6,1.6),'tired',p=A_(cp=.5,hp=-.2,aL=(-.7,-.9,6.2),aR=(.7,-.9,6.2),kL='fist',kR='fist')))),livefx=[BK('picker',1.75,4.4)],**TEA)),
  ('You carry it',tea(KA((-11.0,12.6,6.4),(-13.4,12.4,6.4),(-6.4,1.2,4.9),(-9.4,1.2,4.9),27),dict(boy=dict(W((-3.0,1.2),(-7.4,1.2),'determined',p=A_(cp=.34,aL=(-.7,-.9,6.0),aR=(.7,-.9,6.0),kL='fist',kR='fist')),pant=1),picker=W((-8.4,1.9),(-12.6,1.9),'happy')),livefx=[BK('boy',1.75,4.6),GUP()],**TEA)),
- ('At the top',tea(K('ms',('picker','boy'),az=172,h=.3,move='push',lens=34,rel=0),dict(picker=P((2.0,1.6),PI_-.55,'warm',look='boy',hold=[('tin','LR',('main','other'),(0,0,0),1.05)],p=A_(aL=(-.45,-1.55,5.1),aR=(.45,-1.55,5.1))),boy=P((-1.6,1.6),PI_+.55,'happy',look='picker',pant=1)),livefx=[GUP()],**TEA)),
+ ('At the top',tea(K('ms',('picker','boy'),az=194,h=.3,move='push',lens=34,rel=0),dict(picker=P((2.0,1.6),PI_-.55,'warm',look='boy',hold=[('tin','LR',('main','other'),(0,0,0),1.05)],p=A_(aL=(-.45,-1.55,5.1),aR=(.45,-1.55,5.1))),boy=P((-1.6,1.6),PI_+.55,'happy',look='picker',pant=1)),livefx=[GUP()],**TEA)),
  ("For somebody",tea(K('mcu','boy',az=-10,h=.1,move='push',lens=40),dict(boy=P((-1.6,1.6),PI_+.2,'warm',look=(-1.2,4,5.6),hold=[('tin','L','main',(0,0,0),1.05)],p=A_(aL=(-.42,-1.35,5.4),aR=(.35,-1.4,5.1),kR='cup'))),livefx=[GUP()],**TEA)),post=.5)
 AS=(3.0,2.2); FLT=A_(aL=(-1.6,-.9,5.6),aR=(1.6,-.9,5.6),kL='grip',kR='grip')
 CBL=[('driver_','L','main',(20,0,0),1.),('driver_','R','main',(20,0,0),1.)]

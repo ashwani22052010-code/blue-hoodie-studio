@@ -246,5 +246,6 @@ def study():
     _lamp(W,'sun','SUN',(0,0,30),Vector((-.35,-.62,-.55)).to_track_quat('-Z','Y').to_euler(),0,(1,.82,.6)); _lamp(W,'fire','POINT',(11.0,fy,2.2),(0,0,0),1100,(1,.48,.18),(1.,)); _lamp(W,'stand','POINT',(-8.4,3.6,7.0),(0,0,0),1000,(1,.72,.40),(.6,)); _lamp(W,'fill','AREA',(0,-4,12.4),(0,0,0),520,(1,.80,.62),(20,14)); _lamp(W,'win','AREA',(4.6,9.4,7.4),(math.pi/2,0,0),200,(.55,.64,1.),(5,6)); return _finish(W,(.42,.44,.70),.30)
 def l_study(W,m):
     if m=='cold': _pick(W,'lamp'); _set(W,'sun',0); _set(W,'fill',330,(.74,.80,1.)); _set(W,'fire',0); _set(W,'stand',560); _bg(W,(.34,.40,.70),.30); return
+    if m=='dull': _pick(W,'day'); _set(W,'sun',1.1); _set(W,'fill',560,(.80,.87,1.)); _set(W,'fire',0); _set(W,'stand',0); _bg(W,(.62,.70,.86),.34); return      # a grey morning
     _set(W,'fill',520,(1,.80,.62)); _bg(W,(.42,.44,.70),.30); d=m=='day'; _pick(W,'day' if d else 'lamp'); _set(W,'sun',6 if d else 0); _set(W,'fill',1100 if d else 520); _set(W,'fire',300 if d else 1100); _set(W,'stand',0 if d else 1000)
 _add('dune',dune,l_dune,-.05,1); _add('snowstop',snowstop,l_snow,-.05,1); _add('teahill',teahill,l_tea,-.05,1); _add('toyshop',toyshop,l_toy); _add('study',study,l_study)

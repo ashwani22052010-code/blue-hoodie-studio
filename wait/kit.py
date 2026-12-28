@@ -16,7 +16,7 @@ ddoor=lambda a=0.,deep=0:door(DD,a=a,deep=deep); sdoor=lambda a=0.,deep=0:door(S
 # ---- moods of the day
 DAY=dict(clock=(9,30),alone=1); NIG=lambda h=21,m=40:dict(mood='lamp',clock=(h,m),alone=1); SN=dict(mood='night',alone=1); ST=dict(mood='storm',alone=1,fog=dict(c='#5E719C',d=.012,z0=9.,h=30.)); LMP=lambda m=10:dict(mood='lamp',clock=(20,m),alone=1); TEA=dict(mood='dawn',alone=1); DU=dict(alone=1); PK=dict(clock=(10,40),alone=1); IC=dict(alone=1); OB=dict(alone=1)
 HM=lambda h=8,m=0,mood='day':dict(clock=(h,m),mood=mood)
-WARM=lambda h=20,m=30:dict(mood='lamp',clock=(h,m),alone=1); COLD=lambda h=21,m=17:dict(mood='cold',clock=(h,m),alone=1)
+WARM=lambda h=20,m=30:dict(mood='lamp',clock=(h,m),alone=1); DULL=lambda h=8,m=10:dict(mood='dull',clock=(h,m),alone=1); COLD=lambda h=21,m=17:dict(mood='cold',clock=(h,m),alone=1)
 # ---- his room
 D_THRU=lambda:KA((-5.4,-9.6,6.2),(-4.2,-9.2,6.1),(9.4,-6.9,5.3),None,27)      # past him, at the door
 D_SIDE=lambda:KA((9.0,-1.0,6.5),(8.6,-1.8,6.4),(6.7,-7.4,5.9),None,30)         # his face, the door at the right
@@ -47,8 +47,8 @@ S_THREE=lambda:KA((2.6,-10.0,5.8),(1.4,-8.0,5.5),(-1.6,1.3,4.8),(-2.0,1.3,4.8),3
 GPA=lambda sz='mcu',az=-56,**k:K(sz,'grandpa',az=az,h=.1,**{**dict(move='push',lens=42),**k})
 GMA=lambda sz='mcu',az=52,**k:K(sz,'grandma',az=az,h=.1,**{**dict(move='push',lens=42),**k})
 # ---- the kitchen
-STV=(-9.4,7.7); POT=put('souppot',(-10.0,10.3),4.32,(0,0,0),.95)
-def steam(at=(-10.0,10.2,5.5),a=.5):
+STV=(-9.4,7.7); POT=put('souppot',(-10.7,9.85),4.32,(0,0,20),.80)
+def steam(at=(-10.9,9.9,5.3),a=.5):
     return fx.smoke(at,.34,'#F4F6FA',9,3.4,.28,a,(.1,0))
 H_STOVE=lambda:KA((-3.4,3.9,7.2),(-4.0,4.5,7.0),(-9.7,9.2,5.7),None,30)
 H_TABLE=lambda:KA((-9.4,-11.6,7.0),(-9.8,-10.0,6.6),(-10.6,2.6,5.0),None,26)
@@ -75,7 +75,7 @@ walt=lambda f='sad',at=W_,r=.0,**a:{'walter':P(at,r,f,**a)}
 JH=dict(hold=[('pjar','LR',('main','other'),(0,0,0),1.05)],p=A_(aL=(-.42,-1.5,5.0),aR=(.42,-1.5,5.0)))
 JB=dict(hold=[('pjar','LR',('main','lid'),(0,0,0),1.05)],p=A_(aL=(-.65,-1.35,5.6),aR=(.45,-1.5,6.3)))
 P_WIDE=lambda:KA((3.4,-10.2,6.8),(2.6,-10.0,6.6),(-2.4,-1.0,4.9),None,21)
-P_DOOR=lambda:KA((3.2,-7.2,5.8),(2.2,-6.9,5.8),(-8.6,-5.3,5.5),None,27)
+P_DOOR=lambda:KA((3.0,-7.4,5.8),(2.0,-7.1,5.8),(-8.6,-5.3,5.5),None,27)
 def lidfly(at,q0=.12,v=9.):
     def f(T,sh_,u,q,t):
         w=max(0.,u-q0); 
