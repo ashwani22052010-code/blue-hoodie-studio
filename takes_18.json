@@ -1,0 +1,37 @@
+{
+"c03": {
+"score": 0.98,
+"match": 0.99,
+"f0": 132,
+"dur": 9.12,
+"heard": " The cat on the wall doesn't even look up.  You're late, she says.  On the 3rd of May, your shirt was inside out.  I have it all written down."
+},
+"e05": {
+"score": 0.93,
+"match": 1.0,
+"f0": 110,
+"dur": 16.16,
+"heard": " The cat explains it, without opening her eyes. There's only so much room in a head. Every time  you answer one of us, one of them has to go. And on the seventh night, you choose, us or them, for good."
+},
+"g06": {
+"score": 0.99,
+"match": 0.99,
+"f0": 151,
+"dur": 10.4,
+"heard": " And on Saturday, you give him everything.  Sausages for breakfast, the river, the whole river.  You run as if your shoes were on fire, and for 10 seconds, he isn't old at all."
+},
+"i07": {
+"score": 1.0,
+"match": 1.0,
+"f0": 141,
+"dur": 5.6,
+"heard": " You jump in.  The water is at your knees, it's at your chest,  and then there's no ground anymore."
+},
+"k04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 148,
+"dur": 4.0,
+"heard": " Four of the puppies found a home in your street.  The fifth one found your bed."
+}
+}
