@@ -25,3 +25,7 @@ mom/audio/*_raw.wav
 mom/audio/takes*.json
 mom/seg/
 mom/photos/
+halt/audio/*_raw.wav
+halt/audio/takes*.json
+halt/seg/
+halt/photos/
