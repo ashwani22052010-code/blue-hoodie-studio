@@ -1,0 +1,44 @@
+{
+"b07": {
+"score": 0.98,
+"match": 1.0,
+"f0": 124,
+"dur": 7.36,
+"heard": " and the fire in the fireplace stops.  It doesn't go out.  It just stops like a photo of a fire."
+},
+"c16": {
+"score": 1.0,
+"match": 1.0,
+"f0": 150,
+"dur": 7.84,
+"heard": " Sit with me for a minute, says your grandpa. I don't have time grandpa, you say, and you've  got all the time in the world in your pocket."
+},
+"f03": {
+"score": 0.91,
+"match": 1.0,
+"f0": 0,
+"dur": 0.96,
+"heard": " Click."
+},
+"g11": {
+"score": 0.99,
+"match": 1.0,
+"f0": 127,
+"dur": 6.56,
+"heard": " They read every book in the library, they sat in a train that never left, and they talked  about all the places it was going to."
+},
+"h10": {
+"score": 0.95,
+"match": 1.0,
+"f0": 114,
+"dur": 4.48,
+"heard": " You put him in the old wheelbarrow with a blanket and a pillow, and you push"
+},
+"j04": {
+"score": 0.92,
+"match": 1.0,
+"f0": 107,
+"dur": 1.28,
+"heard": " and you sit down."
+}
+}
