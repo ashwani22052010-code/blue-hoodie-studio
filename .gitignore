@@ -33,3 +33,7 @@ door/audio/*_raw.wav
 door/audio/takes*.json
 door/seg/
 door/photos/
+wait/audio/*_raw.wav
+wait/audio/takes*.json
+wait/seg/
+wait/photos/
