@@ -1,0 +1,44 @@
+{
+"b08": {
+"score": 1.0,
+"match": 1.0,
+"f0": 141,
+"dur": 8.0,
+"heard": " You run to the kitchen, your mom is pouring tea, and the tea is hanging in the air.  Your sister has jumped off a chair.  She's still up there."
+},
+"d01": {
+"score": 0.95,
+"match": 1.0,
+"f0": 116,
+"dur": 6.24,
+"heard": " But then, there's something strange.  On Monday, your shoes still fit.  On Friday, they don't."
+},
+"f04": {
+"score": 0.97,
+"match": 1.0,
+"f0": 179,
+"dur": 5.76,
+"heard": " He didn't even have to run. He walked over, he picked the little boy up, and he carried him to the other side."
+},
+"g12": {
+"score": 1.0,
+"match": 1.0,
+"f0": 141,
+"dur": 5.28,
+"heard": " They argued about the map.  In a world where nobody moved, they still got lost."
+},
+"h11": {
+"score": 0.89,
+"match": 0.97,
+"f0": 107,
+"dur": 10.08,
+"heard": " It's 11 miles to the hospital.  Past the cars that don't move.  Through the rain that doesn't fall.  It's a night that never ends."
+},
+"j05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 139,
+"dur": 4.96,
+"heard": " It takes four hours.  You miss everything,  and it's the best thing you've ever missed."
+}
+}
