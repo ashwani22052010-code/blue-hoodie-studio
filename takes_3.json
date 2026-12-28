@@ -1,0 +1,44 @@
+{
+"a04": {
+"score": 0.96,
+"match": 1.0,
+"f0": 119,
+"dur": 7.04,
+"heard": " But every click costs something.  Nobody tells you what.  And the only one who knows has almost nothing left."
+},
+"c08": {
+"score": 0.98,
+"match": 0.98,
+"f0": 146,
+"dur": 6.4,
+"heard": " you're never late again, you just walk to school, right through the traffic, through rain that hangs  in the air like glass."
+},
+"e04": {
+"score": 0.93,
+"match": 1.0,
+"f0": 109,
+"dur": 4.16,
+"heard": " One hour. What happens to a man in one hour?"
+},
+"g03": {
+"score": 0.96,
+"match": 1.0,
+"f0": 119,
+"dur": 11.04,
+"heard": " Your grandma got sick that autumn, and on the day of the wedding, she was lying in a  hospital bed.  One hour, said the doctor.  Maybe less."
+},
+"h02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 149,
+"dur": 8.64,
+"heard": " He had stopped the whole world just to have a little more time with somebody he loved.  And you?  You stopped it to get out of math."
+},
+"i04": {
+"score": 0.9,
+"match": 1.0,
+"f0": 100,
+"dur": 2.24,
+"heard": " That's a lot, he whispers."
+}
+}
