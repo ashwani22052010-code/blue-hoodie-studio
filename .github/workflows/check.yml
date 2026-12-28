@@ -18,7 +18,7 @@ jobs:
       - name: look
         env: { SHARE: '${{ matrix.i }}/10' }
         run: |
-          export FILM=$(grep ^film= go/check.txt | cut -d= -f2) SHOTS=$(grep ^shots= go/check.txt | cut -d= -f2); mkdir -p res/g
+          export DRAFT=1 FILM=$(grep ^film= go/check.txt | cut -d= -f2) SHOTS=$(grep ^shots= go/check.txt | cut -d= -f2); mkdir -p res/g
           (timeout 3000 python studio/check.py > c.log 2>&1 || echo "FAULT STOPPED check.py share ${{ matrix.i }}" >> c.log) &
           (OUT=res/g timeout 3000 python studio/frame.py ${SHOTS:-all} > f.log 2>&1 || echo "FRAME STOPPED frame.py share ${{ matrix.i }}" >> f.log) & wait
           grep -hE '^(FAULT|FRAME|CHECKED|Trace|  File|[A-Za-z]*Error)' c.log f.log | grep -v ImportError > res/r_${{ matrix.i }}.txt || true; cat res/r_${{ matrix.i }}.txt
