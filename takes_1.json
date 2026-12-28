@@ -1,0 +1,37 @@
+{
+"a02": {
+"score": 0.97,
+"match": 1.0,
+"f0": 121,
+"dur": 6.4,
+"heard": " Monday, a desert.  Tuesday, a mountain above the clouds.  Wednesday, a very surprised penguin."
+},
+"d05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 153,
+"dur": 5.92,
+"heard": " By the way, every time somebody subscribes to this channel, Walter buys one more jar."
+},
+"f01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 147,
+"dur": 3.84,
+"heard": " In the morning, the kitchen is very quiet, you can't say why that's strange."
+},
+"h03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 158,
+"dur": 6.88,
+"heard": " Not now Walter! You close it, you open it, the camel, close, the penguin, close, the penguin."
+},
+"i15": {
+"score": 0.99,
+"match": 1.0,
+"f0": 130,
+"dur": 7.36,
+"heard": " On the engine, there's a boy with a lantern.  He's the only one who sees the flash,  and he pulls the brake with both hands and both feet."
+}
+}
