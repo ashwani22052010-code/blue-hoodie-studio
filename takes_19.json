@@ -1,0 +1,37 @@
+{
+"c04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 155,
+"dur": 3.68,
+"heard": " then Rocky throws a water balloon, it's flying straight at your face, click."
+},
+"d08": {
+"score": 0.98,
+"match": 1.0,
+"f0": 124,
+"dur": 9.76,
+"heard": " his white hair, his shaking hands, he's always looked older than all the other grandpas.  Everybody says so. And nobody ever asked why."
+},
+"f11": {
+"score": 0.94,
+"match": 1.0,
+"f0": 111,
+"dur": 4.32,
+"heard": " You look tired, people said to him, and he said,  I didn't sleep well."
+},
+"g19": {
+"score": 0.91,
+"match": 1.0,
+"f0": 0,
+"dur": 0.8,
+"heard": " Click."
+},
+"h18": {
+"score": 1.0,
+"match": 1.0,
+"f0": 148,
+"dur": 6.72,
+"heard": " One hour, the longest hour of your life.  And you don't touch the watch,  you just wait like everybody else."
+}
+}
