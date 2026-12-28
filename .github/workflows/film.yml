@@ -37,7 +37,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.m != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 355
     strategy: { fail-fast: false, max-parallel: 20, matrix: { i: '${{ fromJSON(needs.plan.outputs.m) }}' } }
     steps:
       - uses: actions/checkout@v4
@@ -51,11 +51,13 @@ jobs:
         run: |
           mkdir -p ${{ needs.plan.outputs.film }}/photos; for id in $(echo ${{ needs.plan.outputs.photos }} | tr ',' ' '); do until [ "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$id --jq .status)" = completed ]; do sleep 10; done; for t in 1 2 3; do gh run download $id -D pp && break; sleep 15; done; find pp -name '*.jpg' -exec cp {} ${{ needs.plan.outputs.film }}/photos/ \;; rm -rf pp; done; ls ${{ needs.plan.outputs.film }}/photos | wc -l
       - name: render
+        timeout-minutes: 335      # then what is finished is kept: the rest is made with part=list also=<shots> from=<this run>
         env: { WIDTH: '${{ needs.plan.outputs.width }}' }
         run: |
           set -o pipefail
           PART=${{ needs.plan.outputs.part }} ALSO=${{ needs.plan.outputs.also }} FILM=${{ needs.plan.outputs.film }} python studio/render.py job ${{ matrix.i }}/${{ needs.plan.outputs.n }} 2>&1 | grep -E '^(PL|SHOT|STAGE|REDO|JOB|Trace|  File|[A-Za-z]*Error)'
-      - uses: actions/upload-artifact@v4
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
         with: { name: 'seg-${{ matrix.i }}', path: '${{ needs.plan.outputs.film }}/seg/*.mp4', if-no-files-found: warn, retention-days: 7, compression-level: 0, overwrite: true }
   film:
     needs: [plan, r, check]
