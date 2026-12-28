@@ -1,0 +1,44 @@
+{
+"b01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 146,
+"dur": 4.8,
+"heard": " It starts on a Sunday.  You're late, you're always late,  and you're looking for your other shoe."
+},
+"c10": {
+"score": 1.0,
+"match": 1.0,
+"f0": 139,
+"dur": 6.56,
+"heard": " One time, the kitten puts a paw on the watch, just when you press it.  Click. And now, there are two of you."
+},
+"e06": {
+"score": 0.97,
+"match": 1.0,
+"f0": 121,
+"dur": 7.2,
+"heard": " He isn't angry. He sits down. And he asks only one thing. How much did you use?"
+},
+"g05": {
+"score": 0.95,
+"match": 1.0,
+"f0": 116,
+"dur": 6.4,
+"heard": " and he took out the watch, and he put it between their two hands, his and hers."
+},
+"h04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 139,
+"dur": 5.28,
+"heard": " Three nights later, you wake up.  There's a noise.  And then, there's no noise at all."
+},
+"i06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 131,
+"dur": 3.84,
+"heard": " and he laughs, until the nurse comes in and tells him to stop."
+}
+}
