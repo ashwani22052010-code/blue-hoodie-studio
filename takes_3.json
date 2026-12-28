@@ -1,0 +1,44 @@
+{
+"a04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 138,
+"dur": 8.0,
+"heard": " What if you could hear what animals really say?  The pigeons are gossiping about your dad,  the cow has a complaint,  and your neighbor's cat has a list."
+},
+"c08": {
+"score": 0.98,
+"match": 0.98,
+"f0": 147,
+"dur": 7.68,
+"heard": " And it's useful. The crows know where everything is.  By Wednesday, you've found nine keys, two wedding rings, and Mr. Hill's teeth."
+},
+"f01": {
+"score": 0.96,
+"match": 0.98,
+"f0": 126,
+"dur": 7.68,
+"heard": " 9 o'clock, Biscuit gets up, his back legs need a moment, and he walks to the front door,  and sits down, like every night."
+},
+"h01": {
+"score": 0.98,
+"match": 1.0,
+"f0": 127,
+"dur": 10.08,
+"heard": " Sunday? The sky has the color of a bruise. You don't leave biscuit alone, for one second.  You have a blanket. You have every tissue in the house."
+},
+"i12": {
+"score": 0.96,
+"match": 1.0,
+"f0": 182,
+"dur": 7.36,
+"heard": " You put them in your hoodie, all five.  It has never been so full or so loud.  And then the floor begins to lean."
+},
+"k09": {
+"score": 0.94,
+"match": 1.0,
+"f0": 113,
+"dur": 3.52,
+"heard": " Oh, and your little sister has been very quiet lately."
+}
+}
