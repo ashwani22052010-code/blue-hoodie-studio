@@ -18,7 +18,7 @@ B('e03',('',snow(TWO(),{**dict(boy=P(BT_,(-17.4,8.6),'worried',look='rosie',talk
  ('Then what',snow(K('mcu','boy',az=-20,h=.0,move='push',lens=42),dict(boy=P(BT_,-.2,'confused',look=(-15.6,1,5.4))),livefx=[flk((-13,2),180)],**SN)),
  ("She doesn't answer",snow(N_GIRL('ms',az=-10,lens=38),girl('shy',look=(-12.6,3,7)),livefx=[flk((-16,2),180)],**SN)),
  ('She just moves',snow(KA((-13.6,-5.6,4.8),(-13.9,-4.8,4.7),(-15.6,9,4.1),None,33),dict(rosie=P((-15.9,9.1),0,'shy',seat=2.62,legs='tuck',to=(-18.0,9.1),ease='s',look=(-14,-2,5))),livefx=[flk((-14,0),220)],**SN)),post=.7)
-B('e04',('',snow(N_BENCH(),{**girl(look='boy'),'boy':P(BB,0,'gentle',seat=2.62,sit=(.02,.42),look='rosie',p=LAP)},livefx=[flk((-14,1),220)],**SN)),
+B('e04',('',snow(N_BENCH(),{**girl(look='boy'),'boy':P(BB,0,'gentle',seat=2.62,sit=(.02,.66),look='rosie',p=LAP)},livefx=[flk((-14,1),220)],**SN)),
  ('She just needs',snow(KA((-15.4,-9.0,7.4),(-15.8,-10.6,8.2),(-15.8,9,4.4),None,30),{**girl('smile',look=(-20,-8,4)),**bench('gentle',look=(-10,-8,4),p=LAP)},livefx=[flk((-14,-1),280)],**SN)),post=.6)
 FID=lambda **k:A_(aL=(-.6,-1.35,4.3),aR=(.7,-1.35,4.3),kL='fist',kR='relax',**k)
 B('e05',('',snow(N_BENCH(),{**girl('neutral',look=(-22,-8,5)),**bench('bored',look=(-8,-8,6),p=FID(),k=[(.35,.15,dict(ht=.18)),(.7,.15,dict(ht=-.10))])},livefx=[flk((-14,1),220)],**SN)),
@@ -81,16 +81,16 @@ B('g03',('',study(KA((-5.6,-9.4,5.8),(-5.9,-8.8,5.8),(-12.4,-4.8,5.8),None,31),d
 B('g04',('',study(K('mcu','boy',az=-14,h=.0,move='push',lens=44),dict(boy=P((-7.2,-3.6),(-2,2),'surprised',look=(-3,2,5.6))),livefx=[GUP()],**COLD(21,17))),
  ('Grandpa. Alone',study(S_THREE(),dict(grandpa=da('sad')),livefx=GONE,**COLD(21,17))),
  ('With a chess',study(KA((-1.0,-7.6,7.6),(-.8,-6.4,7.3),(-1.2,1.4,4.4),(-.6,1.4,4.2),30),dict(grandpa=da('sad')),livefx=GONE,**COLD(21,17),ok='CUT HIDE AWAY')),post=.9)
-B('g05',('',study(KA((3.0,-9.4,6.2),(2.2,-8.6,6.0),(-3.6,-.6,5.4),None,29),dict(grandpa=da('neutral',look='boy'),boy=P((-4.6,-4.6),(-3.2,.4),'worried',look='grandpa',talk='warm',yak=(0,.9))),livefx=GONE+[GUP()],**COLD(21,18),ok='AWAY')),
+B('g05',('',study(KA((3.0,-9.4,6.2),(2.2,-8.6,6.0),(-3.6,-.6,5.4),None,29),dict(grandpa=da('neutral',look='boy'),boy=P((-4.6,-4.6),(-3.2,.4),'worried',look='grandpa',yak=(0,.9))),livefx=GONE+[GUP()],**COLD(21,18),ok='AWAY')),
  ('He looks at',study(GPA(amt=.4),dict(grandpa=da('sad',look=(3.4,1.4,5.0))),livefx=GONE,**COLD(21,18))),
  ("I don't know",study(S_CHAIR(),{},livefx=GONE,**COLD(21,18))),
- ('But I set',study(KA((5.4,-3.4,6.4),(4.8,-3.0,6.2),(-1.4,1.4,5.0),(-1.3,1.4,5.0),29),dict(grandpa=da('gentle',take=[dict(th='kingw',hand='L',grip='main',world=1,s=.8,own=0,keys=[(0,(-1.3,.5,5.3),(0,0,0)),(.62,(-.995,1.54,3.79),(0,0,0))],on=(0,.74))])),livefx=[put('chessm',(0,1.4),3.6,(0,0,0),.98)],**COLD(21,18))),
+ ('But I set',study(KA((5.4,-3.4,6.4),(4.8,-3.0,6.2),(-1.4,1.4,5.0),(-1.3,1.4,5.0),29),dict(grandpa=da('gentle',take=[dict(th='kingw',hand='L',grip='main',world=1,s=.8,own=0,keys=[(0,(-1.3,.5,5.3),(0,0,0)),(.62,(-.995,1.54,3.79),(0,0,0))],on=(0,1.01))])),livefx=[put('chessm',(0,1.4),3.6,(0,0,0),.98)],**COLD(21,18))),
  ('Every single',study(K('mcu','boy',az=-14,h=.0,move='push',lens=44,amt=.4),dict(boy=P((-4.6,-4.6),(-3.2,.4),'worried',look=(-3,1,5.6))),livefx=[GUP()],**COLD(21,18))),post=1.1)
-B('g06',('',study(S_WIDE(),dict(grandpa=da('surprised',look='boy',k=[(.5,.3,'f:gentle')]),boy=bs('gentle',sit=(.0,.40),p=A_(aL=(-.8,-1.4,4.4),aR=(.8,-1.4,4.4),kL='relax',kR='relax'))),livefx=[CB,NL,GUP()],**COLD(21,20))),
+B('g06',('',study(S_WIDE(),dict(grandpa=da('surprised',look='boy',k=[(.5,.3,'f:gentle')]),boy=bs('gentle',sit=(.0,.72),p=A_(aL=(-.8,-1.4,4.4),aR=(.8,-1.4,4.4),kL='relax',kR='relax'))),livefx=[CB,NL,GUP()],**COLD(21,20))),
  ("It's the first",study(K('mcu','boy',az=36,h=.0,move='push',lens=42),dict(boy=bs('embarrassed',look=(0,.6,4.4))),livefx=[CB,GUP()],**COLD(21,20))),post=.7)
 MT=lambda s=1.05:put('mitten',(-.1,1.2),4.02,(-90,0,30),s)
-B('g07',('',study(GPA(az=-46),dict(grandpa=da('shy',look=(3,.4,5.6),talk='warm',yak=(0,1))),livefx=[CB],**COLD(21,24))),
- ('And he puts',study(KA((.8,-3.4,7.2),(.6,-2.7,6.8),(-.3,1.3,4.1),None,38),dict(grandpa=da('gentle',take=[dict(th='mitten',hand='L',grip='flat',world=1,s=1.05,own=0,yaw=0,keys=[(0,(-1.7,.6,5.0),(-90,0,30)),(.55,(-.25,1.15,4.02),(-90,0,30))],on=(0,.66))])),**COLD(21,24),ok='CUT HIDE AWAY')),
+B('g07',('',study(GPA(az=-46),dict(grandpa=da('shy',look=(3,.4,5.6),yak=(0,1))),livefx=[CB],**COLD(21,24))),
+ ('And he puts',study(KA((.8,-3.4,7.2),(.6,-2.7,6.8),(-.3,1.3,4.1),None,38),dict(grandpa=da('gentle',take=[dict(th='mitten',hand='L',grip='flat',world=1,s=1.05,own=0,yaw=0,keys=[(0,(-1.7,.6,5.0),(-90,0,30)),(.55,(-.25,1.15,4.02),(-90,0,30))],on=(0,1.01))])),**COLD(21,24),ok='CUT HIDE AWAY')),
  ('A red one',study(KA((.5,-1.9,6.3),(.35,-1.3,5.9),(-.15,1.2,4.0),None,46),{},livefx=[MT()],**COLD(21,24))),post=1.0)
 MEMK=dict(grade='memory',alone=1,mood='night',fog=dict(c='#8FA3C8',d=.010,z0=12.,h=30.))
 B('g08',('',study(GPA('mcu',az=-50,amt=.4),dict(grandpa=da('nostalgic',look=(-.2,1.2,4.2))),livefx=[MT()],**COLD(21,25))),

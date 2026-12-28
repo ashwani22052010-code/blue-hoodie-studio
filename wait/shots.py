@@ -16,7 +16,7 @@ B('a04',('',snow(N_WIDE(),{**girl(look='boy'),**bench(look='rosie',p=LAP)},livef
 def MITF(q0=.2):
     """the mitten slides off the pillow and falls between bed and wall"""
     def f(T,s,u,q,t):
-        w=max(0.,q-q0)/(1-q0); y=7.8+1.75*min(1.,w/.55)**2; z=3.62-.25*min(1.,w/.55)-7.*max(0.,w-.55)**1.5
+        w=max(0.,q-q0)/(1-q0); y=7.8+1.75*min(1.,w/.55)**2; z=3.44-.10*min(1.,w/.55)-7.*max(0.,w-.55)**1.5
         T.P.t.put('mitten',M_((7.6,y,z),(-90-70*max(0.,w-.4),0,40+25*w)),1.3)
     return f
 MCAM=lambda:KA((6.4,.6,5.4),(6.9,1.8,5.2),(7.6,8.4,3.0),None,38)

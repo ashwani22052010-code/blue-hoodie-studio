@@ -101,3 +101,12 @@ Places in `engine/farland.py` (set / moods): `dune` desert camp with tent, oasis
 People in `extras.py`, made like the new Boy: `trader` (turban, beard), `snowkid` (bobble hat, braids, mittens), `toyman` (old toymaker), `dada` (grandfather, flat cap, grey beard), `picker picker2 picker3` (tea pickers). New hair: `turban bobble flatcap kerchief tufts`, and `beard='short|full'`.
 
 Things and helpers in `engine/doorway.py`: `door(at,r=,a=how far open,deep=1)` the red door with his bedroom behind it (`deep=1` for somebody who stands in it) · `camel_(at,up=(q0,q1))` a camel that chews, kneels, gets up · `snowfall()` · `onback(thing,who)` · `paint()` a doll whose smile is painted · things `toast goggles ropecoil brush chess kingw kingb knightw pawnw basketb saddle camst`.
+
+## The long way behind the red door (film `wait`, 2026-12-28)
+![places](library/place_wait.jpg)
+
+Places in `engine/waitland.py`: `orbit` a space station, the earth in the window · `pickles` Walter's kitchen, jars up to the ceiling · `floe` the penguins' ice · `crater` a ledge inside a volcano. New moods: `snowstop` `'storm'` (all lamps out), `study` `'cold'` (a house that has forgotten somebody).
+
+People in `extras.py`: `rosie` (the girl in the yellow hat: Grandma as a child; `rosie1` has given one mitten away), `lampboy` (Grandpa as a boy), `walter`, `astro`. Hair `boycap helmet`; `gloved=(0,1)` puts mittens on hands.
+
+Things in `engine/waitkit.py`: `pjar pjaro plid` (pickle jar, open jar, lid) `bell tin mitten apple popc` (popcorn) `flamingo flipper goggleh` (goggles in the hand, loose strap) `scarfh` (a scarf that hangs over a hand) `hammer driver_ screwbox saltp bowls souppot pancake gframe nail coats holedoor drift snowbit sandp tearb`. Live: `lookout(at,k)` the red door in his room with any place behind it · `jars()` · `pengu()` · `train(x(q))` a steam train with light and steam · `Line(x)` a place on the moving engine for somebody to stand · `prints()` footprints · `blow()` a blizzard · `onfeet()`. Cameras for all these places: `wait/kit.py`.
