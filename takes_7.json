@@ -1,0 +1,44 @@
+{
+"b03": {
+"score": 0.91,
+"match": 1.0,
+"f0": 0,
+"dur": 2.88,
+"heard": " I don't have time, Grandpa."
+},
+"c12": {
+"score": 1.0,
+"match": 1.0,
+"f0": 139,
+"dur": 7.2,
+"heard": " Saturday, the big match, one minute to go.  The ball flies over everyone's head, click."
+},
+"e08": {
+"score": 0.92,
+"match": 1.0,
+"f0": 106,
+"dur": 5.12,
+"heard": " He nods.  That was a cheap lesson, he says.  Mine was not."
+},
+"g07": {
+"score": 0.98,
+"match": 1.0,
+"f0": 126,
+"dur": 8.32,
+"heard": " The clock on the wall stopped.  The rain on the window stopped.  And the pain stopped too.  It had to wait outside, with the rest of the world."
+},
+"h06": {
+"score": 0.88,
+"match": 0.94,
+"f0": 112,
+"dur": 3.52,
+"heard": " He doesn't have 40 minutes.  You can see it in her face."
+},
+"i08": {
+"score": 1.0,
+"match": 1.0,
+"f0": 165,
+"dur": 4.96,
+"heard": " So you put it back in the box, under the bed,  right next to your other shoe."
+}
+}
