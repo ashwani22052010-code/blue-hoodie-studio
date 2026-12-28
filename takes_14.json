@@ -1,0 +1,37 @@
+{
+"b09": {
+"score": 0.98,
+"match": 0.98,
+"f0": 133,
+"dur": 7.04,
+"heard": " And that night at three o'clock, it begins, one dog, then 10, then all of them, six, six, six."
+},
+"e01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 133,
+"dur": 4.64,
+"heard": " On Thursday, your teacher asks you a question,  and it sounds like a vacuum cleaner."
+},
+"g02": {
+"score": 0.99,
+"match": 1.0,
+"f0": 129,
+"dur": 10.08,
+"heard": " The pigeons stop talking, when he walks past.  The cat gives him her place in the sun.  The cat and he needs so long now, for the stairs."
+},
+"i03": {
+"score": 0.94,
+"match": 1.0,
+"f0": 190,
+"dur": 4.32,
+"heard": " You stand in the middle of the road and you scream,  has anybody seen Luna?"
+},
+"j09": {
+"score": 0.98,
+"match": 0.98,
+"f0": 135,
+"dur": 6.72,
+"heard": " then it's quiet. He opens his mouth, and it's only a bark, and you know exactly what it means."
+}
+}
