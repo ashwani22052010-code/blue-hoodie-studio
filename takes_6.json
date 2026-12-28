@@ -1,0 +1,37 @@
+{
+"b01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 142,
+"dur": 5.76,
+"heard": " It starts on a Monday with a stupid accident.  You come home from school, eyes on your phone."
+},
+"d01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 132,
+"dur": 9.12,
+"heard": " And then there's Mia.  Mia lives across the street.  She laughs with her whole face.  You've known her for four years,  and in those four years you've said, hi, twice."
+},
+"f04": {
+"score": 0.91,
+"match": 1.0,
+"f0": 0,
+"dur": 1.44,
+"heard": " My boy, he says."
+},
+"h04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 150,
+"dur": 4.0,
+"heard": " Then he opens one eye.  Why are you crying?  He says."
+},
+"j01": {
+"score": 0.99,
+"match": 1.0,
+"f0": 131,
+"dur": 7.04,
+"heard": " Mia counts them, she laughs, she cries, she talks and talks and talks, and all you hear  is the rain."
+}
+}
