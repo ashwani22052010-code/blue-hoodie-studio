@@ -1,0 +1,44 @@
+{
+"b04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 132,
+"dur": 5.6,
+"heard": " The shoe is under his bed, and behind the shoe, there's a small wooden box."
+},
+"c13": {
+"score": 1.0,
+"match": 1.0,
+"f0": 164,
+"dur": 6.88,
+"heard": " You walk under it.  You tie your shoes.  You eat a sandwich.  You wave at the goalkeeper.  He doesn't wave back."
+},
+"e09": {
+"score": 0.93,
+"match": 1.0,
+"f0": 109,
+"dur": 4.0,
+"heard": " And for once, you don't look at the door.  You sit down."
+},
+"g08": {
+"score": 1.0,
+"match": 1.0,
+"f0": 154,
+"dur": 5.12,
+"heard": " and your grandma sat up and she said,  well, what are you waiting for?  Get my coat."
+},
+"h07": {
+"score": 0.94,
+"match": 1.0,
+"f0": 114,
+"dur": 4.48,
+"heard": " You've got the watch in your hand, and you know exactly what it costs."
+},
+"j01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 141,
+"dur": 5.44,
+"heard": " Sunday, you're late, your friends are waiting outside, and your grandpa pats the chair next  to him."
+}
+}
