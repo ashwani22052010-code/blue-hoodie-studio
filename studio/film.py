@@ -1,5 +1,6 @@
 """What every film's shots.py starts from: beats that follow the voices, people, cards."""
 import os,sys,math; F=os.path.abspath(os.environ.get('FILM','ep2')); R_=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[F,R_+'/engine',R_+'/studio']
+import cv2      # before bpy: afterwards it does not load any more
 import bpy; from mathutils import Vector,Matrix,Euler; from script import L as LINES
 WHO={l['id']:l['who'] for l in LINES}; TX={l['id']:l['tx'] for l in LINES}; FPS=24; SHOTS=[]; V={}; MARK={}; T=[0.]; CASTOF={}
 def dur(i):

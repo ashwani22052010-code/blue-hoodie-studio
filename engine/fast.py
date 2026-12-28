@@ -19,24 +19,29 @@ for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)s+=step(q.z-b,texture(m,q.xy+vec2(i,
 vec3 inl(mat4 L,vec3 w){vec4 q=L*vec4(w,1);return q.xyz*.5+.5;}
 '''
 FS_='''#version 330
-in vec3 W,N,O;in vec2 U;out vec4 o;uniform vec3 base,shade,rimc,tint,L,cam;uniform vec2 ts;uniform float rim,neg;uniform sampler2D tex;const float FS=1.35;
+in vec3 W,N,O;in vec2 U;out vec4 o;uniform vec3 base,shade,hi,tint,L,cam;uniform vec2 ts;uniform float streak,skin,neg;uniform sampler2D tex;const float FS=1.35;
 '''+LIN+SUNF+'''uniform vec3 dim;
-void main(){vec3 n=normalize(N);if(gl_FrontFacing==(neg>.5))n=-n;float d=dot(n,L);vec3 c=mix(shade,base,smoothstep(ts.x-ts.y,ts.x+ts.y,d));
-c*=mix(.90,1.04,clamp((d+.3)/1.3,0.,1.));
+void main(){vec3 n=normalize(N);if(gl_FrontFacing==(neg>.5))n=-n;vec3 v=normalize(cam-W);
+// the light people are drawn with: from the side of the lamp, but always a little from the camera, so that every face is bright and the shadow is a clean crescent
+vec3 sd=L-v*dot(L,v);sd=normalize(sd+v*1e-3);vec3 K=normalize(v*.80+sd*.62);float d=dot(n,K),aa=max(fwidth(d)*1.2,.006);
+vec3 c;
+if(skin>.5){c=mix(shade,base,smoothstep(.10-aa,.10+aa,d));c=mix(c,c*vec3(.93,.80,.95),smoothstep(.15,-.95,dot(n,normalize(sd+vec3(0,0,.6))))*.55*step(.10,d));}
+else{float q=smoothstep(.30-aa-ts.y*.25,.30+aa+ts.y*.25,d);c=mix(shade,base,q);c*=mix(.86,1.05,smoothstep(-.2,1.,d));
 #ifdef RIM
-float f=1.-abs(dot(n,normalize(cam-W)));c=mix(c,rimc,smoothstep(.62,.70,f)*smoothstep(.38,.50,d)*rim);
+vec3 S=normalize(v*.86+sd*.50);float b=dot(n,S);float w=smoothstep(.945-aa,.945+aa,b);c=mix(c,hi,w*streak*q);
 #endif
+}
 #ifdef TEX
 vec4 t;
 #ifdef FACE
-vec3 q=normalize(O);float k=acos(clamp(-q.y,-1.,1.))/max(sqrt(q.x*q.x+q.z*q.z),1e-5);vec2 u=q.xz*k/(2.*FS)+.5;t=(any(lessThan(u,vec2(0)))||any(greaterThan(u,vec2(1))))?vec4(0):textureGrad(tex,u,clamp(dFdx(u),-.05,.05)*.7,clamp(dFdy(u),-.05,.05)*.7);
+vec3 q3=normalize(O);float k=acos(clamp(-q3.y,-1.,1.))/max(sqrt(q3.x*q3.x+q3.z*q3.z),1e-5);vec2 u=q3.xz*k/(2.*FS)+.5;t=(any(lessThan(u,vec2(0)))||any(greaterThan(u,vec2(1))))?vec4(0):textureGrad(tex,u,clamp(dFdx(u),-.05,.05)*.7,clamp(dFdy(u),-.05,.05)*.7);
 #else
-t=texture(tex,U,-.5);
+t=texture(tex,U,-.25);
 #endif
 if(t.a>0.)c=mix(c,lin(clamp(t.rgb/t.a,0.,1.)),t.a);
 #endif
-if(sun>0.){float a=pcf(SW,inl(LW,W),2.2,.0035),b=pcf(SP,inl(LP,W),1.8,.006);c*=mix(dim,vec3(1),min(a,.35+.65*b));}
-o=vec4(c*tint,1);}'''
+if(sun>0.){float a=pcf(SW,inl(LW,W),2.2,.0035),b=pcf(SP,inl(LP,W+n*.06),1.8,.006);b=mix(1.,b,skin>.5?.45:.8);c*=mix(dim,vec3(1),min(a,.35+.65*b));}
+o=vec4(c*(skin>.5?mix(tint,vec3(1),.55):tint),1);}'''
 IVS='''#version 330
 uniform mat4 VP,M;uniform mat3 NM;uniform float thin;in vec3 p;in vec3 n;in vec2 uv;out vec3 W,N,O;out vec2 U;
 void main(){vec4 w=M*vec4(p+n*thin,1);W=w.xyz;N=NM*n;O=p;U=uv;gl_Position=VP*w;}'''
@@ -44,7 +49,7 @@ SVS='#version 330\nuniform mat4 VP,M;in vec3 p;void main(){gl_Position=VP*M*vec4
 SFS='#version 330\nvoid main(){}'
 DVS='#version 330\nuniform mat4 VP,M;in vec3 p;out float z;void main(){gl_Position=VP*M*vec4(p,1);z=gl_Position.w;}'
 BFS='''#version 330
-uniform sampler2D t,d;uniform float zf,K,mx;uniform vec2 px;out vec4 o;float coc(float z){float c=(z-zf)/max(z,.05);return clamp(abs(c)-.10,0.,1.)*K*(c<0.?.55:1.);}
+uniform sampler2D t,d;uniform float zf,K,mx;uniform vec2 px;out vec4 o;float coc(float z){float c=(z-zf)/max(z,.05);return clamp(abs(c)-(c<0.?.38:.10),0.,1.)*K*(c<0.?.55:1.);}
 void main(){vec2 u=gl_FragCoord.xy*px;float z=texture(d,u).r;z=z<.02?900.:z;float c=min(coc(z),mx);vec3 s=texture(t,u).rgb;float w=1.;
 for(int i=1;i<=40;i++){float a=float(i)*2.39996,r=sqrt(float(i)/40.)*mx;vec2 q=u+vec2(cos(a),sin(a))*r*px;float zs=texture(d,q).r;zs=zs<.02?900.:zs;float cs=min(coc(zs),mx);float need=zs<z-.4?cs:min(cs,c);float k=smoothstep(r-1.,r+1.,need);vec3 v=texture(t,q).rgb;s+=v*v*k;w+=k;}
 vec3 c0=texture(t,u).rgb;s=s-c0+c0*c0;o=vec4(sqrt(s/w),1);}'''
@@ -66,28 +71,6 @@ RVS='#version 330\nin vec2 p;void main(){gl_Position=vec4(p,0,1);}'
 RFS='''#version 330
 uniform sampler2DMS t;uniform int K,S;out vec4 o;void main(){ivec2 q=ivec2(gl_FragCoord.xy)*K;vec3 s=vec3(0);for(int y=0;y<K;y++)for(int x=0;x<K;x++)for(int i=0;i<S;i++)s+=texelFetch(t,q+ivec2(x,y),i).rgb;
 s/=float(K*K*S);o=vec4(mix(s*12.92,1.055*pow(max(s,vec3(1e-6)),vec3(1./2.4))-.055,step(vec3(.0031308),s)),1);}'''
-GVS="""#version 330
-uniform mat4 VP,M;uniform mat3 NM;uniform float id,thin;in vec3 p;in vec3 n;in float g;out vec3 N;out float z,k;
-void main(){vec4 w=M*vec4(p+n*thin,1);N=NM*n;gl_Position=VP*w;z=gl_Position.w;k=id<0.?id:id+g;}"""
-GFS="""#version 330
-in vec3 N;in float z;flat in float k;out vec4 o;void main(){vec3 n=normalize(N);n/=abs(n.x)+abs(n.y)+abs(n.z);vec2 e=n.z>=0.?n.xy:(1.-abs(n.yx))*vec2(n.x>=0.?1.:-1.,n.y>=0.?1.:-1.);o=vec4(k,z,e);}"""
-GVS=GVS.replace('out float z,k;','out float z;flat out float k;')
-# id = person*256 + kind*16 + piece; kind 1 head and hair, 2 body, 3 arms, 4 legs, 5 left hand, 6 right hand, 7 shoes, 8 a thing
-EFS="""#version 330
-uniform sampler2D t;uniform float fp;uniform vec3 ink;out vec4 o;
-vec3 dec(vec2 e){vec3 n=vec3(e,1.-abs(e.x)-abs(e.y));if(n.z<0.)n.xy=(1.-abs(n.yx))*vec2(n.x>=0.?1.:-1.,n.y>=0.?1.:-1.);return normalize(n);}
-float edge(vec4 a,vec4 b){if(b.x<=0.||a.x==b.x)return 0.;float pa=floor(a.x/256.),pb=floor(b.x/256.),ka=floor(mod(a.x,256.)/16.),kb=floor(mod(b.x,256.)/16.);float dz=abs(a.y-b.y);if(pa!=pb)return dz<1.6?1.:.0;
-float lo=min(ka,kb),hi=max(ka,kb),c=dot(dec(a.zw),dec(b.zw)),ga=mod(a.x,16.),gb=mod(b.x,16.);if(hi==1.)return 0.;
-if(ka==kb&&(ka==5.||ka==6.))return (c<.80||dz>.05)?1.:0.;            // finger beside finger, finger on palm
-if(lo==3.&&(hi==5.||hi==6.)){float same=(hi==5.?1.:2.)==(ka==3.?ga:gb)?1.:0.;if(same>.5)return dz>.12?1.:0.;return 1.;}
-if(lo==2.&&hi==3.)return (c<.25||dz>.12)?1.:0.;
-if(lo==2.&&hi==4.)return (c<.45||dz>.16)?1.:0.;
-if(lo==1.&&hi==2.)return 0.;
-if(lo==4.&&hi==4.)return (c<.80||dz>.08)?1.:0.;
-if(lo==4.&&hi==7.)return dz>.12?1.:0.;return 1.;}
-void main(){ivec2 q=ivec2(gl_FragCoord.xy)*2,S=textureSize(t,0)-1;float s=0.;for(int y=0;y<2;y++)for(int x=0;x<2;x++){ivec2 c=q+ivec2(x,y);vec4 a=texelFetch(t,min(c,S),0);if(a.x<=0.)continue;float k=floor(mod(a.x,256.)/16.);float w=(k==5.||k==6.)?.022:.036;float r=clamp(w*fp/max(a.y,.1),1.2,9.);float m=0.;
-for(int i=0;i<12;i++){float an=float(i)*.5236,rr=i%2==0?r:r*.55;ivec2 u=clamp(c+ivec2(round(vec2(cos(an),sin(an))*rr)),ivec2(0),S);m=max(m,edge(a,texelFetch(t,u,0)));if(m>.5)break;}s+=m;}
-if(s<=0.)discard;o=vec4(ink,s/4.);}"""
 f4=lambda M: np.array(M,'f4').T.tobytes()
 class Fast:
     def __init__(R,T,w=2560,h=1440,K=2,S=4):
@@ -95,28 +78,30 @@ class Fast:
         R.col=c.texture((w*K,h*K),4,samples=S,internal_format=SRGB8); R.fb=c.framebuffer([R.col],c.depth_renderbuffer((w*K,h*K),samples=S)); R.out=c.framebuffer([c.texture((w,h),3)])
         R.rp=c.program(vertex_shader=RVS,fragment_shader=RFS); R.rp['K'],R.rp['S']=K,S; R.rv=c.vertex_array(R.rp,[(c.buffer(np.array([-1,-1,3,-1,-1,3],'f4').tobytes()),'2f','p')])
         R.pp=c.program(vertex_shader=PVS,fragment_shader=PFS); [R.pp.__setitem__(k,i) for i,k in enumerate(('A','B','C','Da','Db','Dc'))]
-        R.zp=c.program(vertex_shader=ZVS,fragment_shader=ZFS); R.zf=c.framebuffer([c.texture((1920,1080),1,dtype='f4')],c.depth_renderbuffer((1920,1080))); R.ZD=1920,1080; R.heavy=None
+        R.zp=c.program(vertex_shader=ZVS,fragment_shader=ZFS); L_=__import__('lines'); R.wz=c.program(vertex_shader=L_.WVS,fragment_shader=L_.WFS); R.zf=c.framebuffer([c.texture((1920,1080),1,dtype='f4')],c.depth_renderbuffer((1920,1080))); R.ZD=1920,1080; R.heavy=None
         R.ink=c.program(vertex_shader=IVS,fragment_shader=INKF); R.ink['base']=toon.INK; R.ink['thin']=0.; R.sp=c.program(vertex_shader=SVS,fragment_shader=SFS); R.dp=c.program(vertex_shader=DVS,fragment_shader=ZFS); R.bp=c.program(vertex_shader=RVS,fragment_shader=BFS); R.bv=c.vertex_array(R.bp,[(c.buffer(np.array([-1,-1,3,-1,-1,3],'f4').tobytes()),'2f','p')]); mk=lambda n:(lambda t:(t,c.framebuffer([],t)))(c.depth_texture((n,n))); R.sw,R.swf=mk(3072); R.ps,R.psf=mk(2048); R.sun=0.; [setattr(x,'compare_func','') or setattr(x,'repeat_x',False) or setattr(x,'repeat_y',False) for x in(R.sw,R.ps)]; R.dt=c.texture((w,h),1,dtype='f4'); R.dt.repeat_x=R.dt.repeat_y=False; R.df=c.framebuffer([R.dt],c.depth_renderbuffer((w,h))); R.bt=c.framebuffer([c.texture((w,h),3)]); R.shp=c.program(vertex_shader=VS,fragment_shader=SHF)
     AIRY={'wisp','drop_','ring_','mote_','leafl','tear','spark','smoke','splash','foam','fog','flame','snow','quilt'}
-    def pieces(R,VO,vp,cam,VP):
-        """the line between two pieces that touch: arm and body, finger and finger, hand and cheek. What lies in front is drawn round, as with a pen"""
-        c=R.c
+    def pieces(R,VO,vp,cam,VP,dof=False):
+        """the ink: see lines.py"""
+        import lines; c=R.c
         if not hasattr(R,'gb'):
-            R.gt=c.texture((R.w*2,R.h*2),4,dtype='f4'); R.gt.filter=(moderngl.NEAREST,)*2; R.gb=c.framebuffer([R.gt],c.depth_renderbuffer((R.w*2,R.h*2))); R.gp=c.program(vertex_shader=GVS,fragment_shader=GFS); R.ep=c.program(vertex_shader=RVS,fragment_shader=EFS); R.ev=c.vertex_array(R.ep,[(c.buffer(np.array([-1,-1,3,-1,-1,3],'f4').tobytes()),'2f','p')])
-        R.gb.use(); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND|moderngl.CULL_FACE); R.gb.clear(); g_=R.gp; g_['VP'].write(vp); who={}
-        R.sp['VP'].write(vp); R.sp['M'].write(f4(np.eye(4))); R.gb.color_mask=(False,)*4      # what the furniture hides gets no line
-        for x in R.seen(R.wo['B'],VP,cam): R.wo['vs'].render(vertices=int(x[5]),first=int(x[4]))
-        R.gb.color_mask=(True,)*4
-        for ip in(0,1):
-            for o in VO:
-                nm=o.name; pre,_,rest=nm.partition('_'); kind={'head':1,'hair':1,'pony':1,'glass':1,'shades':1,'phones':1,'neckphones':2,'torso':2,'arms':3,'legs':4,'hand0':5,'hand1':6,'shoe0':7,'shoe1':7}.get(pre) if o.parent and not o.parent.name.startswith('th_') else None; key=rest.split('.')[0] if kind else nm; i=who.setdefault(key,len(who)+1); g=R.mesh(o); Mw=R.where(o); neg=Mw.determinant()<0
-                if id(g_) not in g['va']: pid=toon.PIDS.get(o.data.name); pid=np.ones(g['n'],'f4') if pid is None else pid; g['pb']=c.buffer(pid[g['lv']].astype('f4').tobytes()); g['va'][id(g_)]=c.vertex_array(g_,[(g['vb'],'3f 3f','p','n'),(g['pb'],'1f','g')],g['ib'],skip_errors=True)
-                g_['M'].write(f4(np.array(Mw))); g_['NM'].write(np.array(Mw.to_3x3().inverted_safe(),'f4').tobytes()); g_['id']=-1. if ip else i*256.+(kind or 8)*16.; g_['thin']=R.thin if ip else 0.
-                if ip: c.enable(moderngl.CULL_FACE); c.front_face='cw' if neg else 'ccw'
-                for name,a,k in g['rg']:
-                    if (name=='ink')==(ip==1): g['va'][id(g_)].render(vertices=k,first=a)
-            c.disable(moderngl.CULL_FACE); c.front_face='ccw'
-        c.disable(moderngl.DEPTH_TEST); R.out.use(); R.gt.use(0); e=R.ep; e['t']=0; e['fp']=R.T.W['cam'].data.lens/36*R.w*2; e['ink']=tuple(np.where(np.array(toon.INK[:3])<=.0031308,np.array(toon.INK[:3])*12.92,1.055*np.maximum(np.array(toon.INK[:3]),1e-6)**(1/2.4)-.055)); c.enable(moderngl.BLEND); c.blend_func=(moderngl.SRC_ALPHA,moderngl.ONE_MINUS_SRC_ALPHA); R.ev.render(moderngl.TRIANGLES,vertices=3); c.disable(moderngl.BLEND)
+            W2,H2=R.w*2,R.h*2; R.gt=c.texture((W2,H2),4,dtype='f4'); R.gt.filter=(moderngl.NEAREST,)*2; R.gb=c.framebuffer([R.gt],c.depth_renderbuffer((W2,H2))); R.gp=c.program(vertex_shader=lines.GVS,fragment_shader=lines.GFS); R.ep=c.program(vertex_shader=RVS,fragment_shader=lines.EDGE); tri=c.buffer(np.array([-1,-1,3,-1,-1,3],'f4').tobytes()); R.ev=c.vertex_array(R.ep,[(tri,'2f','p')])
+            R.et=c.texture((W2,H2),1); R.ef=c.framebuffer([R.et]); R.it=c.texture((R.w,R.h),1,alignment=1); R.it.filter=(moderngl.NEAREST,)*2; R.ip=c.program(vertex_shader=RVS,fragment_shader='#version 330\nuniform sampler2D t;uniform vec3 ink;out vec4 o;void main(){float a=texelFetch(t,ivec2(gl_FragCoord.xy),0).r;if(a<=0.)discard;o=vec4(ink,a);}'); R.iv=c.vertex_array(R.ip,[(tri,'2f','p')]); R.sh2=c.program(vertex_shader=RVS,fragment_shader=lines.SHADE); R.sv2=c.vertex_array(R.sh2,[(tri,'2f','p')]); R.nr=c.program(vertex_shader=RVS,fragment_shader=lines.NEAR); R.nv=c.vertex_array(R.nr,[(tri,'2f','p')])
+        R.gb.use(); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND|moderngl.CULL_FACE); R.gb.clear(); g_=R.gp; g_['VP'].write(vp); who={}; R.wz['VP'].write(vp)
+        for o in VO:
+            nm=o.name; pre,_,rest=nm.partition('_'); kind={'head':1,'hair':1,'pony':1,'glass':9,'shades':9,'phones':1,'neckphones':2,'torso':2,'arms':3,'legs':4,'hand0':5,'hand1':6,'shoe0':7,'shoe1':7}.get(pre) if o.parent and not o.parent.name.startswith('th_') else None; key=rest.split('.')[0] if kind else nm; i=who.setdefault(key,len(who)+1); g=R.mesh(o); Mw=R.where(o)
+            if id(g_) not in g['va']: pid=toon.PIDS.get(o.data.name); pid=np.ones(g['n'],'f4') if pid is None else pid; g['pb']=c.buffer(pid[g['lv']].astype('f4').tobytes()); g['va'][id(g_)]=c.vertex_array(g_,[(g['vb'],'3f 3f','p','n'),(g['pb'],'1f','g')],g['ib'],skip_errors=True)
+            g_['M'].write(f4(np.array(Mw))); g_['NM'].write(np.array(Mw.to_3x3().inverted_safe(),'f4').tobytes()); g_['id']=i*4096.+(kind or 8)*256.
+            for name,a,k in g['rg']:
+                if name!='ink': g['va'][id(g_)].render(vertices=k,first=a)
+        for x in R.seen(R.wo['B'],VP,cam): R.wo['vg'].render(vertices=int(x[5]),first=int(x[4]))      # the room hides people, but gets no line itself
+        c.disable(moderngl.DEPTH_TEST); R.ef.use(); R.gt.use(0); e=R.ep; e['t']=0; e['fp']=R.T.W['cam'].data.lens/36*R.w*2; e['H']=R.h*2.; 
+        if 'wide' in e: e['wide']=0.
+        R.ev.render(moderngl.TRIANGLES,vertices=3); E=np.frombuffer(R.ef.read(components=1,alignment=1),'u1').reshape(R.h*2,R.w*2); A=lines.ink(E,R.h); R.it.write(A.tobytes())
+        Cw=np.array(R.T.W['cam'].matrix_world.to_3x3()); l_=np.array(toon.NOWL[0]); d2=np.array([l_@Cw[:,0],max(.55,l_@Cw[:,1])]); d2/=np.linalg.norm(d2)
+        R.out.use(); R.gt.use(0); p=R.sh2; p['t'],p['fp'],p['dir']=0,R.T.W['cam'].data.lens/36*R.w*2,tuple(d2); c.enable(moderngl.BLEND); c.blend_func=(moderngl.ZERO,moderngl.SRC_COLOR); R.sv2.render(moderngl.TRIANGLES,vertices=3); c.disable(moderngl.BLEND)
+        if dof: R.df.use(); R.gt.use(0); R.it.use(1); p=R.nr; p['t'],p['a'],p['r']=0,1,lines.WIDE*R.h*1.3; R.nv.render(moderngl.TRIANGLES,vertices=3)
+        ik=np.array(toon.INK[:3]); R.out.use(); R.it.use(0); R.ip['t']=0; R.ip['ink']=tuple(np.where(ik<=.0031308,ik*12.92,1.055*np.maximum(ik,1e-6)**(1/2.4)-.055)); c.enable(moderngl.BLEND); c.blend_func=(moderngl.SRC_ALPHA,moderngl.ONE_MINUS_SRC_ALPHA); R.iv.render(moderngl.TRIANGLES,vertices=3); c.disable(moderngl.BLEND)
     def prog(R,p):
         k=(p['rim']>0,p['img'] is not None,p['face'])
         if k not in R.pg: d=''.join(f'#define {n}\n' for n,on in zip(('RIM','TEX','FACE'),k) if on); R.pg[k]=R.c.program(vertex_shader=VS,fragment_shader=FS_.replace('#version 330\n','#version 330\n'+d))
@@ -126,7 +111,7 @@ class Fast:
         if o is None or o[1]!=v:
             h,w=a.shape[:2]
             L=max(1,int(math.log2(min(w,h)))-3)
-            if o is None or o[0].size!=(w,h): t=R.c.texture((w,h),4); t.build_mipmaps(0,L); t.swizzle='BGRA'; t.filter=(moderngl.LINEAR_MIPMAP_LINEAR,moderngl.LINEAR); o and o[0].release()
+            if o is None or o[0].size!=(w,h): t=R.c.texture((w,h),4); t.build_mipmaps(0,L); t.swizzle='BGRA'; t.filter=(moderngl.LINEAR_MIPMAP_LINEAR,moderngl.LINEAR); t.anisotropy=8.; o and o[0].release()
             else: t=o[0]
             t.write(a.tobytes())
             for l in range(1,L+1): h2,w2=a.shape[0]//2*2,a.shape[1]//2*2; b=a[:h2,:w2].astype('u2'); b=b[::2]+b[1::2]; a=((b[:,::2]+b[:,1::2]+2)>>2).astype('u1'); t.write(a.tobytes(),level=l)
@@ -157,7 +142,7 @@ class Fast:
             m=o.to_mesh(); m.calc_loop_triangles(); n=len(m.loop_triangles)
             if not n: continue
             ix=np.empty(n*3,'i4'); m.loop_triangles.foreach_get('vertices',ix); co=np.empty(len(m.vertices)*3,'f4'); m.vertices.foreach_get('co',co); M=np.array(i.matrix_world); co=(co.reshape(-1,3)@M[:3,:3].T+M[:3,3]).astype('f4'); V.append(co); I.append(ix+nv); lo,hi=co.min(0),co.max(0); B.append((*((lo+hi)/2),np.linalg.norm(hi-lo)/2,ni,n*3,float(o.original.visible_shadow and 'sky' not in o.name.lower() and o.original.name[:2] not in('gl','bg','sg')))); nv+=len(co); ni+=n*3
-        c=R.c; vb=c.buffer(np.concatenate(V).tobytes()); ib=c.buffer(np.concatenate(I).astype('u4').tobytes()); return dict(va=c.vertex_array(R.pp,[(vb,'3f','p')],ib),vz=c.vertex_array(R.zp,[(vb,'3f','p')],ib),vs=c.vertex_array(R.sp,[(vb,'3f','p')],ib),vd=c.vertex_array(R.dp,[(vb,'3f','p')],ib),B=np.array(B))
+        c=R.c; vb=c.buffer(np.concatenate(V).tobytes()); ib=c.buffer(np.concatenate(I).astype('u4').tobytes()); return dict(va=c.vertex_array(R.pp,[(vb,'3f','p')],ib),vz=c.vertex_array(R.zp,[(vb,'3f','p')],ib),vs=c.vertex_array(R.sp,[(vb,'3f','p')],ib),vd=c.vertex_array(R.dp,[(vb,'3f','p')],ib),vg=c.vertex_array(R.wz,[(vb,'3f','p')],ib),B=np.array(B))
     def studio(R,on):
         """Blender only has to know where the skeletons are; everything heavy is taken out of its sight while the fast renderer works"""
         sc=bpy.context.scene
@@ -253,7 +238,10 @@ class Fast:
             if isinstance(sea,dict): sea={**sea,**sea.get(s.get('mood','day'),{}),**(s.get('seamod') or {})}
         if live or K_>.02:
             R.df.use(); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND|moderngl.CULL_FACE); R.df.clear(); R.dp['VP'].write(vp)
-            for o in VO: g=R.mesh(o); R.dp['M'].write(f4(R.where(o))); R.va(g,R.dp).render()
+            for o in VO:
+                g=R.mesh(o); R.dp['M'].write(f4(R.where(o))); airy=o.data.name.rstrip('0123456789') in R.AIRY; va=R.va(g,R.dp)
+                for name,a,k in g['rg']:
+                    if name!='ink' or airy: va.render(vertices=k,first=a)
             R.dp['M'].write(f4(np.eye(4)))
             for x in R.seen(R.wo['B'],VP,cam): R.wo['vd'].render(vertices=int(x[5]),first=int(x[4]))
         R.fb.use(); c.enable_direct(0x8DB9); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND|moderngl.CULL_FACE); R.fb.clear(*R.bg,1.); 
@@ -268,13 +256,13 @@ class Fast:
             for o in D:
                 g=R.mesh(o); Mw=R.where(o); M=np.array(Mw); neg=Mw.determinant()<0; m=f4(M); nm=np.array(Mw.to_3x3().inverted_safe(),'f4').tobytes()
                 for name,a,k in g['rg']:
-                    if (name=='ink')!=(ip==1): continue
+                    if (name=='ink')!=(ip==1) or ip and o.data.name.rstrip('0123456789') not in R.AIRY: continue      # only airy things keep the old hull line
                     if ip: p=R.ink; c.enable(moderngl.CULL_FACE); c.front_face='cw' if neg else 'ccw'
                     else:
                         q=toon.PAR[name]; p=R.prog(q)
                         if 'VPset' not in p.extra if p.extra else True: R.view(p,vp,cam); R.lit(p); p.extra={'VPset':1}
-                        p['base'],p['shade'],p['tint'],p['L'],p['ts']=q['base'],q['shade'],toon.NOWL[1],toon.NOWL[0],(q['thr'],q['soft']); p['neg']=float(neg)
-                        if q['rim']>0: p['rim'],p['rimc']=q['rim'],q['rimc']
+                        p['base'],p['shade'],p['tint'],p['L'],p['skin']=q['base'],q['shade'],toon.NOWL[1],toon.NOWL[0],float(q['skin']); 'ts' in p and p.__setitem__('ts',(q['thr'],q['soft'])); p['neg']=float(neg)
+                        if q['rim']>0: p['streak'],p['hi']=q['rim'],q['rimc']
                         if q['img']: R.pic(q['img']).use(0); p['tex']=0
                         p['NM'].write(nm)
                     p['M'].write(m); R.va(g,p).render(vertices=k,first=a)
@@ -290,7 +278,7 @@ class Fast:
             for o in Sh: g=R.mesh(o); R.shp['M'].write(f4(R.where(o))); [R.va(g,R.shp).render(vertices=k,first=a) for _,a,k in g['rg']]
             R.fb.depth_mask=True; c.disable(moderngl.BLEND)
         c.disable_direct(0x8DB9); c.disable(moderngl.DEPTH_TEST); R.out.use(); R.col.use(0); R.rp['t']=0; R.rv.render(moderngl.TRIANGLES,vertices=3)
-        R.pieces([o for o in VO if o.data.name.rstrip('0123456789') not in R.AIRY],vp,cam,VP)
+        R.pieces([o for o in VO if o.data.name.rstrip('0123456789') not in R.AIRY],vp,cam,VP,live or K_>.02)
         if live:
             if sea: R.df.use(); c.enable(moderngl.DEPTH_TEST); R.fx.water(sea,vp,cam,t,True); c.disable(moderngl.DEPTH_TEST)
             R.out.use(); iv=f4(np.linalg.inv(VP)); Mc=np.array(co.matrix_world)

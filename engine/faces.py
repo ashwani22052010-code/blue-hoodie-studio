@@ -9,7 +9,7 @@ TAU=math.tau
 FACE.update(ek=None,ekL=None,ekR=None,mk=None,sk=0.,bags=0.,tears=0.,crease=0.,hatch=0.,band=0.,red=0.,lines=0.,puff=0.,nose=0.,bt=1.,drool=0.,shd=0.)
 # where things sit on each kind of head: eyes, brows, mouth, cheeks
 LAY=dict(ex=.365,ey=.03,by=.45,my=-.47,cx=.59,cy=-.24,er=1.,bg=None,wr=0,bl=0.,lash=0,brow=1.,smile=0)
-INK=(.085,.055,.215)
+INK=(.120,.030,.400)
 def pface(p,res=1024,lay=None):
     q=dict(FACE); q.update(ms=.5,mw=.28,blush=0.); q.update({k:v for k,v in p.items() if k in FACE}); P=type('P',(),q); Y=dict(LAY); Y.update(lay or {}); Y=type('L',(),Y)
     s=cairo.ImageSurface(cairo.FORMAT_ARGB32,res,res); c=cairo.Context(s); c.scale(res/(2*FS),-res/(2*FS)); c.translate(FS+P.fx,-FS+P.fy); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
@@ -64,7 +64,10 @@ def pface(p,res=1024,lay=None):
             if abs(P.lid)>.01 or P.low>0:   # a frown leans on the eye
                 yy=py+ry*(1-1.0*min(1,abs(P.lid)*1.6)); sl=P.lid*sd*.6; c.move_to(px-.5,yy-sl*.5); c.line_to(px+.5,yy+sl*.5); c.line_to(px+.5,py-.6); c.line_to(px-.5,py-.6); c.close_path(); c.clip()
             el(px,py,rx,ry); K(); c.fill()
-            if o>.45: el(px-.022*Y.er,py+ry*.42,.030*Y.er,.050*Y.er*min(1,o)); c.set_source_rgb(1,1,1); c.fill()
+            if Y.er>1.2:      # big glossy eyes: a warmer bottom, one large and one small light
+                c.save(); el(px,py,rx,ry); c.clip(); g=cairo.RadialGradient(px,py-ry*.75,0,px,py-ry*.75,ry*1.1); g.add_color_stop_rgba(0,.36,.20,.80,.75); g.add_color_stop_rgba(1,.36,.20,.80,0); c.set_source(g); c.paint(); c.restore()
+                if o>.45: c.set_source_rgb(1,1,1); el(px-rx*.30,py+ry*.42,rx*.34,ry*.25*min(1,o)); c.fill(); el(px+rx*.34,py-ry*.40,rx*.16,ry*.115); c.fill()
+            elif o>.45: el(px-.022*Y.er,py+ry*.42,.030*Y.er,.050*Y.er*min(1,o)); c.set_source_rgb(1,1,1); c.fill()
             c.restore()
             if P.low>0: K(); curve((x-.15,y-ry*.75),(x-.06,y-ry*1.25),(x+.06,y-ry*1.25),(x+.15,y-ry*.75),.020)
             if Y.lash or P.lash: lashes(px,py+.02,rx,ry*.9)

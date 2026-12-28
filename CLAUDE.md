@@ -93,6 +93,11 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
   - Pictures and recordings of the owner are examples of a STYLE. Do not copy their places, clothes and things again and again. Give people clothes and things that fit the scene.
   - Do not reuse a place only because it exists (the fair and the classroom had no part in episode 3). Each place must be needed by the story.
 
+- 2026-12-28, with three reference recordings: **no film before the people look right.** Solid 3D, not a sheet of paper; clean and HD; no part of the body in another; fingers that really grip. The recordings show the wanted LOOK only: never copy their places, clothes, people or stories.
+  - How it is done now: `engine/lines.py` draws ONE smooth violet line round every piece (nobody uses the old hull line any more, only airy things); `FS_` in `fast.py` gives a clean crescent of shadow and a band of light on sleeves (`STREAK` in `people.py`); `hoodie_tex` draws ribs, seams, pocket and folds.
+  - The Boy: bigger head, shorter soft body, thicker round fingers, big glossy eyes (`er=1.42`). The other 12 have the new lines, light and hands, but still their old bodies until the owner says yes.
+  - `lookdev/` is the test studio (t: pictures, g: grips, c: the cast). Run it after every change to people: `FILM=lookdev DRAFT=1 WIDTH=1280 python studio/look.py t1-c4 out.jpg`.
+
 ## Continuity: check before rendering
 Go through the shots in order and write down, for each person: shoes and clothes, what is in which hand, tears or injuries, where they stand. After something is lost, given or stolen it must be so in every later shot. Clock time (`clock=(h,m)` in a shot) must fit the scene. Anything thrown, played or held moves together with the hand (`loop=`). Look at three moments of every shot, not one.
 

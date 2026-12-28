@@ -2,7 +2,7 @@
 import bpy, math, cairo, numpy as np
 from mathutils import Vector, Matrix, Euler, Quaternion
 from rigbase import link, empty, N, U_
-D=bpy.data; INK=(.0115,.0075,.046)
+D=bpy.data; INK=(.0160,.0030,.1500)      # deep violet, as in the owner's references (34,10,108)
 def lin(h):
     h=h.lstrip('#'); c=[int(h[i:i+2],16)/255 for i in(0,2,4)]
     return tuple(x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4 for x in c)
@@ -44,7 +44,7 @@ def new(name):
     m=N(name); m.t.nodes.remove(m.p); return m
 def toon(name,base,shade=None,thr=.0,soft=.05,img=None,face=False,rim=.0,rimc=None):
     if name in D.materials: return D.materials[name]
-    m=new(name); shade=shade or mul(base,(.42,.45,.60)); PAR[m.m.name]=dict(base=base,shade=shade,thr=thr,soft=soft,img=img['key'] if img else None,face=face,rim=rim,rimc=rimc or (.3,.6,1.)); g=m.n('NewGeometry'); L=m.n('CombineXYZ'); LN.append(L)
+    m=new(name); shade=shade or mul(base,(.42,.45,.60)); PAR[m.m.name]=dict(base=base,shade=shade,thr=thr,soft=soft,img=img['key'] if img else None,face=face,rim=rim,rimc=rimc or (.3,.6,1.),skin=name.startswith(('skin_','head_','glv_'))); g=m.n('NewGeometry'); L=m.n('CombineXYZ'); LN.append(L)
     d=m.n('VectorMath',operation='DOT_PRODUCT'); m.l(g.outputs['Normal'],d.inputs[0]); m.l(L.outputs[0],d.inputs[1])
     r=m.n('MapRange',interpolation_type='SMOOTHSTEP'); m.l(d.outputs['Value'],r.inputs[0]); r.inputs[1].default_value=thr-soft; r.inputs[2].default_value=thr+soft
     c=m.n('MixRGB'); m.l(r.outputs[0],c.inputs[0]); c.inputs[1].default_value=(*shade,1); c.inputs[2].default_value=(*base,1); col=c.outputs[0]
@@ -90,11 +90,6 @@ def unfold(G):
     T/=L; k=np.gradient(T,axis=0)/L; k[0]=k[-1]=0; k=np.apply_along_axis(lambda v:np.convolve(np.pad(v,1,mode='edge'),(.25,.5,.25),'valid'),0,k); K=np.linalg.norm(k,axis=1)
     o=G-c[:,None]; d=(o*k[:,None]).sum(2); ex=np.maximum(0,d-.80); return G-k[:,None]*(ex/np.maximum(K,1e-6)[:,None]**2)[...,None] if ex.any() else G
 PIDS={}
-def part_of(name,k,n):
-    """which piece of a body a grid belongs to: left/right limb, palm, each finger (the line between two pieces needs to know)"""
-    if name.startswith(('arms_','legs_')): return 1 if k<n/2 else 2
-    if name.startswith('hand'): return 1 if k<2 else k
-    return 1
 class Part:
     """One mesh object made of closed (n rings x m) grids; carries its own inverted-hull outline."""
     def __init__(s,name,parent,mats): s.name=name; s.par=parent; s.mats=mats; s.o=None
@@ -132,7 +127,7 @@ class Part:
                 w=uvq[...,0].max(1)-uvq[...,0].min(1)>.5; t=uvq[w]; t[...,0]=np.where(t[...,0]<.5,t[...,0]+1,t[...,0]); uvq[w]=t
                 UV.append(uvq.reshape(-1,2)); UV.append(np.zeros((len(q)*4,2)))
             off+=2*n*m
-            if first: PG.append(np.full(2*n*m,part_of(s.name,len(PG),len(grids)),'f4'))
+            if first: PG.append(np.full(2*n*m,min(255,len(PG)+1),'f4'))
         V=np.concatenate(V).astype('f4')
         if first:
             me=D.meshes.new(s.name); Fq=np.concatenate(F); me.vertices.add(len(V)); me.loops.add(Fq.size); me.polygons.add(len(Fq))
