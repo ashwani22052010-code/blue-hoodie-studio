@@ -1,5 +1,5 @@
-film=drift
-n=10
-width=1920
+film=door
+n=12
+width=2560
 shots=
 run=1

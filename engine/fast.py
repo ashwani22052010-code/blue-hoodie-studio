@@ -80,7 +80,7 @@ class Fast:
         R.pp=c.program(vertex_shader=PVS,fragment_shader=PFS); [R.pp.__setitem__(k,i) for i,k in enumerate(('A','B','C','Da','Db','Dc'))]
         R.zp=c.program(vertex_shader=ZVS,fragment_shader=ZFS); L_=__import__('lines'); R.wz=c.program(vertex_shader=L_.WVS,fragment_shader=L_.WFS); R.zf=c.framebuffer([c.texture((1920,1080),1,dtype='f4')],c.depth_renderbuffer((1920,1080))); R.ZD=1920,1080; R.heavy=None
         R.ink=c.program(vertex_shader=IVS,fragment_shader=INKF); R.ink['base']=toon.INK; R.ink['thin']=0.; R.sp=c.program(vertex_shader=SVS,fragment_shader=SFS); R.dp=c.program(vertex_shader=DVS,fragment_shader=ZFS); R.bp=c.program(vertex_shader=RVS,fragment_shader=BFS); R.bv=c.vertex_array(R.bp,[(c.buffer(np.array([-1,-1,3,-1,-1,3],'f4').tobytes()),'2f','p')]); mk=lambda n:(lambda t:(t,c.framebuffer([],t)))(c.depth_texture((n,n))); R.sw,R.swf=mk(3072); R.ps,R.psf=mk(2048); R.sun=0.; [setattr(x,'compare_func','') or setattr(x,'repeat_x',False) or setattr(x,'repeat_y',False) for x in(R.sw,R.ps)]; R.dt=c.texture((w,h),1,dtype='f4'); R.dt.repeat_x=R.dt.repeat_y=False; R.df=c.framebuffer([R.dt],c.depth_renderbuffer((w,h))); R.bt=c.framebuffer([c.texture((w,h),3)]); R.shp=c.program(vertex_shader=VS,fragment_shader=SHF)
-    AIRY={'wisp','drop_','ring_','mote_','leafl','tear','spark','smoke','splash','foam','fog','flame','snow','quilt'}
+    AIRY={'wisp','drop_','ring_','mote_','leafl','tear','spark','smoke','splash','foam','fog','flame','snow','quilt','flake_'}
     def pieces(R,VO,vp,cam,VP,dof=False):
         """the ink: see lines.py"""
         import lines; c=R.c

@@ -138,7 +138,7 @@ G('cricketball',p=(0,.235,0),n=(0,-1,0),th=X_,z=-.36,spread=(.16,.05,-.06,-.18))
 G('plate',p=(0,.60,.045),n=Z_,th=X_,z=-.60,d=.05,ty=-.30); G('plate','under',p=(.0,.30,.0),n=Z_,th=X_,z=-.26); G('plate','rim',p=(0,.60,.045),n=Z_,th=X_,z=-.60,d=.05,ty=-.30)
 GRIPS['platefood']=GRIPS['plate']
 G('pen',p=(0,.040,.24),n=(0,-1,-.15),th=(0,.25,-1),z=-.56,d=.15,use=(1,1,1,1),start=.55); GRIPS['pencil']={'main':dict(GRIPS['pen']['main'],p=(0,.08,.55))}
-G('book',p=(-.47,0,-.1),n=X_,th=(0,-1,0),z=-.30); G('book','under',p=(0,.17,0),n=(0,-1,0),th=Z_,z=-.34); G('openbook',p=(-.45,.08,-.58),n=(.0,-.5,.85),th=(-1,0,0),z=-.45); G('openbook','other',p=(.45,.08,-.58),n=(.0,-.5,.85),th=X_,z=-.45)
+G('book',p=(-.20,.17,-.42),n=(0,-1,0),th=(-1,0,0),z=-.40); G('book','side',p=(0,0,-.66),n=(0,0,1),th=(0,-1,0),z=-.42); G('book','edge',p=(-.47,0,-.1),n=X_,th=(0,-1,0),z=-.30); G('book','under',p=(0,.17,0),n=(0,-1,0),th=Z_,z=-.34); G('openbook',p=(-.45,.08,-.58),n=(.0,-.5,.85),th=(-1,0,0),z=-.45); G('openbook','other',p=(.45,.08,-.58),n=(.0,-.5,.85),th=X_,z=-.45)
 G('phone1',p=(0,.06,-.25),n=(0,-1,0),th=(0,0,1),z=-.26); GRIPS['phone2']=GRIPS['phone4']=GRIPS['phonev']=GRIPS['phone1']
 G('paperbag',p=(0,0,.0),n=(0,0,-1),th=(0,-1,0),z=-.42,d=.0); G('umbrella',p=(0,.085,-.2),n=(0,-1,0),th=Z_,z=-.35); GRIPS['umbrellac']=GRIPS['umbrella']; G('umbrellac','mid',p=(0,.12,1.),n=(0,-1,0),th=Z_,z=-.35)
 G('tiffin',p=(-.5,0,.27),n=X_,th=(0,0,1),z=-.26); G('spoon',p=(0,.06,-.05),n=(0,-1,0),th=Z_,z=-.50,d=.10,start=.3); G('money',p=(-.34,.0,0),n=(0,-1,0),th=(0,0,1),z=-.72,d=.20,use=(1,1,1,1),start=.4); G('key',p=(0,.03,.12),n=(0,-1,0),th=(0,0,1),z=-.70,d=.20,use=(1,.5,0,0),start=.4)

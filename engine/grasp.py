@@ -3,7 +3,7 @@
       a sixth value (q0,q1) = only then; 'LR' with grips ('left grip','right grip') = both hands
  take=[dict(th='cup',hand='R',grip='main',s=1.,keys=[(q,(x,y,z),(ex,ey,ez)),...],on=(q0,q1),t=.4,world=1)]
       the thing has its own way (keys; world=1: places of the set, else seen from its owner); the hand reaches out, the fingers open, close at q0, open again at q1
- touch=[dict(hand='R',who='boy',at='cheek|shoulder|back|head|hand|arm',on=(q0,q1),t=.4,off=(0,0,0))]
+ touch=[dict(hand='R',who='boy',at='cheek|shoulder|back|head|hand|arm',on=(q0,q1),t=.4,off=(0,0,0))]     n=(x,y,z) in the world: from which side the palm lies on it, (0,0,1) = from above
 The body leans by itself when the arm is too short, the eyes go to the thing first (life.py)."""
 import math,numpy as np,bpy
 from mathutils import Matrix,Vector,Euler
@@ -17,6 +17,13 @@ def path(K,q,D):
         if q<b[0]:
             f=(q-a[0])/(b[0]-a[0]); f=sm(f); A,B=Vector(a[1]),Vector(b[1]); arc=b[3] if len(b)>3 else .10*(B-A).length; p=A.lerp(B,f); p.z+=arc*math.sin(math.pi*f); return p,Euler([R(x) for x in a[2]]).to_quaternion().slerp(Euler([R(x) for x in b[2]]).to_quaternion(),f)
     return Vector(K[-1][1]),Euler([R(x) for x in K[-1][2]]).to_quaternion()
+def twist(c,i):
+    """how far the forearm is wrung (degrees). 0: the thumb looks to the side to which the elbow bends, as when somebody holds a cup. A real arm goes about 90 either way; beyond 115 it looks broken"""
+    if not c.sew[i] or i>=len(c.wr): return 0.
+    S,E,W=(np.array(v,float) for v in c.sew[i]); f=W-E; f/=np.linalg.norm(f)+1e-9; t=S-E; t=t-f*(t@f); l=np.linalg.norm(t)
+    if l<.30: return 0.      # a straight arm turns from the shoulder
+    th=c.wr[i][1]@np.array([-1. if i==0 else 1.,0,0]); th=th-f*(th@f); n=np.linalg.norm(th)
+    return 0. if n<.35 else math.degrees(math.acos(max(-1.,min(1.,float(t@th/l/n)))))
 def rootm(x,y,z,r): return Matrix.Translation((x,y,z))@Matrix.Rotation(r,4,'Z')
 def thing(e,s,k,d,q,D,sc):
     """world matrix (no scale) of a thing that is taken"""
@@ -104,7 +111,7 @@ def plan(T,s,k,c,a,p,q,D):
         if w<=0: continue
         me=Mr.translation; op=o.root.matrix_world.translation; sd=d.get('side'); 
         if sd is None: v=o.root.matrix_world.inverted()@me; sd=1 if v.x>=0 else -1
-        P,n=spot(T,o,d['at'],sd,d.get('off',(0,0,0))); f=Vector(d.get('fing',(0,0,1))) if d['at'] in('cheek',) else (P-me).to_3d(); f=f-n*f.dot(n); f=f.normalized() if f.length>1e-3 else Vector((0,0,1)); yy=n; zz=-f; xx=yy.cross(zz); Rw=Matrix((xx,yy,zz)).transposed()     # palm (-y) looks into the skin, fingers go along f
+        P,n=spot(T,o,d['at'],sd,d.get('off',(0,0,0))); n=Vector(d['n']).normalized() if d.get('n') else n; f=Vector(d.get('fing',(0,0,1))) if d['at'] in('cheek',) else (P-me).to_3d(); f=f-n*f.dot(n); f=f.normalized() if f.length>1e-3 else Vector((0,0,1)); yy=n; zz=-f; xx=yy.cross(zz); Rw=Matrix((xx,yy,zz)).transposed()     # palm (-y) looks into the skin, fingers go along f
         rub=d.get('rub',0)*math.sin(q*D*5.5); org=P+n*(.125*hs)-Rw@Vector((0,0,-.36*hs))+Rw@Vector((rub*hs,0,0)); kind=d.get('k',{'cheek':'cup','shoulder':'cup','back':'flat','head':'cup','hand':'wrap','arm':'cup','forehead':'flat'}.get(d['at'],'flat')); L=Mi@org
         A[i]=dict(P=np.array(L)/sc,R=np.array(Mi.to_3x3()@Rw),w=w,F=(lambda i=i,kind=kind,w=w:hands.shape(hands.mixed(hands.shape(p['kL' if i==0 else 'kR']),hands.shape(kind),w))),must=w>=.999,own=1,touch=d['who'])
     return A,TH

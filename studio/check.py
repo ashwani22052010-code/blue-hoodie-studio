@@ -27,6 +27,10 @@ for st in sorted({s['set'] for s in SHOTS if not IDS or str(s['i']) in IDS}):
             for k in s['cast']:
                 c=T.C[k]; H[k]=(c.root.matrix_world@Vector(c.hc),c.sc*c.P.sc)
                 if getattr(c,'miss',0)>.35 and c.aim: fault(s,'HAND',f'{k} misses the thing by {c.miss:.2f} at {q}')
+                if c.aim and k in main:
+                    for i_ in c.aim:
+                        w_=__import__('grasp').twist(c,i_)
+                        if w_>118 and c.aim[i_].get('must',1) and not c.aim[i_].get('touch'): fault(s,'TWIST',f"{k}: {'LR'[i_]} arm is wrung by {w_:.0f} degrees at {q}")
                 if k in main: shut.setdefault(k,[]).append(getattr(c,'last',None) is not None and min(getattr(c.P,'oL',1) if hasattr(c.P,'oL') else 1,1)<.2)
             L=list(H)
             for i,a in enumerate(L):
