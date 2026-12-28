@@ -32,7 +32,8 @@ def hand_caps(F,flip):
     if k not in _cap:
         if len(_cap)>4000: _cap.clear()
         A=[];B=[];R=[]
-        for x in(-.13,0,.13): A.append((x,.0,-.02 if x else .10)); B.append((x*1.25,.0,-.36)); R.append(.098)
+        if hands.VER==2: A.append(hands.BALL+[0,0,.004]); B.append(hands.BALL-[0,0,.004]); R.append(hands.BR*.98)
+        for x in(-.13,0,.13) if hands.VER<2 else (): A.append((x,.0,-.02 if x else .10)); B.append((x*1.25,.0,-.36)); R.append(.098)
         for i in range(hands.N): P=hands.finger(F,i); A+=list(P[:-1]); B+=list(P[1:]); R+=[hands.R_]*3
         T=hands.thumb(F); A+=list(T[:-1]); B+=list(T[1:]); R+=[hands.RT]*3; A,B,R=np.array(A,float),np.array(B,float),np.array(R)
         if flip: A,B=A*[-1,1,1],B*[-1,1,1]
@@ -47,7 +48,7 @@ class Body:
         s.c=c; b=c.b; s.hc=np.array(c.hc,float); s.hr=1.0; s.hand=[];s.fore=[];s.up=[]
         for i in(0,1):
             o=c.hand[i].o; hs=o.scale[0]; Rm=np.array(o.rotation_quaternion.to_matrix()); L=np.array(o.location); A,B,R=hand_caps(hands.shape(c.kh[i]) if c.kh[i] is not None else hands.shape('relax'),i==0); s.hand.append((A@Rm.T*hs+L,B@Rm.T*hs+L,R*hs) if hs>.1 else (np.zeros((0,3)),)*2+(np.zeros(0),))
-            S,E,W=c.sew[i]; q=np.array([S+(E-S)*t for t in(.35,.68,1.)]+[E+(W-E)*t for t in(.33,.66,1.)]); r=np.array([.30,.295,.285,.28,.275,.25])*b.aw*(1. if c.o.get('sleeve','long')=='long' else .72); s.up.append((q[:2],q[1:3],r[1:3])); s.fore.append((q[2:5],q[3:6],r[3:6]))
+            S,E,W=c.sew[i]; q=np.array([S+(E-S)*t for t in(.35,.68,1.)]+[E+(W-E)*t for t in(.33,.66,1.)]); r=np.array([.30,.295,.285,.275,.235,.185])*b.aw*(1. if c.o.get('sleeve','long')=='long' else .72); s.up.append((q[:2],q[1:3],r[1:3])); s.fore.append((q[2:5],q[3:6],r[3:6]))
         s.leg=(np.array([x for H,K,A in c.J for x in(H,K)]),np.array([y for H,K,A in c.J for y in(K,A)]),np.array([.345,.335]*2)*b.lw)
         s.R=c.root.matrix_world; s.M=hom(s.R); s.I=np.linalg.inv(s.M); s.sc=np.linalg.norm(s.M[:3,0])
     def arm(s,i): return tuple(np.concatenate([a,b,d]) for a,b,d in zip(s.up[i],s.fore[i],s.hand[i]))
@@ -64,7 +65,7 @@ def thing_pts(n,build,m=90):
             V=V[k]
         _pts[n]=V
     return _pts[n]
-SOFT={'wisp','quilt','cover','umbrella','umbrellac','kite','balloon'}       # things that may lie on a body
+SOFT={'finger','wisp','quilt','cover','umbrella','umbrellac','kite','balloon'}       # things that may lie on a body
 def held(c,TH):
     """[(name, points in the space of the person, hands that hold it, index in TH)] for the things of this person"""
     B=__import__('things').BUILD; I=np.linalg.inv(hom(c.root.matrix_world)); o=[]
@@ -126,6 +127,7 @@ def hits(T,s,k,c,b,i,TH_,others,near):
         if not len(X): continue
         d1,N1=ball_depth(hc,(q.hr+GAP)*f+rr,X); Y=tf(np.linalg.inv(A),X); d2,N2=torso_depth(q.c,Y,cloth(q.c)+GAP+.07*(rr>0).any()); d2=d2*f; N2=N2@A[:3,:3].T/f; m,D=worst([(d1,N1),(d2,N2)]); o[n]=(m,D)
         if any(a_.get('touch')==k for a_ in q.c.aim.values()): continue      # who is being touched keeps still
+        if any(z_.get('of') and z_['of'][0]==y_ for x_,y_ in((k,n),(n,k)) for z_ in s['cast'][x_].get('take',[])): continue      # one holds the other's finger
         ca=[tuple((tf(A,a),tf(A,e),rd*f)) for a,e,rd in (q.arm(0),q.arm(1))]; cc=tuple(np.concatenate(x) for x in zip(*ca)); m,D=worst([caps_depth(cc,X,rr+GAP*.5)]); o[n+'_']=(m,D)
     return o
 def wall(T,b,i,i_free=True):

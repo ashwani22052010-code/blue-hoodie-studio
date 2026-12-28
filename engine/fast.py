@@ -27,7 +27,7 @@ void main(){vec3 n=normalize(N);if(gl_FrontFacing==(neg>.5))n=-n;vec3 v=normaliz
 // the light people are drawn with: from the side of the lamp, but always a little from the camera, so that every face is bright and the shadow is a clean crescent
 vec3 sd=L-v*dot(L,v);sd=normalize(sd+v*1e-3);vec3 K=normalize(v*.80+sd*.62);float d=dot(n,K),aa=max(fwidth(d)*1.2,.006);
 vec3 c;
-if(skin>.5){float ws=max(aa,ts.y-.05);c=mix(shade,base,smoothstep(.10-ws,.10+ws*1.15,d));      // a hand from close: soft, as if painted
+if(skin>.5){float ws=max(aa,ts.y-.05),m0=ts.y>.3?.40:.10;c=mix(shade,base,smoothstep(m0-ws,m0+ws*(ts.y>.3?.95:1.15),d));      // a hand from close: soft, as if painted
 c=mix(c,c*vec3(.93,.80,.95),smoothstep(.15,-.95,dot(n,normalize(sd+vec3(0,0,.6))))*.55*step(.10,d));}
 else{float q=smoothstep(.30-aa-ts.y*.25,.30+aa+ts.y*.25,d);c=mix(shade,base,q);c*=mix(.86,1.05,smoothstep(-.2,1.,d));
 #ifdef RIM
@@ -52,7 +52,7 @@ SVS='#version 330\nuniform mat4 VP,M;in vec3 p;void main(){gl_Position=VP*M*vec4
 SFS='#version 330\nvoid main(){}'
 DVS='#version 330\nuniform mat4 VP,M;in vec3 p;out float z;void main(){gl_Position=VP*M*vec4(p,1);z=gl_Position.w;}'
 BFS='''#version 330
-uniform sampler2D t,d;uniform float zf,K,mx;uniform vec2 px;out vec4 o;float coc(float z){float c=(z-zf)/max(z,.05);return clamp(abs(c)-(c<0.?.38:.10),0.,1.)*K*(c<0.?.55:1.);}
+uniform sampler2D t,d;uniform float zf,K,mx,dead;uniform vec2 px;out vec4 o;float coc(float z){float c=(z-zf)/max(z,.05);return clamp(abs(c)-(c<0.?.38:dead),0.,1.)*K*(c<0.?.55:1.);}
 void main(){vec2 u=gl_FragCoord.xy*px;float z=texture(d,u).r;z=z<.02?900.:z;float c=min(coc(z),mx);vec3 s=texture(t,u).rgb;float w=1.;
 for(int i=1;i<=40;i++){float a=float(i)*2.39996,r=sqrt(float(i)/40.)*mx;vec2 q=u+vec2(cos(a),sin(a))*r*px;float zs=texture(d,q).r;zs=zs<.02?900.:zs;float cs=min(coc(zs),mx);float need=zs<z-.4?cs:min(cs,c);float k=smoothstep(r-1.,r+1.,need);vec3 v=texture(t,q).rgb;s+=v*v*k;w+=k;}
 vec3 c0=texture(t,u).rgb;s=s-c0+c0*c0;o=vec4(sqrt(s/w),1);}'''
@@ -103,7 +103,7 @@ class Fast:
         if 'wide' in e: e['wide']=0.
         R.ev.render(moderngl.TRIANGLES,vertices=3); E=np.frombuffer(R.ef.read(components=1,alignment=1),'u1').reshape(R.h*2,R.w*2); A=lines.ink(E,R.h); R.it.write(A.tobytes())
         Cw=np.array(R.T.W['cam'].matrix_world.to_3x3()); l_=np.array(toon.NOWL[0]); d2=np.array([l_@Cw[:,0],max(.55,l_@Cw[:,1])]); d2/=np.linalg.norm(d2)
-        R.out.use(); R.gt.use(0); p=R.sh2; p['t'],p['fp'],p['dir']=0,R.T.W['cam'].data.lens/36*R.w*2,tuple(d2); c.enable(moderngl.BLEND); c.blend_func=(moderngl.ZERO,moderngl.SRC_COLOR); R.sv2.render(moderngl.TRIANGLES,vertices=3); c.disable(moderngl.BLEND)
+        if not getattr(R,'close',False): R.out.use(); R.gt.use(0); p=R.sh2; p['t'],p['fp'],p['dir']=0,R.T.W['cam'].data.lens/36*R.w*2,tuple(d2); c.enable(moderngl.BLEND); c.blend_func=(moderngl.ZERO,moderngl.SRC_COLOR); R.sv2.render(moderngl.TRIANGLES,vertices=3); c.disable(moderngl.BLEND)
         if dof: R.df.use(); R.gt.use(0); R.it.use(1); p=R.nr; p['t'],p['a'],p['r']=0,1,lines.WIDE*R.h*1.3; R.nv.render(moderngl.TRIANGLES,vertices=3)
         ik=np.array(toon.INK[:3]); R.out.use(); R.it.use(0); R.ip['t']=0; R.ip['ink']=tuple(np.where(ik<=.0031308,ik*12.92,1.055*np.maximum(ik,1e-6)**(1/2.4)-.055)); c.enable(moderngl.BLEND); c.blend_func=(moderngl.SRC_ALPHA,moderngl.ONE_MINUS_SRC_ALPHA); R.iv.render(moderngl.TRIANGLES,vertices=3); c.disable(moderngl.BLEND)
     def prog(R,p):
@@ -251,6 +251,7 @@ class Fast:
             if k in T.C: T.C[k].vis(False)
             for key,x in T.P.t.o.items():
                 if key[0]==k: x.o.hide_render=True
+        R.close=any(getattr(k_,'near',False) for n_,k_ in T.C.items() if n_ in s['cast'])
         ro,wt=R.weigh((t-s['t0'])/(s['t1']-s['t0'])); bpy.context.view_layer.update(); co=T.W['cam']; cam=np.array(co.matrix_world.translation,'f4')
         VP=R.lens(co.matrix_world.normalized(),co.data.lens,R.w,R.h); vp=f4(VP)
         VO=[x for k in T.C.values() for x in k.objs()]+T.P.all(); VO=[o for o in VO if not o.hide_render and not (o.name.startswith('bs') and o.data.materials[0].name=='shadowm')]
@@ -309,9 +310,9 @@ class Fast:
             if fog: R.fx.fog(fog,iv,cam,t)
             if beams or T.glows: R.fx.light(beams,T.glows,iv,cam,t)
             R.fx.sprites(T.fx,vp,cam,Mc,t)
-        out=R.out; K=s.get('dof'); K=max(0.,min(1.,13.5/max(zf,1.)-.62)) if K is None else K
+        out=R.out; K=s.get('dof'); K=max(0.,min(1.,13.5/max(zf,1.)-.62)) if K is None else K; near_=R.close; R.bp['dead']=.30 if near_ else .10      # a hand that fills the picture stands before a room that is only colour
         if K>.02:
-            c.disable(moderngl.DEPTH_TEST); R.bt.use(); R.out.color_attachments[0].use(0); R.dt.use(1); b=R.bp; b['t'],b['d'],b['zf'],b['K'],b['mx'],b['px']=0,1,zf*(1+s.get('dofz',0.)),K*.011*R.w,K*.0042*R.w,(1/R.w,1/R.h); R.bv.render(moderngl.TRIANGLES,vertices=3); out=R.bt
+            c.disable(moderngl.DEPTH_TEST); R.bt.use(); R.out.color_attachments[0].use(0); R.dt.use(1); b=R.bp; b['t'],b['d'],b['zf'],b['K'],b['mx'],b['px']=0,1,zf*(1+s.get('dofz',0.)),K*(.011 if not near_ else .045)*R.w,K*(.0042 if not near_ else .020)*R.w,(1/R.w,1/R.h); R.bv.render(moderngl.TRIANGLES,vertices=3); out=R.bt
         return np.frombuffer(out.read(components=3,alignment=1),'u1').reshape(R.h,R.w,3)[::-1]
     def where(R,o): return (o.parent.matrix_world if o.parent else Matrix())@o.matrix_parent_inverse@o.matrix_basis
     def view(R,p,vp,cam):

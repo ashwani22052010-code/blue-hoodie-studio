@@ -86,12 +86,16 @@ def turnedh(c,p,n,m,gr,O,size,hs,B,both):
         if best is None or cost<best[0]-1e-6: best=(cost,deg)
     if len(_yaw)>5000: _yaw.clear()
     _yaw[key]=R(best[1]); return _yaw[key]
+def finger_of(T,d):
+    """the real finger of somebody else, as the thing that is taken: (matrix, size). d['of']=(who, 'L'|'R', which finger 0 1 2, where along it 0..1)"""
+    who,h,j,u=(*d['of'],0,.55)[:4] if len(d['of'])<4 else d['of']; o=T.C[who]; i='LR'.index(h); R3=o.root.matrix_world; hd=o.hand[i].o; q=hands.finger(hands.shape(o.kh[i]),j)*(np.array([-1,1,1]) if i==0 else 1); W=R3@hd.matrix_basis; P=[W@Vector(x) for x in q]; X=(P[-1]-P[0]).normalized(); Z=Vector((0,0,1)); Z=(Z-X*Z.dot(X)).normalized(); Y=Z.cross(X); M=Matrix((X,Y,Z)).transposed().to_4x4(); M.translation=P[0]+(P[-1]-P[0])*u; return M,hands.R_*W.to_scale()[0]/.10
 def plan(T,s,k,c,a,p,q,D):
     """what each hand has to do now: {0|1: dict(P,R,w,F)} in the space of the person, and the things to draw"""
     e=T.ep; x,y,z,r=p['x'],p['y'],p['z'],p['rot']; sc=p['sc']*c.sc; Mr=rootm(x,y,z,r); Mi=Mr.inverted(); hs=1.08*c.b.hand*sc; A={}; TH=[]; B=__import__('things').BUILD
     def fing(i,F,cl): kd=p['kL' if i==0 else 'kR']; return F if cl>=1 else hands.shape(hands.mixed(hands.shape(kd),hands.SHAPE['pre'],min(1,cl*2))) if cl<.5 else hands.shape('pre')+(F-hands.shape('pre'))*(cl*2-1)
     for j_,d in enumerate(a.get('take',[])):
         M=thing(e,s,k,d,q,D,sc)@Matrix.Rotation(turned(T,s,k,c,d,j_,D,sc,hs,B),4,'Z'); w,cl=weight(d,q,D); S_=d.get('s',1.); size=S_*(sc if d.get('own',1) else 1)/1.1
+        if d.get('of') and d['of'][0] in s['cast']: M,size=finger_of(T,d)
         if q>=d.get('show',(0,1.01))[0] and q<d.get('show',(0,1.01))[1]: TH.append(['w',d['th'],M,size,(d.get('hand','R') if w>0 and cl>.02 and q>=d.get('on',(0,1))[0]-1e-6 else ''),M.copy(),min(1.,cl)])
         H_=d.get('hand','R'); gr=d.get('grip','main'); gr=gr if isinstance(gr,(tuple,list)) else (gr,)*2; gr=hands.pair(d['th'],gr) if len(H_)==2 else gr
         for i in(0,1):
@@ -112,7 +116,7 @@ def plan(T,s,k,c,a,p,q,D):
         me=Mr.translation; op=o.root.matrix_world.translation; sd=d.get('side'); 
         if sd is None: v=o.root.matrix_world.inverted()@me; sd=1 if v.x>=0 else -1
         P,n=spot(T,o,d['at'],sd,d.get('off',(0,0,0))); n=Vector(d['n']).normalized() if d.get('n') else n; f=Vector(d.get('fing',(0,0,1))) if d['at'] in('cheek',) else (P-me).to_3d(); f=f-n*f.dot(n); f=f.normalized() if f.length>1e-3 else Vector((0,0,1)); yy=n; zz=-f; xx=yy.cross(zz); Rw=Matrix((xx,yy,zz)).transposed()     # palm (-y) looks into the skin, fingers go along f
-        rub=d.get('rub',0)*math.sin(q*D*5.5); org=P+n*(.125*hs)-Rw@Vector((0,0,-.36*hs))+Rw@Vector((rub*hs,0,0)); kind=d.get('k',{'cheek':'cup','shoulder':'cup','back':'flat','head':'cup','hand':'wrap','arm':'cup','forehead':'flat'}.get(d['at'],'flat')); L=Mi@org
+        rub=d.get('rub',0)*math.sin(q*D*5.5); org=P+n*(hands.palm_off(-.30)*hs)-Rw@Vector((0,0,-.36*hs))+Rw@Vector((rub*hs,0,0)); kind=d.get('k',{'cheek':'cup','shoulder':'cup','back':'flat','head':'cup','hand':'wrap','arm':'cup','forehead':'flat'}.get(d['at'],'flat')); L=Mi@org
         A[i]=dict(P=np.array(L)/sc,R=np.array(Mi.to_3x3()@Rw),w=w,F=(lambda i=i,kind=kind,w=w:hands.shape(hands.mixed(hands.shape(p['kL' if i==0 else 'kR']),hands.shape(kind),w))),must=w>=.999,own=1,touch=d['who'])
     return A,TH
 def lean(c,p,A,pose):
@@ -138,6 +142,7 @@ def apart(T,s,k,c,p,pose):
         g,d=bad; d.z=0; d=d.normalized() if d.length>1e-3 else Vector((1,0,0)); p['x']+=d.x*g*1.05; p['y']+=d.y*g*1.05; p['cp']=p.get('cp',0)*.9; pose()
 def put(T,c,p,TH):
     for h in TH:
+        if h[1]=='finger': continue      # somebody's finger: the hand closes round it, but it is drawn with its own hand
         if h[0]=='w': T.P.t.put(h[1],h[2],h[3]); continue
         _,n,m,H,size,O,gr,w_=h; o=c.hand[m].o; r=c.root.matrix_world; W=r@o.matrix_basis; hs=W.to_scale()[0]; Rw=W.to_3x3().normalized().to_4x4(); M=Matrix.Translation(W.translation)@Rw@Matrix.Diagonal((hs,hs,hs,1))@H.inverted(); M=Matrix.Translation(M.translation)@M.to_3x3().normalized().to_4x4(); T.P.t.put(n,M,size); c.last_thing=(n,M,size)
 def second(T,c,p,A,TH,B):

@@ -313,3 +313,5 @@ def place(T,A,th,q=None):
         elif w=='B': m=A.mount(.45); M=Matrix.Translation(m.translation)@m.to_3x3().normalized().to_4x4()@Matrix.Translation(Vector(loc)*k)@E_
         else: M=base@Matrix.Translation(Vector(loc)*(k if n not in('rockingchair','armchair','bench','amp') else 1))@E_
         T.put(n,M,s*k/1.1)
+BUILD['finger']=lambda:[(sweep(np.array([[-1.2,0,0],[0,0,0],[1.2,0,0]]),.10,.10,18,side=(0,1,0)),'white',None,.1)]      # stands for a finger that somebody else holds: th='finger', size = width of that finger in the world / .20
+import hands as _h; _h.G('finger',p=(0,.10,0),n=(0,-1,0),th=(1,0,0),z=-.34); _h.G('finger','front',p=(0,-.10,0),n=(0,1,0),th=(1,0,0),z=-.34)

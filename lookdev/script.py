@@ -7,3 +7,6 @@ L+=[dict(id=f'c{i}',who='e',how='',tx='one two three four five six seven eight n
 L+=[dict(id=f's{i}',who='e',how='',tx='one two three four five six seven eight nine ten') for i in range(1,3)]      # s: shoes from near
 L+=[dict(id=f'r{i}',who='e',how='',tx='one two three four five six seven eight nine ten') for i in range(1,13)]      # r: the body from all sides and in motion
 L+=[dict(id=f'x{i}',who='e',how='',tx='one two three four five six seven eight nine ten') for i in range(1,5)]
+L+=[dict(id=f'h{i}',who='e',how='',tx='one two three four five six seven eight nine ten') for i in range(1,5)]
+L+=[dict(id=f'k{i}',who='e',how='',tx='one two three four five six seven eight nine ten') for i in range(1,5)]
+L+=[dict(id=f'v{i}',who='e',how='',tx='one two three four five six seven eight nine ten') for i in range(1,5)]

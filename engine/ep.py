@@ -258,7 +258,7 @@ class Stage:
         T.tgt=tuple(tgt); look(T.W['cam'],loc,tgt,lens,roll=o.get('roll',0)); cd=(loc-tgt).normalized(); side=s.get('L',{'cls':(-.42,.0,.62),'cor':(-.42,.0,.62),'bed':(-.55,-.15,.45),'str':(-.35,-.30,.70),**LIGHTS}[T.set]); set_light(cd*.80+Vector(side)); m=s.get('mood','day'); set_tint(s.get('tint',(.62,.70,.98) if m=='dark' else (.20,.22,.34) if m=='black' else (.80,.84,.98) if m in DIM else (.98,.92,.86) if m=='lamp' else (1,.95,.88) if m=='gold' else (1.,.90,.88) if m=='dusk' else (.92,.92,.97) if m=='sad' else (.78,.84,1.) if m=='night' else (1,1,1)))
         P=T.P; P.hide(); D_=s['t1']-s['t0']; j=0; T.fx=[]; T.beams=[]; T.glows=list(s.get('glows',[]))
         if 'clock' in T.W: P.clock(T.W,*s.get('clock',(10,14)),int(t*1.0)%60)   # a clock in the room always has its hands
-        for k,c in sorted(T.C.items(),key=lambda x:(bool(s['cast'].get(x[0],{}).get('ride')),bool(s['cast'].get(x[0],{}).get('touch')))):   # who stands on a hand comes after the hand
+        for k,c in sorted(T.C.items(),key=lambda x:(bool(s['cast'].get(x[0],{}).get('ride')),bool(s['cast'].get(x[0],{}).get('touch')) or any(z_.get('of') for z_ in s['cast'].get(x[0],{}).get('take',[])))):   # who stands on a hand comes after the hand
             on=k in s['cast'] and not T.blocks(s,k,loc,q); c.vis(on)
             if not on: continue
             a=s['cast'][k]; p=e.acting(s,k,u,q,t); p0=e.acting(s,k,max(0,u-.07),q,t-.07) if not plate else p; p['sw']=max(-.6,min(.6,-(p.get('cl',0)-p0.get('cl',0)+.5*(p.get('ct',0)-p0.get('ct',0)))*6+.05*math.sin(t*2.1))); p['swy']=max(-.5,min(.8,(p.get('cp',0)-p0.get('cp',0))*4)); wd_=p.pop('_wind',None); p.update(sw=max(-.9,min(.9,p['sw']+wd_[0])),swy=max(-.6,min(.9,p['swy']+wd_[1]))) if wd_ else None; x,y,z,r=e.root(s,k,u,q); p['z']=p.get('z',0)+z
@@ -278,8 +278,8 @@ class Stage:
                         if w_ not in c.aim and k in MAINS: F_=np.array(hands.shape(p[h_])); F_[:12]+=np.repeat([.07*math.sin(t*1.7+w_*2+j*.8+len(k)) for j in range(4)],3); p[h_]=F_
             if k in PEOPLE:      # is this shot close enough to see the skin of a hand? decided once for the shot
                 nk_=(s['i'],k,s['t0']); T.nearh=getattr(T,'nearh',{})
-                if nk_ not in T.nearh: l0,_,ln_,_=T.pcam(s,.5); T.nearh[nk_]=1.0*c.b.hand*c.sc*zz/max(.5,(Vector(l0)-Vector((x,y,z+3.6*c.sc*zz))).length)*ln_/36*16/9>s.get('nearhand',.155)
-                c.near=T.nearh[nk_]
+                if nk_ not in T.nearh: l0,_,ln_,_=T.pcam(s,.5); T.nearh[nk_]=1.0*c.b.hand*c.sc*zz/max(.5,(Vector(l0)-Vector((x,y,z+3.6*c.sc*zz))).length)*ln_/36*16/9>s.get('nearhand',.42)
+                c.near=T.nearh[nk_]; h_=s.get('clock',(10,10)); c.clockt=(h_[0]%12,h_[1],36)
             if k in PEOPLE: c.push={0:np.zeros(3),1:np.zeros(3)}; c.elb={0:np.zeros(3),1:np.zeros(3)}; c.slip={0:np.zeros(3),1:np.zeros(3)}
             c.pose(**p)
             if k in PEOPLE and c.aim:

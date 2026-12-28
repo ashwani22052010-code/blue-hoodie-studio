@@ -354,7 +354,7 @@ def close_fit(PEOPLE):
     """everybody: a short neck, small shoes, arms and legs like tubes, nothing that blows up round the body (owner, 2026-12-28)"""
     for o in PEOPLE.values():
         if o.get('fit'): continue
-        o['fit']=1; b=o['b']=dict(o['b']); b['neck']=min(b.get('neck',1.30),1.05); b['shoe']=b.get('shoe',.92)*.80; b['belly']=b.get('belly',0.)*.45; b['bust']=b.get('bust',0.)*.7; b['seat']=0.
+        o['fit']=1; b=o['b']=dict(o['b']); b['neck']=min(b.get('neck',1.30),1.05); b['shoe']=b.get('shoe',.92)*.80; b['belly']=b.get('belly',0.)*.45; b['bust']=b.get('bust',0.)*.7; b['seat']=0.; b['hand']=b.get('hand',.95)*.88
         o.pop('shawl',None)
         if o.get('skirt'): k=o['skirt']=dict(o['skirt']); k['hem']=.62+(k['hem']-1.)*.35; k['top']=.80      # a skirt falls straight down
 PEOPLE=dict(
@@ -373,6 +373,24 @@ PEOPLE=dict(
  nerd=P_(b=dict(leg=.765,tor=.86,w=.89,d=.92,aw=.88),sc=1.15,top='#5B3A7E',cloth='sweatervest',slv='armhole',slc='#C8B8DB',pants='#3D4352',legs='straight',shoe='#8A4B22',feet='leather',glass='thick',collar='shirt',shirt='#C8B8DB',pack='#3A3450',lay=dict(ey=-.06,by=.40,my=-.56,er=.86,ex=.42)))
 ALIAS={}
 STREAK=dict(top=0,jkt=0,slv=1.,pants=.8,top2=.8,pants2=0,skirt=.5,hair=.6,string=0,shirt=0)      # how strong the band of light on a piece is
+def watch_grids(h=10,mi=10,s=36):
+    """a wrist watch: arm along z, the face looks to +y. Leather strap with stitches, steel case with a ring of studs, cream dial, twelve marks, three hands, crown"""
+    r=.158; g=[]; a=np.linspace(0,TAU,49); A=np.linspace(.34,TAU-.34,44)
+    S=np.stack([np.stack([r*np.sin(A),r*np.cos(A),z*(1-.12*np.cos(A)**2)],1) for z in(-.062,-.03,0,.03,.062)],1); g.append((sheet(S,.020),'strap',None,.8))
+    for z in(-.048,.048):
+        for k in np.linspace(.42,TAU-.42,22): t=np.linspace(k-.045,k+.045,4); g.append((sweep(np.stack([(r+.0125)*np.sin(t),(r+.0125)*np.cos(t),t*0+z],1),.0042,m=5),'stitch',None,.01))
+    Y=.150; D=lambda rad,y0,y1,e=.012,m=44: np.stack([np.stack([k*np.sin(np.arange(m)/m*TAU),np.full(m,y),k*np.cos(np.arange(m)/m*TAU)],1) for k,y in((.001,y0),(rad-e,y0),(rad,y0+e),(rad,y1-e),(rad-e,y1),(.001,y1))])
+    g.append((D(.170,Y-.035,Y+.032),'steel',None,.9)); g.append((ring(0,.148,.148,.017,48,10)[...,[0,2,1]]+[0,Y+.034,0],'steelb',None,.6)); g.append((D(.134,Y+.020,Y+.036,.002),'dial',None,.2))
+    for k in range(12):
+        q=k/12*TAU; u=np.array([math.sin(q),0,math.cos(q)]); L=(.098,.122) if k%3 else (.088,.122); g.append((sweep(np.linspace(u*L[0],u*L[1],3)+[0,Y+.038,0],.0050 if k%3 else .0078,m=6),'hand_',None,.01))
+    for k in range(60):
+        if k%5: q=k/60*TAU; u=np.array([math.sin(q),0,math.cos(q)]); g.append((sweep(np.linspace(u*.114,u*.122,2)+[0,Y+.0375,0],.0020,m=4),'hand_',None,.01))
+    for q,L,w,y,k_ in(((h%12+mi/60)/12,.066,.0095,.041,'hand_'),(mi/60,.104,.0072,.044,'hand_'),(s/60,.112,.0030,.048,'second')): q*=TAU; u=np.array([math.sin(q),0,math.cos(q)]); g.append((sweep(np.linspace(-u*.020,u*L,4)+[0,Y+y,0],w,.003,m=8,side=(math.cos(q),0,-math.sin(q))),k_,None,.01))
+    g.append((blob((0,Y+.046,0),(.011,.007,.011),None,8,14),'second',None,.01)); g.append((sweep(np.array([[.165,Y,0],[.185,Y,0],[.202,Y,0]]),[.020,.024,.022],m=14,side=(0,1,0)),'steelb',None,.6))
+    for sz in(-1,1):
+        for sx in(-1,1): g.append((sweep(np.array([[sx*.070,Y-.004,sz*.140],[sx*.070,Y-.012,sz*.178],[sx*.066,Y-.045,sz*.186]]),[.022,.020,.016],m=12),'steel',None,.6))
+    return [(np.asarray(x[0])[...,[2,1,0]] if x[1]!='strap' and x[1]!='stitch' else x[0],*x[1:]) for x in g]      # twelve o'clock looks along the strap
+WMAT=dict(strap='#8A5426',stitch='#E9C99A',steel='#AEB6C6',steelb='#C9D0DC',dial='#FBF5E4',hand_='#1B2140',second='#E2543F')
 class Person(Char):
     def __init__(c,name,who=None,wear=None):
         o=PEOPLE[who or name]; c.name=name; c.who=who or name; c.o=o; c.b=type('B',(),{**BODY,**o['b']})(); b=c.b; b.arm=b.arm or b.tor; c.pal=dict(PAL,hurt=0,**{k:o[k] for k in('top','pants','shoe') if k in o}); c.sc=o.get('sc',1); c.root=empty(name); c.lay={**LAY,**o.get('lay',{})}; c.on=set(o.get('wear',[]) if wear is None else wear); n=name; h=lin; cols=o.get('cols',{})
@@ -401,20 +419,25 @@ class Person(Char):
         if o.get('hair')=='beanie': tn('cuff',hc,img=tex('cuff',_cuff(_s(hc))))
         tn('hat','#FFFFFF'); tn('ink2','#14141A'); tn('tache',o.get('tachec','#999999'),.72,img=tex('tache',hair_tex(_s(o.get('tachec','#999999')),20,5))); tn('frame','#3A3648' if o.get('glass')=='thick' else '#15151B'); tn('dark','#2B2B32'); tn('metal','#9A9CA6',.6); tn('lens','#26262C',img=tex('lens',lens_tex()))
         sh=o['shoe']; tn('shoe',sh,.55,-.1); tn('sole',o['sole'] if o.get('sole') else '#EFEFF3' if not o.get('feet') else '#4A2E1E' if o['feet']!='flat' else sh,.6,-.1); tn('lace',o.get('lace','#F4F4F7'),.7,-.1)
-        gl_=toon.toon('glv_'+n,h(o['glove']),toon.mul(h(o['glove']),(.62,.60,.74)) if hasattr(toon,'mul') else h('#8A2A4A'),.0,.05) if o.get('glove') else None; c.K=list(M); ms=list(M.values()); r=c.root; c.head=Part('head_'+n,r,[c.headm]); c.head.set([(blob((0,0,0),1.,n=40,m=64),0)]); c.torso=Part('torso_'+n,r,ms); c.arms=Part('arms_'+n,r,ms); c.legs=Part('legs_'+n,r,ms); c.hand=[Part('hand%d_%s'%(i,n),r,[M['skin'] if not o.get('glove') or i not in o.get('gloved',(0,1)) else gl_]) for i in(0,1)]; [c.hand[i].set(hands.grids('relax',i==0),.55) for i in(0,1)]; c.kh=['relax','relax']; crs=toon.toon('fold_'+n,h('#A79BD0'),h('#A79BD0'),-.9,.05) if not o.get('glove') else M['skin']; c.handn=[Part('hand%d_%s'%(i,n),r,[toon.toon('skinn_'+n,h('#FEFCFF'),h('#CDBFEA'),-.30,.55) if not o.get('glove') or i not in o.get('gloved',(0,1)) else c.hand[i].mats[0],crs]) for i in(0,1)]; [setattr(x,'num',hands.NUM) for x in c.handn]; [c.handn[i].set(hands.near('relax',i==0),.55) for i in(0,1)]; c.khn=['relax','relax']; c.near=False; c.aim={}; c.push={0:np.zeros(3),1:np.zeros(3)}; c.elb={0:np.zeros(3),1:np.zeros(3)}; c.sew=[None,None]; c.wrist=[0,0]; c.slip={0:np.zeros(3),1:np.zeros(3)}; c.short=[np.zeros(3)]*2
+        gl_=toon.toon('glv_'+n,h(o['glove']),toon.mul(h(o['glove']),(.62,.60,.74)) if hasattr(toon,'mul') else h('#8A2A4A'),.0,.05) if o.get('glove') else None; c.K=list(M); ms=list(M.values()); r=c.root; c.head=Part('head_'+n,r,[c.headm]); c.head.set([(blob((0,0,0),1.,n=40,m=64),0)]); c.torso=Part('torso_'+n,r,ms); c.arms=Part('arms_'+n,r,ms); c.legs=Part('legs_'+n,r,ms); c.hand=[Part('hand%d_%s'%(i,n),r,[M['skin'] if not o.get('glove') or i not in o.get('gloved',(0,1)) else gl_]) for i in(0,1)]; [setattr(x,'num',hands.FNUM if hands.VER==2 else None) for x in c.hand]; [c.hand[i].set(hands.grids('relax',i==0),.55) for i in(0,1)]; c.kh=['relax','relax']; crs=toon.toon('fold_'+n,h('#A59BC8'),h('#A59BC8'),-.9,.05) if not o.get('glove') else M['skin']; nl_=toon.toon('nail_'+n,h('#FFF4F8'),h('#EBD9EC'),-.30,.35) if not o.get('glove') else M['skin']; c.handn=[Part('hand%d_%s'%(i,n),r,[toon.toon('skin_near_'+n,h('#FEFCFF'),h('#B9A9E4'),-.30,.62) if not o.get('glove') or i not in o.get('gloved',(0,1)) else c.hand[i].mats[0],crs,nl_]) for i in(0,1)]; [setattr(x,'num',hands.NUM) for x in c.handn]; [c.handn[i].set(hands.near('relax',i==0),.55) for i in(0,1)]; c.khn=['relax','relax']; c.near=False; c.aim={}; c.push={0:np.zeros(3),1:np.zeros(3)}; c.elb={0:np.zeros(3),1:np.zeros(3)}; c.sew=[None,None]; c.wrist=[0,0]; c.slip={0:np.zeros(3),1:np.zeros(3)}; c.short=[np.zeros(3)]*2
         ft=o.get('feet','sneaker'); sg=dict(sneaker=small_grids,leather=leather_grids,flat=flat_grids,low=lambda:flat_grids(False))[ft](); c.shoes=[Part('shoe%d_%s'%(i,n),r,[M['sole'] if ft=='sneaker' else M['skin'],M['shoe'],M['sole'],M['ink2'],M['lace']]) for i in(0,1)]
         [s.set(sg,.9) for s in c.shoes]
         hp=head_parts(o,c.lay); c.hairp=None; c.pony=None; q=lambda L:[(g[0],c.K.index(g[1]),*g[2:]) for g in L]
         if hp['fix']: c.hairp=Part('hair_'+n,r,ms); c.hairp.set(q(hp['fix']))
         if hp['pony']: c.pony=Part('pony_'+n,r,ms); pv=np.array(hp['pivot']); c.piv=pv; c.pony.set([(g[0]-pv,*g[1:]) for g in q(hp['pony'])])
+        c.watch=None      # on=['watch'] in the cast: a watch on the left wrist
         c.spec={}    # things worn on the head that can be put on and taken off
         def opt(k,L): c.spec[k]=Part(f'{k}_{n}',r,ms); c.spec[k].set(q(L))
         if o.get('glass'): opt('glass',glasses(o['glass'],c.lay)); c.on.add('glass')
         opt('shades',glasses('shades',c.lay)); opt('phones',phones()); opt('neckphones',neckphones()) if o.get('jacket')=='leather' else None; c.res=1024; c.last=None; c.pose()
-    def objs(c): return [x.o for x in [c.head,c.torso,c.arms,c.legs,*c.hand,*c.handn,*c.shoes,*c.spec.values()]+[x for x in(c.hairp,c.pony) if x]]
+    def wear_watch(c,hm):
+        if c.watch is None: W_=[toon.toon(f'{k}_w_{c.name}',lin(v),mul(lin(v),(.60,.58,.74)),.05,.12) for k,v in WMAT.items()]; c.watch=Part('watch_'+c.name,c.root,W_); c.wt=None
+        if hm!=c.wt: K=list(WMAT); G_=watch_grids(*hm); c.watch.num=[{'strap':1,'stitch':1,'dial':4,'hand_':4,'second':4}.get(x[1],2 if x[1]=='steel' else 3) for x in G_]; c.watch.set([(x[0],K.index(x[1]),*x[2:]) for x in G_],.6); c.wt=hm
+    def objs(c): return [x.o for x in [c.head,c.torso,c.arms,c.legs,*c.hand,*c.handn,*c.shoes,*c.spec.values()]+[x for x in(c.hairp,c.pony,c.watch) if x]]
     def vis(c,on,head=True):
         for x in(c.head,c.torso,c.arms,c.legs,*c.hand,*c.shoes,c.hairp,c.pony):
             if x: x.o.hide_render=not on
+        if c.watch: c.watch.o.hide_render=not(on and 'watch' in c.on)
         for i in(0,1): c.hand[i].o.hide_render=not on or c.near; c.handn[i].o.hide_render=not on or not c.near      # from far and from close it is another drawing
         for k,x in c.spec.items(): x.o.hide_render=not(on and c.worn(k))
         if on and not head:
@@ -482,8 +505,10 @@ class Person(Char):
                 f_=-am['R'][:,2]; ax=W-S; ax=ax/(np.linalg.norm(ax)+1e-9); q_=W-f_*1.07*b.arm-S; q_=q_-ax*(q_@ax); l_=np.linalg.norm(q_)
                 if l_>.05: q_=q_/l_; q_=q_*np.array([1,1,1. if q_[2]<.2 else .45]); q_[0]=q_[0] if q_[0]*sd>-.25 else -.25*sd; e_=e_*(1-.80*am['w'])+q_*(.80*am['w']*min(1,l_*1.6))
             E,W=ik(S,W,1.09*b.arm,1.07*b.arm,e_+c.elb[i]); c.short[i]=np.array(W0)-W; c.sew[i]=(S,E,W); pts=limb(S,E,W,44,9); u=np.linspace(0,1,len(pts)); fl=(lambda q:q) if sd>0 else (lambda q:np.stack([1-q[...,0],q[...,1]],-1)); aw=b.aw
+            wat=i==0 and 'watch' in c.on; c0=E+(W-E)*(1-.31/max(.6,np.linalg.norm(W-E))); cu=c0 if wat else W      # the sleeve leaves room for the watch
+            if i==0: aad(sweep(np.linspace(c0-(W-E)*.10,W-(W-E)*(0 if wat else .08),5),.126*b.hand,m=20,cap=(.2,.2)),'skin')      # the wrist itself; without a watch it stays inside the sleeve
             if sty=='long':
-                ua=np.linspace(S,E,16); fa=np.linspace(E,W,18); G=sweep(ua,np.interp(np.linspace(0,1,16),[0,.35,1],[.300,.300,.278])*aw,m=36,side=(1,0,0),cap=(1,1)); aad(G,'slv',fl(np.clip(uvgrid(G,-.10,.50),0.,.996))); G=sweep(fa,np.interp(np.linspace(0,1,18),[0,.3,.80,.85,.88,1],[.280,.280,.272,.262,.248,.250])*aw,m=36,side=(1,0,0),cap=(1,.22)); aad(G,'slv',fl(np.clip(uvgrid(G,.42,1.03),0.,.996)))
+                ua=np.linspace(S,E,16); fa=np.linspace(E,cu,18); G=sweep(ua,np.interp(np.linspace(0,1,16),[0,.35,1],[.300,.300,.278])*aw,m=36,side=(1,0,0),cap=(1,1)); aad(G,'slv',fl(np.clip(uvgrid(G,-.10,.50),0.,.996))); G=sweep(fa,np.interp(np.linspace(0,1,18),[0,.30,.62,.80,.86,1],[.280,.278,.240,.202,.180,.184])*aw,m=36,side=(1,0,0),cap=(1,.22)); aad(G,'slv',fl(np.clip(uvgrid(G,.42,1.03),0.,.996)))
             else:
                 cut=.46 if sty=='short' else .60; aad(sweep(pts,np.interp(u,[0,.5,1],[.24,.215,.18])*aw*(1.05 if sty=='rolled' else 1),m=16),'skin'); j=max(4,int(len(pts)*cut)); q=pts[:j]; t=np.linspace(0,1,j); G=sweep(q,np.interp(t,[0,.2,1],[.30,.35,.37 if sty=='short' else .33])*aw*(1.05 if sty=='short' else 1),m=22,cap=(1,.05)); aad(G,'top2')
                 if sty=='rolled': d=q[-1]-q[-3]; d/=np.linalg.norm(d); aad(sweep(np.linspace(q[-1]-d*.16,q[-1]+d*.05,4),.375*aw,m=22,cap=(.3,.3)),'top2')
@@ -500,6 +525,8 @@ class Person(Char):
             kd=('relax','relax2','loose')[(sum(map(ord,c.name))+i*2+int(P.rot*3))%3] if isinstance(kd,str) and kd=='relax' and hands.N==3 else kd; ky=kd if isinstance(kd,(str,tuple)) else tuple(np.round(kd,3))
             if ky!=c.kh[i]: Hd.set(hands.grids(kd,sd<0),.55); c.kh[i]=ky
             Hd.o.location=pts[-1]+(pts[-1]-pts[-3])/np.linalg.norm(pts[-1]-pts[-3])*(.05*b.hand if not (am and am['P'] is not None) else 0); Hd.o.rotation_mode='QUATERNION'; Hd.o.rotation_quaternion=q; Hd.o.scale=(1.08*b.hand if not pk else .02,)*3; c.wr.append((np.array(Hd.o.location),np.array(q.to_matrix())))
+            if wat:
+                c.wear_watch(getattr(c,'clockt',(10,10,36))); z_=(W-E)/np.linalg.norm(W-E); y_=np.array(q.to_matrix())[:,1]; y_=y_-z_*(y_@z_); y_/=np.linalg.norm(y_)+1e-9; w_=c.watch.o; w_.location=W-z_*.115; w_.rotation_mode='QUATERNION'; w_.rotation_quaternion=Matrix(np.stack([np.cross(y_,z_),y_,z_],1)).to_quaternion(); w_.scale=(.95*b.hand,)*3
             if c.near:
                 N_=c.handn[i]
                 if ky!=c.khn[i]: N_.set(hands.near(kd,sd<0),.55); c.khn[i]=ky
