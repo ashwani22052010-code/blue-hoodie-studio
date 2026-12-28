@@ -27,7 +27,8 @@ void main(){vec3 n=normalize(N);if(gl_FrontFacing==(neg>.5))n=-n;vec3 v=normaliz
 // the light people are drawn with: from the side of the lamp, but always a little from the camera, so that every face is bright and the shadow is a clean crescent
 vec3 sd=L-v*dot(L,v);sd=normalize(sd+v*1e-3);vec3 K=normalize(v*.80+sd*.62);float d=dot(n,K),aa=max(fwidth(d)*1.2,.006);
 vec3 c;
-if(skin>.5){c=mix(shade,base,smoothstep(.10-aa,.10+aa,d));c=mix(c,c*vec3(.93,.80,.95),smoothstep(.15,-.95,dot(n,normalize(sd+vec3(0,0,.6))))*.55*step(.10,d));}
+if(skin>.5){float ws=max(aa,ts.y-.05);c=mix(shade,base,smoothstep(.10-ws,.10+ws*1.15,d));      // a hand from close: soft, as if painted
+c=mix(c,c*vec3(.93,.80,.95),smoothstep(.15,-.95,dot(n,normalize(sd+vec3(0,0,.6))))*.55*step(.10,d));}
 else{float q=smoothstep(.30-aa-ts.y*.25,.30+aa+ts.y*.25,d);c=mix(shade,base,q);c*=mix(.86,1.05,smoothstep(-.2,1.,d));
 #ifdef RIM
 vec3 S=normalize(v*.86+sd*.50);float b=dot(n,S);float w=smoothstep(.945-aa,.945+aa,b);c=mix(c,hi,w*streak*q);
@@ -42,7 +43,7 @@ t=texture(tex,U,-.25);
 #endif
 if(t.a>0.)c=mix(c,lin(clamp(t.rgb/t.a,0.,1.)),t.a);
 #endif
-if(sun>0.){float a=pcf(SW,inl(LW,W),2.2,.0035),b=soft(SP,inl(LP,W+n*.16),.010);b=mix(1.,b,skin>.5?.25:.42);c*=mix(dim,vec3(1),min(a,.35+.65*b));}
+if(sun>0.){float a=pcf(SW,inl(LW,W),2.2,.0035),b=soft(SP,inl(LP,W+n*.16),.010);b=mix(1.,b,skin>.5?.0:.42);c*=mix(dim,vec3(1),min(a,.35+.65*b));}
 o=vec4(c*(skin>.5?mix(tint,vec3(1),.55):tint),1);}'''
 IVS='''#version 330
 uniform mat4 VP,M;uniform mat3 NM;uniform float thin;in vec3 p;in vec3 n;in vec2 uv;out vec3 W,N,O;out vec2 U;
@@ -148,7 +149,7 @@ class Fast:
                 if b>q: x=np.empty((n,b+1,2)); x[:,::2]=uv; x[:,1::2]=(uv[:,1:]+uv[:,:-1])/2; uv=x
                 if a>n: x=np.empty((a,b+1,2)); x[::2]=uv; x[1::2]=(uv[1:]+uv[:-1])/2; uv=x
                 i,j=np.meshgrid(np.arange(a-1),np.arange(b),indexing='ij'); A=i*(b+1)+j+off; B=A+b+1; t=np.stack([A,B,B+1,A,B+1,A+1],-1).reshape(-1,3); t=t[:,::-1] if sg<0 else t
-                U.append(uv.reshape(-1,2)); I.append(t); K+=[mi]*len(t); P.append(np.full(a*(b+1),min(255,k+1),'f4')); off+=a*(b+1)
+                U.append(uv.reshape(-1,2)); I.append(t); K+=[mi]*len(t); P.append(np.full(a*(b+1),min(255,(toon.NUMS.get(m.name) or range(1,999))[k]),'f4')); off+=a*(b+1)
             K=np.array(K); od=np.argsort(K,kind='stable'); T=np.concatenate(I)[od]; K=K[od]; rg=[]
             for k in np.unique(K): a,b=np.searchsorted(K,[k,k+1]); rg.append((m.materials[int(k)].name,int(a)*3,int(b-a)*3))
             c=R.c; g=R.me[m.name]=dict(lv=np.arange(off),n=off,pid=np.concatenate(P),rg=rg,vb=c.buffer(reserve=off*24,dynamic=True),ub=c.buffer(np.concatenate(U).astype('f4').tobytes()),ib=c.buffer(T.astype('u4').tobytes()),va={},ver=-1)

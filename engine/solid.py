@@ -33,7 +33,7 @@ def hand_caps(F,flip):
         if len(_cap)>4000: _cap.clear()
         A=[];B=[];R=[]
         for x in(-.13,0,.13): A.append((x,.0,-.02 if x else .10)); B.append((x*1.25,.0,-.36)); R.append(.098)
-        for i in range(4): P=hands.finger(F,i); A+=list(P[:-1]); B+=list(P[1:]); R+=[hands.R_]*3
+        for i in range(hands.N): P=hands.finger(F,i); A+=list(P[:-1]); B+=list(P[1:]); R+=[hands.R_]*3
         T=hands.thumb(F); A+=list(T[:-1]); B+=list(T[1:]); R+=[hands.RT]*3; A,B,R=np.array(A,float),np.array(B,float),np.array(R)
         if flip: A,B=A*[-1,1,1],B*[-1,1,1]
         _cap[k]=(A,B,R)
@@ -47,8 +47,8 @@ class Body:
         s.c=c; b=c.b; s.hc=np.array(c.hc,float); s.hr=1.0; s.hand=[];s.fore=[];s.up=[]
         for i in(0,1):
             o=c.hand[i].o; hs=o.scale[0]; Rm=np.array(o.rotation_quaternion.to_matrix()); L=np.array(o.location); A,B,R=hand_caps(hands.shape(c.kh[i]) if c.kh[i] is not None else hands.shape('relax'),i==0); s.hand.append((A@Rm.T*hs+L,B@Rm.T*hs+L,R*hs) if hs>.1 else (np.zeros((0,3)),)*2+(np.zeros(0),))
-            S,E,W=c.sew[i]; q=np.array([S+(E-S)*t for t in(.35,.68,1.)]+[E+(W-E)*t for t in(.33,.66,1.)]); r=np.array([.30,.31,.31,.315,.30,.26])*b.aw*(1. if c.o.get('sleeve','long')=='long' else .72); s.up.append((q[:2],q[1:3],r[1:3])); s.fore.append((q[2:5],q[3:6],r[3:6]))
-        s.leg=(np.array([x for H,K,A in c.J for x in(H,K)]),np.array([y for H,K,A in c.J for y in(K,A)]),np.array([.40,.34]*2)*b.lw)
+            S,E,W=c.sew[i]; q=np.array([S+(E-S)*t for t in(.35,.68,1.)]+[E+(W-E)*t for t in(.33,.66,1.)]); r=np.array([.30,.295,.285,.28,.275,.25])*b.aw*(1. if c.o.get('sleeve','long')=='long' else .72); s.up.append((q[:2],q[1:3],r[1:3])); s.fore.append((q[2:5],q[3:6],r[3:6]))
+        s.leg=(np.array([x for H,K,A in c.J for x in(H,K)]),np.array([y for H,K,A in c.J for y in(K,A)]),np.array([.345,.335]*2)*b.lw)
         s.R=c.root.matrix_world; s.M=hom(s.R); s.I=np.linalg.inv(s.M); s.sc=np.linalg.norm(s.M[:3,0])
     def arm(s,i): return tuple(np.concatenate([a,b,d]) for a,b,d in zip(s.up[i],s.fore[i],s.hand[i]))
 _pts={}

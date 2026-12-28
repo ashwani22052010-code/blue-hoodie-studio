@@ -25,7 +25,7 @@ float edge(vec4 a,vec4 b){
  float pa=floor(a.x/4096.),pb=floor(b.x/4096.);if(pa!=pb)return 1.;
  float qa=mod(a.x,4096.),qb=mod(b.x,4096.),ka=floor(qa/256.),kb=floor(qb/256.),ga=mod(qa,256.),gb=mod(qb,256.);
  float lo=min(ka,kb),hi=max(ka,kb),c=dot(dec(a.zw),dec(b.zw)),st=max(.05,px*3.);
- if(ka==kb&&(ka==5.||ka==6.)){float l=min(ga,gb),h=max(ga,gb);
+ if(ka==kb&&(ka==5.||ka==6.)){float fa=ga>=8.?ga-5.:ga,fb=gb>=8.?gb-5.:gb;if(fa==fb)return (dz>max(.06,px*4.)||c<.62)?.55:0.;float l=min(fa,fb),h=max(fa,fb);      // the two halves of a finger: a line only where it bends
   if(h==2.||(l==2.&&h==7.))return dz>max(.09,px*5.)?.85:0.;                                      // palm and ball of the thumb are one skin
   if(l==1.)return (dz>max(.08,px*6.)||c<-.25)?.85:0.;                                            // a finger grows out of the palm without a line
   return .85;}
@@ -34,6 +34,7 @@ float edge(vec4 a,vec4 b){
   if(lo==2.&&hi==3.)return (c<.93||dz>st)?1.:0.;
   if(lo==2.&&hi==4.)return (c<.55||dz>max(.12,px*4.))?1.:0.;
   return 1.;}
+ if(ka==3.)return (dz>max(.10,px*5.)||c<.66)?.85:0.;                                             // upper arm and forearm: a line only where the elbow bends
  if(ka==4.)return (dz>max(.07,px*4.)||c<.70)?1.:0.;
  if(ka==7.)return .62;
  if(ka==9.)return dz>.05?.5:0.;

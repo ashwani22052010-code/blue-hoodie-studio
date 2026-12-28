@@ -4,6 +4,8 @@
 
 These 13 people come from the owner's own model sheets (`sheets/`). **From episode 2 on, use only them** (plus the places and things in [LIBRARY.md](LIBRARY.md)). The older people of episode 1 (`hero kab mom gud dev sam ria zoya`) stay as they are for that story.
 
+**Since 2026-12-28 everybody has the new body**: clothes close to the body, arms laid on from above, legs like tubes under the hem, three fingers and a thumb, small shoes. Mother, Father, Grandma and Grandpa have new clothes (red sweater, green sweater, violet cardigan, brown cardigan; all with trousers). The sheets below still show the older clothes until `engine/model_sheet.py` has been run again. How to move them: `beat=` in `CLAUDE.md`.
+
 ## How to use them in `shots.py`
 ```python
 cast=dict(rocker=dict(at=(2,0), rot=.3, b='stand', k=[], pose='rockout'))   # a pose from the sheets, with its things

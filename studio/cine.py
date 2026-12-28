@@ -11,7 +11,7 @@ INSIDE=dict(home=(-19,19.2,-15.2,11.2,.7,13.6),den=(-10.3,10.3,-12.3,9.3,.7,12.8
 _E=Ep([],{},'')
 def headof(s,k,q):
     a=s['cast'][k]; v=_E.head(s,k,q)[0]; r=_E.root(s,k,q*2,q)
-    if a.get('seat') is not None and not (a.get('sit') and q<a['sit'][1]) and not a.get('rise'): o=PEOPLE[k]; b=o['b']; sc=o['sc']*a.get('sc',1); v=Vector((r[0],r[1],r[2]+a['seat']+(.46*b['leg']+2.45*b['tor']+b.get('neck',1.3))*sc))
+    if a.get('seat') is not None and not (a.get('sit') and q<a['sit'][1]) and not a.get('rise'): o=PEOPLE[k]; b=o['b']; sc=o['sc']*a.get('sc',1); v=Vector((r[0],r[1],r[2]+a['seat']+(.12*b['leg']+.30*b.get('lw',.92)+2.45*b['tor']+b.get('neck',1.3))*sc))
     if a.get('lie'): o=PEOPLE[k]; b=o['b']; h=(3.82*b['leg']+2.45*b['tor']+b.get('neck',1.3))*o['sc']*a.get('sc',1); v=Vector((r[0]-math.sin(r[3])*h,r[1]+math.cos(r[3])*h,r[2]+.6*o['sc']*a.get('sc',1))); return v,a.get('front',0.)
     return v,r[3]
 def K(size='ms',who=None,az=0,h=.4,move='push',off=0.,lens=None,rel=None,drop=None,k=1.,roll=0,q=.5,amt=None,dof=None,e=None,dz=0.): return dict(size=size,who=who,az=az,h=h,move=move,off=off,lens=lens,rel=rel,drop=drop,k=k,roll=roll,q=q,amt=amt,dof=dof,e=e,dz=dz)

@@ -1,6 +1,6 @@
 """Everybody else in the world. A street, a school, a shop is never empty. Each name is a person with own hair, body and clothes; use them like the main cast.
 stu0-stu11 students (even boys, odd girls), kidA kidB small ones, teach (madam), sir, guard, chai (tea man), shop (shopkeeper), aunty0-2, uncle0-2, worker"""
-from people import PEOPLE,P_
+from people import PEOPLE,P_,close_fit
 BLK,BRN,DBR,GRY='#24222E','#4A2E22','#33241F','#B9BABF'
 _b=lambda **k: dict(dict(leg=.80,tor=.86,w=.90,d=.92,aw=.90,lw=.90,hand=.92,shoe=.92),**k); _g=lambda **k: dict(dict(leg=.80,tor=.78,w=.80,d=.86,form='girl',bust=.05,aw=.86,lw=.80,hipw=.92,hand=.88,shoe=.90),**k)
 L1=lambda **k: dict(dict(ey=-.06,by=.26,my=-.52),**k); NAVY,SKY='#2C3C66','#EAF1F8'
@@ -49,8 +49,9 @@ add('dada',b=dict(leg=.64,tor=.76,neck=1.06,w=.98,d=1.0,form='stout',hand=1.02,s
 for n_,c_,k_,b_ in(('picker','#D9486E','#F2B23C','#2F7F86'),('picker2','#E07A2E','#3FA39A','#8E3A5E'),('picker3','#3F86C4','#E2523E','#5A7A3A')): add(n_,b=dict(leg=.72,tor=.72,neck=1.08,w=.90,d=.96,form='girl',bust=.08,hand=.96,shoe=.92,aw=.94),sc=1.25,top=c_,cloth='blouse',slv='rib',skirt=dict(col=b_,top=.96,hem=1.14,drop=.70,line='#3A2A34'),shoe='#7A4A2C',feet='low',hair='kerchief',hairc=k_,cols=dict(band='#F6F0E2',lock='#2A2230',pin='#F2C23C'),shawl=None,lay=E_(er=1.22,ey=-.06,by=.32,cx=.60,cy=-.40,bl=.9,lash=1,brow=.9))
 # ---- the long film about the door ('wait')
 PEOPLE['rosie']=dict(PEOPLE['snowkid'],glove='#D8322E',cols=dict(PEOPLE['snowkid']['cols'],band='#F6F0E2')); PEOPLE['rosie1']=dict(PEOPLE['rosie'],gloved=(1,))      # the girl at the station; rosie1 has one mitten left (her R hand)
-add('walter',b=dict(leg=.70,tor=.84,neck=1.08,w=1.04,d=1.08,form='stout',belly=.16,hand=1.04,shoe=.98,aw=1.06),sc=1.29,top='#7A6AB0',cloth='sweater',slv='rib',skirt=dict(col='#7A6AB0',top=1.0,hem=1.10,drop=.34,line='#4E4080'),shoe='#C8683A',feet='low',hair='side',hairc='#A8703A',tache='handle',tachec='#A8703A',scarf='#F2E3B8',lay=E_(er=1.24,by=.40,my=-.62,tz=-.40,brow=1.2,bg=(.50,.32,.18)))
+add('walter',b=dict(leg=.70,tor=.84,neck=1.08,w=1.04,d=1.08,form='stout',belly=.16,hand=1.04,shoe=.98,aw=1.06),sc=1.29,top='#7A6AB0',cloth='sweater',slv='rib',pants='#5A4A3E',legs='straight',shoe='#C8683A',feet='low',hair='side',hairc='#A8703A',tache='handle',tachec='#A8703A',scarf='#F2E3B8',lay=E_(er=1.24,by=.40,my=-.62,tz=-.40,brow=1.2,bg=(.50,.32,.18)))
 add('astro',b=dict(leg=.74,tor=.82,neck=1.12,w=1.10,d=1.14,form='stout',hand=1.14,shoe=1.14,aw=1.24,lw=1.18),sc=1.26,top='#F2F4F8',cloth='sweater',slv='rib',pants='#F2F4F8',legs='jogger',shoe='#D8DCE6',hair='helmet',hairc='#F6F8FC',cols=dict(band='#E8742A',lock='#E8B44A'),collar='stand',under='#E8742A',pack='#C8CEDA',glove='#E8742A',lay=E_(er=1.26,by=.40,my=-.56))
 add('lampboy',b=dict(leg=.60,tor=.60,w=.82,d=.86,form='boy',arm=.72,aw=.92,lw=.92,hand=.86,shoe=.86,neck=1.06,hipw=.94),sc=1.20,top='#EFE6CF',cloth='undertee',jacket='zip',jc='#8A5230',gap=(.40,.39,.36),slv='band',slc='#8A5230',collar='flap',pants='#463A32',legs='straight',legt='trouser',shoe='#6E4226',feet='leather',hair='boycap',hairc='#7A5236',cols=dict(bill='#5E3E28',lock='#5A3420',band='#7A5236'),lay=E_(er=1.26,ey=-.08,by=.30,my=-.54,cx=.58,cy=-.36,bl=.8))
+close_fit(PEOPLE)
 for v in PEOPLE.values():
     for k in [k for k,x in v.items() if x is None]: del v[k]

@@ -107,6 +107,16 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
 - 2026-12-28, the long film `wait/` (11 minutes, the red door): the main cast's own family (father, mother, sister, grandma, grandpa) stays the family of the Boy in every film; whoever is new is built in `engine/` and kept. Four scripts of a big channel were studied: what was learned from them is in `STORY.md`.
 - **How a long film is made in one go now (example `wait/`)**: `kit.py` holds every place's cameras, moods and habits (who sits where, the knob, the door); `shots.py` only acts. Then `studio/frame.py` (`SHARE=k/4 OUT=dir`) looks at every shot in grey, without room photographs, and names heads cut off, faces hidden or turned away, a door leaf in front of the lens; new holds, hugs and hands on a face are tried alone first (explicit arms `A_(…)`, not `touch`, when two people stand close); then `check.py`, then the farm.
 - **A machine that hangs twice on the same share is a faulty shot, not a slow machine** (`wait/` 66: a picture without any person or line; repaired in `lines.ink`, and a crash now ends the job instead of hanging). Every shot without people is run once through `render.py job` here before the farm starts.
+- 2026-12-28, after watching `wait/`: not enough detail, not smooth, every picture alike, bad noises at 9:21 and 9:58. **First the characters, then films.** What he wants, and how it is done now (`lookdev/` r, x, z show it):
+  - **Clothes lie on the body**, straight down to a clean hem, no shawls, no flaps, no folds drawn on them (`FORM`, `close_fit` in `people.py`). Everybody goes through `close_fit`, new people too.
+  - **Arms are laid on from above**: two capsules (upper arm, forearm), a round shoulder on the body. **Legs are straight tubes that come out from under the hem**; the hem goes up on the lap when somebody sits (`c.vb`).
+  - **Hands: three thick fingers and a thumb** (`hands.N=3`), every finger of two pieces. From far: `hands.grids`, simple pieces with a line where they bend. From near: `hands.near`, one soft skin with small folds. `ep.apply` chooses once for every shot by the size in the picture (`nearhand=` in a shot moves the limit).
+  - **Small clean shoes** (`small_grids`), half under the trouser leg.
+  - **Snap, a little too far, stand**: `beat=[(.2,dict(f='laughing',aR=(..),kR='open',cp=-.1)),(.6,dict(..))]` in the cast (`Ep.beats`). Hips first, then arms, head, fingers. Every shot longer than a second gets at least one beat; no pose is only held from beginning to end.
+  - A rope that is pulled: `hold=[('rope','LR',('pulll','pullr'),(0,-8,-120),1.15)]`, it leaves beside the right hip. A thing that goes through the body pushes the hand far away: turn the thing, do not push the arm.
+  - `engine/fast.py` draws people from their own grids twice as fine (`toon.finer`); soft shadows of people on people; the background stays clear.
+  - Music: a long chord under the tune must change with the tune (`lay_pads` in `wait/sound.py`); no howling wind, no noise as loud as the voice.
+  - Still open: rooms and things with more detail, more cinematic pictures (big places, crowds, extreme angles, fast cuts). He will send more reference recordings.
 - No speech model at hand? `studio/pauses.py` finds the time of the words from the breaths.
 
 ## Continuity: check before rendering

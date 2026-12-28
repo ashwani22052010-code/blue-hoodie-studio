@@ -90,6 +90,26 @@ class Ep:
             fn=f'{e.vdir}/{id}.wav'
             a,sr=sf.read(fn); h=sr//24; v=np.array([np.sqrt((a[i*h:(i+1)*h]**2).mean()) for i in range(len(a)//h+1)]); v/=np.percentile(v,90)+1e-6; e.env[id]=np.convolve(v,[.2,.6,.2],'same')
         i=int((t-e.V[id])*24+.01); v=e.env[id]; return float(min(1.,v[i])) if t>=e.V[id]-1e-6 and i<len(v) else 0.
+    LATE=dict(hp=.05,hl=.05,ht=.05,hx=.05,hy=.05,hz=.05,aL=.025,aR=.04,dL=.06,dR=.075,kL=.06,kR=.075,eL=.03,eR=.04)
+    def beats(e,p,a,u,D,FD):
+        """beat=[(when, dict(f='laughing',aR=...,kR='open',cp=...)), ...]  when: share of the shot (0..1). The body snaps into the next pose in a fifth of a second:
+        a little back first, a little too far, then it stands. The hips go first, then the arms, the head and the fingers follow. Held poses, no gliding."""
+        from toon import POSE
+        for q0,to in a['beat']:
+            t0=q0*D; dur=to.get('dur',.23); x=u-t0
+            if x<=-.05: break
+            new={**{k_:v for k_,v in FD[to['f']].items()},**{k_:v for k_,v in to.items() if k_ not in('f','dur')}} if 'f' in to else {k_:v for k_,v in to.items() if k_!='dur'}
+            for k_,v in new.items():
+                y=(x-e.LATE.get(k_,0.))/dur
+                if k_ in POSE and not isinstance(v,str) and v is not None:
+                    f=0. if y<=0 else -.07*math.sin(math.pi*y/.22) if y<.22 else 1. if y>=1.35 else (lambda r:1+2.35*r**3+1.35*r**2)(min(1.,(y-.22)/1.13)-1.); o=p.get(k_,POSE[k_]); o=POSE[k_] if o is None else o
+                    if o is None: p[k_]=v if y>.3 else None
+                    elif hasattr(v,'__len__'): p[k_]=tuple(i_+(j_-i_)*f for i_,j_ in zip(o,v))
+                    else: p[k_]=o+(v-o)*f
+                elif k_ in('kL','kR'): p[k_]=hands.mixed(p.get(k_,'relax'),v,max(0.,min(1.,y)))
+                elif y>.12: p[k_]=v
+            y=x/dur; p['sq']=p.get('sq',0)+(.030*math.sin(math.pi*y/.3) if 0<y<.3 else -.026*math.sin(math.pi*(y-.3)/.6) if .3<=y<.9 else .010*math.sin(math.pi*(y-.9)/.7) if .9<=y<1.6 else 0.)
+        return p
     def acting(e,s,k,u,q,t):
         a=s['cast'][k]; b=a.get('b','stand'); new=k in PEOPLE; fd=EXPR if new else F; base=dict(FX.get(k,{})); base.update(B.get(b,{})); sit=B.get(b,{}).get('pz',0) if b in('sit','bed','crouch','fallen') else 0
         base.update(words('g:rest',sit)); base.update(words(a.get('g',{}) if not isinstance(a.get('g'),str) else ' '.join('g:'+x for x in a['g'].split()),sit)); ps=look_up(a['pose'],k) if a.get('pose') else None
@@ -97,6 +117,7 @@ class Ep:
         base.update(fd[a.get('f',ps['f'] if ps else 'neutral')]); base.update(a.get('p',{})); 
         if a.get('g'): base['_arms']=1
         D_=s['t1']-s['t0']; K=[(x[0]*D_ if x[0]<=1 and not a.get('sec') else x[0],*x[1:]) for x in a.get('k',[])]; p=track(base,K,u,sit,EXPR if new else None); i=sum(map(ord,k))
+        if new and a.get('beat'): e.beats(p,a,u,D_,EXPR)
         if a.get('mv'):   # walks or runs from `at` to `to`
             if new and s.get('life') and (a.get('v') or a.get('to') or a.get('stair')): walk.gait(p,k,a,q,D_,i)
             else: gait(p,tread(s,a,k,u,D_) if new and (a.get('v') or a.get('to')) else t if not s.get('slow') else s['t0']+u*s['slow'],a['mv']=='run',i%6)
@@ -255,6 +276,10 @@ class Stage:
                 if s.get('life') and a.get('mv')!='run':
                     for h_,w_ in(('kL',0),('kR',1)):    # empty fingers are never quite still
                         if w_ not in c.aim and k in MAINS: F_=np.array(hands.shape(p[h_])); F_[:12]+=np.repeat([.07*math.sin(t*1.7+w_*2+j*.8+len(k)) for j in range(4)],3); p[h_]=F_
+            if k in PEOPLE:      # is this shot close enough to see the skin of a hand? decided once for the shot
+                nk_=(s['i'],k,s['t0']); T.nearh=getattr(T,'nearh',{})
+                if nk_ not in T.nearh: l0,_,ln_,_=T.pcam(s,.5); T.nearh[nk_]=1.0*c.b.hand*c.sc*zz/max(.5,(Vector(l0)-Vector((x,y,z+3.6*c.sc*zz))).length)*ln_/36*16/9>s.get('nearhand',.155)
+                c.near=T.nearh[nk_]
             if k in PEOPLE: c.push={0:np.zeros(3),1:np.zeros(3)}; c.elb={0:np.zeros(3),1:np.zeros(3)}; c.slip={0:np.zeros(3),1:np.zeros(3)}
             c.pose(**p)
             if k in PEOPLE and c.aim:

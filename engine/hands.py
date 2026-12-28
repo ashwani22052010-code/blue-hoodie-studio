@@ -7,14 +7,15 @@ from mathutils import Matrix,Vector
 from mathutils.bvhtree import BVHTree
 from toon import sweep,blob
 from scipy.interpolate import PchipInterpolator
-R_=.077; RT=.088                              # how thick a finger and the thumb are
-BASE=np.array([(.218,-.005,-.345),(.073,.0,-.37),(-.073,.0,-.362),(-.214,-.005,-.325)]); LEN=np.array([.335,.375,.355,.285]); SEG=np.array([.42,.32,.26]); TB=np.array([.195,-.03,-.09]); TL=np.array([.185,.155,.125])      # short, round fingers
+N=3      # 3 thick fingers and a thumb (owner's references, 2026-12-28): they stay apart and can be read from far away. 4 = the old hand
+R_=.077 if N==4 else .102; RT=.088 if N==4 else .102                              # how thick a finger and the thumb are
+BASE=np.array([(.218,-.005,-.345),(.073,.0,-.37),(-.073,.0,-.362),(-.214,-.005,-.325)] if N==4 else [(.188,-.005,-.330),(.0,.0,-.360),(-.186,-.005,-.320),(-.186,-.005,-.320)]); LEN=np.array([.335,.375,.355,.285] if N==4 else [.375,.415,.350,.350]); SEG=np.array([.42,.32,.26]); TB=np.array([.195,-.03,-.09]); TL=np.array([.185,.155,.125])      # short, round fingers
 nz=lambda v: v/np.linalg.norm(v)
 def F_(c,s=(.10,.03,-.03,-.10),th=((.62,-.42,-.66),(.45,-.42,-.79),(.30,-.45,-.84))):
     """c: bend of each finger, one number or three joints"""
     A=np.array([x if hasattr(x,'__len__') else (x*.62,x*1.05,x*.80) for x in c],float); return np.concatenate([A.ravel(),np.array(s,float),np.array([nz(np.array(t,float)) for t in th]).ravel()])
 OPP=((.45,-.80,-.40),(-.10,-.75,-.65),(-.60,-.35,-.72)); OUT=((.86,-.20,-.47),(.80,-.18,-.57),(.74,-.16,-.65)); UP=((.80,-.10,.05),(.85,.05,.30),(.80,.12,.45))
-SHAPE=dict(chin=F_(((.35,.55,.35),(1.20,1.45,.9),(1.28,1.50,.95),(1.25,1.55,.95)),(.10,0,0,0),((.70,-.62,-.35),(.45,-.62,-.64),(.30,-.55,-.78))),relax=F_((.30,.36,.42,.50),(.08,.02,-.03,-.09)),open=F_((.02,.0,.0,.04),(.24,.07,-.08,-.26),OUT),fist=F_(((1.25,1.55,.95),(1.30,1.55,.95),(1.30,1.55,.95),(1.25,1.55,.95)),(0,0,0,0),((.30,-.90,-.32),(-.30,-.72,-.62),(-.86,-.10,-.50))),
+SHAPE=dict(chin=F_(((.35,.55,.35),(1.20,1.45,.9),(1.28,1.50,.95),(1.25,1.55,.95)),(.10,0,0,0),((.70,-.62,-.35),(.45,-.62,-.64),(.30,-.55,-.78))),relax=F_((.30,.36,.42,.50),(.08,.02,-.03,-.09)) if N==4 else F_((.22,.40,.62,.62),(.17,.02,-.02,-.17),((.80,-.34,-.50),(.62,-.40,-.68),(.45,-.42,-.79))),relax2=F_((.45,.62,.80,.80),(.13,.0,.0,-.13),((.70,-.45,-.55),(.45,-.55,-.70),(.25,-.55,-.80))),loose=F_((.10,.26,.44,.44),(.24,.03,-.01,-.20),((.84,-.24,-.48),(.72,-.28,-.63),(.58,-.32,-.75))),open=F_((.02,.0,.0,.04),(.24,.07,-.08,-.26),OUT),fist=F_(((1.25,1.55,.95),(1.30,1.55,.95),(1.30,1.55,.95),(1.25,1.55,.95)),(0,0,0,0),((.30,-.90,-.32),(-.30,-.72,-.62),(-.86,-.10,-.50))),
  point=F_((.02,(1.30,1.55,.95),(1.30,1.55,.95),(1.25,1.55,.95)),(0,0,0,0),((.30,-.90,-.32),(-.30,-.72,-.62),(-.86,-.10,-.50))),grip=F_((.75,.75,.78,.80),(.03,.01,-.01,-.03),OPP),flat=F_((.10,.08,.08,.12),(.05,.015,-.015,-.05),((.80,-.18,-.57),(.62,-.16,-.77),(.45,-.14,-.88))),claw=F_((.55,.55,.55,.55),(.26,.08,-.08,-.26),((.80,-.45,-.40),(.55,-.60,-.58),(.30,-.62,-.72))),
  thumb=F_(((1.25,1.55,.95),(1.30,1.55,.95),(1.30,1.55,.95),(1.25,1.55,.95)),(0,0,0,0),UP),ok=F_(((.85,.95,.35),.12,.06,.04),(.0,.05,-.08,-.24),((.55,-.70,-.46),(.10,-.62,-.78),(-.05,-.30,-.95))),pinch=F_(((.80,.85,.35),(.95,1.0,.45),(1.20,1.40,.80),(1.25,1.5,.9)),(0,0,0,0),((.55,-.70,-.46),(.05,-.66,-.75),(-.05,-.35,-.93))),
  wrap=F_((1.05,1.05,1.08,1.10),(.02,.0,-.0,-.02),OPP),peace=F_((.03,.02,(1.30,1.55,.95),(1.25,1.55,.95)),(.22,-.10,0,0),((.30,-.90,-.32),(-.30,-.72,-.62),(-.86,-.10,-.50))),cup=F_((.42,.45,.45,.48),(.03,.01,-.01,-.03),((.80,-.35,-.48),(.62,-.45,-.64),(.45,-.45,-.77))),pre=F_((.28,.26,.27,.32),(.15,.05,-.05,-.16),((.62,-.62,-.48),(.42,-.66,-.62),(.22,-.62,-.75))))
@@ -27,7 +28,8 @@ def shape(k):
 def mixed(a,b,f): return b if f>=1 else a if f<=0 or a is b else ('mix',a,b,round(float(f),3))
 def finger(F,i):
     """the joints and the tip of finger i"""
-    a=F[i*3:i*3+3]; sp=F[12+i]; p=BASE[i].copy(); P=[p]; ang=0; sd=np.array([math.sin(sp),0,-math.cos(sp)])
+    if N==3 and i==3: i=2
+    a=F[i*3:i*3+3]; sp=F[12+i] if N==4 else (F[12]*1.15,(F[13]+F[14])/2,F[15]*1.15)[i]; p=BASE[i].copy(); P=[p]; ang=0; sd=np.array([math.sin(sp),0,-math.cos(sp)])
     for j in range(3): ang+=a[j]; v=sd*math.cos(ang)+np.array([0,-math.sin(ang),0]); p=p+v*LEN[i]*SEG[j]; P.append(p)
     return np.array(P)
 def thumb(F):
@@ -46,10 +48,39 @@ def grids(k,flip,fine=1):
     z=np.array([.12,.03,-.08,-.20,-.31,-.40,-.43]); P=np.stack([z*0+np.array([0,0,.004,.004,.002,0,0]),np.array([0,0,0,.0,.0,-.004,-.004]),z],1)[::-1]; q=np.linspace(0,1,7); t=np.linspace(0,1,25); f_=lambda y:PchipInterpolator(q,np.array(y))(t)      # many rings: round also in a close-up
     g.append((sweep(np.stack([f_(P[:,j]) for j in range(3)],1),f_([.140,.158,.222,.272,.288,.280,.262][::-1]),f_([.108,.114,.132,.138,.128,.104,.092][::-1]),40,ex=2.4),0))
     T=thumb(F); m0=(T[0]+T[1])/2; g.append((sweep(np.array([[.09,-.02,.0],TB*[.8,1,1]+[0,-.01,-.02],T[0]*.45+T[1]*.55]),[.095,.124,.100],[.10,.118,.100],28),0,None,.5))      # the ball of the thumb
+    if N==3:
+        def seg(A,r0,r1,n=9): return sweep(A,np.linspace(r0,r1,len(A)),m=24)
+        P_=[finger(F,i) for i in range(3)]
+        for P in P_: a,b=P[0],P[1]; s=nz(b-a); g.append((seg(np.linspace(a-s*.05,b,9),R_*.96,R_*.98),0))      # the near half of every finger
+        g.append((g[0][0]*.02+np.array([0,0,-.2]),0,None,.01)); a,b=T[0],T[1]; g.append((seg(np.linspace(a,b,7),RT*.98,RT*.98),0))
+        for P in P_: C=np.concatenate([np.linspace(P[1],P[2],7),np.linspace(P[2],P[3],6)[1:-1],[P[3]-nz(P[3]-P[2])*R_*.35]]); [C.__setitem__(slice(1,-1),.5*C[1:-1]+.25*(C[:-2]+C[2:])) for _ in range(4)]; g.append((seg(C,R_*1.0,R_*.93),0))      # the far half: where a finger bends there is a line, as in a drawing
+        g.append((g[5][0],0,None,.01)); C=np.concatenate([np.linspace(T[1],T[2],7),np.linspace(T[2],T[3],6)[1:-1],[T[3]-nz(T[3]-T[2])*RT*.35]]); [C.__setitem__(slice(1,-1),.5*C[1:-1]+.25*(C[:-2]+C[2:])) for _ in range(4)]; g.append((seg(C,RT*1.0,RT*.93),0))
+        if flip: g=[(a[0]*np.array([-1,1,1]),*a[1:]) for a in g]
+        return g
     for i in range(4): Q=round_(finger(F,i)); Q=np.concatenate([[Q[0]+[0,.0,.07]],Q]); g.append((sweep(Q,np.interp(np.linspace(0,1,len(Q)),[0,.35,.62,.85,1],[.077,.079,.077,.077,.072]),m=22),0))
     Q=round_(T); g.append((sweep(Q,np.interp(np.linspace(0,1,len(Q)),[0,.5,.8,1],[.092,.087,.090,.079]),m=22),0))
     if flip: g=[(a[0]*np.array([-1,1,1]),*a[1:]) for a in g]
     return g
+def palm_y(x,z,side):
+    """how high the skin of the palm (side -1) or of the back of the hand (+1) lies"""
+    zz=np.array([.12,.03,-.08,-.20,-.31,-.40,-.43])[::-1]; rx=np.interp(z,zz,np.array([.140,.158,.222,.272,.288,.280,.262])[::-1]); ry=np.interp(z,zz,np.array([.108,.114,.132,.138,.128,.104,.092])[::-1]); return side*ry*(1-np.clip(np.abs(x)/rx,0,.98)**2.4)**(1/2.4)
+NUM=[1,2,3,4,5,7]+[3,3,4,4,5,5]+[1,1,1]+[1]+[7]       # whose skin every piece of the near hand is (lines.py)
+def near(k,flip):
+    """the hand from close by: one smooth skin, full finger tips, small folds at the joints and knuckles. (grid, 0 skin | 1 fold)"""
+    F=shape(k); far=grids(k,False); g=[(a[0],0) for a in far[:2]]; F_i=[finger(F,i) for i in range(3)]; T=thumb(F); sg=np.array([1,2])
+    def body(P,r,back): Q=round_(P,9); Q=np.concatenate([[Q[0]-nz(P[1]-P[0])*back],Q]); return Q,sweep(Q,PchipInterpolator([0,.18,.42,.60,.74,.90,1],r)(np.linspace(0,1,len(Q))),m=30)
+    for P in F_i: g.append((body(P,[.104,.104,.106,.099,.104,.100,.084],.10)[1],0))
+    g.append((body(T,[.118,.112,.106,.101,.110,.105,.088],.03)[1],0))
+    def fold(C,r=.0072): n=len(C); return sweep(C,r*np.sin(np.linspace(.12,1,n)*math.pi*.98)**.6+.0012,m=6)
+    f=np.linspace(-1,1,13)
+    for i,P in enumerate(F_i):
+        for j,w in((1,.80),(2,.62)):
+            Q=body(P,[1.]*7,.10)[0]; n_=10 if j==1 else 19; c_=Q[n_]; v=nz(Q[n_+1]-Q[n_-1]); sd=nz(P[1]-P[0]); side=nz(np.cross([math.sin(F[12] if i==0 else 0),0,-1.],[0,1.,0])); side=nz(side-v*(side@v)); nb=np.cross(side,v); r=float(np.interp(n_/(len(Q)-1),[0,.18,.42,.60,.74,.90,1],[.104,.104,.106,.099,.104,.100,.084]))-.0035; ph=f*w; g.append((fold(c_+r*(nb*np.cos(ph)[:,None]+side*np.sin(ph)[:,None])+v*(.020*(1-f*f))[:,None]*(1 if j==1 else -1)),1))
+    for x0 in(-.094,.094,.094): z=np.linspace(-.415,-.285,13); x=x0+.012*np.sin(np.linspace(0,1.6,13))*np.sign(x0); g.append((fold(np.stack([x,palm_y(x,z,1)-.002,z],1)),1))      # the gaps between the fingers run on a little over the back of the hand
+    t=np.linspace(0,1,17); x=.115-.135*np.sin(t*math.pi*.62)**1.1; z=-.375+.300*t; g.append((fold(np.stack([x,palm_y(x,z,-1)+.002,z],1)),1))      # the line round the ball of the thumb
+    v=nz(T[2]-T[1]); s1=nz(np.cross(v,[0,1.,0])); nb=np.cross(s1,v); ph=f*.7; Q=body(T,[1.]*7,.03)[0]; g.append((fold(Q[10]+(float(np.interp(10/(len(Q)-1),[0,.18,.42,.60,.74,.90,1],[.118,.112,.106,.101,.110,.105,.088]))-.0035)*(nb*np.cos(ph)[:,None]+s1*np.sin(ph)[:,None])),1))
+    if flip: g=[(a[0]*np.array([-1,1,1]),a[1]) for a in g]
+    return [(a,m,None,.5 if m==0 else .01) for a,m in g]
 # ------------------------------------------------------------------ touching
 class Body:
     """the true surface of a thing: how far is a point from it (negative: inside)"""
@@ -76,6 +107,7 @@ def hold(body,M,sc,use=(1,1,1,1),flip=False,stop=(1.55,1.75,1.25),thumb_on=True,
     F=SHAPE['wrap'].copy(); rest=SHAPE['relax']; F[12:16]=spread if spread is not None else (.05,.015,-.015,-.05)
     near=0
     for i in range(4):
+        if N==3 and i==3: F[9:12]=F[6:9]; continue
         if not use[i]: F[i*3:i*3+3]=(1.20,1.40,.85) if use[i]==0 else rest[i*3:i*3+3]; continue
         F[i*3:i*3+3]=(start,0,0); a=[start,.04,.03]
         def free(a,j):
@@ -132,7 +164,7 @@ def auto(b):
 X_,Y_,Z_=(1,0,0),(0,1,0),(0,0,1)
 G('cup',p=(-.315,0,.33),n=X_,th=Z_,z=-.33); G('cup','handle',p=(.53,0,.34),n=(-1,0,0),th=Z_,z=-.40,use=(1,1,1,1)); G('cup','under',p=(0,0,0),n=Z_,th=X_,z=-.26,d=.0)
 G('glass',p=(-.185,0,.26),n=X_,th=Z_,z=-.33); G('milk',p=(-.225,0,.33),n=X_,th=Z_,z=-.34); G('bottle',p=(0,.26,.05),n=(0,-1,0),th=Z_,z=-.33)
-G('rope',p=(0,.085,0),n=(0,-1,0),th=X_,z=-.35); G('rope','back',p=(0,.085,0),n=(0,-1,0),th=(-1,0,0),z=-.35)
+G('rope',p=(0,.085,0),n=(0,-1,0),th=X_,z=-.35); G('rope','back',p=(0,.085,0),n=(0,-1,0),th=(-1,0,0),z=-.35); G('rope','pulll',p=(0,-.085,0),n=(0,1,0),th=X_,z=-.35,sh=.29); G('rope','pullr',p=(0,.085,0),n=(0,-1,0),th=X_,z=-.35,sh=-.29)      # two hands one behind the other, thumbs forward: hold=[('rope','LR',('pulll','pullr'),(0,-8,-120),1.15)] pulls a rope that comes from the front and leaves beside the right hip
 G('bat',p=(0,.09,1.22),n=(0,-1,0),th=(0,0,-1),z=-.35); G('bat','low',p=(0,.09,.82),n=(0,-1,0),th=(0,0,-1),z=-.35)
 G('cricketball',p=(0,.235,0),n=(0,-1,0),th=X_,z=-.36,spread=(.16,.05,-.06,-.18)); GRIPS['tennisball']=GRIPS['cricketball']; G('football',p=(-.68,0,0),n=X_,th=(0,1,0),z=-.30,spread=(.24,.07,-.08,-.26))
 G('plate',p=(0,.60,.045),n=Z_,th=X_,z=-.60,d=.05,ty=-.30); G('plate','under',p=(.0,.30,.0),n=Z_,th=X_,z=-.26); G('plate','rim',p=(0,.60,.045),n=Z_,th=X_,z=-.60,d=.05,ty=-.30)

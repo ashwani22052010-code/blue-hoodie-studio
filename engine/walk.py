@@ -70,14 +70,14 @@ def gait(p,k,a,q,D,i):
         c=C(w-.18)*sg; 
         if not p.get('_arms'):
             fw=max(0,-c) if 0 else max(0,c)
-            if run: p['a'+n]=((-1 if n=='L' else 1)*(1.12-.30*max(0,c)),-.30-1.20*c,5.05+.55*max(0,c)-.10*max(0,-c)); p['k'+n]='fist'; p['d'+n]=((.15 if n=='L' else -.15),-.8,.5); p['e'+n]=((-.55 if n=='L' else .55),1,-.35)
+            if run: p['a'+n]=((-1 if n=='L' else 1)*(1.20-.50*max(0,c)),-.22-1.12*c,4.45+.95*max(0,c)+.10*max(0,-c)); p['k'+n]='fist'; p['d'+n]=((.15 if n=='L' else -.15),-.8,.5); p['e'+n]=((-.55 if n=='L' else .55),1,-.35)
             else: p['a'+n]=((-1 if n=='L' else 1)*(1.24-.14*max(0,c)),-.20-r*c-e*.35*(.6+.4*c),3.90+e*.55*(.7+.3*c)+.12*max(0,c)); p['e'+n]=((-.5 if n=='L' else .5),1,-.3); p['d'+n]=((.10 if n=='L' else -.10),-.35-.30*c,-1.)
 def seat(p,k,a,q,D):
     """on a chair: the hips really lie on the seat, the knees bend over its edge, the feet stand on the floor"""
     o=PEOPLE[k]; b=o['b']; sc=o['sc']*a.get('sc',1); h=a['seat']/sc; f=1.
     if a.get('sit'): f=sm((q-a['sit'][0])/(a['sit'][1]-a['sit'][0]))
     if a.get('rise'): f=1-sm((q-a['rise'][0])/(a['rise'][1]-a['rise'][0]))
-    leg=b['leg']; pz=(h+.46*leg*b.get('hipw',1)+(.10 if o.get('skirt') else 0)-3.82*leg)/leg; thigh=1.88*leg; H=3.82*leg+pz*leg; dang=max(0.,H-1.95*leg-.35)                                                     # too high a seat: the feet hang
+    leg=b['leg']; pz=(h+.12*leg+.30*b.get('lw',.92)+(.10 if o.get('skirt') else 0)-3.82*leg)/leg; thigh=1.88*leg; H=3.82*leg+pz*leg; dang=max(0.,H-1.95*leg-.35)                                                     # too high a seat: the feet hang
     y=a.get('knee',.92)*thigh/leg; fz=dang/leg*(1 if H>2.6*leg else 0); w_=.44 if not o.get('skirt') else .30; go=lambda x,z: x+(z-x)*f
     lean=S(math.pi*f)*.62*(1 if (a.get('sit') or a.get('rise')) else 0); st=a.get('legs')
     L,R_=(-w_,-y,fz),(w_,-y,fz)

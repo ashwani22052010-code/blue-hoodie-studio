@@ -90,7 +90,7 @@ def unfold(G):
     T/=L; k=np.gradient(T,axis=0)/L; k[0]=k[-1]=0; k=np.apply_along_axis(lambda v:np.convolve(np.pad(v,1,mode='edge'),(.25,.5,.25),'valid'),0,k); K=np.linalg.norm(k,axis=1)
     o=G-c[:,None]; d=(o*k[:,None]).sum(2); ex=np.maximum(0,d-.80); return G-k[:,None]*(ex/np.maximum(K,1e-6)[:,None]**2)[...,None] if ex.any() else G
 PIDS={}
-GRD={}      # mesh name -> its grids, twice as fine: fast.py draws these
+NUMS={}; GRD={}      # mesh name -> its grids, twice as fine: fast.py draws these
 def finer(G):
     """twice as many points both ways, on a smooth curve through the old ones; a real corner (a box, a hem) stays a corner"""
     def mid(z,a,b,c,ok):
@@ -109,6 +109,7 @@ def normals(G,sg):
     return N/np.maximum(np.linalg.norm(N,axis=2,keepdims=True),1e-12)
 class Part:
     """One mesh object made of closed (n rings x m) grids; carries its own inverted-hull outline."""
+    num=None      # own numbers for the grids (lines.py), else 1,2,3...
     def __init__(s,name,parent,mats): s.name=name; s.par=parent; s.mats=mats; s.o=None
     def set(s,grids,lw=1.,bias=0.):
         C=None; GR=[]
@@ -153,7 +154,7 @@ class Part:
             for x in s.mats: me.materials.append(x)
             me.materials.append(ink()); s.o=link(D.objects.new(s.name,me),s.par); PIDS[me.name]=np.concatenate(PG)
         else: s.o.data.vertices.foreach_set('co',V.ravel()); s.o.data.update()
-        GRD[s.o.data.name]=GR
+        GRD[s.o.data.name]=GR; NUMS[s.o.data.name]=s.num
         VER[s.o.data.name]=VER.get(s.o.data.name,0)+1
         return s
 def frames(P,side):
