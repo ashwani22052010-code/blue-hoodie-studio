@@ -37,3 +37,8 @@ wait/audio/*_raw.wav
 wait/audio/takes*.json
 wait/seg/
 wait/photos/
+hear/audio/*_raw.wav
+hear/seg/
+hear/photos/
+andev/seg/
+andev/photos/
