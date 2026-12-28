@@ -67,7 +67,7 @@ DRAW=[bk(.0,lip(-1.02)+Vector((-.10,0,0)))]+[bk(.08+.62*i/7,lip(-1.02+2.04*i/7))
 BR=lambda K:[dict(th='brush',hand='L',grip='main',world=1,s=1.1,own=0,yaw=0,keys=K,on=(0,1))]
 old=lambda f='sad',K=None,**k:P(OM,(.7,3.6),f,seat=2.65,take=BR(K or shk()),**{'look':(DP[0]-.6,DP[1],5.9),'p':A_(aR=(1.0,-1.75,4.95),kR='flat',cp=.0),**k})
 PUP=lambda a=0.:paint(DP,PZ,-PI_/2,DS,a)
-helper=lambda f='gentle':P((-2.1,5.6),(-.2,3.9),f,look=(DP[0]-.6,DP[1],5.9),p=dict(cp=.12),touch=[dict(hand='R',who='toyman',at='hand',side=-1,n=(-.15,.1,1),off=(0,0,.10),on=(0,1),t=.4)])
+helper=lambda f='gentle':P((-2.1,5.6),(-.2,3.9),f,look=(DP[0]-.6,DP[1],5.9),p=dict(cp=.12),touch=[dict(hand='R',who='toyman',at='hand',side=-1,n=(-.15,.1,1),off=(0,0,.10),k='flat',on=(0,1),t=.4)])
 B('d01',
  ('',toys(KA((9.6,-8.6,8.2),(8.6,-7.2,7.6),(-1.2,5.0,4.9),(-.8,5.0,5.1),23),dict(toyman=old('concentrating'),boy=W((-10.8,2.2),(-7.0,4.4),'curious',look='toyman',stop=1)),livefx=[PUP(),door((-13.0,2.6),r=PI_/2,a=1.)],**LMP,clock=(20,10),alone=1)),
  ('hands shake',toys(KA((-4.6,.7,6.3),(-3.9,1.0,6.2),(.7,4.1,5.7),(.7,4.1,5.7),40),dict(toyman=old('worried',shk(14,.13))),livefx=[PUP()],**LMP,clock=(20,10),alone=1)),

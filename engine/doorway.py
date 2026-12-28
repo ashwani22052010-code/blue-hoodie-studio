@@ -77,7 +77,7 @@ def ropecoil():
     return g
 def puppet(smile=0.):
     """a wooden doll that sits; without a mouth until somebody paints it"""
-    g=[(sweep(np.array([[0,0,.0],[0,0,.5],[0,0,1.05],[0,0,1.25]]),[.46,.52,.42,.2],m=22),'doll2',None,.9),(blob((0,-.02,1.95),(.74,.70,.72),None,24,34),'doll1',None,1.),(sweep(np.array([[0,0,2.30],[0,.02,2.62],[0,.05,3.0]]),[.72,.50,.04],m=22),'doll3',None,.8),(blob((0,.05,3.02),(.12,.12,.12),None,8,12),'sad3',None,.5),(blob((0,-.72,1.88),(.10,.12,.10),None,8,12),'doll2',None,.4)]
+    g=[(sweep(np.array([[0,0,.0],[0,0,.5],[0,0,1.05],[0,0,1.25]]),[.46,.52,.42,.2],m=22),'doll2',None,.9),(blob((0,-.02,1.95),(.74,.70,.72),None,24,34),'doll1',None,1.),(sweep(np.array([[0,0,2.30],[0,.02,2.62],[0,.05,3.0]]),[.72,.50,.04],m=44),'doll3',None,.8),(blob((0,.05,3.02),(.12,.12,.12),None,8,12),'sad3',None,.5),(blob((0,-.72,1.88),(.10,.12,.10),None,8,12),'doll2',None,.4)]
     for q in(-1,1): g+=[(blob((q*.26,-.64,2.06),(.085,.05,.12),None,8,12),'black',None,.0),(blob((q*.42,-.55,1.76),(.12,.05,.09),None,8,12),'pinkn' if 'pinkn' in COL else 'pink',None,.0),(sweep(np.array([[q*.44,0,1.0],[q*.72,-.10,.62],[q*.66,-.36,.28]]),[.13,.12,.11],m=10),'doll2',None,.7),(blob((q*.66,-.42,.22),(.13,.13,.12),None,8,12),'doll1',None,.6),(sweep(np.array([[q*.26,-.1,.12],[q*.34,-.66,.16],[q*.36,-1.05,.16]]),[.19,.17,.15],m=12),'doll3',None,.8),(blob((q*.36,-1.18,.26),(.18,.18,.27),None,10,14),'dollh',None,.7)]
     if smile>.03: a=np.linspace(-1.05,-1.05+2.1*smile,max(4,int(18*smile))); x=.34*np.sin(a); z=1.80-.24*np.cos(a)+.02; g.append((sweep(np.stack([x,-np.sqrt(np.maximum(.01,1-(x/.74)**2-((z-1.95)/.72)**2))*.70-.035,z],1),.040,m=8),'lipr',None,.0))
     return g
