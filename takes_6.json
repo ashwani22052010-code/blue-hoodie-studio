@@ -1,0 +1,44 @@
+{
+"b02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 140,
+"dur": 2.72,
+"heard": " Sit with me for a minute, says your grandpa."
+},
+"c11": {
+"score": 1.0,
+"match": 1.0,
+"f0": 141,
+"dur": 4.64,
+"heard": " So that's a rule, whoever touches the watch, comes along.  Remember that, it's important."
+},
+"e07": {
+"score": 0.96,
+"match": 1.0,
+"f0": 182,
+"dur": 1.12,
+"heard": " Half a year you say."
+},
+"g06": {
+"score": 0.9,
+"match": 1.0,
+"f0": 100,
+"dur": 1.28,
+"heard": " Click."
+},
+"h05": {
+"score": 0.97,
+"match": 0.97,
+"f0": 137,
+"dur": 6.4,
+"heard": " Grandpa is on the floor, his hand is on his heart, your mom is on the phone, the ambulance  needs 40 minutes."
+},
+"i07": {
+"score": 0.95,
+"match": 0.98,
+"f0": 122,
+"dur": 8.96,
+"heard": " You wanna give him the watch,  but he closes your fingers around it.  Keep it, he says, but don't use it to get more time.  Use it to remember that you have some."
+}
+}
