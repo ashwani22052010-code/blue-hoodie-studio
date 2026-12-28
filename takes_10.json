@@ -1,0 +1,37 @@
+{
+"b05": {
+"score": 0.96,
+"match": 1.0,
+"f0": 118,
+"dur": 3.52,
+"heard": " and then a deep, tired voice says,  that was mine."
+},
+"d05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 135,
+"dur": 5.6,
+"heard": " Your juice comes out of your nose.  What you say?  I didn't say anything, says Mia."
+},
+"f08": {
+"score": 0.93,
+"match": 1.0,
+"f0": 110,
+"dur": 5.44,
+"heard": " Then one day he got a little light in his hand.  And he said in a minute, biscuit."
+},
+"h08": {
+"score": 1.0,
+"match": 1.0,
+"f0": 145,
+"dur": 8.0,
+"heard": " and then somebody hammers on the door.  It's Mia, she's soaking wet, she's screaming,  and you don't understand one single word."
+},
+"j05": {
+"score": 0.91,
+"match": 0.93,
+"f0": 126,
+"dur": 9.28,
+"heard": " You had 11 years, says Biscuit. For 9 of them, you understood me very well.  You don't need ears for that. You need a ball. And 9 o'clock."
+}
+}
