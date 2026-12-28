@@ -1,0 +1,37 @@
+{
+"c02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 141,
+"dur": 6.4,
+"heard": " You push. You pull. He sings to her. You don't know the song. So you sing it badly together."
+},
+"e01": {
+"score": 0.99,
+"match": 0.99,
+"f0": 148,
+"dur": 7.68,
+"heard": " Then comes Saturday. Your best friend is waiting at the cinema. The film starts in 10 minutes.  You just want your jacket. You open the door."
+},
+"g04": {
+"score": 0.98,
+"match": 1.0,
+"f0": 125,
+"dur": 4.8,
+"heard": " And then you see him, grandpa, alone, with a chessboard, set for two."
+},
+"i06": {
+"score": 0.94,
+"match": 1.0,
+"f0": 112,
+"dur": 8.96,
+"heard": " You find her behind a snow drift.  She's shaking.  You give her the tea for somebody who's cold.  You give her the doll for somebody who's scared.  You give her the mitten."
+},
+"j07": {
+"score": 0.98,
+"match": 1.0,
+"f0": 126,
+"dur": 7.2,
+"heard": " What's got into him? says grandpa.  But grandma doesn't laugh.  She takes your face in both her hands."
+}
+}
