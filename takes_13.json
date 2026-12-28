@@ -1,0 +1,37 @@
+{
+"b08": {
+"score": 1.0,
+"match": 1.0,
+"f0": 150,
+"dur": 5.44,
+"heard": " You scream, he sighs, and I'm the one, he says, who always gets told to be quiet."
+},
+"d08": {
+"score": 1.0,
+"match": 1.0,
+"f0": 132,
+"dur": 4.48,
+"heard": " It's the best week of your life.  So of course, you don't notice the silence."
+},
+"g01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 145,
+"dur": 9.44,
+"heard": " On Friday, you count on your fingers.  Two, one, zero is Sunday,  and you see how the animals look at Biscuit  and then look away."
+},
+"i02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 144,
+"dur": 4.0,
+"heard": " You can't ask a single human, so you ask everybody else."
+},
+"j08": {
+"score": 0.9,
+"match": 1.0,
+"f0": 216,
+"dur": 3.68,
+"heard": " You drink. It still tastes like an old tennis ball."
+}
+}
