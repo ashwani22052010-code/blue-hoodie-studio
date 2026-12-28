@@ -1,0 +1,37 @@
+{
+"c04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 139,
+"dur": 8.16,
+"heard": " The goldfish in your classroom says, Hello, I'm Gerald.  Then he swims once around his castle.  Hello, he says.  I'm Gerald."
+},
+"e06": {
+"score": 0.97,
+"match": 1.0,
+"f0": 123,
+"dur": 10.56,
+"heard": " So you decide to stop talking to animals.  You really do.  But then a sparrow lands on your window  and asks if you're all right.  And nobody else has asked you that all day."
+},
+"g07": {
+"score": 0.98,
+"match": 1.0,
+"f0": 125,
+"dur": 10.08,
+"heard": " At the bridge, there's Mia. She takes a deep breath, and she says something. It's a long  sentence. Her ears turn red. And all you hear is the wind."
+},
+"i08": {
+"score": 0.95,
+"match": 0.96,
+"f0": 128,
+"dur": 7.36,
+"heard": " and something grabs your hood, 11 years old.  One and a half years, he can't climb the stairs at home,  but he doesn't let go."
+},
+"k05": {
+"score": 0.98,
+"match": 0.98,
+"f0": 142,
+"dur": 9.44,
+"heard": " And every night, at 9, an old dog walks to the front door.  But he doesn't sit down anymore.  There's no time.  His boy has already got his shoes on."
+}
+}
