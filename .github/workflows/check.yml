@@ -1,0 +1,44 @@
+name: check
+# Pushing go/check.txt lets free machines look at the whole film before it is rendered: studio/check.py (hands, bodies, clocks) and studio/frame.py (faces cut, hidden, turned away).
+# Result: branch "checks" with report.txt and the grey pictures of every shot as sheets.   go/check.txt: film= , shots= (blank: all) , run=
+on:
+  push:
+    paths: ['go/check.txt']
+permissions: { contents: write, actions: read }
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { i: [0,1,2,3,4,5,6,7,8,9] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: bash .github/install.sh
+      - name: look
+        env: { SHARE: '${{ matrix.i }}/10' }
+        run: |
+          export FILM=$(grep ^film= go/check.txt | cut -d= -f2) SHOTS=$(grep ^shots= go/check.txt | cut -d= -f2); mkdir -p res/g
+          (timeout 3000 python studio/check.py > c.log 2>&1 || echo "FAULT STOPPED check.py share ${{ matrix.i }}" >> c.log) &
+          (OUT=res/g timeout 3000 python studio/frame.py ${SHOTS:-all} > f.log 2>&1 || echo "FRAME STOPPED frame.py share ${{ matrix.i }}" >> f.log) & wait
+          grep -hE '^(FAULT|FRAME|CHECKED|Trace|  File|[A-Za-z]*Error)' c.log f.log | grep -v ImportError > res/r_${{ matrix.i }}.txt || true; cat res/r_${{ matrix.i }}.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: 'c-${{ matrix.i }}', path: res, retention-days: 3 }
+  report:
+    needs: c
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: all, merge-multiple: true }
+      - run: |
+          pip install -q pillow; mkdir r; cat all/r_*.txt | sort | uniq > r/report.txt; cat r/report.txt
+          python - <<'P'
+          import glob; from PIL import Image,ImageDraw
+          F=sorted(glob.glob('all/g/*.jpg')); n=48
+          for j in range(0,len(F),n):
+              S=Image.new('RGB',(6*320,8*180)); d=ImageDraw.Draw(S)
+              for i,f in enumerate(F[j:j+n]): x,y=i%6*320,i//6*180; S.paste(Image.open(f).convert('RGB').resize((320,180)),(x,y)); d.text((x+4,y+3),f[-11:-4],fill=(200,0,60))
+              S.save(f'r/sheet_{j//n:02d}.jpg',quality=82)
+          P
+          cd r && git init -q -b checks && git config user.name bot && git config user.email actions@users.noreply.github.com && git add . && git commit -qm "what the machines saw" && git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} checks
