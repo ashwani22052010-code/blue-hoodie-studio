@@ -1,0 +1,37 @@
+{
+"c06": {
+"score": 0.89,
+"match": 0.97,
+"f0": 107,
+"dur": 7.84,
+"heard": " Behind you, the red door clicks.  Your room, your bed.  11 minutes have passed, and your socks are full of desert."
+},
+"e05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 162,
+"dur": 5.44,
+"heard": " So you sit down, you last four minutes, you think of the film, you think of the popcorn."
+},
+"g08": {
+"score": 0.88,
+"match": 1.0,
+"f0": 94,
+"dur": 10.24,
+"heard": " I found it in the snow, when I was a boy.  Next to the railway line, I looked for the girl it belonged to.  I looked for fifty years."
+},
+"i10": {
+"score": 0.91,
+"match": 0.98,
+"f0": 107,
+"dur": 7.04,
+"heard": " you sit down, and this time, you don't look at the door, you don't count the minutes,  you just wait, with her."
+},
+"k02": {
+"score": 0.98,
+"match": 1.0,
+"f0": 124,
+"dur": 6.88,
+"heard": " But on Sundays, the door stays shut.  On Sundays there's soup, and a chessboard, and you're not going anywhere."
+}
+}
