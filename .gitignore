@@ -29,3 +29,7 @@ halt/audio/*_raw.wav
 halt/audio/takes*.json
 halt/seg/
 halt/photos/
+door/audio/*_raw.wav
+door/audio/takes*.json
+door/seg/
+door/photos/
