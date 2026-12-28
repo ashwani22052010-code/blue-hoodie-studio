@@ -14,6 +14,7 @@ jobs:
         run: |
           g() { grep "^$1=" go/render.txt | cut -d= -f2; }
           w=$(g width); echo "width=${w:-2560}" >> $GITHUB_OUTPUT; n=$(g n); only=$(g only); for k in n from name film part also photos check; do echo "$k=$(g $k)" >> $GITHUB_OUTPUT; done
+          [ -n "$(g check)" ] || echo "check=1" >> $GITHUB_OUTPUT      # always checked; only check=0 switches it off
           if [ "$only" = none ]; then echo "m=[]"; elif [ -n "$only" ]; then echo "m=[$only]"; else echo "m=[$(seq -s, 0 $((n-1)))]"; fi >> $GITHUB_OUTPUT
           if [ "$(g part)" != silent ] && [ "$(g part)" != voiced ] && [ "$(g name)" != none ]; then test -f "$(g film)/track.m4a"; fi
   check:
@@ -21,6 +22,7 @@ jobs:
     if: needs.plan.outputs.check == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 80
+    strategy: { fail-fast: false, matrix: { i: [0,1,2,3] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,7 +31,8 @@ jobs:
       - name: a machine looks for faults; one fault and nothing is published
         run: |
           set -o pipefail
-          STOP=1 FILM=${{ needs.plan.outputs.film }} python studio/check.py 2>&1 | grep -E '^(FAULT|CHECKED|Trace|  File|[A-Za-z]*Error)'
+          [ "${{ needs.plan.outputs.part }}" != list ] || export SHOTS=${{ needs.plan.outputs.also }}
+          SHARE=${{ matrix.i }}/4 STOP=1 FILM=${{ needs.plan.outputs.film }} python studio/check.py 2>&1 | grep -E '^(FAULT|CHECKED|Trace|  File|[A-Za-z]*Error)'
   r:
     needs: plan
     if: needs.plan.outputs.m != '[]'
@@ -84,10 +87,6 @@ jobs:
           gh release view "$N" >/dev/null 2>&1 || gh release create "$N" --target "$GITHUB_SHA" --title "$N" --notes "Full film. Download the .mp4 below."
           gh release upload "$N" "$N.mp4" --clobber
           if [ -f "${{ needs.plan.outputs.film }}/thumb.jpg" ]; then cp "${{ needs.plan.outputs.film }}/thumb.jpg" "$N-thumbnail.jpg"; gh release upload "$N" "$N-thumbnail.jpg" --clobber; fi
-      - name: light copy for a phone or tablet
-        run: |
-          ffmpeg -loglevel error -i "$N.mp4" -c:v libx264 -crf 21 -maxrate 5M -bufsize 10M -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$N-light.mp4"; ls -la "$N-light.mp4"
-          gh release upload "$N" "$N-light.mp4" --clobber
       - name: small check copy
         run: |
           mkdir r; ffmpeg -loglevel error -i "$N.mp4" -vf scale=640:-2 -c:v libx264 -crf 30 -preset fast -c:a aac -b:a 96k r/check.mp4

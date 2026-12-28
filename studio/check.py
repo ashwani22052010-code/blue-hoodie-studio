@@ -8,7 +8,10 @@ def fault(s,k,t): global N; N+=1; print(f"FAULT {k} shot {s['i']} {s['line']} {s
 def screen(T,s,q,p):
     loc,tg,l,o=E.cam(s,q); M=((Vector(tg)-Vector(loc)).to_track_quat('-Z','Y')).to_matrix().to_4x4(); v=M.inverted()@(Vector(p)-Vector(loc)); 
     return None if v.z>-.1 else (v.x/-v.z*l/18,v.y/-v.z*l/18*16/9)
-IDS=os.environ.get('SHOTS','').split(',') if os.environ.get('SHOTS') else []; only=sys.argv[1] if len(sys.argv)>1 else None; LIVE={'town','yard','klas','coach','depot'}
+IDS=os.environ.get('SHOTS','').split(',') if os.environ.get('SHOTS') else []; only=sys.argv[1] if len(sys.argv)>1 else None
+if os.environ.get('SHARE'):      # k/n: this machine's part, place by place
+    k_,n_=map(int,os.environ['SHARE'].split('/')); A_=sorted([s for s in SHOTS if s['set']!='card' and (not IDS or str(s['i']) in IDS)],key=lambda s:(s['set'],s['i'])); IDS=[str(s['i']) for s in A_[k_*len(A_)//n_:(k_+1)*len(A_)//n_]] or ['none']
+LIVE={'town','yard','klas','coach','depot'}
 for st in sorted({s['set'] for s in SHOTS if not IDS or str(s['i']) in IDS}):
     if only and st not in only.split(','): continue
     T=Stage(E,st); toon.FAST[0]=True; VV=[];FF=[]; bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get()
