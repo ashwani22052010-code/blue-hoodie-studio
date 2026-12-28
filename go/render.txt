@@ -1,11 +1,11 @@
 film=wait
-n=20
+n=1
 part=list
-also=58,59,60,61,62,63,64,65,66,67,68,69,82,83,84,85,86,87,88,148
+also=66
 only=
-from=52291192378,52294134487
+from=52291192378,52294134487,52310405583
 photos=52284483449
 width=1920
 check=
 name=What-If-Your-Door
-run=4
+run=5

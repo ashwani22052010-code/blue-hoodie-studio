@@ -74,7 +74,7 @@ def fast_shot(R,s,out):
     def work():
         try: post.encode(s,a,b,None,out,src=lambda f:Q.get())
         except BaseException as x: err.append(x)
-    th=threading.Thread(target=work); th.start()
+    th=threading.Thread(target=work,daemon=True); th.start()
     for f in range(a,b):
         if err: raise err[0]
         Q.put(R.frame(s,f/24))

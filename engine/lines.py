@@ -61,6 +61,8 @@ def ink(E,h):
     if not len(ys): return out
     k,lb,st,_=cv2.connectedComponentsWithStats((E>0).astype(np.uint8),connectivity=8); small=np.maximum(st[:,2],st[:,3])<max(5,WIDE*h*3.2); small[0]=False      # a dot or a crumb is no line
     if small.any(): E=np.where(small[lb],0,E).astype(np.uint8)
-    xs=np.flatnonzero(E.max(0)); m=int(WIDE*h*2*1.25)+8; y0,y1,x0,x1=max(0,ys[0]-m)//2*2,min(H,ys[-1]+m+2)//2*2,max(0,xs[0]-m)//2*2,min(W,xs[-1]+m+2)//2*2; e=E[y0:y1,x0:x1]
+    xs=np.flatnonzero(E.max(0))
+    if not len(xs): return out      # nothing but crumbs: a picture without lines
+    m=int(WIDE*h*2*1.25)+8; y0,y1,x0,x1=max(0,ys[0]-m)//2*2,min(H,ys[-1]+m+2)//2*2,max(0,xs[0]-m)//2*2,min(W,xs[-1]+m+2)//2*2; e=E[y0:y1,x0:x1]
     d,lab=cv2.distanceTransformWithLabels((e==0).astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL); lut=np.zeros(lab.max()+1,np.float32); z=e>0; lut[lab[z]]=e[z]; w=lut[lab]*(1.25/255*WIDE*h*2/2)      # half the width there
     f=cv2.GaussianBlur(np.clip(w-d,-6,6),(0,0),max(1.2,h/1440*1.7)); a=np.clip(f*.62+.5,0,1); a=cv2.resize(a,((x1-x0)//2,(y1-y0)//2),interpolation=cv2.INTER_AREA); out[y0//2:y1//2,x0//2:x1//2]=(a*255+.5).astype(np.uint8); return out
