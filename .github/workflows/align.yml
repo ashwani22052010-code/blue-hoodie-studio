@@ -1,0 +1,31 @@
+name: align
+# Pushing go/align.txt (film=, wait=voice branch that must exist first, run=) cuts the voices and finds when every word is spoken. Result: branch "words-<film>" with words.json
+on:
+  push:
+    paths: ['go/align.txt']
+permissions: { contents: write }
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { matrix: { i: [0,1,2,3,4,5] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get install -y -qq ffmpeg libsndfile1 >/dev/null; pip install -q faster-whisper librosa soundfile
+      - run: FILM=$(grep ^film= go/align.txt | cut -d= -f2) python studio/align.py ${{ matrix.i }}/6
+      - run: mkdir w; cp $(grep ^film= go/align.txt | cut -d= -f2)/words_${{ matrix.i }}.json w/
+      - uses: actions/upload-artifact@v4
+        with: { name: 'w-${{ matrix.i }}', path: w, retention-days: 2 }
+  j:
+    needs: a
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: w, merge-multiple: true }
+      - run: |
+          F=$(grep ^film= go/align.txt | cut -d= -f2); mkdir r; python3 -c "
+          import json,glob; A={}; [A.update(json.load(open(f))) for f in glob.glob('w/*.json')]; json.dump(A,open('r/words.json','w')); print(len(A))"
+          cd r && git init -q -b words-$F && git config user.name bot && git config user.email actions@users.noreply.github.com && git add . && git commit -qm words && git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} words-$F
