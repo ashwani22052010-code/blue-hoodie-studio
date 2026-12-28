@@ -1,0 +1,44 @@
+{
+"a01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 148,
+"dur": 4.8,
+"heard": " What if your grandpa had an old watch and one click stopped the whole world?"
+},
+"c05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 144,
+"dur": 5.76,
+"heard": " You take it out of the air.  You turn it around.  You fix your hair.  You don't have hair.  Click."
+},
+"e01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 140,
+"dur": 4.0,
+"heard": " You open the box again, there's something under the velvet, two photographs."
+},
+"f12": {
+"score": 0.89,
+"match": 0.97,
+"f0": 108,
+"dur": 4.0,
+"heard": " That's how the first 10 years went. One stranger at a time."
+},
+"g20": {
+"score": 0.99,
+"match": 1.0,
+"f0": 128,
+"dur": 2.24,
+"heard": " and the clock on the wall went on."
+},
+"i01": {
+"score": 0.91,
+"match": 1.0,
+"f0": 103,
+"dur": 2.88,
+"heard": " And then he opens his eyes."
+}
+}
