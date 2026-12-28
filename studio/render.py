@@ -52,7 +52,7 @@ def job(k,n,ids=None):
     print('JOBDONE',k,flush=True)
 def job_lib(k,n,ids=None):
     """a film with a photo library (setups.py): only the live picture is made here, with the fast renderer. Photos: <film>/photos"""
-    import fast,photos,shots; E.C=shots.CAMS; cost=lambda s: 14+round((s['t1']-s['t0'])*24*(1+len(s['cast'])*.25)); L=[s for s in MINE if not ids or s['i'] in ids]
+    import fast,photos,shots; E.C=shots.CAMS; L=[s for s in MINE if not ids or s['i'] in ids]; gone={(s['set'],s['su'],s['mood']) for s in L if not photos.have(s['set'],s['su'],s['mood'])}; assert len(gone)<=40,('photographs missing',len(gone)); cost=lambda s: 14+round((s['t1']-s['t0'])*24*(1+len(s['cast'])*.25))+(110 if (s['set'],s['su'],s['mood']) in gone else 0)
     if not ids:
         L.sort(key=lambda s:(s['set'],s['mood'],s['i'])); tot=sum(map(cost,L)); acc=0; mine=[]
         for s in L:
@@ -61,7 +61,7 @@ def job_lib(k,n,ids=None):
         L=mine
     os.makedirs(SEG,exist_ok=True); t0=time.time()
     for st in dict.fromkeys(s['set'] for s in L):
-        T=Stage(E,st); R=fast.Fast(T,RW,RH); SETS[st][1](T.W,'day'); print('STAGE',st,round(time.time()-t0),flush=True)
+        T=Stage(E,st); [photos.one(T,E,*c) for c in dict.fromkeys((s['set'],s['su'],s['mood']) for s in L if s['set']==st) if c in gone and not photos.have(*c)]; R=fast.Fast(T,RW,RH); SETS[st][1](T.W,'day'); print('STAGE',st,round(time.time()-t0),flush=True)
         for s in L:
             if s['set']!=st: continue
             R.shot(s,[photos.name(st,s['su'],s['mood'],j) for j in range(len(T.qs(s)))]); fast_shot(R,s,f"{SEG}/{s['i']:03d}.mp4"); print('SHOT',s['i'],s['line'],round((s['t1']-s['t0'])*24),round(time.time()-t0),flush=True)
