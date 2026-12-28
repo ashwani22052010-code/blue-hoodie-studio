@@ -1,0 +1,37 @@
+{
+"a04": {
+"score": 0.99,
+"match": 1.0,
+"f0": 128,
+"dur": 5.92,
+"heard": " and one snowy night, you're going to make a tiny promise, four words long. I'll be  right back."
+},
+"d07": {
+"score": 0.99,
+"match": 1.0,
+"f0": 168,
+"dur": 5.6,
+"heard": " So every night you put on your goggles,  you check your pockets, and you hope for a volcano."
+},
+"f03": {
+"score": 0.96,
+"match": 1.0,
+"f0": 119,
+"dur": 7.52,
+"heard": " Your sister holds up her scarf.  Who made this? she asks.  Mom turns it over.  I don't know, she says.  It was always there."
+},
+"h05": {
+"score": 0.95,
+"match": 0.95,
+"f0": 131,
+"dur": 6.08,
+"heard": " then there's a hand on your shoulder.  Grandpa has come up the stairs,  all 19 of them with his bad knee."
+},
+"i17": {
+"score": 1.0,
+"match": 1.0,
+"f0": 133,
+"dur": 10.24,
+"heard": " The boy jumps down and pulls her boot free.  You're freezing, he says.  You're late, she says.  And he laughs.  You know that laugh.  You've known it all your life."
+}
+}
