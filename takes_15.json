@@ -1,0 +1,44 @@
+{
+"b11": {
+"score": 0.98,
+"match": 1.0,
+"f0": 125,
+"dur": 6.24,
+"heard": " And that's when you understand what you're holding.  So you do what anybody would do.  You tell absolutely no one."
+},
+"d04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 154,
+"dur": 4.96,
+"heard": " For everybody else, it's been nine days.  For you, it's been half a year."
+},
+"f07": {
+"score": 0.9,
+"match": 1.0,
+"f0": 99,
+"dur": 1.44,
+"heard": " click."
+},
+"g15": {
+"score": 0.96,
+"match": 1.0,
+"f0": 182,
+"dur": 1.92,
+"heard": " Let them wait, he said."
+},
+"h14": {
+"score": 0.96,
+"match": 0.96,
+"f0": 133,
+"dur": 7.04,
+"heard": " And somewhere on that road, you finally understand it.  He never lost those 20 years.  He gave them."
+},
+"j08": {
+"score": 0.91,
+"match": 1.0,
+"f0": 0,
+"dur": 0.96,
+"heard": " Click."
+}
+}
