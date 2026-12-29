@@ -1,5 +1,5 @@
-film=drop
-n=2
-width=1920
-shots=58,115,123,124,138,178,179,207,208,209,211
-run=2
+film=speed
+n=14
+width=2560
+shots=
+run=1

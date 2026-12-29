@@ -153,7 +153,7 @@ def build():
     w=D.worlds.new('w'); s.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.55,.62,.75,1); w.node_tree.nodes['Background'].inputs[1].default_value=.25
     cam=D.cameras.new('cam'); co=link(D.objects.new('cam',cam)); s.camera=co; W['cam']=co; W['world_objs']=[o for o in D.objects if o.type in('MESH','CURVE')]; return W
 def look(co,loc,tgt,lens=35,roll=0,f=None,focus=None):
-    loc=Vector(loc); tgt=Vector(tgt); co.location=loc; co.rotation_mode='QUATERNION'; co.rotation_quaternion=(tgt-loc).to_track_quat('-Z','Y')@Euler((0,0,roll)).to_quaternion(); co.data.lens=lens; co.data.clip_end=500
+    loc=Vector(loc); tgt=Vector(tgt); co.location=loc; co.rotation_mode='QUATERNION'; co.rotation_quaternion=(tgt-loc).to_track_quat('-Z','Y')@Euler((0,0,roll)).to_quaternion(); co.data.lens=lens; co.data.clip_end=1200
     co.data.dof.use_dof=bool(f)
     if f: co.data.dof.aperture_fstop=f/6; co.data.dof.focus_distance=(Vector(focus)-loc).length if focus is not None else (tgt-loc).length
 def plate_setup(w,h,spp):

@@ -136,8 +136,8 @@ def streak(T,P,w=1.,a=1.,z=3.6,t=0.,ground=None,key='wisp'):
     for j,(dz,ds,r_,k_) in enumerate(((0,0,1.15,'wa'),(1.5,.35,.42,'wb'),(-1.6,-.3,.36,'wb'),(.7,-.5,.30,'wc'),(-.7,.5,.26,'wc'),(2.6,0,.20,'wa'),(-2.7,0,.18,'wa'))):
         w_=np.array([0,0,1.])*(dz+.16*np.sin(k*17+j*2-t*40)[:,None])+sd*(ds*np.ones(n)+.18*np.sin(k*13+j-t*31))[:,None]; g.append(ribbon(P+w_*w,r_*w*sh_*.62,k_))
     live(T,key,g,Matrix.Identity(4))
-    for i in range(0,n,max(1,n//34)): fx.ember(T,tuple(P[i]),(1.2+2.3*k[i])*w,BL[1],.26*a*k[i])
-    fx.ember(T,tuple(P[-1]),3.4*w,BL[2],.75*a); T.glows.append((tuple(P[-1]),(.25,.55,1.),7.*w))
+    for i in range(0,n,max(1,n//34)): fx.ember(T,tuple(P[i]),(.9+1.5*k[i])*w,BL[1],.15*a*k[i])
+    fx.ember(T,tuple(P[-1]),2.2*w,BL[2],.60*a); T.glows.append((tuple(P[-1]),(.12,.28,.55),4.5*w))
     if ground:
         for i in range(0,n,max(1,n//22)): fx.puff(T,(P[i][0]+.8*S(i*7.),P[i][1]+.9*S(i*3.7),P[i][2]-z+.5+1.0*(1-k[i])),(.9+1.9*(1-k[i]))*w,ground,.62*k[i]**.5*a,i,i)
 def pathp(L,n=160): return np.asarray(spl([tuple(p) for p in L],n)) if len(L)>2 else np.linspace(L[0],L[1],n)
@@ -167,22 +167,23 @@ def wind_(who,n=26,L=9.,back=(-1,0),r=4.2,c='wc',z=(1.,9.5),seed=0.):
             h=lambda k:fx.H(i+seed,k); v=(t*(3.4+2.2*h(1))+h(2))%1; x=9.-26.*(1-v) if 0 else 14.-30.*v; s=(h(3)-.5)*2*r; s=s+(1.6 if s>0 else -1.6); l=L*(.5+.8*h(4)); c0=np.array([p.x,p.y,p.z])-d*x+sd*s+[0,0,z[0]+(z[1]-z[0])*h(5)]; g.append((sweep(np.linspace(c0,c0+d*l,6),np.array([.004,.045,.06,.05,.03,.004])*(1+.6*h(6)),m=6),c if i%3 else 'wb',None,0))
         live(T,'wispw',g,Matrix.Identity(4))
     return f
+def shoesat(T,who): return [(x.o.parent.matrix_world@x.o.matrix_basis).translation for x in T.C[who].shoes]
 def sparks_(who,k=1.,c='#6FD0FF',z=0.,n=26,q0=0.):
     """electricity at the shoes"""
     def f(T,sh,u,q,t):
         if q<q0: return
-        m=T.C[who]; kk=k*min(1.,(q-q0)*4+.3)
-        for i,s in enumerate(m.shoes):
-            p=s.o.matrix_world.translation; f_=int(t*24)
+        kk=k*min(1.,(q-q0)*4+.3)
+        for i,p in enumerate(shoesat(T,who)):
+            f_=int(t*24)
             for j in range(n//2): h=lambda a:fx.H(j*3+i*50+f_*7,a); fx.ember(T,(p.x+(h(1)-.5)*3.2,p.y+(h(2)-.5)*2.6,p.z+.1+h(3)**2*2.6*kk),(.05+.12*h(4))*kk,c if j%3 else '#FFFFFF',.95)
             g=[]
             for j in range(3): h=lambda a:fx.H(j*5+i*31+(f_//2)*11,a); q_=np.array([[p.x+(h(1+l)-.5)*1.3*(1+l*.5),p.y+(h(9+l)-.5)*1.1*(1+l*.5),p.z+.1+l*.42*kk] for l in range(5)]); g.append((sweep(q_,np.array([.05,.06,.045,.03,.005])*kk,m=5),'wc' if j else 'wb',None,0))
-            live(T,'wispz%d'%i,g,Matrix.Identity(4)); fx.ember(T,(p.x,p.y,p.z+.4),2.2*kk,c,.30); T.glows.append(((p.x,p.y,p.z+.5),(.2,.5,1.),3.*kk))
+            live(T,'wispz%d'%i,g,Matrix.Identity(4)); fx.ember(T,(p.x,p.y,p.z+.4),1.6*kk,c,.12); T.glows.append(((p.x,p.y,p.z+.5),(.06,.15,.30),2.4*kk))
     return f
 def footfire_(who,s=1.,q0=0.):
     def f(T,sh,u,q,t):
         if q<q0: return
-        for i,x in enumerate(T.C[who].shoes): p=x.o.matrix_world.translation; fx.fire((p.x,p.y,p.z+.15),.95*s*(1+.12*S(t*9+i)),4,.45)(T,sh,u,q,t+i*1.7)
+        for i,p in enumerate(shoesat(T,who)): [fx.fire((p.x+dx,p.y+dy,p.z+.05),k*s*(1+.14*S(t*9+i+dx*5)),4,.40 if dy>0 else 0.,False)(T,sh,u,q,t+i*1.7+dx) for dx,dy,k in((0,.5,1.25),(-.42,-1.15,.62),(.40,-1.05,.70),(0,-1.5,.50))]; T.glows.append(((p.x,p.y-.4,p.z+.6),(.30,.12,.03),2.2))
     return f
 def skid_(A,B,n=26,c='#3A3238',t0=0.,w=.34):
     """two dark lines that somebody's shoes burnt into the ground"""
@@ -222,3 +223,7 @@ def spdat(v,q):
     for q0,x in v[1:]:
         if q>q0: m,s1=f(x); k=min(1.,(q-q0)/.16); k=1+2.4*(k-1)**3+1.4*(k-1)**2; s=s+(s1-s)*k; n=m if q>q0+.05 else n
     return ('spd',n,round(max(0.,min(1.,s)),3))
+
+from people import PEOPLE
+for i,(c_,d_,h_) in enumerate((('#E2453C','#2E3350','stu0'),('#F2B23C','#2F5F6A','stu2'),('#4FA05A','#33343F','stu4'),('#8E5AA8','#2E3350','stu6'),('#F0803C','#3A4256','stu8'))):
+    o=dict(PEOPLE[h_]); [o.pop(k,None) for k in('pack','jacket','jc','gap','collar','shirt','slc','scarf')]; o.update(top=c_,cloth='tee',sleeve='short',slv='band',slc=c_,pants=d_,legs='straight',shoe='#F4F5F8',sc=o['sc']*1.13); PEOPLE['run%d'%i]=o

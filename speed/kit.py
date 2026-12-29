@@ -25,3 +25,10 @@ def wake_(who,c,k=1.):
             v=(t*2.2+i/34)%1; h=lambda a:fx.H(i,a); sd=(1 if i%2 else -1); fx.puff(T,(p.x-1.2-15*v,p.y+sd*(.8+3.6*v*h(1)),p.z+.3+(4.6*h(2)+1.)*math.sin(math.pi*min(1,v*1.25))),(.5+1.8*v)*k,c,.80*(1-v)**.8,i,t+i)
         for i in range(40): v=(t*2.6+fx.H(i,5))%1; h=lambda a:fx.H(i,a); fx.ember(T,(p.x-.6-12*v,p.y+(h(1)-.5)*8*v,p.z+.3+(6*h(2)+1.)*math.sin(math.pi*min(1,v*1.2))),.10+.12*h(3),c,.9*(1-v))
     return f
+
+def nolegs_(who):
+    """somebody who leans out of a window: what is behind the wall is not drawn"""
+    def f(T,s,u,q,t):
+        c=T.C[who]; c.legs.o.hide_render=True
+        for x in c.shoes: x.o.hide_render=True
+    return f
