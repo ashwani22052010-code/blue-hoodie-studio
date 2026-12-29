@@ -25,3 +25,13 @@ B('p5',('',zo(KA((4,-22,8),(4,-22,8),(-6,12,5),None,20),dict(boy=P((-14,-1),PI_,
 B('p6',('',tn(KA((-24,-16,5),(-24,-16,5),(6,8,9),None,24),{},livefx=[dog_('stray0',(-12,-3),.4,talk=1)],mood='night',alone=1)))
 B('p7',('',riv(KA((40,-2,14),(40,-2,14),(0,30,2),None,24),{},livefx=[],alone=1)))
 B('p8',('',den(KA((0,-8,6.4),(0,-8,6.4),(0,-2,5.4),None,34),dict(mia=P((0,-2),0,'happy')),**D)))
+from dropkit import *
+sq,lo,stw,inc,ab,lan,hom=[sh(n) for n in('square','lostroom','skytown','incloud','above','lane','home')]
+B('q1',('',sq(KA((-6,-27,7),(-6,-27,7),(0,14,12.5),None,20),dict(boy=P((-8,-8),PI_*.8,'amazed'),mother=F0((2,-2),6.,.4,'laughing'),uncle0=F0((10,2),12.,-.6,'surprised',pitch=.5,k=1),father=F0((-14,6),15,.9,'happy',roll=.7,k=2)),livefx=[tumble_([('hat0',-4,-4,9,1.),('pianog',12,-6,9,1.),('sofab',-18,0,8,1.),('sock0',0,-8,6,1.),('matt',18,8,6,1.)]),umbrellas_([('umb%d'%i,-20+i*5,8+3*(i%2),18+2*(i%3),1.) for i in range(9)])],alone=1,clock=(16,44))))
+B('q2',('',lo(KA((3,-11,7),(3,-11,7),(0,4,5),None,22),dict(boy=P((-3,-6.),PI_,'nervous'),stiff=P((1.6,2.),0,'serious')),alone=1)))
+B('q3',('',stw(KA((8,-20,12),(8,-20,12),(0,4,-14),None,22),dict(boy=F0((0,0),0.,.3,'determined',pitch=.2)),livefx=[belt_(),scarf_([('boy',(0,-.6,4.05)),(1,2,-10),(-2,6,-40),(-6,4,-90)])],mood='storm',alone=1)))
+B('q4',('',ab(KA((14,-24,7),(14,-24,7),(0,6,10),None,20),dict(dadup=F0((2,2),2.,-.4,'surprised')),livefx=[stat_('flowerbig',(0,8),16.),stat_('sofab',(3,3),1.5),tumble_([('sock%d'%(i%6),-12+i*2,2+i%5,4+i%7,1.) for i in range(16)])],mood='gold',alone=1)))
+B('q5',('',inc(KA((0,-12,2),(0,-12,2),(0,0,3),None,28),dict(boy=F0((0,0),0.,.2,'worried')),livefx=[belt_()],mood='storm',alone=1)))
+B('q6',('',den(KA((0,-9,5),(0,-9,5),(0,0,4.6),None,34),dict(boy=P((-2.4,-2),.3,'smile',hold=[('umbd','R','main',(0,0,0),1.)],p=dict(aR=(.75,-1.35,5.),aL=(-1.2,-.4,4.1),_arms=1)),dadup=P((3.,-2),-.3,'gentle',hold=[('lastone','LR',('main','other'),(0,0,0),1.)],p=dict(aL=(-.7,-1.5,5.),aR=(.7,-1.5,5.),_arms=1))),livefx=[belt_('boy')],**D)))
+B('q7',('',stw(KA((26,-34,22),(26,-34,22),(0,4,-20),None,22),dict(boy=F0((0,0),0.,.3,'happy'),dadup=F0((0,1.4),0.2,.3,'laughing')),livefx=[stat_('flowerall',(0,.6),20.),tumble_([('sock%d'%(i%6),-20+i*2.4,-6+i%9*3,-8+i%7*4,1.4) for i in range(18)])],mood='gold',alone=1)))
+B('q8',('',lan(KA((-14,-12,6),(-14,-12,6),(-2,6,9),None,22),dict(boy=P((-4,1),0,'happy')),livefx=[fly_('pplane',(6,-4,14),(-5,0,3))],alone=1)))
