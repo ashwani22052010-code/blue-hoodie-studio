@@ -1,0 +1,30 @@
+{
+"b05": {
+"score": 0.98,
+"match": 1.0,
+"f0": 125,
+"dur": 4.16,
+"heard": " Football has a top and a bottom now.  The goalkeeper hasn't been seen since Tuesday."
+},
+"d05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 155,
+"dur": 4.8,
+"heard": " One more what? The police don't know. The professor says, it's the wind."
+},
+"g04": {
+"score": 0.99,
+"match": 1.0,
+"f0": 131,
+"dur": 10.08,
+"heard": " The town gets as small as a toy.  The wind throws you left.  It throws you right.  And the red scarf runs, and runs, and runs, through grandma's hands."
+},
+"i04": {
+"score": 0.9,
+"match": 1.0,
+"f0": 99,
+"dur": 1.44,
+"heard": " Click."
+}
+}
