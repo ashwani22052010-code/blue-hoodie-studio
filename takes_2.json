@@ -1,0 +1,37 @@
+{
+"a03": {
+"score": 0.87,
+"match": 0.87,
+"f0": 135,
+"dur": 4.48,
+"heard": " It lasts for 10 minutes.  Never nine, never 11."
+},
+"c07": {
+"score": 1.0,
+"match": 1.0,
+"f0": 134,
+"dur": 5.28,
+"heard": " He pulled off his scarf.  He tied you to the lamppost.  One knot.  Two knots.  Three."
+},
+"f02": {
+"score": 0.81,
+"match": 0.81,
+"f0": 139,
+"dur": 6.08,
+"heard": " you take off your dad's boots for the first time in 412 days."
+},
+"h06": {
+"score": 0.94,
+"match": 1.0,
+"f0": 190,
+"dur": 2.24,
+"heard": " Seven minutes, eight."
+},
+"j04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 139,
+"dur": 9.76,
+"heard": " There's just one thing that you asked him much later.  On that first day, he was floating away.  He needed both hands.  Why didn't he let go of the red umbrella?"
+}
+}
