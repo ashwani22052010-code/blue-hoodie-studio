@@ -1,0 +1,30 @@
+{
+"c02": {
+"score": 0.97,
+"match": 1.0,
+"f0": 121,
+"dur": 8.0,
+"heard": " You sit under the kitchen table.  You're wearing your dad's big boots with stones in them  and you hold onto the table leg with both hands."
+},
+"e05": {
+"score": 0.94,
+"match": 0.94,
+"f0": 136,
+"dur": 7.2,
+"heard": " and there's something in the corner, a tiny drawing.  You've seen it 400 times.  You always thought it was a flower."
+},
+"h01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 163,
+"dur": 5.6,
+"heard": " Dad? You say? He doesn't turn round. I'm hearing voices again, he says to the cow."
+},
+"i11": {
+"score": 0.97,
+"match": 1.0,
+"f0": 122,
+"dur": 6.56,
+"heard": " I didn't have much paper, says your dad. And then she holds him, so tight, that no  gravity in the world could do it better."
+}
+}
