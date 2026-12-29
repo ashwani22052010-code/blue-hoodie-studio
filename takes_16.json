@@ -1,0 +1,30 @@
+{
+"c01": {
+"score": 0.89,
+"match": 0.97,
+"f0": 108,
+"dur": 4.32,
+"heard": " Everybody loves the 10 minutes. Everybody, except you."
+},
+"e04": {
+"score": 0.89,
+"match": 0.93,
+"f0": 121,
+"dur": 9.92,
+"heard": " At 4.54, the paper plane lands in the garden, you unfold it, and this time, it doesn't  say, one more. It says, last one."
+},
+"g10": {
+"score": 1.0,
+"match": 1.0,
+"f0": 142,
+"dur": 5.28,
+"heard": " and under it, on the arm of an old sofa, there's a man, and he's folding a paper plane."
+},
+"i10": {
+"score": 0.86,
+"match": 0.86,
+"f0": 157,
+"dur": 5.44,
+"heard": " Your mom walks up to him.  412 days, she says, and you couldn't write more than two words?"
+}
+}
