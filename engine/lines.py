@@ -50,7 +50,8 @@ void main(){ivec2 q=ivec2(gl_FragCoord.xy),S=textureSize(t,0)-1;vec4 a=texelFetc
 SHADE="""#version 330
 uniform sampler2D t;uniform float fp;uniform vec2 dir;out vec4 o;
 void main(){ivec2 q0=ivec2(gl_FragCoord.xy)*2,S=textureSize(t,0)-1;float s=0.,n=0.;
-for(int y=0;y<2;y++)for(int x=0;x<2;x++){ivec2 q=q0+ivec2(x,y);vec4 a=texelFetch(t,min(q,S),0);if(a.x<=0.)continue;n+=1.;float u=fp/max(a.y,.05),pa=floor(a.x/4096.),ka=floor(mod(a.x,4096.)/256.);if(ka==1.||ka==9.||ka==5.||ka==6.)continue;
+for(int y=0;y<2;y++)for(int x=0;x<2;x++){ivec2 q=q0+ivec2(x,y);vec4 a=texelFetch(t,min(q,S),0);if(a.x<=0.)continue;n+=1.;float u=fp/max(a.y,.05),pa=floor(a.x/4096.),ka=floor(mod(a.x,4096.)/256.);if(ka!=8.)continue;      // only things take a shadow, never somebody alive
+
 for(int i=1;i<=44;i++){ivec2 r=clamp(q+ivec2(round(dir*u*.00753*float(i))),ivec2(0),S);vec4 b=texelFetch(t,r,0);if(b.x<=0.)continue;float dz=a.y-b.y,kb=floor(mod(b.x,4096.)/256.);if(kb==2.&&ka==3.&&floor(b.x/4096.)==pa)continue;if(floor(b.x/256.)!=floor(a.x/256.)&&dz>.07&&dz<1.7&&dz>.0041*float(i)){s+=1.;break;}}}
 if(s<=0.)discard;o=vec4(mix(vec3(1),vec3(.70,.68,.82),s/4.),1);}"""
 # the blur of the background has to know that the ink belongs to the person

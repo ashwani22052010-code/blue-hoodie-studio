@@ -21,13 +21,18 @@ for(int i=0;i<32;i++){float a=float(i)*2.39996,r=sqrt((float(i)+.5)/32.);s+=step
 vec3 inl(mat4 L,vec3 w){vec4 q=L*vec4(w,1);return q.xyz*.5+.5;}
 '''
 FS_='''#version 330
-in vec3 W,N,O;in vec2 U;out vec4 o;uniform vec3 base,shade,hi,tint,L,cam;uniform vec2 ts;uniform float streak,skin,neg;uniform sampler2D tex;uniform vec3 sunv;const float FS=1.35;
+in vec3 W,N,O;in vec2 U;out vec4 o;uniform vec3 base,shade,hi,tint,L,cam;uniform vec2 ts;uniform float streak,skin,neg,clean;uniform sampler2D tex;uniform vec3 sunv;const float FS=1.35;
 '''+LIN+SUNF+'''uniform vec3 dim;
 void main(){vec3 n=normalize(N);if(gl_FrontFacing==(neg>.5))n=-n;vec3 v=normalize(cam-W);
 // the light people are drawn with: from the side of the lamp, but always a little from the camera, so that every face is bright and the shadow is a clean crescent
 vec3 sd=L-v*dot(L,v);sd=normalize(sd+v*1e-3);vec3 K=normalize(v*.80+sd*.62);float d=dot(n,K),aa=max(fwidth(d)*1.2,.006);
 vec3 c;
-if(skin>.5){float ws=max(aa,ts.y-.05),m0=ts.y>.3?.40:.10;c=mix(shade,base,smoothstep(m0-ws,m0+ws*(ts.y>.3?.95:1.15),d));      // a hand from close: soft, as if painted
+if(clean>.5){c=base;
+#ifdef RIM
+vec3 S=normalize(v*.86+sd*.50);float b=dot(n,S);c=mix(c,hi,smoothstep(.945-aa,.945+aa,b)*streak);
+#endif
+}
+else if(skin>.5){float ws=max(aa,ts.y-.05),m0=ts.y>.3?.40:.10;c=mix(shade,base,smoothstep(m0-ws,m0+ws*(ts.y>.3?.95:1.15),d));      // a hand from close: soft, as if painted
 c=mix(c,c*vec3(.93,.80,.95),smoothstep(.15,-.95,dot(n,normalize(sd+vec3(0,0,.6))))*.55*step(.10,d));}
 else{float q=smoothstep(.30-aa-ts.y*.25,.30+aa+ts.y*.25,d);c=mix(shade,base,q);c*=mix(.86,1.05,smoothstep(-.2,1.,d));
 #ifdef RIM
@@ -43,8 +48,8 @@ t=texture(tex,U,-.25);
 #endif
 if(t.a>0.)c=mix(c,lin(clamp(t.rgb/t.a,0.,1.)),t.a);
 #endif
-if(sun>0.){float a=pcf(SW,inl(LW,W),2.2,.0035),b=mix(1.,soft(SP,inl(LP,W+n*.16),.010),smoothstep(.02,.40,-dot(n,sunv)));b=mix(1.,b,skin>.5?.0:.42);c*=mix(dim,vec3(1),min(a,.35+.65*b));}
-o=vec4(c*(skin>.5?mix(tint,vec3(1),.55):tint),1);}'''
+if(sun>0.&&clean<.5){float a=pcf(SW,inl(LW,W),2.2,.0035),b=mix(1.,soft(SP,inl(LP,W+n*.16),.010),smoothstep(.02,.40,-dot(n,sunv)));b=mix(1.,b,skin>.5?.0:.42);c*=mix(dim,vec3(1),min(a,.35+.65*b));}
+vec3 tt=skin>.5?mix(tint,vec3(1),.55):tint;if(clean>.5)tt=mix(tt,vec3(max(max(tt.r,tt.g),tt.b)),.25)*1.02+vec3(.10)*(1.-min(1.,max(max(tt.r,tt.g),tt.b)));o=vec4(c*tt,1);}'''      # the living shine a little in every light
 IVS='''#version 330
 uniform mat4 VP,M;uniform mat3 NM;uniform float thin;in vec3 p;in vec3 n;in vec2 uv;out vec3 W,N,O;out vec2 U;
 void main(){vec4 w=M*vec4(p+n*thin,1);W=w.xyz;N=NM*n;O=p;U=uv;gl_Position=VP*w;}'''
@@ -76,6 +81,14 @@ uniform sampler2DMS t;uniform int K,S;out vec4 o;void main(){ivec2 q=ivec2(gl_Fr
 s/=float(K*K*S);o=vec4(mix(s*12.92,1.055*pow(max(s,vec3(1e-6)),vec3(1./2.4))-.055,step(vec3(.0031308),s)),1);}'''
 f4=lambda M: np.array(M,'f4').T.tobytes()
 airy_=lambda o:'light_' if o.data.name.startswith('anwisp') else o.data.name.rstrip('0123456789')      # 'light_': bands of light (speedkit.streak): no line, no shadow
+import re
+LIVE=re.compile(r'^(peng|pflap|pblink|plook|tig|kitten|cat\d|pup\d|parrot|gull|dogw|cow|bird|momhand|pilothand|finger|fish)'); DEAD=('wisp','tape','skid','scarf','belt')
+def alive_(o):
+    """people and animals: clean paint, no shadow on them (owner, 2026-12-29). Things keep their shadows"""
+    n=o.parent.name if o.parent else ''
+    if n.startswith('th_'): return bool(LIVE.match(n[3:]))
+    if n.startswith('an_'): return not n[3:].startswith(DEAD)
+    return bool(n)
 class Fast:
     def __init__(R,T,w=2560,h=1440,K=2,S=4):
         R.T=T; R.w,R.h,R.K,R.S=w,h,K,S; c=R.c=moderngl.create_context(standalone=True,backend='egl'); toon.FAST[0]=True; R.pg={}; R.tx={}; R.me={}; R.wd={}
@@ -95,7 +108,7 @@ class Fast:
         for o in VO:
             nm=o.name; pre,_,rest=nm.partition('_'); kind={'head':1,'hair':1,'pony':1,'glass':9,'shades':9,'phones':1,'neckphones':2,'torso':2,'arms':3,'legs':4,'hand0':5,'hand1':6,'shoe0':7,'shoe1':7}.get(pre) if o.parent and not o.parent.name.startswith('th_') else None; key=rest.split('.')[0] if kind else nm; i=who.setdefault(key,len(who)+1); g=R.mesh(o); Mw=R.where(o)
             if id(g_) not in g['va']: pid=g.get('pid') if 'pid' in g else toon.PIDS.get(o.data.name); pid=np.ones(g['n'],'f4') if pid is None else pid; g['pb']=c.buffer(pid[g['lv']].astype('f4').tobytes()); g['va'][id(g_)]=c.vertex_array(g_,[(g['vb'],'3f 3f','p','n'),(g['pb'],'1f','g')],g['ib'],skip_errors=True)
-            g_['M'].write(f4(np.array(Mw))); g_['NM'].write(np.array(Mw.to_3x3().inverted_safe(),'f4').tobytes()); g_['id']=i*4096.+(kind or 8)*256.+(100. if pre in('hair','pony') else 0.)
+            g_['M'].write(f4(np.array(Mw))); g_['NM'].write(np.array(Mw.to_3x3().inverted_safe(),'f4').tobytes()); g_['id']=i*4096.+(kind or (10 if alive_(o) else 8))*256.+(100. if pre in('hair','pony') else 0.)
             for name,a,k in g['rg']:
                 if name!='ink': g['va'][id(g_)].render(vertices=k,first=a)
         for x in R.seen(R.wo['B'],VP,cam): R.wo['vg'].render(vertices=int(x[5]),first=int(x[4]))      # the room hides people, but gets no line itself
@@ -282,14 +295,14 @@ class Fast:
         R.ink['thin']=R.thin
         for ip in(0,1):
             for o in D:
-                g=R.mesh(o); Mw=R.where(o); M=np.array(Mw); neg=Mw.determinant()<0; m=f4(M); nm=np.array(Mw.to_3x3().inverted_safe(),'f4').tobytes()
+                al=alive_(o); g=R.mesh(o); Mw=R.where(o); M=np.array(Mw); neg=Mw.determinant()<0; m=f4(M); nm=np.array(Mw.to_3x3().inverted_safe(),'f4').tobytes()
                 for name,a,k in g['rg']:
                     if (name=='ink')!=(ip==1) or ip and airy_(o) not in R.AIRY: continue      # only airy things keep the old hull line
                     if ip: p=R.ink; c.enable(moderngl.CULL_FACE); c.front_face='cw' if neg else 'ccw'
                     else:
                         q=toon.PAR[name]; p=R.prog(q)
                         if 'VPset' not in p.extra if p.extra else True: R.view(p,vp,cam); R.lit(p); p.extra={'VPset':1}
-                        p['base'],p['shade'],p['tint'],p['L'],p['skin']=q['base'],q['shade'],toon.NOWL[1],toon.NOWL[0],float(q['skin']); 'ts' in p and p.__setitem__('ts',(q['thr'],q['soft'])); p['neg']=float(neg)
+                        p['base'],p['shade'],p['tint'],p['L'],p['skin']=q['base'],q['shade'],toon.NOWL[1],toon.NOWL[0],float(q['skin']); 'ts' in p and p.__setitem__('ts',(q['thr'],q['soft'])); p['neg']=float(neg); 'clean' in p and p.__setitem__('clean',float(al))
                         if q['rim']>0: p['streak'],p['hi']=q['rim'],q['rimc']
                         if q['img']: R.pic(q['img']).use(0); p['tex']=0
                         p['NM'].write(nm)

@@ -142,6 +142,7 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
   - **One sleeve from shoulder to cuff** (`Person._sleeve`): a real elbow, a point outside, one soft hollow inside; the cloth turns with the hand. **The elbow follows the hand** (`Person._turn`): the forearm turns 75 degrees, the rest comes from the shoulder and the elbow swings with it.
   - Tests: `lookdev/` w1-w16 (from close by), then g, q, v, j; `check.py` 0 faults. Inserts where one hand works on the other: the still hand is a `fist`, the working one comes from the front, the fingertip is measured (`speed/shots.py` `TURN`, `TB`).
   - A newspaper is held by its edges, thumbs to the reader: `hold=[('newspaper','LR',('main','other'),(-14,0,0),1.12)]`.
+- **2026-12-29: no shadow on anybody who is alive.** People and animals are clean, bright paint with their band of light on sleeves and trousers: no crescent on the face, no shadow of the head on the shirt, of an arm on the body, of the sun or a tree. Things and rooms keep their shadows, and people still have their shadow on the ground, so that nobody floats. `alive_()` in `engine/fast.py` decides who lives (new animals made of `BUILD` things: add the name to `LIVE`); `lines.SHADE` falls on things only.
 - No speech model at hand? `studio/pauses.py` finds the time of the words from the breaths.
 
 ## Continuity: check before rendering
