@@ -1,0 +1,30 @@
+{
+"b04": {
+"score": 1.0,
+"match": 1.0,
+"f0": 132,
+"dur": 4.48,
+"heard": " At school, maths is on the ceiling.  It isn't any easier up there."
+},
+"d04": {
+"score": 0.92,
+"match": 0.92,
+"f0": 155,
+"dur": 7.04,
+"heard": " And every day, at 4.54, a paper plane lands in the garden.  It always says the same two words.  One more."
+},
+"g03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 151,
+"dur": 6.08,
+"heard": " past the window, past the roof, past the piano, past a cow who looks at you as if you were  late."
+},
+"i03": {
+"score": 0.95,
+"match": 1.0,
+"f0": 115,
+"dur": 2.56,
+"heard": " and far far below, a bell rings."
+}
+}
