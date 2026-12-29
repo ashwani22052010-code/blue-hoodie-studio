@@ -13,18 +13,18 @@ B('a02',('',home(KA((-5.4,-6.6,6.6),(-6.0,-5.4,6.9),(-10.6,0,6.7),None,31),dict(
 B('a03',('',sq(SQW(),floaters(5,9,(6,17)),livefx=[tumble_(STUFF),put('pianog',PIANO,9,(12,8,20))],**Q4)),
  ('Never nine',sq(CLOCK(44),{},clock=(16,53),alone=1)),post=.5)
 FALL=[(n,x,y,z+3,s) for n,x,y,z,s in STUFF]
-B('a04',('',sq(KA((-12,-24,2.6),(-11,-23.4,2.6),(3,2,11),None,21),dict(boy=P((-6,-9),PI_*.85,'nervous',look=(6,2,15))),livefx=[tumble_(FALL),put('pianog',PIANO,14,(20,10,30))],**Q5)),
+B('a04',('',sq(KA((-7.4,-24.6,2.6),(-6.8,-24,2.6),(3,2,11),None,21),dict(boy=P((-6,-9),PI_*.85,'nervous',look=(6,2,15))),livefx=[tumble_(FALL),put('pianog',PIANO,14,(20,10,30))],**Q5)),
  ('comes down',sq(KA((16.4,-16.4,2.4),(16.8,-15.4,2.4),(20,-3,5.0),None,24),{},livefx=[tumble_([('pianog',*PIANO,13,1.)],fall=.05,spin=.10,g=40),tumble_([('hat0',9,-7,11,1.1),('sofab',29,2,15,1.),('hat2',11,-3,9,1.1),('sock1',18,-8,8,1.2)],fall=.1,g=30),fx.dustcloud((20,-4,.4),.85,2.2,'#D9C4A0')],**Q5)),post=.6)
 B('a05',('',sq(KA((13,-20,5.4),(9,-20,6.0),(-3,-2,6.6),None,25),dict(uncle0=F0((-5,-5),4.6,.5,'neutral',dz=.2,k=2,look=(-3,-9,8),p=dict(aL=(-.8,-1.4,5.2),aR=(.8,-1.4,5.2),kL='grip',kR='grip')),aunty1=F0((3,-3),3.4,-.4,'gentle',dz=.3,look='uncle0'),**{k:v for k,v in floaters(9,5,(9,17)).items() if k not in('uncle0','aunty1')}),livefx=[tumble_(STUFF[2:6])],**Q4)),
  ("But there's a line",sq(KA((-3,-12,9),(-2,-10,22),(2,10,24),(2,16,60),21),{},livefx=[tumble_([('hat2',4,8,26,1.2),('sock3',-3,10,31,1.3),('umb1',9,12,34,1.2),('balr',-6,14,40,1.4)],up=2.2)],**Q4)),
- ('And whatever',up(KA((4,-20,-1.),(3,-18.6,2.6),(0,6,6),None,24),{},livefx=[tumble_([('hat2',-3,0,-1.5,1.4),('sock3',4,2,-3,1.5),('balr',7,8,-2,1.5)],up=2.6),umbrellas_([('umb1',0,5,1.,1.3)],up=2.4)],**CORE)),post=.55)
+ ('And whatever',up(KA((4,-20,2.),(3,-18.6,4.6),(0,6,6),None,24),{},livefx=[tumble_([('hat2',-3,0,-1.5,1.4),('sock3',4,2,-3,1.5),('balr',7,8,-2,1.5)],up=2.6),umbrellas_([('umb1',0,5,1.,1.3)],up=2.4)],**CORE)),post=.55)
 B('a06',('',town(KA((13.4,-2.4,3.4),(13.8,-3.4,4.4),(9.2,9.6,7.4),(9.6,9.6,13),27),dict(father=F0((10.2,8.6),3.4,-.5,'warm',dz=6.5,look=(8,9,6),p=dict(aR=(.75,-.6,7.6),kR='grip'),hold=[('umbr','R','main',(0,0,0),1.)])),livefx=[rainstop_((9,6))],grade='memory',**RD)),
  ('And every day since',lane(KA((-13,-9,7),(-12,-8,5.4),(-5,3,7.4),(-7,3,3.4),27),{},livefx=[fly_('pplane',(4,-3,16),(-8.4,3.0,1.0),0,1,1.25)],**CORE)),
  ('With two words',lane(K(3.0,(-8.6,2.6,.7),az=-14,h=2.0,move='push',rel=0,lens=42),{},livefx=[put('pplane',(-8.6,2.6),.42,(8,-6,30),1.25)],**CORE)),post=.8)
 # ================================================================ b
 B('b01',('',sq(K('ms','boy',az=20,h=.1,move='push',lens=32,k=1.12,dz=.6),dict(boy=P((-6,-12),.3,'nervous',look=(3,10,24)),**crowd(['aunty0','uncle1','stu5','worker'],(-20,14,-6,0),4,0.,.9,D=2,v=(6,8))),**Q3)),
  ("there's a bell",sq(KA((-5,14,33),(-3,16,35),(0,34,39.5),None,30),{},livefx=[BELL,bird_('pigeon0',(-2.3,30.2),S__,z=36.45,look='cam',f='shocked',shake=2,talk=1)],**Q3)),
- ('You have one',sq(KA((22,-22,3.6),(16,-21,3.6),(-2,0,5.4),None,24),{k:dict(W(a,b,'panicked',mv='run')) for k,a,b in(('aunty1',(-14,-8),(-3,-9)),('uncle0',(8,-10),(-3,-12)),('kidA',(-4,-14),(6,-13)),('stu2',(14,-6),(4,-4)),('worker',(-9,-2),(-16,-5)))},**Q3)),post=.35)
+ ('You have one',sq(KA((4,-26,3.6),(0,-25,3.6),(-3,0,5.4),None,24),{k:dict(W(a,b,'panicked',mv='run')) for k,a,b in(('aunty1',(-14,-8),(-3,-9)),('uncle0',(8,-10),(-3,-12)),('kidA',(-4,-14),(6,-13)),('stu2',(14,-6),(4,-4)),('worker',(-9,-2),(-16,-5)))},**Q3)),post=.35)
 B('b02',('',home(K('ms','mother',az=10,h=.2,move='push',lens=34),dict(mother=P((-6.6,4.2),.3,'determined',look=(-4,2,8),hold=[('pan','R','main',(0,0,0),1.)],p=A_(aR=(1.1,-1.1,7.0),aL=(-1.0,-.8,4.8)),beat=[(.4,dict(aR=(1.2,-.8,7.9)))])),clock=(16,43),alone=1)),
  ('Cats in',foy(K(3.4,(-1.0,1.2,2.2),az=-10,h=.4,move='push',rel=0,lens=42),{},livefx=[hdoor_(0),put('basketb',(-1.0,1.0),.1,(0,0,0),1.7),cat_('madam',(-1.0,1.1),S__,z=1.0,look='cam',f='angry',talk=(.4,.9))],mood='day',clock=(16,43),alone=1)),
  ('Babies in',lane(K('ms','lass',az=-14,h=.3,move='push',lens=34),dict(lass=P((-9,2.4),.2,'happy',look=(-7.4,-.4,6)),babe=F0((-6.9,-.6),4.4,.1,'excited',dz=.5,k=2)),livefx=[string_((-8.2,1.4,5.0),(-7.2,-.3,5.2),.2)],alone=1)),

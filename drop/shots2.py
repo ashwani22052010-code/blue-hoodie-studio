@@ -41,7 +41,9 @@ B('e04',('',lane(KA((-2.6,-6.4,6.0),(-3.4,-5.8,5.4),(-8.0,3.4,5.6),(-8.6,3.2,1.6
  ('You unfold it',lane(K('mcu','boy',az=-10,h=.2,move='push',lens=42),dict(boy=P((-8.6,3.6),.1,'nervous',look=(-8.5,.5,4.6),**NT('lastone'))),**CORE)),
  ('It says: last',lane(KA((-8.3,-2.6,7.2),(-8.35,-1.9,6.9),(-8.5,2.0,4.95),None,44),dict(boy=P((-8.6,3.6),.1,'shocked',look=(-8.5,.5,4.6),**NT('lastone'))),ok='CUT HIDE AWAY NONE',**CORE)),post=.9)
 B('e05',('',lane(K('cu','boy',az=8,h=-.2,move='push',lens=48),dict(boy=P((-8.6,3.6),.1,'confused',look=(-8.2,.8,4.4),**NT('lastone'))),**CORE)),
- ('A tiny drawing',lane(KA((-8.0,-2.2,6.8),(-7.8,-1.4,6.4),(-7.72,2.0,3.5),None,66),dict(boy=P((-8.6,3.6),.1,'confused',look=(-8.2,.8,4.4),**NT('lastone'))),ok='CUT HIDE AWAY NONE WALL',**CORE)),post=.7)
+ ('A tiny drawing',lane(KA((-8.0,-2.2,6.8),(-7.8,-1.4,6.4),(-7.72,2.0,3.5),None,66),dict(boy=P((-8.6,3.6),.1,'confused',look=(-8.2,.8,4.4),**NT('lastone'))),ok='CUT HIDE AWAY NONE WALL',**CORE)),
+ ("You've seen",den(KA((-9.0,1.2,6.2),(-8.2,1.6,6.0),(-6.6,8.2,5.2),None,32),{},livefx=[tumble_([('pplane',-9.0+.82*(i%7),8.2-.3*(i//7),4.4+.42*(i//7),.62) for i in range(35)],spin=.04)],mood='lamp',clock=(20,0),alone=1)),
+ ('You always',lane(KA((-7.62,-1.0,5.9),(-7.6,-.6,5.7),(-7.58,2.0,3.45),None,74),dict(boy=P((-8.6,3.6),.1,'confused',look=(-8.2,.8,4.4),**NT('lastone'))),ok='CUT HIDE AWAY NONE WALL',**CORE)),post=.7)
 B('e06',('',lane(KA((-7.8,-1.4,6.4),(-7.8,-.8,6.1),(-7.6,2.0,3.3),None,84),dict(boy=P((-8.6,3.6),.1,'confused',look=(-8.2,.8,4.4),**NT('lastone'))),ok='CUT HIDE AWAY NONE WALL',**CORE)),
  ("It's an umbrella",lane(K('cu','boy',az=-6,h=.0,move='push',lens=48,amt=.6),dict(boy=P((-8.6,3.6),.1,'amazed',look=(-7,-4,18))),**CORE)),post=.75)
 B('e07',('',den(K('ms','boy',az=16,h=.0,move='orbit',lens=32,amt=30),dict(boy=P((0,-1),.1,'excited',look=(-1,-6,7),talk='lively',yak=(0,1))),livefx=[tumble_([('pplane',-6+i*1.5,3+(i%3),4+(i*7)%6,.9) for i in range(9)],spin=.2)],mood='lamp',clock=(20,30),alone=1)),
@@ -63,10 +65,10 @@ B('f03',('',foy(KA((-6.8,-8.0,5.0),(-5.6,-7.2,4.8),(0,2.6,4.6),None,27),dict(sis
  ('I want it back',foy(K('mcu','sister',az=4,h=.1,move='push',lens=44),dict(sister=P((1.7,2.2),-.2,'stern',look=(-1.4,-3,6))),livefx=[FD],**FY)),post=.55)
 BUY=lambda f='surprised',**k:{'boy':P((-4.2,-.4),2.4,f,**{**dict(look='grandma'),**k})}
 B('f04',('',foy(KA((-.2,-11,5.2),(.2,-10,5.0),(-.2,5,4.6),None,24),{**BUY(),'grandma':P((1.0,5.6),-.3,'wise',look='boy',p=A_(aL=(-.75,-1.5,4.8),aR=(.75,-1.5,4.8),kL='grip',kR='grip'))},livefx=[FD,put('scarfpile',(4.6,4.0),0.,(0,0,0),1.2),put('scarfpile',(6.6,-.6),0.,(0,0,60),1.0),scarf_([(1.0,4.2,5.0),(3.0,3.8,2.6),(4.6,4.0,2.6)],.42,.1,20),scarf_([(6.4,-.6,1.8),(3,-3.4,.4),(-2,-5,.4),(-6,-3,.4)],.42,.3,40,side=(1,.4,0))],ok='AWAY',**FY)),
- ('All of it',foy(KA((-7.4,-4.8,2.2),(-5,-4.8,2.4),(3,2,2.0),None,25),{},livefx=[FD,put('scarfpile',(4.6,4.0),0.,(0,0,0),1.3),put('scarfpile',(6.6,-.6),0.,(0,0,60),1.15),put('scarfpile',(1.2,3.4),0.,(0,0,120),1.0),scarf_([(6.4,-.6,1.8),(3,-3.4,.4),(-2,-5,.4),(-6,-3,.4)],.42,.3,40,side=(1,.4,0))],**FY)),post=.65)
+ ('All of it',foy(KA((-5.6,-6.0,3.0),(-4,-5.8,3.0),(3,2,2.0),None,25),{},livefx=[FD,put('scarfpile',(4.6,4.0),0.,(0,0,0),1.3),put('scarfpile',(6.6,-.6),0.,(0,0,60),1.15),put('scarfpile',(1.2,3.4),0.,(0,0,120),1.0),scarf_([(6.4,-.6,1.8),(3,-3.4,.4),(-2,-5,.4),(-6,-3,.4)],.42,.3,40,side=(1,.4,0))],**FY)),post=.65)
 GT=lambda f='loving',**k:{'grandma':P((1.55,-.2),-H2+.15,f,**{**dict(look='boy',p=A_(cp=.18,aL=(-.45,-1.95,4.4),aR=(.5,-1.95,4.3),kL='pinch',kR='pinch')),**k})}
 BT_=lambda f='gentle',**k:{'boy':P((-1.5,-.4),H2-.55,f,**{**dict(look='grandma'),**k})}
-B('f05',('',foy(K('mcu','grandma',az=-26,h=.0,move='push',lens=44),GT('wise'),livefx=[FD],**FY)),
+B('f05',('',foy(K('mcu','grandma',az=-26,h=.0,move='push',lens=44,amt=.3),GT('wise'),livefx=[FD],**FY)),
  ('And she ties',foy(KA((-2.6,-8.2,4.8),(-2.0,-7.2,4.5),(0,-.2,4.2),None,30),{**GT(),**BT_()},livefx=[FD,belt_('boy',knots=0),scarf_([('boy',(.9,0,3.05)),(1.6,.8,2.2),(4.6,4.0,2.6)],.36,.1,24),put('scarfpile',(4.6,4.0),0.,(0,0,0),1.2)],**FY)),
  ('One knot',foy(K(3.6,(-1.1,-1.4,3.6),az=8,h=.2,move='push',rel=0,lens=46),{**BT_()},livefx=[FD,belt_('boy',knots=lambda q:min(3,1+int(q*3.2)))],ok='CUT NONE HIDE SMALL AWAY',**FY)),post=.75)
 B('f06',('',foy(K('mcu','grandma',az=-34,h=.0,move='push',lens=40,amt=.2),GT('tearful'),livefx=[FD],**FY)),
@@ -102,6 +104,7 @@ B('g07',('',up(KA((-7,-14,1.4),(-6.4,-13.4,3.6),(0,-4,.6),(0,-4,5.4),26),dict(bo
  ('And you come out',up(K('cu','boy',az=-10,h=.1,move='push',lens=44),dict(boy=dict(F0((0,-4),.2,.2,'amazed',dz=.4,k=2,p=ARU,look=(4,-14,12)),**YB)),livefx=[belt_('boy')],**CORE)),post=.75)
 BSM=lambda at,z,**k:dict(boy=dict(F0(at,z,PI_-.1,'amazed',k=0,p=ARU,look=(1,10,14),**k),**YB))
 B('g08',('',up(KA((-9,-24,4),(-7,-23,5),(1,6,9),None,20),BSM((-6,-12),1.6),livefx=[belt_('boy'),tumble_(SEA_),flower_(FLW),umbrellas_([('umb%d'%i,-20+i*6,14+i%2*5,6+i%3*4,1.2) for i in range(7)])],ok='AWAY',**CORE)),
+ ('Hats. Kites',up(KA((-12,-9,3.4),(-9,-9,4.2),(-7,6,6.4),None,27),{},livefx=[tumble_([('hat0',-9,1,4,1.5),('kite',-5,3,8.6,1.8),('balr',-11,5,8,1.6),('hat3',-3,0,3.6,1.5),('baly',-1,6,9,1.6),('hat4',-8,7,11,1.5),('kite',-14,9,11,1.9),('hat1',1,4,6,1.5),('umb4',-6,10,4,1.3)],spin=.3)],**CORE)),
  ('A sofa. And',up(KA((5,-9,3.4),(6.4,-8,3.6),(12,3,4.0),None,28),{},livefx=[tumble_([('sofab',13,4,2.4,1.)],spin=.1),tumble_([('sock%d'%(i%6),4+i*1.1,-2+(i*5)%9,1.0+(i*7)%8,1.25) for i in range(18)])],**CORE)),
  ("So that's where",up(K('mcu','boy',az=-14,h=.1,move='push',lens=40),dict(boy=dict(F0((0,-4),1.,.3,'confused',dz=.3,k=2,p=ARU,look=(1.2,-6,6.6)))),livefx=[tumble_([('sock2',1.5,-5.4,6.6,1.3),('sock5',-2.0,-5,7.4,1.2),('sock0',2.6,-2,8.4,1.2)],spin=.6)],**CORE)),post=.55)
 B('g09',('',up(KA((-16,-22,1.0),(-10,-22,2.0),(1,8,15),None,22),BSM((-7,-11),1.),livefx=[belt_('boy'),flower_(FLW),tumble_(SEA_[9:20])],ok='AWAY SMALL',**CORE)),
