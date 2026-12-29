@@ -42,3 +42,6 @@ hear/seg/
 hear/photos/
 andev/seg/
 andev/photos/
+drop/audio/*_raw.wav
+drop/seg/
+drop/photos/
