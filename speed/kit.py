@@ -15,8 +15,8 @@ def fx_bal(n=9,seed=2):
     """balloons that somebody has let go"""
     r=random.Random(seed); L=[(r.uniform(-60,40),r.uniform(18,34),r.uniform(6,22),r.choice(('balr','balb','baly','balg')),r.random()) for _ in range(n)]
     return lambda T,s,u,q,t:[T.P.t.put(k,M_((x+.8*math.sin(t+i),y,z+t*1.1%8)),1.3) for i,(x,y,z,k,_) in enumerate(L)] and None
-def glow_(who,c=(.2,.5,1.),r=9.): return lambda T,s,u,q,t:T.glows.append((tuple(T.C[who].root.matrix_world.translation+Vector((0,-1,3.5))),tuple(v*(.55+.25*math.sin(t*23)) for v in c),r))
-redglow_=lambda who:glow_(who,(1.,.28,.14),7.)
+def glow_(who,c=(.05,.12,.25),r=5.): return lambda T,s,u,q,t:T.glows.append((tuple(T.C[who].root.matrix_world.translation+Vector((0,-1,3.5))),tuple(v*(.55+.25*math.sin(t*23)) for v in c),r))
+redglow_=lambda who:glow_(who,(.22,.05,.03),3.4)
 def wake_(who,c,k=1.):
     """sand, water or snow that flies up behind somebody at full speed"""
     def f(T,s,u,q,t):

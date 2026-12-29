@@ -94,11 +94,10 @@ def hoodie_tex(base,o):
     k=Cloth(3072,1536); k.base=base; c=k.c; D=dk(base,.62); deep=(*D,.62); sew=(*lt(base,.34),.85); f=k.W/2048
     weave(c,k.W,k.H,base)
     # the hem: ribs between two seams
-    k.band(0,.235,(*D,.42)); k.ticks(.03,.215,84,(*INKC,.42),5*f); k.hoop(.235,8.5*f); c.set_dash([13*f,9*f]); k.hoop(.275,3.2*f,sew); c.set_dash([])
+    k.hoop(.235,8.5*f)
     # the pocket, with its opening on both sides
-    E=[(-.47,1.06),(.47,1.06),(.53,.88),(.70,.60),(.72,.26),(-.72,.26),(-.70,.60),(-.53,.88)]; k.poly(E,D,0,a=.20); k.poly([(x,z) for x,z in E],None,9*f)
-    for q in(-1,1): crease(k,[(q*.50,.98),(q*.56,.80),(q*.715,.56)],-.05*q,(*D,.8)); c.set_dash([12*f,9*f]); k.line([(q*.41,1.01),(q*.46,.84),(q*.61,.57),(q*.635,.30)],3.4*f,sew); c.set_dash([])
-    c.set_dash([12*f,9*f]); k.line([(-.44,1.005),(.44,1.005)],3.4*f,sew,curve=False); c.set_dash([]); 
+    E=[(-.47,1.06),(.47,1.06),(.53,.88),(.70,.60),(.72,.26),(-.72,.26),(-.70,.60),(-.53,.88)]; k.poly([(x,z) for x,z in E],None,9*f)
+    # no stitches, no tint: the cloth has one colour only (owner, 2026-12-29)
     if o.get('mark'): mark_(k,o['mark'],.0,.62,.50,_s(o.get('markc','#FFD23C')))
     return k.s
 def body_tex(kind,base,o):
@@ -106,19 +105,19 @@ def body_tex(kind,base,o):
     if kind=='hoodie':
         return hoodie_tex(base,o)
     if kind=='track':
-        folds(k,base,True); k.band(0,hem,(*D,.35)); k.hoop(hem); w=(.86,.90,.91); k.line([(0,0),(0,2.62)],26,curve=False); k.line([(0,0),(0,2.62)],13,(*w,1),curve=False); k.c.set_dash([9,9]); k.line([(0,0),(0,2.62)],4,(.35,.40,.42,1),curve=False); k.c.set_dash([]); k.poly([(-.05,2.18),(.05,2.18),(.07,1.98),(-.07,1.98)],w,8)
+        folds(k,base,True); k.hoop(hem); w=(.86,.90,.91); k.line([(0,0),(0,2.62)],26,curve=False); k.line([(0,0),(0,2.62)],13,(*w,1),curve=False); k.c.set_dash([9,9]); k.line([(0,0),(0,2.62)],4,(.35,.40,.42,1),curve=False); k.c.set_dash([]); k.poly([(-.05,2.18),(.05,2.18),(.07,1.98),(-.07,1.98)],w,8)
         for q in(-1,1): k.line([(q*.72,.52),(q*.52,.92)],28,curve=False); k.line([(q*.72,.52),(q*.52,.92)],15,(.93,.96,.96,1),curve=False)
     elif kind in('tee','undertee'):
         g=(*dk(base,.80),1); k.line([(-.40,2.30),(0,2.14),(.40,2.30)],9); k.line([(-.38,2.22),(0,2.05),(.38,2.22)],5,(*dk(base,.65),.9)); k.line([(-.22,.62),(.02,.85),(.22,1.15)],7,g); k.line([(-.12,.36),(.08,.48),(.24,.70)],6,g); k.line([(-.25,.8),(0,.7),(.3,.75)],7,g,1); folds(k,base)
     elif kind=='sweater':
-        folds(k,base); k.band(0,.20,(*D,.28)); k.ticks(.02,.18); k.hoop(.21)
+        folds(k,base); k.hoop(.21)
     elif kind=='cardigan':
-        folds(k,base); sh=s(o.get('shirt','#E7DDC4')); vneck(k,sh,1.60,.42,band=.10,bcol=base); k.band(0,.26,(*D,.30)); k.ticks(.02,.24); k.hoop(.27); [k.line([(q*.095,0),(q*.095,1.44)],9,curve=False) for q in(-1,1)]; [k.dot(0,z,13,lt(base,.12),6) for z in(.13,.45,.78,1.10,1.40)]
+        folds(k,base); sh=s(o.get('shirt','#E7DDC4')); vneck(k,sh,1.60,.42,band=.10,bcol=base); k.hoop(.27); [k.line([(q*.095,0),(q*.095,1.44)],9,curve=False) for q in(-1,1)]; [k.dot(0,z,13,lt(base,.12),6) for z in(.13,.45,.78,1.10,1.40)]
         for q in(-1,1): k.line([(q*.50,2.62),(q*.30,2.05),(q*.10,1.46)],5,(*INKC,.6))
     elif kind=='vest':
         folds(k,base); sh=s(o.get('shirt','#EFE6CF')); vneck(k,sh,1.50,.40); k.line([(-.02,1.50),(-.02,.16)],8,curve=False); [k.dot(.07,z,12,lt(base,.15),6) for z in(.45,.85,1.25)]; pc=s(o['pants']); k.poly([(-.30,-.1),(-.24,.03),(-.12,.0),(0,.20),(.12,.0),(.24,.03),(.30,-.1)],pc,8)
     elif kind=='sweatervest':
-        folds(k,base); vneck(k,s(o.get('shirt','#C8B8DB')),1.86,.44,band=.12,bcol=base); k.band(0,.22,(*D,.30)); k.ticks(.02,.20); k.hoop(.23)
+        folds(k,base); vneck(k,s(o.get('shirt','#C8B8DB')),1.86,.44,band=.12,bcol=base); k.hoop(.23)
         for q in(-1,1): [k.line([(q*(.54-.054*i),2.56-.105*i),(q*(.455-.054*i),2.50-.105*i)],5,(*INKC,.6),curve=False) for i in range(8)]
     elif kind=='shirt':
         folds(k,base); k.line([(0,0),(0,2.6)],7,(*INKC,.7),curve=False); [k.dot(q*.16,z,9,(.97,.97,.98),5) for q in(-1,1) for z in(1.95,1.55)]
@@ -127,7 +126,7 @@ def body_tex(kind,base,o):
 def jacket_tex(kind,base,o):
     k=Cloth(); k.base=base; D=dk(base); k.lining(dk(base,.62) if kind!='leather' else (.17,.16,.20)); y=_s('#F2D489'); cr=(.93,.90,.68)
     if kind=='zip':        # the orange jacket
-        k.band(0,.24,(*D,.25)); k.ticks(.02,.22,60); k.hoop(.25); k.line([(-.85,1.95),(0,1.92),(.85,1.95)],7,(*D,1),1); k.line([(-.25,.75),(.05,.62),(.35,.78)],8,(*D,1),1)
+        k.hoop(.25); k.line([(-.85,1.95),(0,1.92),(.85,1.95)],7,(*D,1),1); k.line([(-.25,.75),(.05,.62),(.35,.78)],8,(*D,1),1)
         for q in(-1,1):
             k.poly([(q*.52,1.92),(q*.80,1.92),(q*.80,1.52),(q*.66,1.44),(q*.52,1.52)],None,8); k.line([(q*.52,1.80),(q*.66,1.70),(q*.80,1.80)],7,curve=False); k.line([(q*.84,.36),(q*.66,.86)],24,curve=False); k.line([(q*.84,.36),(q*.66,.86)],12,(*lt(base,.10),1),curve=False); k.line([(q*.92,1.6),(q*.86,1.4),(q*.84,1.15)],7)
     if kind=='varsity':
@@ -141,7 +140,7 @@ def jacket_tex(kind,base,o):
             k.line([(q*.88,.55),(q*.62,1.02)],22,curve=False); k.line([(q*.88,.55),(q*.62,1.02)],10,(.72,.73,.78,1),curve=False); k.line([(q*.80,1.75),(q*.62,1.42),(q*.58,1.15)],9,g); k.line([(q*.90,1.3),(q*.86,1.05),(q*.88,.8)],7,g); k.line([(q*.70,2.12),(q*.86,1.95)],7,g)
         k.line([(-.85,1.98),(0,1.92),(.85,1.98)],8,g,1); k.line([(-.55,.45),(-.55,1.92)],7,g,1); k.line([(.55,.45),(.55,1.92)],7,g,1); k.line([(-.3,.9),(0,1.0),(.25,1.2)],8,g,1)
     if kind=='brown':      # grandpa's
-        k.band(0,.24,(*D,.30)); k.ticks(.02,.22); k.hoop(.25)
+        k.hoop(.25)
         for q in(-1,1): k.poly([(q*.62,.62),(q*.88,.66),(q*.88,.50),(q*.62,.46)],lt(base,.05),7); [k.line([(q*x,.50),(q*x,.62)],4,(*INKC,.6),curve=False) for x in(.68,.75,.82)]; k.line([(q*.56,2.4),(q*.66,1.8),(q*.62,1.2)],8,(*D,1)); k.line([(q*.92,1.6),(q*.86,1.4),(q*.84,1.15)],7)
         k.line([(-.25,.75),(.05,.65),(.35,.8)],8,(*D,1),1)
     return k.s
@@ -150,11 +149,9 @@ def sleeve(kind,base,o):
     w,h=512,1024; s=cairo.ImageSurface(cairo.FORMAT_ARGB32,w,h); c=cairo.Context(s); c.set_line_cap(1); D=dk(base); K=lambda a=1:c.set_source_rgba(*INKC,a); y=lambda v:h*(1-v)
     def hoop(v,wd=15): K(); c.set_line_width(wd); c.move_to(0,y(v)); c.line_to(w,y(v)); c.stroke()
     def band(v0,v1,col): c.set_source_rgb(*col) if len(col)==3 else c.set_source_rgba(*col); c.rectangle(0,y(v1),w,y(v0)-y(v1)); c.fill()
-    if kind=='hood':
-        weave(c,w,h,base,7); band(.885,1.03,(*dk(base,.62),.42)); K(.42); c.set_line_width(4); [(c.move_to(w*i/22,y(.895)),c.line_to(w*i/22,y(.985)),c.stroke()) for i in range(22)]; c.set_source_rgba(*lt(base,.34),.85); c.set_dash([9,7]); c.set_line_width(3); c.move_to(0,y(.862)); c.line_to(w,y(.862)); c.stroke(); c.set_dash([])
     if kind=='track': [ (c.set_source_rgb(.95,.98,.98),c.rectangle(w*u,0,w*.045,h),c.fill()) for u in(.665,.765)]; band(.89,1.03,base)
     if kind=='varsity': [band(.885+.026*i,.911+.026*i,b) for i,b in enumerate((_s('#1BB16B'),(.93,.90,.68),D if 0 else dk(_s('#1BB16B')),(.93,.90,.68),_s('#1BB16B')))]
-    if kind in('rib','brown'): band(.885,1.03,(*D,.28)); K(.55); c.set_line_width(5); [(c.move_to(w*i/22,y(.89)),c.line_to(w*i/22,y(.985)),c.stroke()) for i in range(22)]
+    if 0: K(.55); c.set_line_width(5); [(c.move_to(w*i/22,y(.89)),c.line_to(w*i/22,y(.985)),c.stroke()) for i in range(22)]
     if kind=='armhole': band(0,.075,_s(o['top'])); hoop(.08,12)
     if kind!='plain': hoop(.885 if kind!='armhole' else .87,13)
     K(); c.rectangle(0,0,w,14); c.fill(); c.set_line_width(7)

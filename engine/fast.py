@@ -27,11 +27,7 @@ void main(){vec3 n=normalize(N);if(gl_FrontFacing==(neg>.5))n=-n;vec3 v=normaliz
 // the light people are drawn with: from the side of the lamp, but always a little from the camera, so that every face is bright and the shadow is a clean crescent
 vec3 sd=L-v*dot(L,v);sd=normalize(sd+v*1e-3);vec3 K=normalize(v*.80+sd*.62);float d=dot(n,K),aa=max(fwidth(d)*1.2,.006);
 vec3 c;
-if(clean>.5){c=base;
-#ifdef RIM
-vec3 S=normalize(v*.86+sd*.50);float b=dot(n,S);c=mix(c,hi,smoothstep(.945-aa,.945+aa,b)*streak);
-#endif
-}
+if(clean>.5)c=base;      // the pure colour of the cloth, the skin, the fur: no shadow, no band of light
 else if(skin>.5){float ws=max(aa,ts.y-.05),m0=ts.y>.3?.40:.10;c=mix(shade,base,smoothstep(m0-ws,m0+ws*(ts.y>.3?.95:1.15),d));      // a hand from close: soft, as if painted
 c=mix(c,c*vec3(.93,.80,.95),smoothstep(.15,-.95,dot(n,normalize(sd+vec3(0,0,.6))))*.55*step(.10,d));}
 else{float q=smoothstep(.30-aa-ts.y*.25,.30+aa+ts.y*.25,d);c=mix(shade,base,q);c*=mix(.86,1.05,smoothstep(-.2,1.,d));
