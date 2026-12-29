@@ -1,11 +1,11 @@
 film=hear
-n=20
-part=
-also=
-only=none
+n=3
+part=list
+also=247,248,249
+only=
 from=52388759135,52414928719,52422042953
 photos=52378587536
 width=2560
 check=0
 name=What-If-You-Could-Hear-Animals
-run=4
+run=5
