@@ -144,9 +144,9 @@ B('h08',('',up(K('cu','boy',az=-24,h=.0,move='push',lens=48),{'boy':F0((-5.4,-1.
  ('Three. Two',up(K(4.0,(-5.0,-2.4,5.0),az=6,h=.2,move='push',rel=0,lens=48),{'boy':F0((-5.0,-1.6),1.6,.25,'determined',dz=.0,k=2,p=dict(KNH,aL=(-1.25,-1.15,4.0),aR=(1.25,-1.15,4.0)))},livefx=[belt_('boy',knots=lambda q:2-int(min(.99,q)*3.6))],ok='CUT NONE HIDE SMALL AWAY',**CORE)),post=.55)
 B('h09',('',up(KA((-6,-19,7),(-5,-20.4,7.6),(-1.4,0,7.4),None,24),{'boy':F0((-4.6,-1.8),1.8,H2,'closed',dz=.3,to=(-3.8,-1.8),k=2,p=dict(aL=(-2.0,-.6,6.0),aR=(2.0,-.6,6.0))),'dadup':F0((3.4,-1.4),1.6,-H2,'shocked',dz=.1,k=2,look='boy')},livefx=[scarf_([(-6.6,-1.4,4.4),(-10,0,2.4),(-15,2,-3),(-18,4,-12)],.5,.5,40),flower_(FLW),tumble_(SEA_[9:18])],**CORE)),
  ('that holds you',up(K('cu','boy',az=0,h=1.0,move='push',lens=44,rel=0),{'boy':F0((-3.8,-1.8),2.0,.2,'closed',dz=.2,k=2,p=dict(aL=(-2.0,-.6,6.0),aR=(2.0,-.6,6.0)))},**CORE)),post=1.1)
-GRIPH=dict(boy=F0((-4.0,-1.6),1.8,H2,'amazed',dz=.05,k=0,p=dict(RCH,aR=(.25,-2.2,5.6),kR='relax'),look='dadup'),dadup=F0((1.15,-1.75),1.5,-H2,'crying',dz=.05,k=0,p=dict(RCD,aL=(-.36,-2.05,5.72),kL='open',dL=(.05,-1,.1)),look='boy'))
-B('h10',('',up(K(3.4,(-1.75,-1.8,7.2),az=0,h=.2,move='push',rel=0,lens=50,amt=.4),GRIPH,ok='CUT NONE HIDE SMALL AWAY',**CORE)),
- ("there's a hand",up(K('ms',('boy','dadup'),az=0,h=.1,move='push',lens=34,rel=0),GRIPH,livefx=[flower_(FLW)],**CORE)),post=1.4)
+GRIPH=lambda q0=0:dict(boy=F0((-4.0,-1.6),1.8,H2,'amazed',dz=.05,k=0,p=dict(RCH,aR=(.25,-2.2,5.6),kR='relax'),look='dadup'),dadup=F0((.75,-1.75),1.5,-H2,'crying',dz=.05,k=0,p=dict(RCD,aL=(-.36,-1.7,5.4)),look='boy',touch=[dict(hand='L',who='boy',at='hand',side=1,on=(q0,1),t=.25)]))
+B('h10',('',up(K(3.4,(-1.75,-1.8,7.2),az=0,h=.2,move='push',rel=0,lens=50,amt=.4),GRIPH(.1),ok='CUT NONE HIDE SMALL AWAY',**CORE)),
+ ("there's a hand",up(K('ms',('boy','dadup'),az=0,h=.1,move='push',lens=34,rel=0),GRIPH(),livefx=[flower_(FLW)],**CORE)),post=1.4)
 # ================================================================ i: down
 HUGU=lambda fb='crying',ff='crying',z=1.4,**k:{'boy':F0((-1.25,-1.6),z+.9,H2,fb,dz=.1,k=2,look=(3,-7,8),p=dict(aL=(-1.1,-1.75,6.0),aR=(1.1,-1.75,6.0),kL='flat',kR='flat')),'dadup':F0((1.05,-1.8),z,-H2,ff,dz=.1,k=2,look=(-3,-7,8),p=dict(aL=(-1.1,-1.75,5.6),aR=(1.1,-1.75,5.6),kL='flat',kR='flat'))}
 B('i01',('',up(KA((-1,-12.6,6.6),(-.6,-11.6,6.6),(-.1,-1.7,6.6),None,28),HUGU(),livefx=[flower_(FLW)],ok='HIDE AWAY',**CORE)),
