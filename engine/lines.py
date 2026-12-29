@@ -35,6 +35,7 @@ float edge(vec4 a,vec4 b){
   if(lo==2.&&hi==4.)return (c<.55||dz>max(.12,px*4.))?1.:0.;
   return 1.;}
  if(ka==3.)return (dz>max(.10,px*5.)||c<.66)?.85:0.;                                             // upper arm and forearm: a line only where the elbow bends
+ if(ka==4.&&min(ga,gb)<1.5)return dz>max(.45,px*20.)?1.:0.;                                      // the seat of the trousers runs into the legs without a line
  if(ka==4.)return (dz>max(.07,px*4.)||c<.70)?1.:0.;
  if(ka==7.)return .62;
  if(ka==9.)return dz>.05?.5:0.;

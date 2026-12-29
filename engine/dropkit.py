@@ -10,7 +10,7 @@ from people import P_
 from mathutils import Matrix,Euler,Vector
 from PIL import Image as PIMG,ImageDraw as ID_
 S,C=math.sin,math.cos
-PEOPLE['dadup']=dict(PEOPLE['father'],beard='full',beardc='#A9A6B4')
+PEOPLE['dadup']=dict(PEOPLE['father'],beard='full',beardc='#5E4030')
 UC=[('#D9483A','#F6EFE0'),('#2F6FB0','#8FC0E8'),('#F2B23C','#FBE8B8'),('#3F8F78','#A8DCC8'),('#8E5AA8','#D8B8E8'),('#E8743A','#FBD0A8'),('#2E3350','#5A628A'),('#D9568A','#F8C0D8'),('#4FA8C0','#E8F6FA')]
 COL.update(**{'uc%da'%i:a for i,(a,b) in enumerate(UC)},**{'uc%db'%i:b for i,(a,b) in enumerate(UC)},umr='#D8262E',umr2='#C01C26',umy='#FFC928',umy2='#FFD95A',dck='#FFB000',dkb='#F07A1E',ppw='#FBFBFF',ppl='#D8DCEC',piab='#2C2636',piaw='#FBF8F0',piag='#C9963A',mtw='#F1ECE0',mts='#6FA0D0',sfa='#C8503C',sfb='#E8806A',sfl='#6A4428',sc1='#D8303A',sc2='#B42430',sc3='#F2E3C8',boo='#6A4428',boo2='#3E2818',stn='#9A948C',nety='#F2B23C',flg='#5FAE4E')
 SK=['#E2553F','#4F8FD0','#F2C23C','#6FB05A','#B07AC8','#F4F0E8']; COL.update(**{'sk%d'%i:c for i,c in enumerate(SK)},**{'skb%d'%i:SK[(i+2)%6] for i in range(6)})

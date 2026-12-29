@@ -77,14 +77,17 @@ def millx():
     return g+[box((2.1,.18,1.4),(-9.4,(R_-.45)*C(b),2.8+(R_-.45)*S(b)),'mpl',rot(b+math.pi/2,0,0),b=.03,ol=.4) for b in np.arange(16)*TAU/16]
 COL.update(mst='#8E877C',mpl='#6E4A30',mpl2='#523622',mrf='#83493A',mrf2='#5E3228',mlit='#FFC468',mtr='#D8CBB0',mdk='#241C26'); BUILD['millx']=millx
 # ------------------------------------------------------------------ live
-def pups_(who='boy',n=5,s=.62,look=None,f=None):
-    """puppies' heads that look out of somebody's hoodie: two at the collar, three out of the pocket"""
-    P0=[(-.42,-.92,5.62),(.40,-.95,5.58),(-.52,-1.22,4.42),(.02,-1.30,4.55),(.54,-1.22,4.40)]
+CARRY=dict(aL=(-.12,-1.60,4.36),aR=(.16,-1.72,4.22),kL='relax',kR='relax',dL=(1,.30,.12),dR=(-1,.30,.12),eL=(-1.4,-.25,-.10),eR=(1.4,-.25,-.10),_arms=1)      # both arms round what is pressed to the chest: elbows out, the hands meet below it
+def pups_(who='boy',n=3,s=.44,look=None,f=None,only=None):
+    """whole puppies in somebody's arms, pressed to the chest: head, belly, paws and tail can be seen. The person needs p=CARRY (both forearms lie round them).
+    n=1..5; whoever runs with them keeps p=CARRY (the arms do not swing)"""
+    X={1:[(0,0,.1)],2:[(-.50,0,0),(.50,0,0)],3:[(-.72,0,0),(0,-.10,.26),(.72,0,0)],4:[(-.74,0,-.12),(0,-.14,-.02),(.74,0,-.12),(.02,.16,.80)],5:[(-.76,0,-.16),(0,-.16,-.06),(.76,0,-.16),(-.40,.14,.66),(.42,.14,.70)]}[n]; s=s*(1.12 if n<3 else 1. if n==3 else .90)      # the others are held above the first three
     def fx(T,sh,u,q,t):
-        c=T.C[who]; M=c.root.matrix_world.normalized(); ch=c.mount(.45) if hasattr(c,'mount') else M
-        for i in range(n):
-            x,y,z=P0[i]; a=dict(only=1,yaw=.45*S(t*1.3+i*2.1),pit=.12*S(t*1.7+i),tilt=.18*S(t*1.1+i*1.7),jaw=max(0,S(t*6+i*1.9))*.8 if (i+int(t*1.3))%3==0 else .05,lid=1. if (t*.4+i*.21)%1<.05 else .08,brow=.12,slope=.2,flap=.05*S(t*7+i)); P_=animals.PAL['pup%d'%i]; g=animals.dogg(P_,'sit',0,a)
-            animals.live(T,'phead%d'%i,g,M@Matrix.Translation((x,y+.10*0,z+.05*S(t*5+i*2)))@Matrix.Rotation(-math.pi/2,4,'Z'),s*.72)
+        c=T.C[who]; M=c.mount(.30) if hasattr(c,'mount') else c.root.matrix_world; loc,rq,_=M.decompose(); M=Matrix.Translation(loc)@rq.to_matrix().to_4x4()
+        for j,(x,y,z) in enumerate(X):
+            i=(only or range(5))[j]; P_=animals.PAL['pup%d'%i]; b_=S(t*4.4+i*2)
+            a=dict(yaw=.35*S(t*1.3+i*2.1),pit=.12*S(t*1.7+i),tilt=.16*S(t*1.1+i*1.7),jaw=max(0,S(t*6+i*1.9))*.7 if (i+int(t*1.3))%3==0 else .05,lid=1. if (t*.4+i*.21)%1<.05 else .08,brow=.14,slope=-.05 if f=='happy' else .45,flap=.05*S(t*7+i))
+            g=animals.dogg(P_,'held',t*1.7+i*.3,a); animals.live(T,'phead%d'%i,g,M@Matrix.Translation((x,y-1.06,z-(.30 if n>3 else .02)+.03*b_))@Matrix.Rotation(-math.pi/2+x*.32,4,'Z')@Matrix.Rotation(.05*b_,4,'X'),s)
     return fx
 def millfall_(at=(20.,31.),q0=.12,q1=.92,a0=.045):
     """it leans, holds its breath, and lies down in the river"""
@@ -121,7 +124,7 @@ def hearts_(at,n=7,s=1.,v=1.6):
     def f(T,sh,u,q,t):
         for i in range(n): k=(u*.55+i/n)%1; T.P.t.put('hrt',Matrix.Translation((at[0]+.9*S(i*2.1+u*2),at[1]-.1*i,at[2]+k*3.2*v/1.6))@Matrix.Rotation(.4*S(u*3+i),4,'Y'),s*min(1,k*5)*(1-k)**.4*(.7+.3*(i%3)))
     return f
-__all__=['hdoor_','wire_','drops_','flash_','hearts_','pups_','millfall_']
+__all__=['hdoor_','wire_','drops_','flash_','hearts_','pups_','CARRY','millfall_']
 BUILD['slipr']=lambda:[(sweep(np.array([[0,.55,.10],[0,0,.14],[0,-.55,.13],[0,-.80,.10]]),[.26,.30,.36,.20],[.09,.10,.10,.08],18),'rbl2',None,.6),(sweep(np.array([[0,-.02,.24],[0,-.45,.30],[0,-.78,.16]]),[.33,.37,.20],[.10,.14,.10],18),'gum',None,.7),(blob((0,-.42,.48),(.15,.15,.13),None,10,16),'white',None,.5)]
 def broken_(at,t0=.1,n=9,v=8.,k='plank',seed=2):
     """planks that burst"""

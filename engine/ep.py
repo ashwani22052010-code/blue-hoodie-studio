@@ -3,6 +3,7 @@ import sys,os,time,json,math
 from sets import *
 import toon, sets
 from people import Person,PEOPLE,EXPR
+REST=dict(ek=None,ekL=None,ekR=None,mk=None,sk=0.,bags=0.,crease=0.,hatch=0.,band=0.,red=0.,puff=0.,drool=0.,gloom=0.,sweat=0.,lid=0.,low=0.,bl=0.,br=0.,ba=0.,bh=0.,mo=0.,mx=0.,my=0.,es=1.,ps=1.,oL=1.,oR=1.,bt=1.,blush=0.,tears=0.)      # a new face forgets the old one
 from things import Things,place,MX
 from places import EXPO,OUTDOOR,LIGHTS
 import wonder,doorway,waitkit,land,coast,dream,skyworld,farland,waitland,hearland,hearkit,dropland,dropkit
@@ -98,7 +99,7 @@ class Ep:
         for q0,to in a['beat']:
             t0=q0*D; dur=to.get('dur',.23); x=u-t0
             if x<=-.05: break
-            new={**{k_:v for k_,v in FD[to['f']].items()},**{k_:v for k_,v in to.items() if k_ not in('f','dur')}} if 'f' in to else {k_:v for k_,v in to.items() if k_!='dur'}
+            new={**{k_:v for k_,v in REST.items() if p.get(k_,v)!=v},**{k_:v for k_,v in FD[to['f']].items()},**{k_:v for k_,v in to.items() if k_ not in('f','dur')}} if 'f' in to else {k_:v for k_,v in to.items() if k_!='dur'}
             for k_,v in new.items():
                 y=(x-e.LATE.get(k_,0.))/dur
                 if k_ in POSE and not isinstance(v,str) and v is not None:

@@ -64,6 +64,10 @@ def dogg(P,pose='sit',ph=0.,A=None):
         if ft>1.1 and lg==1.: g.append((blob((-.05,0,1.05),(.72,.80,.66),None,16,24),l,None,.7))
         for q in(-1,1): g+=[(sweep(np.array([[.52,q*.34,1.75],[.66,q*.36,.95],[.72,q*.36,.18]]),[.26,.18,.15],m=14),c,None,.8),(blob((.84,q*.36,.13),(.25,.19,.14),None,10,16),l,None,.7),(blob((-.42,q*.56*ft,.62),(.66,.28,.52),Rm(0,.25),14,20),c,None,.9),(blob((.22,q*.60*ft,.14),(.34,.18,.14),None,10,16),l,None,.7)]
         N0,hc=np.array([.50,0,2.40]),np.array([.98,0,3.30]); tl=np.array([-1.30,0,.42]); D=[(0,0),(-.55,.02),(-1.05,.30)]
+    elif pose=='held':      # carried in somebody's arms: upright, belly to the front, front paws over the arm, hind legs hang down
+        g+=[(sweep(np.array([[-.10,0,.05],[-.06,0,.45],[.0,0,1.05],[.10,0,1.65],[.22,0,2.05]]),np.array([.46*ft,.60*ft,.56*ft,.48,.40])+br,np.array([.44,.54*ft,.50*ft,.44,.38])+br,26),c,None,1),(blob((.30,0,.92),(.30,.40*ft,.70),None,14,22),l,None,.3)]; sw_=.10*S(tw*.5)
+        for q in(-1,1): g+=[(sweep(np.array([[.22,q*.34,1.62],[.62,q*.40,1.46],[.86,q*.40,1.12]]),[.21,.18,.15],m=14),c,None,.8),(blob((.90,q*.40,.99),(.18,.19,.20),None,10,16),l,None,.7),(sweep(np.array([[.02,q*.40*ft,.34],[.42,q*.50*ft,.14],[.60,q*.52*ft,-.24+q*sw_]]),[.32,.24,.16],m=16),c,None,.9),(blob((.68,q*.52*ft,-.38+q*sw_),(.20,.19,.22),None,10,16),l,None,.7)]
+        N0,hc=np.array([.20,0,1.92]),np.array([.52,0,2.66]); tl=np.array([-.40,0,.10]); D=[(0,0),(-.20,-.30),(-.10,-.70)]
     else:
         g+=[(sweep(np.array([[-1.25,0,.62],[-.65,0,.70],[.3,0,.72],[.95,0,.78]]),np.array([.50,.64*ft,.62*ft,.46])+br,np.array([.52,.60*ft,.58*ft,.46])+br*1.6,26),c,None,1)]
         if ft>1.1 and lg==1.: g.append((blob((-.25,-.42,.50),(.85,.55,.46),None,16,24),l,None,.7))

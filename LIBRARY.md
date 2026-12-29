@@ -124,3 +124,7 @@ Places (`engine/dropland.py`, set / moods): `square` the town square: fountain, 
 People: `dadup` (father after a year in the sky, full beard), `bride groom bellm` (`dropkit.py`).
 Things (`engine/dropkit.py`): umbrellas `umb0`-`umb8`, `umbd` (yellow with a duck), `umbr` (big red) · `flowerbig` / `flowerall` 411 umbrellas sewn together, with / without the hole (`flower_(at,hole,s,open_)`) · `pplane` paper plane · `onemore lastone` its letter · `pianog` grand piano · `matt sofab ktable` · `sock0-5 hat0-5` · `rodf bflynet boot soupball knot sheetb scarfpile towbell string1`.
 Live: `F0(at,z,rot,f,dz=,roll=,pitch=)` **somebody who floats** · `tumble_([(thing,x,y,z,s)],up=,fall=,g=,spin=)` things that float or fall · `rainstop_` rain that stands in the air · `scarf_([points],w,sag,n)` a scarf from hand to hand (a point may be `('boy',(x,y,z))` or a function of q) · `belt_('boy',z,knots=)` its knots round the waist · `umbrellas_ fly_ string_`.
+
+## Added 2026-12-29
+- **Mixed faces** (`engine/feel.py`): `f='<feeling>.<0-9> ...'`, 30 names in `feel.NAMED`; picture: `library/faces_mixed.jpg`.
+- `pups_(n=5)` + `p=CARRY`: whole puppies in both arms; dog pose `held`.

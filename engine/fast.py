@@ -84,7 +84,7 @@ class Fast:
         R.zp=c.program(vertex_shader=ZVS,fragment_shader=ZFS); L_=__import__('lines'); R.wz=c.program(vertex_shader=L_.WVS,fragment_shader=L_.WFS); R.zf=c.framebuffer([c.texture((1920,1080),1,dtype='f4')],c.depth_renderbuffer((1920,1080))); R.ZD=1920,1080; R.heavy=None
         R.ink=c.program(vertex_shader=IVS,fragment_shader=INKF); R.ink['base']=toon.INK; R.ink['thin']=0.; R.sp=c.program(vertex_shader=SVS,fragment_shader=SFS); R.dp=c.program(vertex_shader=DVS,fragment_shader=ZFS); R.bp=c.program(vertex_shader=RVS,fragment_shader=BFS); R.bv=c.vertex_array(R.bp,[(c.buffer(np.array([-1,-1,3,-1,-1,3],'f4').tobytes()),'2f','p')]); mk=lambda n:(lambda t:(t,c.framebuffer([],t)))(c.depth_texture((n,n))); R.sw,R.swf=mk(3072); R.ps,R.psf=mk(2048); R.sun=0.; [setattr(x,'compare_func','') or setattr(x,'repeat_x',False) or setattr(x,'repeat_y',False) for x in(R.sw,R.ps)]; R.dt=c.texture((w,h),1,dtype='f4'); R.dt.repeat_x=R.dt.repeat_y=False; R.df=c.framebuffer([R.dt],c.depth_renderbuffer((w,h))); R.bt=c.framebuffer([c.texture((w,h),3)]); R.shp=c.program(vertex_shader=VS,fragment_shader=SHF)
     AIRY={'wisp','drop_','ring_','mote_','leafl','tear','spark','smoke','splash','foam','fog','flame','snow','quilt','flake_'}
-    def pieces(R,VO,vp,cam,VP,dof=False):
+    def pieces(R,VO,vp,cam,VP,dof=False,sea=None,t=0.):
         """the ink: see lines.py"""
         import lines; c=R.c
         if not hasattr(R,'gb'):
@@ -98,6 +98,7 @@ class Fast:
             for name,a,k in g['rg']:
                 if name!='ink': g['va'][id(g_)].render(vertices=k,first=a)
         for x in R.seen(R.wo['B'],VP,cam): R.wo['vg'].render(vertices=int(x[5]),first=int(x[4]))      # the room hides people, but gets no line itself
+        if sea: R.fx.water(sea,vp,cam,t,'line')      # no line round legs that stand under water
         R.who=who
         c.disable(moderngl.DEPTH_TEST); R.ef.use(); R.gt.use(0); e=R.ep; e['t']=0; e['fp']=R.T.W['cam'].data.lens/36*R.w*2; e['H']=R.h*2.; 
         if 'wide' in e: e['wide']=0.
@@ -303,7 +304,7 @@ class Fast:
             for o in Sh: g=R.mesh(o); R.shp['M'].write(f4(R.where(o))); [R.va(g,R.shp).render(vertices=k,first=a) for _,a,k in g['rg']]
             R.fb.depth_mask=True; c.disable(moderngl.BLEND)
         c.disable_direct(0x8DB9); c.disable(moderngl.DEPTH_TEST); R.out.use(); R.col.use(0); R.rp['t']=0; R.rv.render(moderngl.TRIANGLES,vertices=3)
-        R.pieces([o for o in VO if o.data.name.rstrip('0123456789') not in R.AIRY],vp,cam,VP,live or K_>.02)
+        R.pieces([o for o in VO if o.data.name.rstrip('0123456789') not in R.AIRY],vp,cam,VP,live or K_>.02,sea,t)
         if live:
             if sea: R.df.use(); c.enable(moderngl.DEPTH_TEST); R.fx.water(sea,vp,cam,t,True); c.disable(moderngl.DEPTH_TEST)
             R.out.use(); iv=f4(np.linalg.inv(VP)); Mc=np.array(co.matrix_world)

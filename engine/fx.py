@@ -50,8 +50,8 @@ else if(K.x<1.5){float y=u.y*.5+.5;float x=u.x+(.42*(vn(vec2(u.x*1.2+K.y*9.,y*2.
 else{float r=length(u);o=vec4(C.rgb,C.a*smoothstep(1.,.3,r)*sf);}}'''
 class FX:
     def __init__(s,R):
-        c=s.c=R.c; s.R=R; s.wp=c.program(vertex_shader=WVS,fragment_shader=WFS); s.wd=c.program(vertex_shader=WVS,fragment_shader=WDF); s.fp=c.program(vertex_shader=QVS,fragment_shader=FFS); s.bp=c.program(vertex_shader=QVS,fragment_shader=BFS_); s.pp=c.program(vertex_shader=PVS_,fragment_shader=PFS_)
-        nr,na=190,300; g=np.stack(np.meshgrid(np.linspace(0,1,nr),np.linspace(0,2*math.pi,na),indexing='ij'),-1).astype('f4').reshape(-1,2); i,j=np.meshgrid(np.arange(nr-1),np.arange(na-1),indexing='ij'); a=i*na+j; ix=np.stack([a,a+na,a+na+1,a,a+na+1,a+1],-1).astype('i4'); vb,ib=c.buffer(g.tobytes()),c.buffer(ix.tobytes()); s.wa=c.vertex_array(s.wp,[(vb,'2f','g')],ib); s.wda=c.vertex_array(s.wd,[(vb,'2f','g')],ib)
+        c=s.c=R.c; s.R=R; s.wp=c.program(vertex_shader=WVS,fragment_shader=WFS); s.wd=c.program(vertex_shader=WVS,fragment_shader=WDF); s.wg=c.program(vertex_shader=WVS,fragment_shader=WDF.replace('out float o;','out vec4 o;').replace('o=zv;','o=vec4(0,zv,0,0);')); s.fp=c.program(vertex_shader=QVS,fragment_shader=FFS); s.bp=c.program(vertex_shader=QVS,fragment_shader=BFS_); s.pp=c.program(vertex_shader=PVS_,fragment_shader=PFS_)
+        nr,na=190,300; g=np.stack(np.meshgrid(np.linspace(0,1,nr),np.linspace(0,2*math.pi,na),indexing='ij'),-1).astype('f4').reshape(-1,2); i,j=np.meshgrid(np.arange(nr-1),np.arange(na-1),indexing='ij'); a=i*na+j; ix=np.stack([a,a+na,a+na+1,a,a+na+1,a+1],-1).astype('i4'); vb,ib=c.buffer(g.tobytes()),c.buffer(ix.tobytes()); s.wa=c.vertex_array(s.wp,[(vb,'2f','g')],ib); s.wda=c.vertex_array(s.wd,[(vb,'2f','g')],ib); s.wga=c.vertex_array(s.wg,[(vb,'2f','g')],ib)
         q=c.buffer(np.array([-1,-1,3,-1,-1,3],'f4').tobytes()); s.fa=c.vertex_array(s.fp,[(q,'2f','p')]); s.ba=c.vertex_array(s.bp,[(q,'2f','p')]); s.qb=c.buffer(np.array([-1,-1,1,-1,1,1,-1,-1,1,1,-1,1],'f4').tobytes()); s.pb=c.buffer(reserve=4000*44,dynamic=True); s.pa=c.vertex_array(s.pp,[(s.qb,'2f','p'),(s.pb,'4f 4f 3f/i','a','c','k')])
     @staticmethod
     def put(p,**k):
@@ -61,10 +61,10 @@ class FX:
                 else: p[n]=v
     def water(s,w,vp,cam,t,depth=False):
         """depth=True: how far the water is, into the depth picture"""
-        c=s.c; p=s.wd if depth else s.wp; L=np.array(w.get('L',(-.35,-.30,.70)),float); L/=np.linalg.norm(L); a=w.get('dir',-.6)
+        c=s.c; p=s.wg if depth=='line' else s.wd if depth else s.wp; L=np.array(w.get('L',(-.35,-.30,.70)),float); L/=np.linalg.norm(L); a=w.get('dir',-.6)
         s.put(p,VP=vp,c0=(float(cam[0]),float(cam[1])),t=float(t),amp=float(w.get('amp',.3)),lev=float(w.get('z',0.)),wdir=(math.cos(a),math.sin(a)),cam=tuple(map(float,cam)),deep=lin(w.get('deep','#0E5C86')),top=lin(w.get('top','#2FB6C4')),sky=lin(w.get('sky','#BFE6F2')),foamc=lin(w.get('foamc','#F4FBFF')),L=tuple(L),sunc=tuple(w.get('sun',(1.,.95,.8))),foam=float(w.get('foam',1.)),lines=float(w.get('lines',.8)),px=(1/(s.R.w*s.R.K),1/(s.R.h*s.R.K)))
         if not depth: s.R.dt.use(1); p['D']=1
-        (s.wda if depth else s.wa).render()
+        (s.wga if depth=='line' else s.wda if depth else s.wa).render()
     def fog(s,f,iv,cam,t):
         c=s.c; s.R.dt.use(1); p=s.fp; s.put(p,D=1,IV=iv,cam=tuple(map(float,cam)),fc=hx(f.get('c','#B8C4D6')),dens=float(f.get('d',.02)),z0=float(f.get('z0',8.)),hh=float(f.get('h',14.)),h0=float(f.get('h0',2.)),t=float(t),wind=float(f.get('wind',.035))); c.enable(moderngl.BLEND); c.blend_func=(moderngl.SRC_ALPHA,moderngl.ONE_MINUS_SRC_ALPHA); s.fa.render(moderngl.TRIANGLES,vertices=3); c.disable(moderngl.BLEND)
     def light(s,B,G,iv,cam,t):

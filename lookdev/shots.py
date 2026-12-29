@@ -77,3 +77,24 @@ for i_,g_ in enumerate(QG):
 for i_,n_ in enumerate(('mother','grandpa','sister','chef','rosie','uncle0')): B(f'q{i_+13}',('',den(K('ms',n_,az=20,h=.0,move='still',rel=0),{n_:P(A,0,'smile',hold=[('jar','LR',('main','other'),(0,0,0),.72)] if i_%2 else [('cup','R','main',(0,0,0),1.)],p=AR(aR=(.75,-1.45,5.2),aL=(-1.25,-.35,4.1)))},**D)))
 finish_film() if 0 else None
 START=0; END=T[0]; KEY=set(); HITS=[]
+
+# ---- y: what the owner found on 2026-12-29: trousers without anything between the legs, women in trousers, a young father
+FL=dict(aL=(-1.7,-.6,6.6),aR=(1.7,-.6,6.6),kL='open',kR='open',fL=(-.5,-.7,.7),fR=(.5,.5,.4),pz=.3,_arms=1)
+YW=[('boy',0.,'run'),('boy',math.pi,'run'),('uncle0',.4,'run'),('aunty0',.3,'walk'),('stu1',2.6,'run'),('father',-.3,'walk')]
+for i_,(k_,r_,m_) in enumerate(YW): B(f'y{i_+1}',('',town(K('ws',k_,az=0,h=-.4,move='still',rel=0),{k_:P((0,0),r_,'determined',mv=m_,v=(0.001,0))},alone=1)))
+B('y7',('',town(K('ws',('mother','father','grandpa'),az=0,h=.2,move='still',rel=0),{n:P(((j-1)*3.3,0),0,'happy') for j,n in enumerate(('mother','father','grandpa'))},alone=1)))
+B('y8',('',town(K('ws',('aunty0','stu1','picker'),az=0,h=.0,move='still',rel=0),{n:P(((j-1)*3.1,0),0,'happy') for j,n in enumerate(('aunty0','stu1','picker'))},alone=1)))
+B('y9',('',town(K('ws','boy',az=10,h=-1.6,move='still',rel=0),dict(boy=P((0,0),0,'shocked',z=2.2,p=FL)),alone=1)))
+B('y10',('',town(K('ws','father',az=150,h=-1.6,move='still',rel=0),dict(father=P((0,0),0,'shocked',z=2.2,p=FL)),alone=1)))
+B('y11',('',den(K('mws','boy',az=30,h=.4,move='still'),dict(boy=P((2.6,-3.2),0,'happy',pose='sitting')),**D)))
+B('y12',('',den(K('mcu','father',az=-16,h=.1,move='still'),dict(father=P(A,0,'happy')),**D)))
+
+from hearkit import *      # puppies in both arms
+B('y13',('',den(K('ms','boy',az=8,h=.0,move='still',lens=36),dict(boy=P(A,0,'warm',p=CARRY,look=(1.2,-5,3))),livefx=[pups_()],**D)))
+B('y14',('',town(K('ws','boy',az=40,h=.0,move='follow',rel=0),dict(boy=dict(go((-5,0),(5.,0),'run',f='panicked'),p=CARRY)),livefx=[pups_()],alone=1)))
+B('y15',('',den(K('ms','boy',az=-60,h=.2,move='still',lens=36),dict(boy=P(A,0,'happy',p=CARRY)),livefx=[pups_(n=2,only=(1,3))],**D)))
+
+WAT=dict(z=.0,amp=.12,deep='#3A5870',top='#5F86A4',sky='#A9BCD0',foam=.6)
+B('y16',('',town(K('ws','boy',az=150,h=-.4,move='still',rel=0),dict(boy=P((0,0),0,'fear.6 brave.5',z=-1.3,mv='run',v=(0.001,0))),sea=WAT,alone=1)))
+FM=['brave_smile','through_tears','holding_back','nervous_laugh','caught','disgusted','straining','ouch','cocky']
+for i_,f_ in enumerate(FM): B(f'y{17+i_}',('',den(K('mcu','boy' if i_%3 else 'father',az=(-24,18,-10)[i_%3],h=.05,move='still'),{'boy' if i_%3 else 'father':P(A,0,f_)},**D)))

@@ -148,6 +148,19 @@ def pface(p,res=1024,lay=None):
             top=cen+.0; bot=cen-ar**.8*.17; shape(top,bot,0,0); tx=mx+.06; c.move_to(tx-.125,my-.10); c.curve_to(tx-.14,my-.30,tx-.13,my-.43,tx+.01,my-.44); c.curve_to(tx+.14,my-.44,tx+.14,my-.28,tx+.13,my-.04); c.set_source_rgb(*TNG); c.fill_preserve(); K(); c.set_line_width(.030); c.stroke(); line([(tx+.01,my-.12),(tx+.0,my-.28)],.020); [line([(mx+sd*(w+.012)-sd*.02,cen[0 if sd<0 else -1]-.045),(mx+sd*(w+.012)+sd*.015,cen[0 if sd<0 else -1]+.045)],.028) for sd in(-1,1)]
         else:
             K(); line([(mx+u*w,v) for u,v in zip(U,cen)],.034); e=1 if P.sk>=0 else -1; tx,ty=mx+e*w*.60,cen[int(n*(.5+.30*e))]; c.move_to(tx-.075,ty+.005); c.curve_to(tx-.085,ty-.13,tx+.085,ty-.14,tx+.080,ty+.015); c.close_path(); c.set_source_rgb(*TNG); c.fill_preserve(); K(); c.set_line_width(.028); c.stroke()
+    elif mk=='grit':      # teeth together, wide: a laugh out of fear, a pain that is held back
+        k=np.clip(1-np.abs(U)**5,0,1); b_=my+P.ms*.10*(U**2-.4)+P.sk*.09*U; top=b_+.075*k; bot=b_-.095*k; shape(top,bot,0,0,fill=(1,1,1),mid=(top+bot)/2); K(.75); [line([(mx+u*w,np.interp(u,U,top)-.012),(mx+u*w,np.interp(u,U,bot)+.012)],.012) for u in(-.72,-.44,-.15,.15,.44,.72)]
+        for sd in(-1,1): e_=np.interp(sd,U,b_); curve((mx+sd*(w+.03),e_+.06),(mx+sd*(w+.055),e_+.02),(mx+sd*(w+.055),e_-.03),(mx+sd*(w+.03),e_-.06),.022)
+    elif mk=='tremble':   # a smile that nearly breaks
+        K(); line([(mx+u*w,v+.020*math.sin(u*15+P.t*11)) for u,v in zip(U,cen)],.036); line([(mx-.07,my-.17),(mx+.0,my-.155),(mx+.07,my-.17)],.018)
+    elif mk=='bite':      # the upper teeth hold the lower lip
+        K(); line([(mx+u*w,v) for u,v in zip(U,cen)],.034); y0=float(np.interp(0,U,cen)); c.move_to(mx-.085,y0+.004); c.line_to(mx-.078,y0-.070); c.curve_to(mx-.03,y0-.085,mx+.03,y0-.085,mx+.078,y0-.070); c.line_to(mx+.085,y0+.004); c.close_path(); c.set_source_rgb(1,1,1); c.fill_preserve(); K(); c.set_line_width(.020); c.stroke(); line([(mx,y0),(mx,y0-.078)],.013); curve((mx-.13,y0-.125),(mx-.05,y0-.165),(mx+.05,y0-.165),(mx+.13,y0-.125),.022)
+    elif mk=='snarl':     # one corner of the lip goes up
+        q_=np.clip(U,0,1); top=cen+.075*q_*(1-q_)*4*.8+.012; bot=cen-.030*(1-U*U); shape(top,np.minimum(bot,top-.004),0,0,fill=(1,1,1)); K(.7); [line([(mx+u*w,np.interp(u,U,top)),(mx+u*w,np.interp(u,U,bot))],.012) for u in(.28,.55)]; curve((mx+w*.55,my+.20),(mx+w*.95,my+.17),(mx+w*1.1,my+.10),(mx+w*1.15,my+.03),.018)
+    elif mk=='chatter':   # so cold that the teeth knock
+        z=.012*math.sin(P.t*46); zz=lambda y:[(mx+(i/8-.5)*2*w,y+(.022 if i%2 else -.022)) for i in range(9)]; a_,b_=zz(my+.055+z),zz(my-.065-z); c.move_to(*a_[0]); [c.line_to(*v) for v in a_[1:]+b_[::-1]]; c.close_path(); c.set_source_rgb(1,1,1); c.fill_preserve(); K(); c.set_line_width(.028); c.stroke(); line([(mx-w*.94,my),(mx+w*.94,my)],.016)
+    elif mk=='gulp':      # a dry mouth, a lump in the throat
+        K(); line([(mx+u*w,my-.012*math.cos(u*3.1)) for u in U],.036); [curve((mx+sd*(w+.02),my+.045),(mx+sd*(w+.05),my+.015),(mx+sd*(w+.05),my-.015),(mx+sd*(w+.02),my-.045),.024) for sd in(-1,1)]; curve((mx-.05,my-.20),(mx-.02,my-.235),(mx+.03,my-.235),(mx+.06,my-.20),.018)
     elif mk=='wavy': K(); line([(mx+u*w,my+.03*math.sin(u*9.5)-.03*u*u) for u in U],.034)
     elif P.mo<.06:
         K(); line([(mx+u*w,v) for u,v in zip(U,cen)],.034*P.bt**.0)
@@ -202,3 +215,6 @@ EXPR=dict(
  rocking=_(ek='squeeze',ba=.75,bh=-.35,bc=.1,crease=.6,ms=.45,mo=.95,mw=.36,sk=.35), shout=_(ba=-.2,bh=.6,mo=1.,mw=.30,ms=.05,bc=1.), giddy=_(ek='squeeze',ba=-.5,bh=.3,bc=.7,ms=.8,mo=.66,mw=.30,sk=.3), dizzy=_(ek='dizzy',ba=-.7,bh=.6,mk='wavy',mw=.24,sweat=.7), tasting=_(ek='closed',bh=.5,bc=1.,mk='o',mo=.34,mw=.075,my=-.06))
 # words the older scripts use, so that both ways of writing work
 EXPR.update(grin=EXPR['happy'],laugh=EXPR['laughing'],shock=EXPR['shocked'],terror=EXPR['scared'],think=EXPR['thinking'],resolve=EXPR['focused'],tender=EXPR['nostalgic'],annoyed=EXPR['unimpressed'],closed=EXPR['content'],cry=EXPR['tearful'])
+# ... and every face that is on no sheet, mixed for the moment: f='sad.6 brave.5 tears' (feel.py)
+import feel
+EXPR=feel.Faces(EXPR)
