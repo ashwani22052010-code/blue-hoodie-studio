@@ -128,3 +128,10 @@ Live: `F0(at,z,rot,f,dz=,roll=,pitch=)` **somebody who floats** · `tumble_([(th
 ## Added 2026-12-29
 - **Mixed faces** (`engine/feel.py`): `f='<feeling>.<0-9> ...'`, 30 names in `feel.NAMED`; picture: `library/faces_mixed.jpg`.
 - `pups_(n=5)` + `p=CARRY`: whole puppies in both arms; dog pose `held`.
+
+## Added with `speed/` (2026-12-29), picture: `library/speed.jpg`
+- Places (`engine/speedland.py`): `sportday` (start x=-44, finish x=52, lanes `LANES`), `rails` (track y=0, road y=-17, station x=112; day, gold).
+- Things (`engine/speedkit.py`): `express_(x or f(q,t), n=)` red express train, `sbus_(x or f)` detailed school bus, `giftw` gift box, `sflag` starter's flag, `medalc` / `medalb` chocolate medal, `tape_` finish ribbon (`cut=`).
+- **Speed**: `bolt_([points], q0, dur, who=, hide=)` somebody becomes a streak of light, `orbit_(…)` laps round something that moves, `wind_`, `sparks_`, `footfire_` burning shoes, `skid_`; `wake_`, `glow_` in `speed/kit.py`.
+- **The speed watch**: `on=['watch'], spd='s500'` or `[(q,'s500'),(q,'s20k')]` (names in `SPD`, any `(number, share of the dial)`); insert camera `WI()`, finger at the crown `TURN()` in `speed/shots.py`.
+- People: `run0`-`run4`, runners in coloured shirts.

@@ -135,6 +135,7 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
   - **An animal in somebody's arms shows its whole body**: `livefx=[pups_(n=1..5)]` with `p=CARRY` (`engine/hearkit.py`), never only heads that stick out of clothes.
   - No ink round legs that stand in water (`Fast.pieces(sea=)`). Heads are not cut off by the picture.
   - Every new film: faster movement, bolder camera angles and cuts, the highest detail. **When a story needs them, build them in full detail** (not before): business people in real suits and dresses, a beggar in a beggar's clothes; cars of the kind of a big SUV, a long luxury limousine, a grand saloon and a hypercar (own shapes, no brand badges); food (dal, rice, vegetables, pasta, momos) with every grain and steam.
+- 2026-12-29: his own topic, `speed/` (a watch that sets how fast you run: race, school bus, express train, once round the world), 80 seconds, 2K. Example for short films with fast motion: a streak of light instead of a runner nobody could see (`bolt_`), a still moment before every start, the answer already standing there in the next picture.
 - No speech model at hand? `studio/pauses.py` finds the time of the words from the breaths.
 
 ## Continuity: check before rendering

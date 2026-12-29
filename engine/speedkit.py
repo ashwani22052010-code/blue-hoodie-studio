@@ -117,7 +117,7 @@ def medalc(bite=0):
 def ring_(c,r,w,k): a=np.linspace(0,TAU,25); return (sweep(np.stack([c[0]+r*np.cos(a),a*0+c[1],c[2]+r*np.sin(a)],1),w,m=8,side=(0,1,0),cap=(0,0)),k,None,.4)
 BUILD.update(giftb=giftb,giftl=lambda:giftb(1),giftw=giftw,sflag=sflag,medalc=medalc,medalb=lambda:medalc(1))
 _G=hands.G; X_,Y_,Z_=(1,0,0),(0,1,0),(0,0,1)
-_G('sflag',p=(0,.075,-.2),n=(0,-1,0),th=Z_,z=-.35); _G('giftw',p=(-1.05,0,-.1),n=X_,th=(0,-1,0),z=-.34); _G('giftw','other',p=(1.05,0,-.1),n=(-1,0,0),th=(0,-1,0),z=-.34); _G('giftb',p=(-1.05,0,-.1),n=X_,th=(0,-1,0),z=-.34); _G('giftb','other',p=(1.05,0,-.1),n=(-1,0,0),th=(0,-1,0),z=-.34); _G('medalb',p=(-.55,.05,-.50),n=(.75,0,.66),th=(0,-1,0),z=-.42); _G('medalc',p=(-.55,.05,-.50),n=(.75,0,.66),th=(0,-1,0),z=-.42)
+_G('sflag',p=(0,.075,-.2),n=(0,-1,0),th=Z_,z=-.35); _G('giftw',p=(-1.05,0,-.1),n=X_,th=Z_,z=-.34); _G('giftw','other',p=(1.05,0,-.1),n=(-1,0,0),th=Z_,z=-.34); _G('giftb',p=(-1.05,0,-.1),n=X_,th=Z_,z=-.34); _G('giftb','other',p=(1.05,0,-.1),n=(-1,0,0),th=Z_,z=-.34); _G('medalb',p=(-.55,.05,-.50),n=(.75,0,.66),th=(0,-1,0),z=-.42); _G('medalc',p=(-.55,.05,-.50),n=(.75,0,.66),th=(0,-1,0),z=-.42)
 def tape_(x,y0=-9.,y1=9.,z=4.6,cut=None,t0=0.):
     """the ribbon at the finish; cut=y: torn there, both ends fly off since t0 seconds of the shot"""
     def f(T,sh,u,q,t):
