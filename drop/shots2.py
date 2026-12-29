@@ -56,7 +56,7 @@ B('e08',('',lane(KA((-14,-14,4),(-12.6,-14.6,4.6),(-3,8,15),None,22),{},livefx=[
 # ================================================================ f: the scarf
 B('f01',('',sq(CLOCK(24),{},livefx=[flash_([.7],(30,60,40)),RAINS(120)],mood='storm',clock=(16,40),alone=1)),
  ('The sky is black',lane(KA((-21,-15,3),(-18,-15.4,3.4),(-2,10,13),None,21),{},livefx=[moving.leaves((-8,0),30,18.),flash_([.4],(40,70,30))],mood='grey',clock=(16,40),alone=1,wind=1.4)),
- ('Everybody stays',home(KA((-1.4,-9.6,5.8),(-1.0,-8.8,5.6),(.2,2,5.0),None,28),dict(mother=P((-1.4,2.4),.2,'worried',look=(2,-6,6)),sister=P((1.8,2.0),-.1,'scared',look=(2,-6,6))),mood='dusk' if 0 else 'lamp',clock=(16,41),alone=1)),post=.6)
+ ('Everybody stays',home(KA((-1.4,-9.6,5.8),(-1.0,-8.8,5.6),(.2,2,5.0),None,28),dict(mother=P((-1.4,2.4),.2,'worried',look=(2,-6,6)),sister=P((1.8,2.0),-.1,'scared',look=(2,-6,6))),mood='lamp',alone=1)),post=.6)
 FY=dict(mood='storm',clock=(16,41),alone=1); FD=hdoor_(0)
 B('f02',('',foy(K('ms','boy',az=-14,h=.2,move='push',lens=34),dict(boy=P((-1.6,1.0),.3,'determined',seat=.62,legs='tuck',look=(-1.0,-1.6,1),p=A_(cp=.55,aL=(-.6,-1.9,2.6),aR=(.6,-1.9,2.6),kL='grip',kR='grip'))),livefx=[FD],**FY)),
  ('For the first time',foy(K(6.4,(1.5,.4,1.3),az=-16,h=1.8,move='push',rel=0,lens=42),{},livefx=[FD,put('boot',(1.0,.6),.1,(0,0,-14),1.15),put('boot',(2.3,.5),.42,(84,0,24),1.15)],**FY)),post=.65)
@@ -68,8 +68,8 @@ B('f04',('',foy(KA((-.2,-11,5.2),(.2,-10,5.0),(-.2,5,4.6),None,24),{**BUY(),'gra
  ('All of it',foy(KA((-5.6,-6.0,3.0),(-4,-5.8,3.0),(3,2,2.0),None,25),{},livefx=[FD,put('scarfpile',(4.6,4.0),0.,(0,0,0),1.3),put('scarfpile',(6.6,-.6),0.,(0,0,60),1.15),put('scarfpile',(1.2,3.4),0.,(0,0,120),1.0),scarf_([(6.4,-.6,1.8),(3,-3.4,.4),(-2,-5,.4),(-6,-3,.4)],.42,.3,40,side=(1,.4,0))],**FY)),post=.65)
 GT=lambda f='loving',**k:{'grandma':P((1.55,-.2),-H2+.15,f,**{**dict(look='boy',p=A_(cp=.18,aL=(-.45,-1.95,4.4),aR=(.5,-1.95,4.3),kL='pinch',kR='pinch')),**k})}
 BT_=lambda f='gentle',**k:{'boy':P((-1.5,-.4),H2-.55,f,**{**dict(look='grandma'),**k})}
-B('f05',('',foy(K('mcu','grandma',az=-26,h=.0,move='push',lens=44,amt=.3),GT('wise'),livefx=[FD],**FY)),
- ('And she ties',foy(KA((-2.6,-8.2,4.8),(-2.0,-7.2,4.5),(0,-.2,4.2),None,30),{**GT(),**BT_()},livefx=[FD,belt_('boy',knots=0),scarf_([('boy',(.9,0,3.05)),(1.6,.8,2.2),(4.6,4.0,2.6)],.36,.1,24),put('scarfpile',(4.6,4.0),0.,(0,0,0),1.2)],**FY)),
+B('f05',('',foy(K('mcu','grandma',az=-44,h=.0,move='push',lens=38,amt=.2),GT('wise'),livefx=[FD],**FY)),
+ ('And she ties',foy(KA((-2.8,-10.6,5.6),(-2.2,-9.4,5.3),(0,-.2,5.0),None,30),{**GT(),**BT_()},livefx=[FD,belt_('boy',knots=0),scarf_([('boy',(.9,0,3.05)),(1.6,.8,2.2),(4.6,4.0,2.6)],.36,.1,24),put('scarfpile',(4.6,4.0),0.,(0,0,0),1.2)],**FY)),
  ('One knot',foy(K(3.6,(-1.1,-1.4,3.6),az=8,h=.2,move='push',rel=0,lens=46),{**BT_()},livefx=[FD,belt_('boy',knots=lambda q:min(3,1+int(q*3.2)))],ok='CUT NONE HIDE SMALL AWAY',**FY)),post=.75)
 B('f06',('',foy(K('mcu','grandma',az=-34,h=.0,move='push',lens=40,amt=.2),GT('tearful'),livefx=[FD],**FY)),
  ("It's long enough",foy(K('mcu','boy',az=20,h=.0,move='push',lens=44),BT_('tearful'),livefx=[FD,belt_('boy')],**FY)),post=.95)
@@ -88,7 +88,7 @@ B('g03',('',lane(KA((-13.6,1.4,17),(-13.4,.6,19.6),(-6.4,5,15),(-6,5,24),24),dic
 SCD=lambda x=0,y=0:scarf_([('boy',(0,-.3,3.0)),(x+1.5,y+1,-9),(x-3,y+6,-34),(x-7,y+10,-70),(-10,14,-120)],.55,1.2,54)
 B('g04',('',sky(KA((9,-13,19),(8,-12.6,20),(-1,2,-16),None,22),dict(boy=dict(F0((0,0),0,.3,'determined',dz=2.4,pitch=.35,k=2,p=ARU,look=(2,-4,24)),**YB)),livefx=[belt_('boy'),SCD(),RAINS()],**STO)),
  ('The wind throws you left',sky(dict(KA((3,-19,3),(-4,-19,4),(6,0,4),(-8,0,5),26),roll=14),dict(boy=dict(F0((7,0),0,.6,'terror',dz=1.2,roll=.9,to=(-8,0),k=0,p=ARU,shake=1.),**YB)),livefx=[belt_('boy'),SCD(),RAINS(),flash_([.4],(20,80,30))],**STO)),
- ('And the red scarf',lane(K('ms','grandma',az=14,h=.2,move='push',lens=34),dict(grandma=P((-3.6,-.6),.2,'determined',look=(-3,-4,16),p=A_(cp=-.1,aL=(-.55,-1.5,6.0),aR=(.45,-1.6,5.2),kL='grip',kR='grip'))),livefx=[scarf_([(-.4,-2.4,17),lambda q:(-2.5+.2*math.sin(q*30),-2.3,7.6),(-3.3,-2.35,5.2),(-3.0,-2.0,1.6),(-1.6,-.8,.6)],.34,.25,40),put('scarfpile',(-1.2,-.4),.1,(0,0,0),.9)],**LG)),post=.35)
+ ('And the red scarf',lane(K('ms','grandma',az=14,h=.2,move='push',lens=34),dict(grandma=P((-3.6,-.6),.2,'determined',look=(-3,-4,16),p=A_(cp=-.1,aL=(-.15,-1.7,4.5),aR=(.75,-1.7,5.7),kL='grip',kR='grip'))),livefx=[scarf_([(2.6,-1.8,17),lambda q:(-.6+.2*math.sin(q*30),-1.9,9),(-1.75,-2.1,6.4),(-3.0,-2.35,4.7),(-3.0,-2.0,1.6),(-1.6,-.8,.6)],.34,.25,40),put('scarfpile',(-1.2,-.4),.1,(0,0,0),.9)],**LG)),post=.35)
 STR_=[('grandma',-9.0),('mother',-5.4),('bellm',-1.8),('uncle0',1.8),('aunty1',5.2),('worker',8.6),('kidA',11.6),('stiff',14.6)]
 ROW=lambda n0,n1,f='determined':{k:P((x,-10.4+.5*(i%2)),-H2+.35,f,look=(-16,-9,22),p=A_(cp=-.12,aL=(-.65,-1.55,4.9),aR=(.65,-1.5,4.7),kL='grip',kR='grip')) for i,(k,x) in enumerate(STR_[n0:n1],n0)}
 SCR=scarf_([(-26,-12,34),(-15,-11.6,12),(-10.6,-11.7,5.3),(-4,-11.7,5.0),(4,-11.7,5.0),(12,-11.5,4.8),(17,-11,2.0),(20,-10,.4)],.44,.16,60,side=(0,.3,1))
@@ -144,7 +144,7 @@ B('h08',('',up(K('cu','boy',az=-24,h=.0,move='push',lens=48),{'boy':F0((-5.4,-1.
  ('Three. Two',up(K(4.0,(-5.0,-2.4,5.0),az=6,h=.2,move='push',rel=0,lens=48),{'boy':F0((-5.0,-1.6),1.6,.25,'determined',dz=.0,k=2,p=dict(KNH,aL=(-1.25,-1.15,4.0),aR=(1.25,-1.15,4.0)))},livefx=[belt_('boy',knots=lambda q:2-int(min(.99,q)*3.6))],ok='CUT NONE HIDE SMALL AWAY',**CORE)),post=.55)
 B('h09',('',up(KA((-6,-19,7),(-5,-20.4,7.6),(-1.4,0,7.4),None,24),{'boy':F0((-4.6,-1.8),1.8,H2,'closed',dz=.3,to=(-3.8,-1.8),k=2,p=dict(aL=(-2.0,-.6,6.0),aR=(2.0,-.6,6.0))),'dadup':F0((3.4,-1.4),1.6,-H2,'shocked',dz=.1,k=2,look='boy')},livefx=[scarf_([(-6.6,-1.4,4.4),(-10,0,2.4),(-15,2,-3),(-18,4,-12)],.5,.5,40),flower_(FLW),tumble_(SEA_[9:18])],**CORE)),
  ('that holds you',up(K('cu','boy',az=0,h=1.0,move='push',lens=44,rel=0),{'boy':F0((-3.8,-1.8),2.0,.2,'closed',dz=.2,k=2,p=dict(aL=(-2.0,-.6,6.0),aR=(2.0,-.6,6.0)))},**CORE)),post=1.1)
-GRIPH=lambda q0=0:dict(boy=F0((-4.0,-1.6),1.8,H2,'amazed',dz=.05,k=0,p=dict(RCH,aR=(.25,-2.2,5.6),kR='relax'),look='dadup'),dadup=F0((.75,-1.75),1.5,-H2,'crying',dz=.05,k=0,p=dict(RCD,aL=(-.36,-1.7,5.4)),look='boy',touch=[dict(hand='L',who='boy',at='hand',side=1,on=(q0,1),t=.25)]))
+GRIPH=lambda q0=0:dict(boy=F0((-4.0,-1.6),1.8,H2,'amazed',dz=.05,k=0,p=dict(RCH,aR=(.25,-2.2,5.6),kR='relax'),look='dadup'),dadup=F0((.75,-1.75),1.5,-H2,'crying',dz=.05,k=0,p=dict(RCD,aL=(-.36,-1.7,5.4)),look='boy',touch=[dict(hand='L',who='boy',at='hand',side=1,off=(0,0,.17),on=(q0,1),t=.25)]))
 B('h10',('',up(K(3.4,(-1.75,-1.8,7.2),az=0,h=.2,move='push',rel=0,lens=50,amt=.4),GRIPH(.1),ok='CUT NONE HIDE SMALL AWAY',**CORE)),
  ("there's a hand",up(K('ms',('boy','dadup'),az=0,h=.1,move='push',lens=34,rel=0),GRIPH(),livefx=[flower_(FLW)],**CORE)),post=1.4)
 # ================================================================ i: down
@@ -186,15 +186,15 @@ B('i10',('',sq(K('mws',('mother','dadup'),az=0,h=.1,move='push',lens=32,rel=0),M
 HGM={'dadup':P((1.15,-10.0),-H2,'crying',look=(-4,-16,7),p=A_(cp=.06,aL=(-1.15,-1.75,5.6),aR=(1.15,-1.75,5.6),kL='flat',kR='flat',dL=(.7,-.7,0),dR=(-.7,-.7,0))),'mother':P((-1.1,-10.2),H2,'crying',look=(4,-16,7),p=A_(cp=.08,aL=(-1.15,-1.75,6.0),aR=(1.15,-1.75,6.0),kL='flat',kR='flat',dL=(.7,-.7,0),dR=(-.7,-.7,0)))}
 B('i11',('',sq(K('mcu','dadup',az=16,h=.0,move='push',lens=46),MF('embarrassed',d=dict(yak=(0,.6))),**SG)),
  ('And then she holds',sq(KA((-3.6,-22,5.6),(-3.0,-21,5.6),(0,-10,5.6),None,28),HGM,ok='HIDE AWAY',**SG)),post=.95)
-FAM={'mother':P((-2.3,-9.6),.5,'loving',look='dadup'),'dadup':P((.6,-9.2),0,'loving',look=(0,-12,5)),'boy':P((-.5,-11.8),.15,'happy',look=(2,-20,7)),'sister':P((2.2,-11.6),-.3,'happy',look='dadup')}
-RNG=lambda n,z:[(.0+3.9*math.sin(a),-10.4-2.75*math.cos(a),z+.5*a/6.28) for a in np.linspace(.4,.4+n*TAU_,int(16*n)+1)]
+FAM={'mother':P((-2.6,-10.1),.3,'loving',look=(1,-20,6)),'dadup':P((.6,-9.2),0,'loving',look=(0,-12,5)),'boy':P((1.95,-12.0),-.1,'happy',look=(0,-22,7)),'sister':P((-.85,-12.9),.05,'happy',look=(0,-20,6))}
+RNG=lambda n,z:[(.45+4.4*math.sin(a),-10.5-3.0*math.cos(a),z+.5*a/6.28) for a in np.linspace(.4,.4+n*TAU_,int(16*n)+1)]
 TAU_=2*PI_
 B('i12',('',sq(K('ms','grandma',az=-14,h=.2,move='push',lens=34),dict(grandma=P((6.4,-11),-.7,'loving',look=(1,-10,6),p=A_(aL=(-.8,-1.6,5.0),aR=(.8,-1.6,5.0),kL='grip',kR='grip'))),livefx=[scarf_([(4.4,-12.6,2.2),(5.2,-12.75,4.9),(6.6,-12.7,4.9),(7.6,-12.2,3),(10,-9,.6)],.36,.1,34,side=(0,.3,1)),put('scarfpile',(10.4,-8.4),0,(0,0,0),1.)],**SG)),
  ('And round your mom',sq(KA((-11,-22,6),(-8,-23,6),(0,-10,4.8),None,27),FAM,livefx=[scarf_(RNG(1.9,2.6),.40,.04,60,side=(0,0,1))],**SG)),
- ("It's long enough",sq(KA((9,-29,9),(11,-31,13),(0,-8,6.6),None,23),{**FAM,**{k:{**P((-16+i*3.6 if i<4 else 5.4+(i-4)*3.6,-5.4),0,'happy',look=(0,-10,6)),'bg':1} for i,k in enumerate(NAMES[:8])}},livefx=[scarf_(RNG(1.9,2.6),.40,.04,60,side=(0,0,1)),flower_((0,8,25),0,.8)],**SG)),post=1.3)
+ ("It's long enough",sq(KA((-3,-30,9),(-4,-32,13),(0,-8,6.6),None,23),{**FAM,**{k:{**P((-16+i*3.6 if i<4 else 5.4+(i-4)*3.6,-5.4),0,'happy',look=(0,-10,6)),'bg':1} for i,k in enumerate(NAMES[:8])}},livefx=[scarf_(RNG(1.9,2.6),.40,.04,60,side=(0,0,1)),flower_((0,8,25),0,.8)],**SG)),post=1.3)
 # ================================================================ j: after
 B('j01',('',home(KA((-5.6,-6.4,6.4),(-6.0,-5.6,6.2),(-10.8,.2,4.8),None,30),dict(sister=P((-13,3.9),.1,'happy',seat=2.65,sc=1.16,look=(-11,0,4)),mother=P((-9,3.9),0,'warm',seat=2.65,look='sister')),livefx=[put('bowls',(-10.6,.4),4.1),put('plate',(-12.6,1.4),4.1)],clock=(16,44),alone=1)),
- ('And maths',klas(K('ms','boy',az=-8,h=.2,move='push',lens=34),dict(boy=P((-4.2,-4.2),PI_,'bored',seat=2.35,look=(-1.5,12.6,8.4))),clock=(10,0),alone=1)),post=.5)
+ ('And maths',klas(K('ms','boy',az=-8,h=.2,move='push',lens=34),dict(boy=P((-4.2,-4.2),PI_,'bored',seat=2.35,p=A_(cp=.05,aL=(-.95,-1.55,5.15),aR=(.95,-1.55,5.15),kL='flat',kR='flat'),look=(-1.5,12.6,8.4))),clock=(10,0),alone=1)),post=.5)
 B('j02',('',lane(K('ms','sister',az=12,h=.4,move='push',lens=34),dict(sister=P((-4,2),.0,'suspicious' if 0 else 'serious',look=(-3.2,-.4,8),**UMB('umbd',3.6,.8))),alone=1)),
  ('Twice',lane(K('cu','sister',az=-6,h=.1,move='push',lens=46),dict(sister=P((-4,2),.0,'smug',look=(-3.2,-3,7))),alone=1)),post=.5)
 WL=lambda x0,x1,**k:{'father':dict(W((x0+1.7,-4.6),(x1+1.7,-4.6),'warm',z=G,look='boy',hold=[('umbr','R','main',(0,0,0),1.1)],p=A_(aR=(.85,-.8,7.5),aL=(-1.9,.1,4.0),kL='grip'))),'boy':dict(W((x0-1.9,-4.9),(x1-1.9,-4.9),'happy',z=G,look='father',p=dict(aR=(1.55,.0,4.2),kR='relax')))}

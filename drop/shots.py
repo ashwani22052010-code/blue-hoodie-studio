@@ -74,7 +74,7 @@ B('c06',('',town(K(4.2,(3.9,8.6,1.2),az=-20,h=.6,move='push',rel=0,lens=40),dict
 TIE=lambda f='determined',**k:F0((9.7,8.2),1.0,2.0-PI_*.5+.1,f,**{**dict(dz=.0,look=(7.4,8.8,6),p=dict(aL=(-.55,-1.95,5.2),aR=(.5,-1.95,5.0),kL='pinch',kR='pinch')),**k})
 BP_=lambda f='surprised',**k:F0((7.1,8.9),1.0,.35,f,sc=.9,k=2,**{**dict(dz=0.,look='father'),**k})
 B('c07',('',town(KA((-2,-6,5),(0,-4,5),(7.6,9,6),None,28),dict(father=dict(F0((10.6,8.4),1.4,-1.3,'panicked',dz=-.2,look='boy',p=dict(aL=(-.6,-2.0,5.6),aR=(.6,-2.0,5.6)))),boy=BP_('confused')),livefx=[RF_(),scarf_([(9.2,8.0,6.6),(8.4,7.6,5.8),(7.2,7.8,5.2)],.36,.2,20)],**RD)),
- ('One knot',town(KA((3.6,1.0,5.8),(4.0,1.6,5.6),(7.7,8.8,5.0),None,34),dict(boy=BP_(),father=TIE()),livefx=[RF_(),belt_('boy',3.05,knots=lambda q:min(3,1+int(q*3)))],**RD)),
+ ('One knot',town(KA((3.2,-1.4,6.6),(3.6,-.8,6.4),(7.8,8.8,5.8),None,32),dict(boy=BP_(),father=TIE()),livefx=[RF_(),belt_('boy',3.05,knots=lambda q:min(3,1+int(q*3)))],**RD)),
  ('Three',town(K(3.2,(7.0,8.0,4.2),az=-16,h=.1,move='push',rel=0,lens=48),dict(boy=BP_()),livefx=[RF_(),belt_('boy',3.05)],ok='CUT NONE HIDE SMALL AWAY',**RD)),post=.45)
 B('c08',('',town(KA((13.6,1.6,7.4),(13.0,2.2,7.8),(9.4,8.8,6.6),None,34),dict(boy=BP_(),father=TIE('worried')),livefx=[RF_(),belt_('boy',3.05)],**RD)),
  ('he needed both',town(K('mcu','boy',az=30,h=.3,move='push',lens=40),dict(boy=BP_('scared',look=(11,7,9))),livefx=[RF_(),belt_('boy',3.05)],**RD)),post=.95)

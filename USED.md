@@ -12,6 +12,7 @@
 | door | **desert camp (day, night), snow station (night), tea terraces above the clouds, a sitting room with a fire**; again: bedroom (`den`, the door stands in it) |
 | wait | **space station, Walter's kitchen (a thousand jars), penguins' ice, inside a volcano, the snowy railway line in a storm with a steam train, the sitting room without Grandma (cold)**; again: everything behind the red door (it is the same story made long), home, bedroom, the old cinema |
 | hear | **the family's front hall (day, evening, night, storm), the river with a stone bridge and an old mill (day, gold), the same in the flood, under the roof of the mill, the zoo, the market street at 3 at night**; again: market street, bedroom, classroom, city bus (the story needed them) |
+| drop | **the town square with the clock and bell tower (day, gold, storm), the lost property office, the town from above between clouds, inside a thunder cloud**; again: above the clouds, own house front with garden, living room and kitchen, front hall, market street in the rain, school yard, classroom, bedroom |
 
 In the reference clips (never build these): alpine games with a climbing wall and a water course, cable car, sports track, autumn avenue, flea market, bathroom and staircase of a town house, school bus with a destination board, container port, boardroom, manor study, limousine, street of hat shops, school toilets.
 
