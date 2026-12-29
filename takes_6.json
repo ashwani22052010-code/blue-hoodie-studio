@@ -1,0 +1,30 @@
+{
+"b01": {
+"score": 0.87,
+"match": 0.87,
+"f0": 138,
+"dur": 4.0,
+"heard": " So here's how it works.  At 4.43 there's a bell.  You have one minute."
+},
+"d01": {
+"score": 0.92,
+"match": 0.92,
+"f0": 136,
+"dur": 7.36,
+"heard": " So every day at 4 44, you do one thing.  You take an umbrella to the window, you open it and you let it go."
+},
+"f06": {
+"score": 0.73,
+"match": 0.73,
+"f0": 144,
+"dur": 4.0,
+"heard": " 412 days, she says. It's long enough now."
+},
+"h10": {
+"score": 0.99,
+"match": 1.0,
+"f0": 130,
+"dur": 1.76,
+"heard": " And then, there's a hand."
+}
+}
