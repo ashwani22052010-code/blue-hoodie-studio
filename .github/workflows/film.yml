@@ -132,7 +132,7 @@ jobs:
           FILM=${{ needs.plan.outputs.film }} python studio/join.py clips "$N.mp4"
       - name: put it under Releases
         run: |
-          gh release view "$N" >/dev/null 2>&1 || gh release create "$N" --target "$GITHUB_SHA" --title "$N" --notes "Full film. Download the .mp4 below."
+          gh release view "$N" >/dev/null 2>&1 || gh release create "$N" --target main --title "$N" --notes "Full film. Download the .mp4 below."
           gh release upload "$N" "$N.mp4" --clobber
           if [ -f "${{ needs.plan.outputs.film }}/thumb.jpg" ]; then cp "${{ needs.plan.outputs.film }}/thumb.jpg" "$N-thumbnail.jpg"; gh release upload "$N" "$N-thumbnail.jpg" --clobber; fi
       - name: small check copy
