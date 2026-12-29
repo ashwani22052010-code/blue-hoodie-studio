@@ -1,5 +1,5 @@
 """Instruments (FluidR3), foley and mixing for any film. A film's sound.py does: from soundkit import *; writes notes and noises; finish(...)"""
-import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import film; from film import F,V,WHO,dur
+import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from narrator import narr; import film; from film import F,V,WHO,dur
 import shots,numpy as np,soundfile as sf,mido,subprocess,math; from shots import SHOTS,MARK,END
 from scipy.signal import butter,sosfilt,fftconvolve
 os.chdir(F); START=0; SR=48000; NN=int((END+1)*SR); rng=np.random.default_rng(5); fin=lambda i:V[i]+dur(i)
@@ -77,7 +77,8 @@ vo=np.zeros((NN,2)); act=np.zeros(NN)
 def rv(d,dec,sd): r=np.random.default_rng(sd); t=tt(d); return np.stack([lp(r.standard_normal(len(t)),4600)*np.exp(-t/dec) for _ in(0,1)],1)
 room,hall,dream=rv(.4,.07,1),rv(1.0,.22,2),rv(2.2,.6,3)
 def speak(x,t,who,rev=None,g=1.):
-    x=hp(x,80 if who=='n' else 130); x=x*g; x=x+.25*bp(x,2500,6000,1); x=np.tanh(x*1.5)/1.5; st=np.stack([x,x],1); imp,w=rev or ((room,.03) if who=='n' else (hall,.12)); wet=np.stack([fftconvolve(x,imp[:,c]) for c in(0,1)],1); wet*=w*np.sqrt((x**2).mean())/np.sqrt((wet**2).mean()+1e-9)*2; i=int(t*SR); n=min(len(wet),NN-i); vo[i:i+n]+=wet[:n]; n=min(len(st),NN-i); vo[i:i+n]+=st[:n]; act[i:i+n]=1
+    # 'n' and 'e' (English) are the narrator: full, close voice, only a breath of room. Until 2026-12-29 'e' was cut below 130 Hz and stood in a hall
+    nar=who in('n','e'); x=narr(x)*g if nar else hp(x,130)*g; x=x if nar else x+.25*bp(x,2500,6000,1); x=np.tanh(x*1.5)/1.5; st=np.stack([x,x],1); imp,w=rev or ((room,.02) if nar else (hall,.12)); wet=np.stack([fftconvolve(x,imp[:,c]) for c in(0,1)],1); wet*=w*np.sqrt((x**2).mean())/np.sqrt((wet**2).mean()+1e-9)*2; i=int(t*SR); n=min(len(wet),NN-i); vo[i:i+n]+=wet[:n]; n=min(len(st),NN-i); vo[i:i+n]+=st[:n]; act[i:i+n]=1
 # ------------------------------------------------ the air of places. lead: the sound of the next place comes a little before its picture
 def mask(f,lead=.0):
     m=np.zeros(NN,'f4')
@@ -112,7 +113,7 @@ def flames(t,d,g=.2):
 def foghorn(t,d=2.2,g=.3): u=tt(d); put(fx,(np.sin(2*np.pi*98*u)+.6*np.sin(2*np.pi*147*u)+.35*np.sin(2*np.pi*196*u)+.2*np.sin(2*np.pi*294*u))*np.minimum(1,np.minimum(u*3,(d-u)*2.2)),t,g)
 def finish(music,level=.034,spec={},gain={},curve=((0,1),),extraduck=(),voice0=None):
     """voices, ducking, mix, loudness; writes <film>/track.m4a"""
-    for id,t in V.items(): x,_=sf.read(f'audio/{id}.wav'); w=WHO[id]; speak(x,t,w,spec.get(id),gain.get(id,1.02 if w=='n' else 1.08))
+    for id,t in V.items(): x,_=sf.read(f'audio/{id}.wav'); w=WHO[id]; speak(x,t,w,spec.get(id),gain.get(id,1.02 if w in('n','e') else 1.08))
     s_=int(.16*SR); smv=np.clip(fftconvolve(act,np.ones(s_)/s_,'same'),0,1); duck=1-.56*smv; quiet=act<.5; music=music*(level/np.sqrt((music[quiet]**2).mean())); T_=np.arange(NN)/SR; lv=np.interp(T_,[p[0] for p in curve],[p[1] for p in curve]); mus=music*(duck*lv)[:,None]; fxm=fx*.40*(1-.32*smv)[:,None]; am=amb*2.2; xd=np.ones(NN)
     for i in extraduck: xd[int(max(0,V[i]-.06)*SR):int((fin(i)+.05)*SR)]=.45
     xd=fftconvolve(xd,np.ones(2400)/2400,'same')[:,None]; mix=vo+mus*xd+fxm*np.sqrt(xd)+am; e=int(END*SR); mix=mix[:e]; f=int(1.1*SR); mix[-f:]*=np.linspace(1,0,f)[:,None]**1.4
