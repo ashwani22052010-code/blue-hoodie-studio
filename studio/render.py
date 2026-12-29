@@ -64,7 +64,7 @@ def job_lib(k,n,ids=None):
         T=Stage(E,st); [photos.one(T,E,*c) for c in dict.fromkeys((s['set'],s['su'],s['mood']) for s in L if s['set']==st) if c in gone and not photos.have(*c)]; R=fast.Fast(T,RW,RH); SETS[st][1](T.W,'day'); print('STAGE',st,round(time.time()-t0),flush=True)
         for s in L:
             if s['set']!=st: continue
-            R.shot(s,[photos.name(st,s['su'],s['mood'],j) for j in range(len(T.qs(s)))]); fast_shot(R,s,f"{SEG}/{s['i']:03d}.mp4"); print('SHOT',s['i'],s['line'],round((s['t1']-s['t0'])*24),round(time.time()-t0),flush=True)
+            R.shot(s,[photos.name(st,s['su'],s['mood'],j) for j in range(len(T.qs(s)))]); fast_shot(R,s,f"{SEG}/{s['i']:03d}.mp4"); open(f"{SEG}/done_{s['i']:03d}",'w').close(); print('SHOT',s['i'],s['line'],round((s['t1']-s['t0'])*24),round(time.time()-t0),flush=True)
         R.c.release()
     print('JOBDONE',k,flush=True)
 def fast_shot(R,s,out):
@@ -88,5 +88,9 @@ if __name__=='__main__':
     m=sys.argv[1]
     if m=='job': (job_lib if hasattr(shots,'CAMS') else job)(*map(int,sys.argv[2].split('/')),[int(x) for x in sys.argv[3].split(',')] if len(sys.argv)>3 else None)
     if m=='enc': encode(int(sys.argv[2]))
+    if m=='missing':      # missing <folder>: the shots of this order that no machine has finished (no done_<shot> there), as a list of lists for up to 20 machines
+        import json; D=sys.argv[2]; L=[s for s in MINE if not s.get('card') and not os.path.exists(f"{D}/done_{s['i']:03d}")]; c_=lambda s:20+(s['t1']-s['t0'])*24*(1+.5*len(s['cast'])+.25*len(s.get('livefx',[]))); n=min(20,len(L)); B_=[[0.,[]] for _ in range(n)]
+        for s in sorted(L,key=c_,reverse=True): b=min(B_,key=lambda b:b[0]); b[0]+=c_(s); b[1].append(s['i'])
+        print('MISSING',json.dumps([' '.join(map(str,sorted(b[1]))) for b in B_]),flush=True)
     if m=='jobs': J=jobs(int(sys.argv[2])); print(len(J),[c for c,_ in J])
     if m=='quick': os.makedirs('/tmp/q',exist_ok=True); quick(list(dict.fromkeys(s['set'] for s in SHOTS if s['set']!='card')) if sys.argv[2]=='all' else sys.argv[2].split(','),[float(x) for x in (sys.argv[3] if len(sys.argv)>3 else '.6').split(',')],[int(x) for x in sys.argv[4].split(',')] if len(sys.argv)>4 else None)

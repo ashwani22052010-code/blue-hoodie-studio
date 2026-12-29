@@ -7,13 +7,13 @@ permissions: { contents: write, actions: read }
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: { m: '${{ steps.p.outputs.m }}', n: '${{ steps.p.outputs.n }}', from: '${{ steps.p.outputs.from }}', name: '${{ steps.p.outputs.name }}', film: '${{ steps.p.outputs.film }}', part: '${{ steps.p.outputs.part }}', also: '${{ steps.p.outputs.also }}', photos: '${{ steps.p.outputs.photos }}', width: '${{ steps.p.outputs.width }}', check: '${{ steps.p.outputs.check }}' }
+    outputs: { m: '${{ steps.p.outputs.m }}', n: '${{ steps.p.outputs.n }}', from: '${{ steps.p.outputs.from }}', name: '${{ steps.p.outputs.name }}', only: '${{ steps.p.outputs.only }}', film: '${{ steps.p.outputs.film }}', part: '${{ steps.p.outputs.part }}', also: '${{ steps.p.outputs.also }}', photos: '${{ steps.p.outputs.photos }}', width: '${{ steps.p.outputs.width }}', check: '${{ steps.p.outputs.check }}' }
     steps:
       - uses: actions/checkout@v4
       - id: p
         run: |
           g() { grep "^$1=" go/render.txt | cut -d= -f2; }
-          w=$(g width); echo "width=${w:-2560}" >> $GITHUB_OUTPUT; n=$(g n); only=$(g only); for k in n from name film part also photos check; do echo "$k=$(g $k)" >> $GITHUB_OUTPUT; done
+          w=$(g width); echo "width=${w:-2560}" >> $GITHUB_OUTPUT; n=$(g n); only=$(g only); for k in n only from name film part also photos check; do echo "$k=$(g $k)" >> $GITHUB_OUTPUT; done
           [ -n "$(g check)" ] || echo "check=1" >> $GITHUB_OUTPUT      # always checked; only check=0 switches it off
           if [ "$only" = none ]; then echo "m=[]"; elif [ -n "$only" ]; then echo "m=[$only]"; else echo "m=[$(seq -s, 0 $((n-1)))]"; fi >> $GITHUB_OUTPUT
           if [ "$(g part)" != silent ] && [ "$(g part)" != voiced ] && [ "$(g name)" != none ]; then test -f "$(g film)/track.m4a"; fi
@@ -37,7 +37,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.m != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 355
+    timeout-minutes: 150
     strategy: { fail-fast: false, max-parallel: 20, matrix: { i: '${{ fromJSON(needs.plan.outputs.m) }}' } }
     steps:
       - uses: actions/checkout@v4
@@ -51,17 +51,63 @@ jobs:
         run: |
           mkdir -p ${{ needs.plan.outputs.film }}/photos; for id in $(echo ${{ needs.plan.outputs.photos }} | tr ',' ' '); do until [ "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$id --jq .status)" = completed ]; do sleep 10; done; for t in 1 2 3; do gh run download $id -D pp && break; sleep 15; done; find pp -name '*.jpg' -exec cp {} ${{ needs.plan.outputs.film }}/photos/ \;; rm -rf pp; done; ls ${{ needs.plan.outputs.film }}/photos | wc -l
       - name: render
-        timeout-minutes: 335      # then what is finished is kept: the rest is made with part=list also=<shots> from=<this run>
+        timeout-minutes: 100      # a slow machine is stopped, what it has finished is kept, the job 'again' gives the rest to fresh machines
         env: { WIDTH: '${{ needs.plan.outputs.width }}' }
         run: |
           set -o pipefail
           PART=${{ needs.plan.outputs.part }} ALSO=${{ needs.plan.outputs.also }} FILM=${{ needs.plan.outputs.film }} python studio/render.py job ${{ matrix.i }}/${{ needs.plan.outputs.n }} 2>&1 | grep -E '^(PL|SHOT|STAGE|REDO|JOB|Trace|  File|[A-Za-z]*Error)'
       - if: ${{ !cancelled() }}
+        run: cd ${{ needs.plan.outputs.film }}/seg && for f in *.mp4; do [ -f "done_${f%.mp4}" ] || rm -f "$f"; done; ls | wc -l      # half a clip is no clip
+      - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
-        with: { name: 'seg-${{ matrix.i }}', path: '${{ needs.plan.outputs.film }}/seg/*.mp4', if-no-files-found: warn, retention-days: 7, compression-level: 0, overwrite: true }
+        with: { name: 'seg-${{ matrix.i }}', path: '${{ needs.plan.outputs.film }}/seg/*', if-no-files-found: warn, retention-days: 7, compression-level: 0, overwrite: true }
+  rest:      # which shots are still missing?
+    needs: [plan, r]
+    if: ${{ !cancelled() && needs.plan.outputs.m != '[]' && needs.plan.outputs.only == '' && needs.plan.outputs.photos != '' && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs: { m: '${{ steps.l.outputs.m }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: bash .github/install.sh
+      - uses: actions/download-artifact@v4
+        with: { path: got, merge-multiple: true, pattern: 'seg-*' }
+        continue-on-error: true
+      - id: l
+        env: { ONLY: '${{ needs.plan.outputs.m }}' }
+        run: |
+          mkdir -p got; M=$(PART=${{ needs.plan.outputs.part }} ALSO=${{ needs.plan.outputs.also }} FILM=${{ needs.plan.outputs.film }} python studio/render.py missing got 2>/dev/null | grep '^MISSING' | cut -d' ' -f2-); echo "missing: $M"; [ -n "$M" ]; echo "m=$M" >> $GITHUB_OUTPUT
+  again:      # fresh machines make what is missing
+    needs: [plan, rest]
+    if: ${{ !cancelled() && needs.rest.result == 'success' && needs.rest.outputs.m != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { i: '${{ fromJSON(needs.rest.outputs.m) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: install
+        run: bash .github/install.sh
+      - name: photographs of the rooms
+        if: needs.plan.outputs.photos != ''
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir -p ${{ needs.plan.outputs.film }}/photos; for id in $(echo ${{ needs.plan.outputs.photos }} | tr ',' ' '); do until [ "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$id --jq .status)" = completed ]; do sleep 10; done; for t in 1 2 3; do gh run download $id -D pp && break; sleep 15; done; find pp -name '*.jpg' -exec cp {} ${{ needs.plan.outputs.film }}/photos/ \;; rm -rf pp; done; ls ${{ needs.plan.outputs.film }}/photos | wc -l
+      - name: render
+        env: { WIDTH: '${{ needs.plan.outputs.width }}' }
+        run: |
+          set -o pipefail
+          PART=list ALSO=$(echo "${{ matrix.i }}" | tr ' ' ',') FILM=${{ needs.plan.outputs.film }} python studio/render.py job 0/1 2>&1 | grep -E '^(PL|SHOT|STAGE|REDO|JOB|Trace|  File|[A-Za-z]*Error)'
+      - id: nm
+        run: echo "n=$(echo '${{ matrix.i }}' | cut -d' ' -f1)" >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with: { name: 'again-${{ steps.nm.outputs.n }}', path: '${{ needs.plan.outputs.film }}/seg/*', if-no-files-found: error, retention-days: 7, compression-level: 0, overwrite: true }
   film:
-    needs: [plan, r, check]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.part != 'silent' && needs.plan.outputs.part != 'voiced' && needs.plan.outputs.name != 'none' && needs.r.result != 'failure' && needs.check.result != 'failure' }}
+    needs: [plan, r, rest, again, check]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.part != 'silent' && needs.plan.outputs.part != 'voiced' && needs.plan.outputs.name != 'none' && (needs.rest.result == 'success' || needs.r.result != 'failure') && needs.again.result != 'failure' && needs.check.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env: { GH_TOKEN: '${{ github.token }}', N: '${{ needs.plan.outputs.name }}', FROM: '${{ needs.plan.outputs.from }}', WIDTH: '${{ needs.plan.outputs.width }}' }
