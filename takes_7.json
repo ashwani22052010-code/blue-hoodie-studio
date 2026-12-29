@@ -1,0 +1,30 @@
+{
+"b02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 153,
+"dur": 6.24,
+"heard": " Pans on the hooks, cats in the basket, babies in the net, and every cow gets a string."
+},
+"d02": {
+"score": 0.99,
+"match": 1.0,
+"f0": 131,
+"dur": 1.92,
+"heard": " in case it's raining up there."
+},
+"g01": {
+"score": 0.43,
+"match": 0.43,
+"f0": 161,
+"dur": 1.92,
+"heard": " 444. Click."
+},
+"i01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 135,
+"dur": 6.08,
+"heard": " Nine minutes, there's no time to cry, he sews in the last umbrella, a yellow one, with a duck."
+}
+}
