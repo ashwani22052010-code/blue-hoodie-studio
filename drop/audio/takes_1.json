@@ -1,0 +1,37 @@
+{
+"a02": {
+"score": 0.94,
+"match": 1.0,
+"f0": 112,
+"dur": 6.24,
+"heard": " Your soup leaves the plate, your cow leaves the field,  and your grandma leaves the sofa and keeps on knitting."
+},
+"c06": {
+"score": 0.98,
+"match": 1.0,
+"f0": 127,
+"dur": 4.0,
+"heard": " Your shoes left the ground.  You laughed.  Your dad didn't."
+},
+"f01": {
+"score": 0.91,
+"match": 0.92,
+"f0": 129,
+"dur": 5.76,
+"heard": " Friday, 440, the sky is black, everybody stays inside, says the mayor."
+},
+"h05": {
+"score": 0.98,
+"match": 1.0,
+"f0": 172,
+"dur": 6.72,
+"heard": " He stretches out his hand.  You stretch out yours, and there's nothing in between.  Just one arm's length."
+},
+"j03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 140,
+"dur": 8.96,
+"heard": " And when it rains, you don't run anymore.  You walk home, slowly.  You and your dad.  And he only ever uses one hand for the umbrella."
+}
+}

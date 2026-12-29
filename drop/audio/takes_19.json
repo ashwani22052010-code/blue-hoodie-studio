@@ -1,0 +1,30 @@
+{
+"c04": {
+"score": 0.97,
+"match": 0.97,
+"f0": 130,
+"dur": 5.12,
+"heard": " You are walking home in the rain.  You, your dad, and a big red umbrella."
+},
+"e07": {
+"score": 0.96,
+"match": 1.0,
+"f0": 182,
+"dur": 6.56,
+"heard": " He's been counting umbrellas.  He gets them, all of them.  He's alive, he's building something  and he needs one more."
+},
+"h03": {
+"score": 0.96,
+"match": 1.0,
+"f0": 183,
+"dur": 1.76,
+"heard": " You've grown, he says."
+},
+"j01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 143,
+"dur": 5.28,
+"heard": " Gravity stays on now, the soup stays on the plate, and maths is still terrible."
+}
+}

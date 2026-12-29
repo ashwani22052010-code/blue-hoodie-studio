@@ -4,7 +4,7 @@ from kit import *
 MUM=lambda at,z,**k:{'mother':F0(at,z,**k)}
 # ================================================================ a
 B('a01',('',sq(CLOCK(),{},**Q3)),
- ('at four forty-four',sq(KA((-8,-25,3.4),(-4,-25,4.0),(1,4,6),None,23),{**crowd(['aunty0','uncle0','stu2','worker','aunty1','lover','kidA','stiff'],(-22,18,-9,-3),8,0.,1.,D=3)},**Q3)),
+ ('at four forty-four',sq(KA((-8,-25,3.4),(-4,-25,4.0),(1,4,6),None,23),{**{k:dict(W(a,b,f)) for k,a,b,f in(('aunty0',(-9,-8),(-3,-9),'gentle'),('uncle0',(9,-6),(2,-7),'neutral'),('kidA',(-2,-14),(4,-13),'happy'),('worker',(13,-1),(9,-6),'neutral'))},'lover':P((-7,-2),.3,'happy',bg=1)},**Q3)),
  ('gravity just',sq(KA((-5,-25,4.6),(-5,-26,9.0),(0,4,8),(0,6,13),20),floaters(3,8,(1.2,3.2),(-15,17,-9,3),dz=11,fs=('amazed','surprised','laughing')),livefx=[tumble_([(n,x,y,.8+i*.25,s) for i,(n,x,y,z,s) in enumerate(STUFF)],up=3.2)],**Q4)),post=.35)
 SOUP=[('soupball',-10.6+.75*math.cos(i*1.9),-.6+.6*math.sin(i*2.3),6.0+.45*i,.8+.12*(i%3)) for i in range(7)]
 B('a02',('',home(KA((-5.4,-6.6,6.6),(-6.0,-5.4,6.9),(-10.6,0,6.7),None,31),dict(sister=F0((-13.4,.6),2.3,.9,'excited',dz=.6,look=(-10.6,-.6,7))),livefx=[tumble_(SOUP,up=.5),tumble_([('plate',-9.4,.6,5.2,1.),('plate',-12.0,-1.,5.6,1.)],up=.4)],clock=(16,44),alone=1)),
@@ -27,7 +27,7 @@ B('b01',('',sq(K('ms','boy',az=20,h=.1,move='push',lens=32,k=1.12,dz=.6),dict(bo
  ('You have one',sq(KA((22,-22,3.6),(16,-21,3.6),(-2,0,5.4),None,24),{k:dict(W(a,b,'panicked',mv='run')) for k,a,b in(('aunty1',(-14,-8),(-3,-9)),('uncle0',(8,-10),(-3,-12)),('kidA',(-4,-14),(6,-13)),('stu2',(14,-6),(4,-4)),('worker',(-9,-2),(-16,-5)))},**Q3)),post=.35)
 B('b02',('',home(K('ms','mother',az=10,h=.2,move='push',lens=34),dict(mother=P((-6.6,4.2),.3,'determined',look=(-4,2,8),hold=[('pan','R','main',(0,0,0),1.)],p=A_(aR=(1.1,-1.1,7.0),aL=(-1.0,-.8,4.8)),beat=[(.4,dict(aR=(1.2,-.8,7.9)))])),clock=(16,43),alone=1)),
  ('Cats in',foy(K(3.4,(-1.0,1.2,2.2),az=-10,h=.4,move='push',rel=0,lens=42),{},livefx=[hdoor_(0),put('basketb',(-1.0,1.0),.1,(0,0,0),1.7),cat_('madam',(-1.0,1.1),S__,z=1.0,look='cam',f='angry',talk=(.4,.9))],mood='day',clock=(16,43),alone=1)),
- ('Babies in',lane(K('ms','lass',az=-14,h=.3,move='push',lens=34),dict(lass=P((-9,2.4),.2,'happy',look=(-7.4,-.4,6)),tiny=F0((-6.9,-.6),4.4,.1,'excited',dz=.5,k=2)),livefx=[string_((-8.2,1.4,5.0),(-7.2,-.3,5.2),.2)],alone=1)),
+ ('Babies in',lane(K('ms','lass',az=-14,h=.3,move='push',lens=34),dict(lass=P((-9,2.4),.2,'happy',look=(-7.4,-.4,6)),babe=F0((-6.9,-.6),4.4,.1,'excited',dz=.5,k=2)),livefx=[string_((-8.2,1.4,5.0),(-7.2,-.3,5.2),.2)],alone=1)),
  ('And every cow',yard(KA((-13,-15,5),(-12,-14.4,5),(1,0,4.6),None,25),dict(worker=P((-2.4,-2.6),.8,'concentrating',look=(1,0,4),p=A_(cp=.2,aL=(-.4,-1.7,4.6),aR=(.6,-1.8,4.8),kL='pinch',kR='pinch'))),livefx=[cow_('cow1',(2.6,1.0),-2.2,look='cam',f='tired'),cow_('cow4',(11,6),-2.0,look='cam'),cow_('cow2',(-12,9),-.9,look=(0,-2,4)),string_((-2.0,-3.2,4.4),(1.0,-.6,4.0),.4),string_((11,2,0),(9.6,4.6,4),.3)],alone=1)),post=.4)
 B('b03',('',sq(K('cu','boy',az=-8,h=-.2,move='still',lens=44),dict(boy=P((-6,-12),.0,'scared',look=(2,-20,12))),**Q3)),
  ('And the whole',sq(KA((-10,-27,2.8),(-8,-28,8),(0,2,6),(0,8,14),21),floaters(12,10,(.6,2.6),(-17,17,-10,6),dz=12),livefx=[tumble_([(n,x,y,.7+.2*i,s) for i,(n,x,y,z,s) in enumerate(STUFF)],up=3.6),tumble_([('pianog',*PIANO,.4,1.)],up=2.6,spin=.12)],**Q4)),post=.45)
@@ -47,7 +47,7 @@ B('b08',('',sq(KA((-5,15,34),(-4,16,35),(0,34,39.5),None,34),{},livefx=[BELL,bir
 B('b09',('',sq(K('cu','uncle0',az=-14,h=.6,move='push',lens=42),dict(uncle0=P((-2,-8),.2,'nervous',z=.9,look=(4,-12,20))),livefx=[put('matt',(-1,-7.4),0.,(0,0,8),1.)],**Q5)),
  ('The hats come',sq(KA((-11,-23,2.4),(-10,-22.6,2.4),(2,-2,5),None,23),{k:P(a,r,'scared',look=(a[0],a[1]-6,14),p=A_(cp=.3,aL=(-.7,-.5,8.0),aR=(.7,-.5,8.0),kL='flat',kR='flat')) for k,a,r in(('aunty1',(6,-10),-.2),('kidA',(-4,-12),.3),('stu2',(12,-8),0.))},livefx=[tumble_([('hat%d'%(i%6),-14+i*3.1,-12+(i*7)%13,9+(i*5)%9,1.15) for i in range(11)],fall=.0,g=26)],**Q5)),
  ('The cows come',sq(KA((-13,-20,3.0),(-12,-19.4,3.0),(-1,-3,5),None,24),{},livefx=[cow_('cow0',(-3,-5),.6,z=lambda q:max(0,13-34*q*q)+(0 if q<.62 else .5*abs(math.sin((q-.62)*14))*math.exp(-5*(q-.62))),look='cam',f='shocked'),cow_('cow3',(8,0),2.6,z=lambda q:max(0,18-34*q*q),look='cam',f='tired'),fx.dustcloud((-3,-5,.3),.9,1.6,'#D9C4A0')],**Q5)),
- ('Mister Bell',sq(KA((13.8,-17.6,3.6),(14.4,-16.6,3.8),(19.4,-3,6),None,24),dict(bellm=P((17.0,-9.6),2.7,'unimpressed',look=(20,-3,9),p=A_(aL=(-1.1,-.4,4.2),aR=(1.1,-.4,4.2)))),livefx=[tumble_([('pianog',*PIANO,17,1.)],fall=.25,spin=.06,g=34),fx.dustcloud((20,-4,.4),1.2,2.4,'#D9C4A0')],**Q5)),
+ ('Mister Bell',sq(KA((13.8,-17.6,3.6),(14.4,-16.6,3.8),(19.4,-3,6),None,24),dict(bellm=P((14.2,-9.8),2.6,'unimpressed',look=(20,-3,9),p=A_(aL=(-1.1,-.4,4.2),aR=(1.1,-.4,4.2)))),livefx=[tumble_([('pianog',*PIANO,17,1.)],fall=.25,spin=.06,g=34),fx.dustcloud((20,-4,.4),1.2,2.4,'#D9C4A0')],**Q5)),
  ('He still hasn',sq(K('mcu','bellm',az=-20,h=.0,move='push',lens=42),dict(bellm=P((17.0,-9.6),.1,'embarrassed',look=(15,-17,6),p=A_(aL=(-1.3,-1.2,5.4),aR=(1.3,-1.2,5.4),kL='open',kR='open',dL=(-.6,-.6,.4),dR=(.6,-.6,.4)))),livefx=[put('pianog',PIANO,0.,(0,0,24),1.)],**Q5)),post=.5)
 B('b10',('',yard(K('ms','stiff',az=-10,h=.0,move='push',lens=34),dict(stiff=P((-3,-4),.1,'bored',look=(1,-12,7),p=A_(aR=(.8,-1.2,5.6),kR='fist',aL=(-1.1,-.4,4.2)))),livefx=[string_((-2.2,-5.0,5.7),(4,1,18),-.3)],alone=1)),
  ("hasn't subscribed",yard(KA((-8,-12,3),(-7.6,-12,3.4),(5,3,15),None,27),{},livefx=[cow_('cow1',(4.6,3),-.9,z=lambda q:12+1.5*q,look='cam',f='shocked',talk=(.3,.9)),string_((-2,-5,5),lambda q:(4,1.4,15+1.5*q),-.2)],alone=1)),post=.5)
@@ -61,7 +61,7 @@ B('c02',('',home(KA((-1.2,-6.6,4.2),(-.2,-5.8,3.9),(3.6,1.0,3.4),None,32),UT(),l
  ('And you hold',home(K('mcu','boy',az=14,h=-.1,move='push',lens=40),UT('worried',shake=.5),livefx=[KT,BO],clock=(16,47),alone=1,ok='HIDE')),post=.5)
 B('c03',('',home(K('cu','boy',az=6,h=.0,move='push',lens=46,amt=.4),UT('nostalgic'),livefx=[KT],clock=(16,48),alone=1,ok='HIDE')),
  ('There was no bell',town(KA((-22,-14,9),(-16,-13.4,7),(4,8,6),None,24),{},livefx=[RAINF(-4,0,260)],**RD)),post=.6)
-WK=lambda x0,x1,**k:{'father':dict(W((x0+1.5,10.4),(x1+1.5,10.4),'happy',z=G,look=(x1-2,9,6),hold=[('umbr','R','main',(0,0,0),1.1)],p=dict(aR=(.55,-1.0,6.4)))),'boy':dict(W((x0-1.6,10.2),(x1-1.6,10.2),'happy',z=G,look='father'),sc=.9)}
+WK=lambda x0,x1,**k:{'father':dict(W((x0+1.5,10.4),(x1+1.5,10.4),'happy',z=G,look=(x1-2,9,6),hold=[('umbr','R','main',(0,0,0),1.1)],p=A_(aR=(.85,-.8,7.5),aL=(-1.2,-.3,4.1)))),'boy':dict(W((x0-1.6,10.2),(x1-1.6,10.2),'happy',z=G,look='father'),sc=.9)}
 B('c04',('',town(K('mws',('boy','father'),az=-6,h=.0,move='follow',lens=30,rel=0),WK(-5.6,.6),livefx=[RAINF(-6,6,230)],**RD)),
  ('and a big red',town(KA((-1,-4.4,3.0),(0,-4.0,3.2),(4.0,10.2,7.4),None,28),WK(-.4,3.4),livefx=[RAINF(3,6,230)],**RD)),post=.5)
 RF_=lambda on=-9.,fall=None,n=270:rainstop_((6,5),n,14,12,on=on)

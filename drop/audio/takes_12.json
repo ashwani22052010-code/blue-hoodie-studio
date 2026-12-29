@@ -1,0 +1,30 @@
+{
+"b07": {
+"score": 0.91,
+"match": 1.0,
+"f0": 0,
+"dur": 2.88,
+"heard": " And nobody, nobody talks about the toilets."
+},
+"d07": {
+"score": 1.0,
+"match": 1.0,
+"f0": 153,
+"dur": 9.12,
+"heard": " And your grandma knits?  She's been knitting since that day.  The same red scarf.  It's longer than the house now.  And nobody dares to ask."
+},
+"g06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 165,
+"dur": 4.16,
+"heard": " Three minutes, clouds, four minutes.  You can't see your own hands anymore."
+},
+"i06": {
+"score": 0.87,
+"match": 0.88,
+"f0": 129,
+"dur": 7.68,
+"heard": " and you fall.  You fall and you scream and he holds you.  And then, 412 umbrellas open.  All at once."
+}
+}

@@ -1,0 +1,30 @@
+{
+"b03": {
+"score": 0.98,
+"match": 1.0,
+"f0": 127,
+"dur": 2.88,
+"heard": " and then, click, and the whole town lets go."
+},
+"d03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 147,
+"dur": 4.64,
+"heard": " Your sister thinks you're strange.  The lost property office thinks you're a thief."
+},
+"g02": {
+"score": 1.0,
+"match": 1.0,
+"f0": 164,
+"dur": 3.04,
+"heard": " and you jump. For the first time in your life, you jump."
+},
+"i02": {
+"score": 0.99,
+"match": 1.0,
+"f0": 129,
+"dur": 8.0,
+"heard": " He ties you to his chest.  One knot, two knots.  And that's all.  This time, he says, I'm keeping one hand for you."
+}
+}

@@ -1,0 +1,37 @@
+{
+"a04": {
+"score": 0.9,
+"match": 0.91,
+"f0": 128,
+"dur": 4.16,
+"heard": " and in Minot 11, everything that's still up there comes down."
+},
+"c08": {
+"score": 0.97,
+"match": 1.0,
+"f0": 122,
+"dur": 3.04,
+"heard": " and for the third knot, he needed both hands."
+},
+"f03": {
+"score": 1.0,
+"match": 1.0,
+"f0": 136,
+"dur": 7.84,
+"heard": " There's just one umbrella left in the whole town.  It's yellow.  It has a duck on it.  It belongs to your little sister.  I want it back, she says."
+},
+"h07": {
+"score": 0.95,
+"match": 1.0,
+"f0": 115,
+"dur": 5.44,
+"heard": " You look down at the knots.  Don't, says your dad.  Don't you dare."
+},
+"j05": {
+"score": 0.94,
+"match": 1.0,
+"f0": 112,
+"dur": 3.84,
+"heard": " so that you could see me,\" he said, for as long as possible."
+}
+}

@@ -1,0 +1,30 @@
+{
+"b08": {
+"score": 0.85,
+"match": 0.85,
+"f0": 147,
+"dur": 5.44,
+"heard": " At 4.53, the bell rings again.  You find a mattress, fast."
+},
+"e01": {
+"score": 1.0,
+"match": 1.0,
+"f0": 141,
+"dur": 9.44,
+"heard": " Then on a Thursday, the mayor climbs onto a box.  We've repaired it, he says.  Tomorrow is the last time.  After that, gravity stays on.  Forever."
+},
+"g07": {
+"score": 0.92,
+"match": 1.0,
+"f0": 106,
+"dur": 4.48,
+"heard": " and then it gets quiet and it gets bright  and you come out on the other side."
+},
+"i07": {
+"score": 0.98,
+"match": 0.98,
+"f0": 134,
+"dur": 6.88,
+"heard": " you're not falling anymore, you're only coming down, slowly, like something that has all the time in the world."
+}
+}
