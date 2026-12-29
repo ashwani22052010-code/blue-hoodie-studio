@@ -136,6 +136,12 @@ The owner writes Hindi/Hinglish: reply in simple Hinglish, short. They work from
   - No ink round legs that stand in water (`Fast.pieces(sea=)`). Heads are not cut off by the picture.
   - Every new film: faster movement, bolder camera angles and cuts, the highest detail. **When a story needs them, build them in full detail** (not before): business people in real suits and dresses, a beggar in a beggar's clothes; cars of the kind of a big SUV, a long luxury limousine, a grand saloon and a hypercar (own shapes, no brand badges); food (dal, rice, vegetables, pasta, momos) with every grain and steam.
 - 2026-12-29: his own topic, `speed/` (a watch that sets how fast you run: race, school bus, express train, once round the world), 80 seconds, 2K. Example for short films with fast motion: a streak of light instead of a runner nobody could see (`bolt_`), a still moment before every start, the answer already standing there in the next picture.
+- **2026-12-29, after watching `speed/` ("crazy level, bawaal"): the hands once more, for everybody.** This replaces the finger part of the notes of 2026-12-28:
+  - **Fingers straight, slender, clean**: no swelling at a joint, no ring at the tip, no ball where they grow out of the palm, no line on them (`hands.digit`, `R_=.0655`). Every finger is one piece from inside the palm to the tip; its root lies along the palm, so a fist has a smooth back. `hands.skin` lets the light run over palm and fingers as over one skin (`Skin.nrm`, asked by `Fast.fine`). Empty hands (`relax`, `loose`, `open`, `flat`) are nearly straight.
+  - **A hand closes finger after finger**, the little one first, the thumb last (`shape(('mix',…))`); it opens the other way round.
+  - **One sleeve from shoulder to cuff** (`Person._sleeve`): a real elbow, a point outside, one soft hollow inside; the cloth turns with the hand. **The elbow follows the hand** (`Person._turn`): the forearm turns 75 degrees, the rest comes from the shoulder and the elbow swings with it.
+  - Tests: `lookdev/` w1-w16 (from close by), then g, q, v, j; `check.py` 0 faults. Inserts where one hand works on the other: the still hand is a `fist`, the working one comes from the front, the fingertip is measured (`speed/shots.py` `TURN`, `TB`).
+  - A newspaper is held by its edges, thumbs to the reader: `hold=[('newspaper','LR',('main','other'),(-14,0,0),1.12)]`.
 - No speech model at hand? `studio/pauses.py` finds the time of the words from the breaths.
 
 ## Continuity: check before rendering
