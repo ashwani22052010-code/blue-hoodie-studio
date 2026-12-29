@@ -1,0 +1,37 @@
+{
+"a06": {
+"score": 0.85,
+"match": 0.85,
+"f0": 146,
+"dur": 11.04,
+"heard": " 412 days ago, your dad floated above that line, and every day since, at 454, a paper  plane falls out of the sky, with two words on it."
+},
+"c10": {
+"score": 0.96,
+"match": 1.0,
+"f0": 182,
+"dur": 6.08,
+"heard": " He got smaller and smaller and then he was only a dot.  And then he was only the sky."
+},
+"f05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 143,
+"dur": 7.68,
+"heard": " You thought I was knitting for the winter, she says, and she ties the end around your belly.  One knot, two knots, three."
+},
+"h09": {
+"score": 0.97,
+"match": 1.0,
+"f0": 121,
+"dur": 4.64,
+"heard": " And for one second, there's nothing in the whole world that holds you."
+},
+"j07": {
+"score": 0.99,
+"match": 1.0,
+"f0": 166,
+"dur": 3.04,
+"heard": " But one cow is still missing."
+}
+}
