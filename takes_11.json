@@ -1,0 +1,30 @@
+{
+"b06": {
+"score": 1.0,
+"match": 1.0,
+"f0": 141,
+"dur": 6.24,
+"heard": " At the wedding next door, the bride says yes.  And then she leaves.  The groom gets her back, with a fishing rod."
+},
+"d06": {
+"score": 0.83,
+"match": 0.83,
+"f0": 137,
+"dur": 6.4,
+"heard": " You think it means one more day, so you wait one more day, 411 times."
+},
+"g05": {
+"score": 0.97,
+"match": 0.97,
+"f0": 139,
+"dur": 4.8,
+"heard": " Then through your mom's hands, then Mr. Bell's.  And then the whole street is holding it."
+},
+"i05": {
+"score": 1.0,
+"match": 1.0,
+"f0": 135,
+"dur": 6.08,
+"heard": " and everything that ever got away comes home.  The hats, the kites, the sofa,  it's raining socks over the whole country."
+}
+}
