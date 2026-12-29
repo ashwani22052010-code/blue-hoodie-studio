@@ -6,7 +6,7 @@ from people import Person,PEOPLE,EXPR
 REST=dict(ek=None,ekL=None,ekR=None,mk=None,sk=0.,bags=0.,crease=0.,hatch=0.,band=0.,red=0.,puff=0.,drool=0.,gloom=0.,sweat=0.,lid=0.,low=0.,bl=0.,br=0.,ba=0.,bh=0.,mo=0.,mx=0.,my=0.,es=1.,ps=1.,oL=1.,oR=1.,bt=1.,blush=0.,tears=0.)      # a new face forgets the old one
 from things import Things,place,MX
 from places import EXPO,OUTDOOR,LIGHTS
-import wonder,doorway,waitkit,land,coast,dream,skyworld,farland,waitland,hearland,hearkit,dropland,dropkit
+import wonder,doorway,waitkit,land,coast,dream,skyworld,farland,waitland,hearland,hearkit,dropland,dropkit,speedland,speedkit
 import fx,life,extras,hands,grasp,solid,walk,moving,vehicles,wonder
 from acting import LOOPS,alive,tread,grown,yak
 import acting as acting_
@@ -280,7 +280,7 @@ class Stage:
             if k in PEOPLE:      # is this shot close enough to see the skin of a hand? decided once for the shot
                 nk_=(s['i'],k,s['t0']); T.nearh=getattr(T,'nearh',{})
                 if nk_ not in T.nearh: l0,_,ln_,_=T.pcam(s,.5); T.nearh[nk_]=1.0*c.b.hand*c.sc*zz/max(.5,(Vector(l0)-Vector((x,y,z+3.6*c.sc*zz))).length)*ln_/36*16/9>s.get('nearhand',.30)
-                c.near=T.nearh[nk_]; h_=s.get('clock',(10,10)); c.clockt=(h_[0]%12,h_[1],36)
+                c.near=T.nearh[nk_]; h_=s.get('clock',(10,10)); c.clockt=(h_[0]%12,h_[1],36) if not a.get('spd') else speedkit.spdat(a['spd'],q)
             if k in PEOPLE: c.push={0:np.zeros(3),1:np.zeros(3)}; c.elb={0:np.zeros(3),1:np.zeros(3)}; c.slip={0:np.zeros(3),1:np.zeros(3)}
             c.pose(**p)
             if k in PEOPLE and c.aim:

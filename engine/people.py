@@ -431,6 +431,13 @@ class Person(Char):
         if o.get('glass'): opt('glass',glasses(o['glass'],c.lay)); c.on.add('glass')
         opt('shades',glasses('shades',c.lay)); opt('phones',phones()); opt('neckphones',neckphones()) if o.get('jacket')=='leather' else None; c.res=1024; c.last=None; c.pose()
     def wear_watch(c,hm):
+        if hm[0]=='spd':      # the watch that sets how fast he runs (speedkit.py)
+            import speedkit as K_
+            if getattr(c,'wkind',None)!='spd':
+                if c.watch: c.watch.o.hide_render=True
+                n=c.name; c.spimg=image('spd_'+n,512,512); W_=[toon.toon(f'{k}_sp_{n}',lin(v),mul(lin(v),(.62,.60,.76)) if k!='dialx' else lin(v),.05,.12,img=c.spimg if k=='dialx' else None) for k,v in K_.SPM.items()]; c.watch=Part('watch_'+n+'sp',c.root,W_); k=list(K_.SPM); G_=K_.spwatch(); c.watch.num=[{'strap':1,'dialx':4}.get(x[1],2 if x[1]=='case' else 3) for x in G_]; c.watch.set([(x[0],k.index(x[1]),*x[2:]) for x in G_],.6); c.wkind='spd'; c.wt=None
+            if hm!=c.wt: c.spimg=put_image(c.spimg,K_.dialpic(hm[1],hm[2],512)); c.wt=hm
+            return
         if c.watch is None: W_=[toon.toon(f'{k}_w_{c.name}',lin(v),mul(lin(v),(.60,.58,.74)),.05,.12) for k,v in WMAT.items()]; c.watch=Part('watch_'+c.name,c.root,W_); c.wt=None
         if hm!=c.wt: K=list(WMAT); G_=watch_grids(*hm); c.watch.num=[{'strap':1,'stitch':1,'dial':4,'hand_':4,'second':4}.get(x[1],2 if x[1]=='steel' else 3) for x in G_]; c.watch.set([(x[0],K.index(x[1]),*x[2:]) for x in G_],.6); c.wt=hm
     def objs(c): return [x.o for x in [c.head,c.torso,c.arms,c.legs,*c.hand,*c.handn,*c.shoes,*c.spec.values()]+[x for x in(c.hairp,c.pony,c.watch) if x]]

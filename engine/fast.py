@@ -75,6 +75,7 @@ RFS='''#version 330
 uniform sampler2DMS t;uniform int K,S;out vec4 o;void main(){ivec2 q=ivec2(gl_FragCoord.xy)*K;vec3 s=vec3(0);for(int y=0;y<K;y++)for(int x=0;x<K;x++)for(int i=0;i<S;i++)s+=texelFetch(t,q+ivec2(x,y),i).rgb;
 s/=float(K*K*S);o=vec4(mix(s*12.92,1.055*pow(max(s,vec3(1e-6)),vec3(1./2.4))-.055,step(vec3(.0031308),s)),1);}'''
 f4=lambda M: np.array(M,'f4').T.tobytes()
+airy_=lambda o:'light_' if o.data.name.startswith('anwisp') else o.data.name.rstrip('0123456789')      # 'light_': bands of light (speedkit.streak): no line, no shadow
 class Fast:
     def __init__(R,T,w=2560,h=1440,K=2,S=4):
         R.T=T; R.w,R.h,R.K,R.S=w,h,K,S; c=R.c=moderngl.create_context(standalone=True,backend='egl'); toon.FAST[0]=True; R.pg={}; R.tx={}; R.me={}; R.wd={}
@@ -265,7 +266,7 @@ class Fast:
         if live or K_>.02:
             R.df.use(); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND|moderngl.CULL_FACE); R.df.clear(); R.dp['VP'].write(vp)
             for o in VO:
-                g=R.mesh(o); R.dp['M'].write(f4(R.where(o))); airy=o.data.name.rstrip('0123456789') in R.AIRY; va=R.va(g,R.dp)
+                g=R.mesh(o); R.dp['M'].write(f4(R.where(o))); airy=airy_(o) in R.AIRY; va=R.va(g,R.dp)
                 for name,a,k in g['rg']:
                     if name!='ink' or airy: va.render(vertices=k,first=a)
             R.dp['M'].write(f4(np.eye(4)))
@@ -282,7 +283,7 @@ class Fast:
             for o in D:
                 g=R.mesh(o); Mw=R.where(o); M=np.array(Mw); neg=Mw.determinant()<0; m=f4(M); nm=np.array(Mw.to_3x3().inverted_safe(),'f4').tobytes()
                 for name,a,k in g['rg']:
-                    if (name=='ink')!=(ip==1) or ip and o.data.name.rstrip('0123456789') not in R.AIRY: continue      # only airy things keep the old hull line
+                    if (name=='ink')!=(ip==1) or ip and airy_(o) not in R.AIRY: continue      # only airy things keep the old hull line
                     if ip: p=R.ink; c.enable(moderngl.CULL_FACE); c.front_face='cw' if neg else 'ccw'
                     else:
                         q=toon.PAR[name]; p=R.prog(q)
@@ -304,7 +305,7 @@ class Fast:
             for o in Sh: g=R.mesh(o); R.shp['M'].write(f4(R.where(o))); [R.va(g,R.shp).render(vertices=k,first=a) for _,a,k in g['rg']]
             R.fb.depth_mask=True; c.disable(moderngl.BLEND)
         c.disable_direct(0x8DB9); c.disable(moderngl.DEPTH_TEST); R.out.use(); R.col.use(0); R.rp['t']=0; R.rv.render(moderngl.TRIANGLES,vertices=3)
-        R.pieces([o for o in VO if o.data.name.rstrip('0123456789') not in R.AIRY],vp,cam,VP,live or K_>.02,sea,t)
+        R.pieces([o for o in VO if airy_(o) not in R.AIRY and airy_(o)!='light_'],vp,cam,VP,live or K_>.02,sea,t)
         if live:
             if sea: R.df.use(); c.enable(moderngl.DEPTH_TEST); R.fx.water(sea,vp,cam,t,True); c.disable(moderngl.DEPTH_TEST)
             R.out.use(); iv=f4(np.linalg.inv(VP)); Mc=np.array(co.matrix_world)
