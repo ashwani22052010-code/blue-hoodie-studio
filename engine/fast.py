@@ -142,7 +142,8 @@ class Fast:
         v=toon.VER.get(m.name,0)
         if g is not None and g['ver']==v: return g
         W=[]; L=toon.GRD[m.name]
-        for G,mi,uv,sg,ol in L: G=toon.finer(G); N=toon.normals(G,sg); W.append(np.concatenate([np.concatenate([G,G[:,:1]],1),np.concatenate([N,N[:,:1]],1)],2).reshape(-1,6))
+        for G,mi,uv,sg,ol in L:
+            li=getattr(G,'nrm',None); G=toon.finer(np.asarray(G)); N=toon.normals(G,sg); N=N if li is None else li(G,N); W.append(np.concatenate([np.concatenate([G,G[:,:1]],1),np.concatenate([N,N[:,:1]],1)],2).reshape(-1,6))
         W=np.concatenate(W).astype('f4')
         if g is None:
             U=[];I=[];P=[];K=[]; off=0

@@ -98,3 +98,13 @@ WAT=dict(z=.0,amp=.12,deep='#3A5870',top='#5F86A4',sky='#A9BCD0',foam=.6)
 B('y16',('',town(K('ws','boy',az=150,h=-.4,move='still',rel=0),dict(boy=P((0,0),0,'fear.6 brave.5',z=-1.3,mv='run',v=(0.001,0))),sea=WAT,alone=1)))
 FM=['brave_smile','through_tears','holding_back','nervous_laugh','caught','disgusted','straining','ouch','cocky']
 for i_,f_ in enumerate(FM): B(f'y{17+i_}',('',den(K('mcu','boy' if i_%3 else 'father',az=(-24,18,-10)[i_%3],h=.05,move='still'),{'boy' if i_%3 else 'father':P(A,0,f_)},**D)))
+# ---- w: hands, elbows and shoulders from close by (owner, 2026-12-29: straight clean fingers, no swelling at the joints, a grip that really closes)
+HP=lambda a,b,da=(0,-.12,1),db=(0,-.12,1),**k: dict(aL=(-1.15,-1.35,5.75),aR=(1.15,-1.35,5.75),dL=da,dR=db,kL=a,kR=b,_arms=1,**k)
+HC=lambda: KA((0,-10.6,6.0),(0,-10.6,6.0),(0,-4.7,5.9),None,58)
+WH=[('open','fist'),('point','peace'),('flat','relax'),('thumb','ok'),('grip','pinch'),('loose','cup')]
+for i_,(a_,b_) in enumerate(WH): B(f'w{i_+1}',('',den(HC(),dict(boy=P((0,-3.4),0,'smile',p=HP(a_,b_))),**D)))
+for i_,(a_,b_) in enumerate((('open','fist'),('relax','grip'))): B(f'w{i_+7}',('',den(HC(),dict(boy=P((0,-3.4),math.pi,'smile',p=HP(a_,b_,(.1,-.3,1),(-.1,-.3,1)))),nearhand=9,**D)))      # the far drawing, from behind
+WT=[('cup','main',(0,0,0),1.25),('bat','main',(180,0,-14),1.),('rope','main',(0,0,0),1.),('phone1','main',(0,0,0),1.),('bottle','main',(0,0,0),1.),('umbrella','main',(0,0,0),1.),('spoon','main',(0,0,0),1.),('tennisball','main',(0,0,0),1.)]
+for i_ in range(4): B(f'w{i_+9}',('',den(HC(),dict(boy=P((0,-3.4),0,'smile',hold=[(WT[2*i_][0],'L',*WT[2*i_][1:]),(WT[2*i_+1][0],'R',*WT[2*i_+1][1:])],p=dict(aL=(-.95,-1.45,5.6),aR=(.95,-1.45,5.6),_arms=1))),**D)))
+AW=[dict(aL=(-.95,-1.55,5.2),aR=(1.0,-.9,7.3)),dict(aL=(-1.45,-.25,4.35),aR=(.35,-1.4,5.0)),dict(aL=(-1.9,-.6,6.4),aR=(1.9,-.6,6.4)),dict(aL=(-.4,-1.5,6.0),aR=(1.6,.6,4.6))]
+for i_,a_ in enumerate(AW): B(f'w{i_+13}',('',den(K('ms',('boy','father')[i_%2],az=(-28,24,0,30)[i_],h=.1,move='still',rel=0),{('boy','father')[i_%2]:P((0,-3.4),0,'smile',p=dict(a_,_arms=1))},**D)))

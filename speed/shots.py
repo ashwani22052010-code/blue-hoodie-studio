@@ -1,9 +1,10 @@
 """speed: every shot. 1 unit = about 20 cm; the race goes from x=-44 to x=52, the train along y=0, the road at y=-17."""
 from kit import *
 A=(1.2,-3.2); B4=(-46.2,1.5); RUN5=[('run0',-7.5),('run1',-4.5),('run2',-1.5),('run3',4.5),('run4',7.5)]
-def WI(A=A,w=2.2,l=60,dx=0,dz=0,p=.93): x,y,z=A[0]+.20,A[1]-1.30,4.95; d=w*l/36; return KA((x-.45+dx,y-d,z+.5+dz),(x-.35+dx,y-d*p,z+.45+dz),(x+.16,y,z),None,l)
-TURN=lambda k='point',x=1.02,y=-1.98,z=5.47,**q:dict(SHOW,aR=(x,y,z),dR=(-1,.10,.05),kR=k,kL='loose',eR=(1,-.2,-.8),**q)
+def WI(A=A,w=2.2,l=60,dx=0,dz=0,p=.93,tx=.16): x,y,z=A[0]+.20,A[1]-1.30,4.95; d=w*l/36; return KA((x-.45+dx,y-d,z+.5+dz),(x-.35+dx,y-d*p,z+.45+dz),(x+tx,y,z),None,l)
+TURN=lambda k='point',x=1.27,y=-2.00,z=5.33,**q:dict(SHOW,aR=(x,y,z),dR=(-1,.22,.05),kR=k,kL='fist',eR=(1,-.2,-.8),**q)
 SETP=lambda f='brave.6',**k:dict(b='stand',f=f,p=A_(pz=-.55,cp=.50,hp=-.42,fL=(-.10,-1.15,0),fR=(.10,1.25,.22),aL=(-.95,.85,3.7),aR=(.55,-1.55,4.2),kL='fist',kR='fist',nL=(-.05,-1,.1),nR=(.05,-1,.1)),**k)
+TB=lambda q=.10,x=1.27,y=-2.00,z=5.33:[(q,dict(rR=.30,aR=(x,y,z+.05),dur=.15)),(q+.15,dict(rR=-.28,aR=(x-.01,y,z-.05),dur=.15)),(q+.30,dict(rR=.28,aR=(x,y,z+.04),dur=.15)),(q+.46,dict(rR=0.,aR=(x+.02,y,z-.02),dur=.2))]      # the finger rolls the crown
 def at(a,v,**k): return {**P(a,k.pop('rot',H2)),**v,**k}
 RUNNERS=lambda f=('brave.6','anger.4 brave.5','effort.6','brave.7 sly.3','worry.4 brave.4'),**k:{n:at((-46.2,y),SETP(f[i]),**k) for i,(n,y) in enumerate(RUN5)}
 FROZEN=lambda f='surprise.9 loud':{n:at((-45.4,y),SETP(f,),look=(50,1.5,7)) for n,y in RUN5}
@@ -14,22 +15,22 @@ SP=dict(alone=1)
 # ---------------------------------------------------------------- the hook
 V1=26.
 B('a01',('',rail(KA((44,-9.5,2.6),(41,-9.0,3.2),(10,-1.5,5.6),(16,-2.,5.8),30),{},livefx=[express_(lambda q,t:-6+34*q,n=4),bolt_([(-90,-16),(0,-15.4),(70,-16.4)],.45,.60,w=1.1)],**SP)),
- ('tell the time',den(WI(w=2.5),dict(boy=P(A,0,'awe.7',p=TURN(),**WATCH([(0,'s500'),(.35,'s20k'),(.7,'s100k')]))),**SP)),
+ ('tell the time',den(WI(w=2.5),dict(boy=P(A,0,'awe.7',p=TURN(),beat=TB(),**WATCH([(0,'s500'),(.35,'s20k'),(.7,'s100k')]))),**SP,solid=0)),
  ('What if it told',rail(KA((-6,-30.5,2.4),(17,-30.5,2.6),(-9,-20,4.4),(14,-20,4.6),26,e='l'),dict(boy=W((-11,-20),(12,-20),'joy.6 brave.5',mv='run',**WATCH('s500'))),livefx=[wind_('boy',n=30),sparks_('boy',1.2)],**SP)),
  ('how fast',rail(KA((-52,-44,30),(-46,-42,33),(6,-6,2),(24,-6,2),24),{},livefx=[express_(lambda q,t:-6+16*q,n=4),bolt_([(-90,-17),(-20,-17.4),(60,-17),(170,-16.6)],.15,1.0,tail=.55,w=1.5)],**SP)),post=.45)
 B('a02',('',home(KA((.2,-14.9,5.2),(.4,-14.0,5.2),(.4,-5.8,4.7),None,26),dict(boy=P((-1.6,-5.6),.55,'surprise.5 joy.5',look='sister',p=A_(aL=(-1.1,-.8,4.6),aR=(1.0,-.9,4.6),kL='open',kR='open')),sister=P((2.2,-6.0),-.75,'love.6 pride.5',look='boy',hold=[('giftw','LR',('main','other'),(0,0,0),.52)],p=A_(aL=(-.6,-1.6,4.6),aR=(.6,-1.6,4.6)))),**SP)),
  ('sister',home(K('mcu','sister',az=-14,h=-.1,move='push',lens=44),dict(boy=P((-1.6,-5.6),.55,'joy.6',look='sister'),sister=P((2.2,-6.0),-.75,'love.7 pride.4',look='boy',hold=[('giftw','LR',('main','other'),(0,0,0),.52)],p=A_(aL=(-.6,-1.6,4.9),aR=(.6,-1.6,4.9)),beat=[(.3,dict(f='love.9 hope.3',ht=.12))])),**SP)),
- ('Five hundred',home(WI((-1.0,-5.4),w=1.9),dict(boy=P((-1.0,-5.4),0,'awe.7',p=TURN(),**WATCH([(0,'z'),(.12,'s500')]))),**SP)),
- ('Twenty',home(WI((-1.0,-5.4),w=1.75,dx=.2),dict(boy=P((-1.0,-5.4),0,'awe.7',p=TURN(),**WATCH([(0,'s500'),(.12,'s20k')]))),**SP)),
- ('one hundred',home(WI((-1.0,-5.4),w=1.5,dx=.35),dict(boy=P((-1.0,-5.4),0,'awe.7',p=TURN(),shake=.8,**WATCH([(0,'s20k'),(.12,'s100k')]))),**SP)),
+ ('Five hundred',home(WI((-1.0,-5.4),w=1.9),dict(boy=P((-1.0,-5.4),0,'awe.7',p=TURN(),beat=TB(),**WATCH([(0,'z'),(.12,'s500')]))),**SP,solid=0)),
+ ('Twenty',home(WI((-1.0,-5.4),w=1.75,dx=.2),dict(boy=P((-1.0,-5.4),0,'awe.7',p=TURN(),beat=TB(),**WATCH([(0,'s500'),(.12,'s20k')]))),**SP,solid=0)),
+ ('one hundred',home(WI((-1.0,-5.4),w=1.6,dx=.30,tx=.05),dict(boy=P((-1.0,-5.4),0,'awe.7',p=TURN(),beat=TB(),shake=.8,**WATCH([(0,'s20k'),(.12,'s100k')]))),**SP,solid=0)),
  ('kilometres',home(K('mcu','boy',az=-12,h=-.1,move='push',lens=42),dict(boy=P((-1.0,-5.4),0,'surprise.8 joy.3',p=dict(SHOW),beat=[(.35,dict(f='awe.9'))],**WATCH('s100k'))),**SP)))
 B('a03',('',home(KA((.3,-15.0,5.4),(.4,-13.8,5.4),(.2,-5.6,4.9),None,30),dict(boy=P((-1.2,-5.4),.35,'curious',look='sister',p=dict(cp=.12)),sister=P((1.6,-5.8),-.65,'doubt.4 brave.4 quiet',look='boy',p=A_(aR=(.55,-1.45,5.5),kR='point',dR=(-.1,-.2,1),aL=(-1.1,-.4,4.0)),beat=[(.3,dict(aR=(.25,-1.45,5.9),hp=.08)),(.6,dict(aR=(.75,-1.45,5.6),ht=-.12))])),**SP)),
- ('never touch',home(WI((-1.0,-5.4),w=1.5,dx=.3),dict(boy=P((-1.0,-5.4),0,'awe.7',p=TURN('point',1.25,-2.0,5.0),shake=.5,**WATCH([(0,'s500'),(.3,(('100,000',.90))),(.55,'s100k')]))),**SP)),post=.5)
+ ('never touch',home(WI((-1.0,-5.4),w=1.6,dx=.26,tx=.05),dict(boy=P((-1.0,-5.4),0,'awe.7',p=TURN('point',1.75,-2.10,5.15),beat=[(.24,dict(aR=(1.27,-2.00,5.33),dur=.2))]+TB(.40)[:3],shake=.5,**WATCH([(0,'s500'),(.3,(('100,000',.90))),(.55,'s100k')]))),**SP,solid=0)),post=.5)
 # ---------------------------------------------------------------- the race
 B('b01',('',fld_(KA((-78,-30,17),(-66,-25,11),(-20,6,4),(-22,4,5),22),{**RUNNERS(),'boy':at(B4,SETP('hope.4 worry.4')),'sir':P(STARTER,H2*.6,'pride.5',z=0,**FLAG())},livefx=[tape_(SX1_),fx_bal()],**SP)),
  ('The fastest boys',fld_(KA((-37.6,-9.4,6.4),(-37.6,1.2,6.4),(-46.2,-7.0,6.4),(-46.2,3.6,6.4),30),{**RUNNERS(),'boy':at(B4,SETP('worry.5 hope.3'))},**SP)),
  ('And you',fld_(K('mcu','boy',az=8,h=-.4,move='push',lens=40),{**pick(RUNNERS(),'run0','run4'),'boy':at(B4,SETP('gulp'),look=(-45,4.5,8.2),beat=[(.45,dict(f='joy.4 fear.5')),(.75,dict(hy=0))])},**SP)),post=.4)
-B('b02',('',fld_(WI((-46.2,1.5),w=1.7),dict(boy=P((-46.2,1.5),0,'dare',p=TURN(),**WATCH([(0,'z'),(.32,'s500')]))),livefx=[],**SP)),
+B('b02',('',fld_(WI((-46.2,1.5),w=1.7),dict(boy=P((-46.2,1.5),0,'dare',p=TURN(),beat=TB(),**WATCH([(0,'z'),(.32,'s500')]))),livefx=[],**SP,solid=0)),
  ('Five hundred',fld_(K('cu','boy',az=-14,h=-.2,move='push',lens=48,dof=.30),{**pick(RUNNERS(),'run0','run4','run1'),'boy':at(B4,SETP('dare'),beat=[(.25,dict(f='brave.6 sly.7')),(.6,dict(f='sly.8 joy.4'))],**WATCH('s500'))},**SP)),post=.4)
 B('b03',('',fld_(KA((-35.4,-21.6,4.6),(-36.2,-20.6,4.5),(-40.9,-12.0,8.3),(-40.9,-12.0,8.5),23),{'sir':P(STARTER,.35,'brave.6 anger.2',look=(-46,0,6),**FLAG((.95,-.9,6.4)),beat=[(.35,dict(aR=(.95,-.7,8.3),f='brave.8 loud',cp=-.08))]),**ROPE(3,6)},**SP)),
  ('Get set',fld_(KA((-41.3,-2.6,1.0),(-41.7,-2.1,1.0),(-45.6,1.6,1.7),(-45.6,1.6,1.9),34),{**RUNNERS(),'boy':at(B4,SETP('brave.7 sly.3'),shake=.6,**WATCH('s500'))},livefx=[sparks_('boy',1.1)],**SP)),
@@ -49,7 +50,7 @@ B('c01',('',rail(KA((-6,-30.5,5.0),(-3,-30.0,5.2),(-11,-17,6.4),(-6,-17,6.4),27)
 EX=lambda x0,v:(lambda q,t:x0+v*q)
 B('c02',('',rail(KA((-22,-34,3.4),(-20,-33.4,3.8),(-14,-20,5.8),(-12,-16,6.4),28),dict(boy=P((-12,-22.0),PI_-.35,'think.6 hope.4 up',look=(-30,0,8),p=A_(aL=(-1.0,-.35,4.75),aR=(1.0,-.35,4.75),kL='fist',kR='fist'),beat=[(.45,dict(f='awe.7 joy.3',hp=-.06,cp=-.06))],**WATCH('s500'))),livefx=[express_(EX(-34,40),n=4)],**SP)),
  ('The express',rail(KA((38,-7.6,1.9),(36,-7.4,2.2),(8,0,5.6),(14,0,6.4),24,roll=-6),{},livefx=[express_(EX(-20,44),n=5),fx.dustcloud(lambda q,t:(-4+44*q,-4.6,.4),.1,2.4,'#E4DCC8',18,2.)],**SP)),
- ('Click',rail(WI((-12,-22.0),w=1.7),dict(boy=P((-12,-22.0),0,'dare',p=TURN(),**WATCH([(0,'s500'),(.25,'s20k')]))),livefx=[express_(EX(20,30),n=4)],**SP)),
+ ('Click',rail(WI((-12,-22.0),w=1.7),dict(boy=P((-12,-22.0),0,'dare',p=TURN(),beat=TB(),**WATCH([(0,'s500'),(.25,'s20k')]))),livefx=[express_(EX(20,30),n=4)],**SP,solid=0)),
  ('Twenty',rail(K('cu','boy',az=12,h=-.3,move='push',lens=46),dict(boy=P((-12,-22.0),0,'brave.7 sly.4',beat=[(.35,dict(f='brave.6 joy.6',hp=.10,cp=.10))],**WATCH('s20k'))),livefx=[express_(EX(30,30),n=4),sparks_('boy',1.6),glow_('boy')],**SP)),post=.35)
 B('c03',('',rail(KA((-62,-46,36),(-44,-44,33),(-26,0,2),(4,0,2),26),{},livefx=[express_(EX(-16,30),n=3),orbit_(EX(-16-36,30),a=62,b=11.5,laps=1.12,ph=PI_*.92,tail=.6,w=1.15)],**SP)),
  ('Twice around',rail(KA((56,-13.5,3.0),(50,-12.5,3.4),(14,0,5.4),(24,0,5.6),26,roll=5),{},livefx=[express_(EX(-14,38),n=4),orbit_(EX(-14-20,38),a=42,b=9.5,laps=1.35,ph=PI_*1.1,tail=.55,w=1.05)],**SP)),
@@ -63,7 +64,7 @@ B('c04',('',rail(KA((30,-30,3.0),(40,-28,3.2),(26,0,6.0),(48,0,6.0),24),{},livef
 # ---------------------------------------------------------------- the last number
 DU=dict(mood='gold',alone=1)
 B('d01',('',rail(K('ms','boy',az=18,h=-.6,move='push',lens=32),dict(boy=P((-12,-22.0),0,'think.5 sly.4',p=dict(SHOW,hp=.20),beat=[(.55,dict(f='sly.7 fear.3',hp=.08))],**WATCH('s20k'))),**DU)),
- ('only one number',rail(WI((-12,-22.0),w=1.45,dx=.06,p=.84),dict(boy=P((-12,-22.0),0,'dare',p=TURN(),shake=1.,**WATCH([(0,'s20k'),(.40,('100,000',.84)),(.62,'s100k')]))),livefx=[redglow_('boy')],**DU)),
+ ('only one number',rail(WI((-12,-22.0),w=1.75,dx=.10,p=.84,tx=.03),dict(boy=P((-12,-22.0),0,'dare',p=TURN(),beat=TB(),shake=1.,**WATCH([(0,'s20k'),(.40,('100,000',.84)),(.62,'s100k')]))),livefx=[redglow_('boy')],**DU,solid=0)),
  (.80,rail(K('cu','boy',az=-6,h=-.4,move='push',lens=48),dict(boy=P((-12,-22.0),0,'fear.4 joy.5 bite',shake=1.,beat=[(.45,dict(f='joy.6 brave.6 loud'))],**WATCH('s100k'))),livefx=[sparks_('boy',2.2,'#FFB060'),redglow_('boy')],**DU)),post=.75)
 FAR=lambda a,b,f,z=0.,**k:dict(boy=W(a,b,f,mv='run',z=z,**{**WATCH('s100k'),**k}))
 B('d02',('',dune(KA((4.5,-15,3.2),(27.5,-15,3.4),(-2.6,-3,4.8),(20.4,-3,4.8),27,e='l'),FAR((-4,-3),(19,-3),'joy.6 brave.6 loud',.1),livefx=[wind_('boy',n=30),sparks_('boy',1.6,'#FFB060'),wake_('boy','#E8C488')],**SP)),
@@ -77,7 +78,7 @@ B('d03',('',lane(K('ms','boy',az=-14,h=-.3,move='push',lens=32),dict(boy=P((-3.6
  ('And somebody',lane(KA((-11,-24.5,5.2),(-9.6,-23.4,5.2),(-1.2,-11,4.8),(-1.0,-11,4.9),28),dict(boy=P((-3.6,-11.4),1.1,'surprise.5 think.3',look=(1.8,-11.2,4.6),beat=[(.45,dict(f='surprise.6 love.6',hp=.10))],**WATCH('s100k'))),livefx=[pengu((1.9,-11.2),-H2+.75,0,.95),fx.smoke((-3.6,-11.0,.3),.5,'#A8A2A8',8,5.,.3,.35)],**DU)),post=.75)
 HB=dict(aL=(-.98,-.20,2.95),aR=(1.05,.25,3.9),kL='relax',kR='relax',_arms=1); HS=dict(touch=[dict(hand='R',who='boy',at='hand',side=-1)])
 B('d04',('',lane(KA((-2.2,-22.4,5.6),(-2.2,-20.8,5.6),(-2.3,-11.5,5.5),None,35),dict(boy=P((-3.6,-11.4),.45,'love.5 surprise.3',look='sister',p=A_(aL=(-1.1,-.35,4.1),aR=(1.15,-.55,3.3),kR='relax'),**WATCH('s100k')),sister=P((-.7,-11.6),-.45,'love.8 hope.3',look='boy',touch=[dict(hand='L',who='boy',at='hand',side=1,on=(.15,1),t=.25)],p=A_(aR=(1.0,-.4,3.6)))),livefx=[pengu((3.6,-9.8),-.5,0,.95)],**DU)),
- ('And you turn it',lane(WI((-3.6,-11.4),w=1.8),dict(boy=P((-3.6,-11.4),0,'love.6',p=TURN(),**WATCH([(0,'s100k'),(.18,('20,000',.60)),(.36,('500',.34)),(.60,'s4')]))),**DU)),
+ ('And you turn it',lane(WI((-3.6,-11.4),w=1.8),dict(boy=P((-3.6,-11.4),0,'love.6',p=TURN(),beat=TB(),**WATCH([(0,'s100k'),(.18,('20,000',.60)),(.36,('500',.34)),(.60,'s4')]))),**DU,solid=0)),
  ('Because',lane(KA((-3.4,-23.6,4.6),(3.2,-23.6,4.6),(-13.6,-12.6,4.7),(-7,-12.6,4.7),31,e='l'),dict(boy=W((-14,-11.6),(-7.4,-11.6),'love.7 joy.3',look='sister',p=HB,**WATCH('s4')),sister=W((-14.0,-13.95),(-7.4,-13.95),'joy.8',look='boy',**HS)),livefx=[pengu((-19.5,-9.8),H2,0,.95,to=(-12.7,-9.8))],**DU)),
  ("And you don't",lane(KA((-1.0,-15.6,1.9),(3.6,-15.6,2.1),(-6.2,-12.6,1.5),(-1.6,-12.6,1.7),34,e='l'),dict(boy=W((-7.0,-11.6),(-2.2,-11.6),'love.7',p=HB,**WATCH('s4')),sister=W((-7.0,-13.95),(-2.2,-13.95),'joy.7',**HS)),livefx=[],**DU)),
  (.80,lane(KA((-17,-14.6,5),(-29,-15.4,9.5),(-1,-12.2,4.4),(4,-12.2,4.8),27),dict(boy=W((-3.0,-11.6),(4.6,-11.6),'love.7 joy.3',look='sister',p=HB,**WATCH('s4')),sister=W((-3.0,-13.95),(4.6,-13.95),'joy.7',look='boy',**HS)),livefx=[pengu((-6.6,-9.4),H2,0,.95,to=(1.0,-9.4))],**DU)),post=2.3)

@@ -519,7 +519,8 @@ class Person(Char):
             if am and am['w']>.02:      # the elbow goes where the wrist does not have to break
                 f_=-am['R'][:,2]; ax=W-S; ax=ax/(np.linalg.norm(ax)+1e-9); q_=W-f_*1.07*b.arm-S; q_=q_-ax*(q_@ax); l_=np.linalg.norm(q_)
                 if l_>.05: q_=q_/l_; q_=q_*np.array([1,1,1. if q_[2]<.2 else .45]); q_[0]=q_[0] if q_[0]*sd>-.25 else -.25*sd; e_=e_*(1-.80*am['w'])+q_*(.80*am['w']*min(1,l_*1.6))
-            E,W=ik(S,W,1.09*b.arm,1.07*b.arm,e_+c.elb[i]); c.short[i]=np.array(W0)-W; c.sew[i]=(S,E,W); pts=limb(S,E,W,44,9); u=np.linspace(0,1,len(pts)); fl=(lambda q:q) if sd>0 else (lambda q:np.stack([1-q[...,0],q[...,1]],-1)); aw=b.aw
+            E,W=ik(S,W,1.09*b.arm,1.07*b.arm,e_+c.elb[i]); own_=tuple(np.round(np.array(P.eL if sd<0 else P.eR,float),3))==tuple(np.round(POSE['eL' if sd<0 else 'eR'],3))
+            E=c._turn(i,sd,S,E,W,P,am,own_); c.short[i]=np.array(W0)-W; c.sew[i]=(S,E,W); pts=limb(S,E,W,44,9); u=np.linspace(0,1,len(pts)); fl=(lambda q:q) if sd>0 else (lambda q:np.stack([1-q[...,0],q[...,1]],-1)); aw=b.aw
             # the wrist: a round joint. The hand looks along dL/dR, or along the forearm; how it is rolled comes from nature when nobody says it: palms to the thighs when the arms hang,
             # to the ground in front, to the people when they are raised
             fo=W-E; fo=fo/(np.linalg.norm(fo)+1e-9); hd=P.dL if sd<0 else P.dR; d=fo.copy() if hd is None else np.array(hd,float); d/=np.linalg.norm(d); am=c.aim.get(i); ro,be=(P.rL,P.bL) if sd<0 else (P.rR,P.bR)
@@ -531,10 +532,10 @@ class Person(Char):
             po=np.array(q.to_matrix())@np.array([0,0,-1.]); an=math.acos(max(-1,min(1,float(fo@po)))); lim=1.20; c.wrist[i]=an
             if an>lim and not(am and am['P'] is not None and am['w']>.5): x_=np.cross(po,fo); x_=x_/(np.linalg.norm(x_)+1e-9); q=Matrix.Rotation(an-lim,3,Vector(x_)).to_quaternion()@q; c.wrist[i]=lim       # no wrist bends further
             yh=np.array(q.to_matrix())[:,1]*sd; yh=yh-fo*(yh@fo); tw=np.array([1.,0,0])*.40+yh*.60; tw=tw if np.linalg.norm(tw-fo*(tw@fo))>.12 else np.array([1.,0,0]); hq=q      # the forearm turns more than half of the way with the hand
-            wat=i==0 and 'watch' in c.on; c0=E+(W-E)*(1-.31/max(.6,np.linalg.norm(W-E))); cu=c0 if wat else W      # the sleeve leaves room for the watch
+            wat=i==0 and 'watch' in c.on; c0=E+(W-E)*(1-(.45 if (getattr(c,'clockt',None) or ('',))[0]=='spd' else .31)/max(.6,np.linalg.norm(W-E))); cu=c0 if wat else W      # the sleeve leaves room for the watch
             if i==0: aad(sweep(np.linspace(c0-(W-E)*.10,W-(W-E)*(0 if wat else .08),5),.128*b.hand,m=20,cap=(.2,.2)),'skin')      # the wrist itself; without a watch it stays inside the sleeve
             if sty=='long':
-                ua=np.linspace(S,E,16); fa=np.linspace(E,cu,18); G=sweep(ua,np.interp(np.linspace(0,1,16),[0,.35,1],[.300,.300,.278])*aw,m=36,side=(1,0,0),cap=(1,1)); aad(G,'slv',fl(np.clip(uvgrid(G,-.10,.50),0.,.996))); G=sweep(fa,np.interp(np.linspace(0,1,18),[0,.30,.80,.85,.88,1],[.280,.280,.268,.256,.238,.240])*aw,m=36,side=tw,cap=(1,.16)); aad(G,'slv',fl(np.clip(uvgrid(G,.42,1.03),0.,.996)))
+                G,uv_=c._sleeve(S,E,cu,tw,aw); aad(G,'slv',np.stack([uv_[...,0] if sd>0 else 1-uv_[...,0],np.clip(uv_[...,1],0.,.996)],-1))
             else:
                 cut=.46 if sty=='short' else .60; aad(sweep(pts,np.interp(u,[0,.5,1],[.24,.215,.18])*aw*(1.05 if sty=='rolled' else 1),m=16),'skin'); j=max(4,int(len(pts)*cut)); q=pts[:j]; t=np.linspace(0,1,j); G=sweep(q,np.interp(t,[0,.2,1],[.30,.35,.37 if sty=='short' else .33])*aw*(1.05 if sty=='short' else 1),m=22,cap=(1,.05)); aad(G,'top2')
                 if sty=='rolled': d=q[-1]-q[-3]; d/=np.linalg.norm(d); aad(sweep(np.linspace(q[-1]-d*.16,q[-1]+d*.05,4),.375*aw,m=22,cap=(.3,.3)),'top2')
@@ -548,6 +549,38 @@ class Person(Char):
                 if ky!=c.khn[i]: N_.set(hands.near(kd,sd<0),.55); c.khn[i]=ky
                 N_.o.location=Hd.o.location; N_.o.rotation_mode='QUATERNION'; N_.o.rotation_quaternion=q; N_.o.scale=Hd.o.scale
         c.arms.set(A,bias=.24*min(1,b.aw)**2)
+    def _turn(c,i,sd,S,E,W,P,am,own):
+        """the forearm turns about 75 degrees to each side; when the hand is turned further, the whole arm turns in the shoulder and the elbow swings with it"""
+        if am and am.get('R') is not None: R=np.array(am['R'],float); w=am['w']
+        else:
+            hd=P.dL if sd<0 else P.dR; ro=P.rL if sd<0 else P.rR
+            if hd is None or not own: return E
+            d=np.array(hd,float); d/=np.linalg.norm(d)+1e-9; R=np.array((Vector(d).to_track_quat('-Z','Y')@Euler((0,0,ro)).to_quaternion()).to_matrix()); w=.8
+        ax=W-S; L=np.linalg.norm(ax); ax=ax/(L+1e-9); m=S+ax*((E-S)@ax); el=E-m; h=np.linalg.norm(el)
+        if h<.10 or w<.02: return E
+        el/=h; fo=W-E; fo/=np.linalg.norm(fo)+1e-9; th=R[:,0]*(1 if sd>0 else -1)      # where the thumb looks (the left hand is the mirror image)
+        th=th-fo*(th@fo); n=np.linalg.norm(th); r=-el+fo*(el@fo); r/=np.linalg.norm(r)+1e-9
+        if n<.25: return E
+        th/=n; an=math.atan2(np.cross(r,th)@fo,r@th); ex=max(0.,abs(an)-1.30); t=math.copysign(min(.95,.62*ex*(1. if abs(an)<2.6 else max(0.,(math.pi-abs(an))/.54))),an)*w*min(1.,(n-.25)/.35)
+        if abs(t)<.01: return E
+        rt=lambda v,a:v*math.cos(a)+np.cross(ax,v)*math.sin(a)+ax*(ax@v)*(1-math.cos(a)); e2=rt(el,t); Rc=c.F[-1]; bk=(Rc.T@e2)
+        if bk[0]*sd<-.35: e2=rt(el,t*.4)      # never through the chest
+        return m+e2*h
+    def _sleeve(c,S,E,W,tw,aw,n=46,m=40):
+        """one sleeve: straight upper arm, a real elbow (a point outside, one soft hollow inside), straight forearm; the cloth turns with the hand"""
+        u,v=E-S,W-E; lu,lv=np.linalg.norm(u),np.linalg.norm(v); u,v=u/(lu+1e-9),v/(lv+1e-9); bn=math.acos(max(-1.,min(1.,float(u@v)))); d=min(.46*lu,.46*lv,(.10+.17*bn)*aw); t=np.linspace(0,1,15)[:,None]; p0,p2=E-u*d,E+v*d; C=np.concatenate([np.linspace(S,p0,14)[:-1],(1-t)**2*p0+2*t*(1-t)*E+t*t*p2,np.linspace(p2,W,19)[1:]])
+        l=np.append(0,np.cumsum(np.linalg.norm(np.diff(C,axis=0),axis=1))); k=l/l[-1]; ke=float(np.interp(20,np.arange(len(k)),k)); r=np.interp(k,[0,ke*.45,ke,ke+(1-ke)*.45,ke+(1-ke)*.80,ke+(1-ke)*.85,ke+(1-ke)*.88,1],[.296,.292,.268,.262,.256,.256,.236,.240])*aw
+        T=np.gradient(C,axis=0); T/=np.linalg.norm(T,axis=1,keepdims=True)+1e-9; s_=np.array([1.,0,0]); A=[]
+        for q in T: s_=s_-q*(s_@q); s_/=np.linalg.norm(s_)+1e-9; A.append(s_)
+        A=np.array(A); B=np.cross(T,A); w_=tw-T[-1]*(tw@T[-1]); w_/=np.linalg.norm(w_)+1e-9; ph=math.atan2(w_@B[-1],w_@A[-1]); x=np.clip((k-ke*.75)/(1-ke*.75),0,1); ph=ph*(x*x*(3-2*x))
+        o=u-v; on=np.linalg.norm(o); o=o/on if on>1e-4 else o*0; a=np.arange(m)/m*math.tau-math.pi; g=np.exp(-((k-ke)/.055)**2)*min(1.,bn/1.2); G=[]; V=np.where(k<ke,k/ke*.47,.47+(k-ke)/(1-ke)*.51)
+        kap=np.gradient(T,axis=0)/np.maximum(np.gradient(l),1e-6)[:,None]; kn=np.linalg.norm(kap,axis=1)
+        for i in range(len(C)):
+            D=np.sin(a+ph[i])[:,None]*A[i]-np.cos(a+ph[i])[:,None]*B[i]; R=np.full(m,r[i]); z=D@o; R=R+g[i]*aw*(.052*np.clip(z,0,1)**3-.030*np.clip(-z,0,1)**2)
+            if kn[i]>1e-3: z=D@(kap[i]/kn[i]); lim=.86/kn[i]; R=np.where(z*R>lim,np.minimum(R,lim/np.maximum(z,1e-3)),R)      # the inner side stops where the elbow folds
+            G.append(C[i]+D*R[:,None])
+        G=np.array(G); f=np.linspace(0,math.pi/2,7)[1:]; cp=lambda c0,R0,ax,h,x:[c0+(R0-c0)*max(.003,math.cos(q))+ax*h*math.sin(q) for q in x]
+        a0=cp(C[0],G[0],-T[0],r[0],f)[::-1]; a1=cp(C[-1],G[-1],T[-1],r[-1]*.16,f); G=np.concatenate([np.array(a0),G,np.array(a1)]); V=np.concatenate([np.full(6,.012),np.maximum(V,.012),np.full(6,.965)]); U=np.arange(m)/m; return G,np.stack(np.broadcast_arrays(U[None],V[:,None]),-1)
     # ------------------------------------------------------------ clothes
     def _clothes(c,P,at,surf,Rc,add,NB,hc):
         o=c.o; b=c.b; w,d=b.w,b.d; lk=c.lk
