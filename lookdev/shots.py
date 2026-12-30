@@ -108,3 +108,18 @@ WT=[('cup','main',(0,0,0),1.25),('bat','main',(180,0,-14),1.),('rope','main',(0,
 for i_ in range(4): B(f'w{i_+9}',('',den(HC(),dict(boy=P((0,-3.4),0,'smile',hold=[(WT[2*i_][0],'L',*WT[2*i_][1:]),(WT[2*i_+1][0],'R',*WT[2*i_+1][1:])],p=dict(aL=(-.95,-1.45,5.6),aR=(.95,-1.45,5.6),_arms=1))),**D)))
 AW=[dict(aL=(-.95,-1.55,5.2),aR=(1.0,-.9,7.3)),dict(aL=(-1.45,-.25,4.35),aR=(.35,-1.4,5.0)),dict(aL=(-1.9,-.6,6.4),aR=(1.9,-.6,6.4)),dict(aL=(-.4,-1.5,6.0),aR=(1.6,.6,4.6))]
 for i_,a_ in enumerate(AW): B(f'w{i_+13}',('',den(K('ms',('boy','father')[i_%2],az=(-28,24,0,30)[i_],h=.1,move='still',rel=0),{('boy','father')[i_%2]:P((0,-3.4),0,'smile',p=dict(a_,_arms=1))},**D)))
+# a: the hero at 1, 5, 10 and now; their faces; the women's trousers, standing and in the air; Father; the walk
+LN=lambda ns,g=2.7,f='happy',**k: {n:P(((j-(len(ns)-1)/2)*g,0),0,f,**k) for j,n in enumerate(ns)}
+AG=('babe','tot','lad','boy')
+B('a1',('',town(KA((0,-19,4.2),(0,-19,4.2),(0,0,4.3),None,33),LN(AG,3.6),alone=1)))
+for i_,(n_,f_) in enumerate((('babe','smile'),('tot','happy'),('lad','smirk'))): B(f'a{i_+2}',('',town(K('mcu',n_,az=-16,h=.1,move='still',rel=0),{n_:P((0,0),0,f_,on=['paci'] if n_=='babe' else [])},alone=1)))
+B('a5',('',town(K('ws',('mother','grandma','aunty0'),az=0,h=.2,move='still',rel=0),LN(('mother','grandma','aunty0'),3.2),alone=1)))
+FL=lambda **k: dict(p=dict(dict(pp=-.35,fL=(-.55,-.9,1.4),fR=(.55,.7,.9),aL=(-2.1,-.5,6.6),aR=(2.1,-.5,6.6),kL='open',kR='open',_arms=1),**k))
+B('a6',('',town(K('ws',('mother','grandma','aunty0'),az=24,h=.2,move='still',rel=0),{k:{**v,'z':2.2} for k,v in LN(('mother','grandma','aunty0'),3.6,'surprised',**FL()).items()},alone=1)))
+B('a7',('',town(K('mcu','father',az=18,h=.1,move='still',rel=0),dict(father=P((0,0),0,'warm')),alone=1)))
+B('a8',('',town(KA((0,-19,4.2),(0,-19,4.2),(0,0,4.3),None,33),LN(('father','mother','grandma','tot'),3.0,'warm'),alone=1)))
+B('a9',('',town(K('ws','boy',az=62,h=.1,move='follow',rel=0),dict(boy=go((-3,0),(3.,0),'walk',f='happy')),alone=1)))
+B('a10',('',town(K('ws','mother',az=62,h=.1,move='follow',rel=0),dict(mother=go((-3,0),(3.,0),'walk',f='happy')),alone=1)))
+B('a11',('',town(K('ws','tot',az=50,h=.1,move='follow',rel=0),dict(tot=go((-2.4,0),(2.4,0),'walk',f='happy')),alone=1)))
+WL=lambda d: B(None,('',town(KA((-d*.5,-17,3.3),(d*.5,-17,3.3),(-d*.5,0,3.3),(d*.5,0,3.3),30),{'tot':go((-d*.5-3.4,.2),(d*.5-3.4,.2),'walk',f='happy'),'boy':go((-d*.5,0),(d*.5,0),'walk',f='happy'),'mother':go((-d*.5+3.6,.3),(d*.5+3.6,.3),'walk',f='happy')},alone=1)),d=2.0)
+WL(8.6)      # three people walk side by side past the camera (a small film)

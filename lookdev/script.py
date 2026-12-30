@@ -15,3 +15,4 @@ L+=[dict(id=f'j{i}',who='e',how='',tx='one two three four five six seven eight n
 L+=[dict(id=f'q{i}',who='e',how='',tx='one two three four five six seven eight nine ten') for i in range(1,19)]
 L+=[dict(id=f'y{i}',who='e',how='',tx='one two three four five six seven eight nine ten') for i in range(1,26)]
 L+=[dict(id=f'w{i}',who='e',how='',tx='one two three four five six seven eight nine ten') for i in range(1,17)]
+L+=[dict(id=f'a{i}',who='e',how='',tx='one two three four five six seven eight nine ten') for i in range(1,17)]      # a: ages of the hero, trousers of the women, the walk

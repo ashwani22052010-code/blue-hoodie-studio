@@ -5,12 +5,13 @@ import math
 from people import PEOPLE
 S,C=math.sin,math.cos; sm=lambda x:(lambda x:x*x*(3-2*x))(max(0.,min(1.,x))); cl=lambda v,a,b:max(a,min(b,v))
 # A: half a step, L: how high the foot goes, bob, sway of the hips, turn of the shoulders, arm swing, lean, head
-_=lambda **k:dict(dict(A=.92,L=.34,bob=.075,sway=.13,twist=.12,arm=.66,lean=.05,head=0.,elbow=.30,stance=.60,toe=.10),**k)
-STYLE=dict(normal=_(),child=_(A=.86,L=.52,bob=.15,sway=.10,arm=.85,twist=.18,elbow=.55),old=_(A=.52,L=.16,bob=.035,sway=.16,twist=.05,arm=.26,lean=.20,head=.06,stance=.68,toe=.20),lady=_(A=.80,L=.26,bob=.055,sway=.20,twist=.14,arm=.50,toe=.02),
- sad=_(A=.66,L=.14,bob=.05,sway=.10,twist=.05,arm=.22,lean=.17,head=.34,stance=.66),happy=_(A=.98,L=.50,bob=.16,sway=.15,twist=.20,arm=.95,lean=-.02,head=-.08,elbow=.5),hurry=_(A=1.12,L=.40,bob=.09,sway=.07,twist=.17,arm=.95,lean=.17,elbow=.85),
- proud=_(A=.98,L=.36,bob=.07,sway=.17,twist=.16,arm=.72,lean=-.06,head=-.12,toe=.24),tired=_(A=.60,L=.12,bob=.09,sway=.20,twist=.06,arm=.20,lean=.24,head=.26,stance=.68),sneak=_(A=.90,L=.75,bob=.16,sway=.08,twist=.05,arm=.30,lean=.24,head=-.10,elbow=.9),
- run=_(A=1.55,L=1.15,bob=.26,sway=.05,twist=.30,arm=1.35,lean=.32,head=-.10,elbow=1.15,stance=.40,toe=.03),jog=_(A=1.15,L=.80,bob=.24,sway=.06,twist=.24,arm=1.0,lean=.20,elbow=1.1,stance=.44))
-OWN=dict(grandpa='old',grandma='old',uncle2='old',aunty2='old',sister='child',kidA='child',kidB='child',mother='lady',close='lady',teach='lady',aunty0='lady',aunty1='lady',sporty='happy',cool='proud',rocker='proud',nerd='hurry',guard='proud')
+_=lambda **k:dict(dict(A=.74,L=.42,bob=.095,sway=.12,twist=.15,arm=.86,lean=.09,head=0.,elbow=.30,stance=.60,toe=.10),**k)
+STYLE=dict(normal=_(),child=_(A=.70,L=.58,bob=.17,sway=.11,arm=.98,twist=.18,elbow=.55),old=_(A=.46,L=.20,bob=.045,sway=.16,twist=.05,arm=.26,lean=.20,head=.06,stance=.68,toe=.20),lady=_(A=.68,L=.34,bob=.075,sway=.17,twist=.16,arm=.68,toe=.02),
+ sad=_(A=.66,L=.14,bob=.05,sway=.10,twist=.05,arm=.22,lean=.17,head=.34,stance=.66),happy=_(A=.80,L=.56,bob=.16,sway=.15,twist=.20,arm=.95,lean=-.02,head=-.08,elbow=.5),hurry=_(A=.88,L=.48,bob=.09,sway=.07,twist=.17,arm=.95,lean=.17,elbow=.85),
+ proud=_(A=.80,L=.42,bob=.07,sway=.17,twist=.16,arm=.72,lean=-.06,head=-.12,toe=.24),tired=_(A=.60,L=.12,bob=.09,sway=.20,twist=.06,arm=.20,lean=.24,head=.26,stance=.68),sneak=_(A=.90,L=.75,bob=.16,sway=.08,twist=.05,arm=.30,lean=.24,head=-.10,elbow=.9),
+ run=_(A=1.36,L=1.15,bob=.27,sway=.05,twist=.30,arm=1.35,lean=.32,head=-.10,elbow=1.15,stance=.40,toe=.03),jog=_(A=.96,L=.80,bob=.24,sway=.06,twist=.24,arm=1.0,lean=.20,elbow=1.1,stance=.44))
+# 2026-12-30 (owner: faster movement): shorter steps, so the feet go about a quarter faster over the same way; more arm and more bounce
+OWN=dict(tot='child',babe='child',grandpa='old',grandma='old',uncle2='old',aunty2='old',sister='child',kidA='child',kidB='child',mother='lady',close='lady',teach='lady',aunty0='lady',aunty1='lady',sporty='happy',cool='proud',rocker='proud',nerd='hurry',guard='proud')
 def trap(q,D,a,b):
     """constant pace with a soft beginning and a soft end"""
     t0=min(.45,D*.4)/D if a else 0.; t1=min(.45,D*.4)/D if b else 0.; v=1/(1-t0/2-t1/2)
