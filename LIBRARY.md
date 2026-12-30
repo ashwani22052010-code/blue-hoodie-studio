@@ -140,3 +140,8 @@ Live: `F0(at,z,rot,f,dz=,roll=,pitch=)` **somebody who floats** · `tumble_([(th
 Places (`engine/blinkland.py`): `mars` (day, gold = the sun goes down blue), `rings` (Saturn), `astra` (the far planet), `seabed`, `homef` (`home` eight years later).
 People: `sisb` (the sister at 13), `sisk` (the sister in her socks), `mumo` / `dado` (the parents eight years older).
 Things (`engine/blinkkit.py`): `draw0-5` (a child's drawings), `drawback`, `dbox`, `crayon`, `slice`, `gflower`, `dtue` / `dwed`, `ycup`, `bcup`, `soupb`; live: `pop_`, `gone_`, `moth_`, `chum_` (small creature), `whale_`, `dome_` (glass bell), `steam_`, `fireflies_`, `bubbles_`, `fishes_`, `drawings_`.
+
+## Built for `dark` (2026-12-31)
+Places (`engine/darkland.py`): `elm` (moods day gold night | snow out1 out2 dark dim dawn = with snow), `lampr` (white yellow orange dawn), `gymn` (stove dawn), `hill` (lit dark dawn), `pond`, `sunsp` (on off), `dend` (star day gold dawn). `snowed(W)` / `setsnow(W,k)`: snow for any place.
+People (`engine/darkkit.py`): `ned` (old man with the lamp), `ada` / `adag` (his daughter, now / eleven years ago), `busman`, `pilota`, `fisha-d` (oilskins), `grump`, `sunman`, `sci0-2` (white coats), `coat0-13`, `wee0-9` (winter clothes), `boyw` `sisw` `mumw` `dadw` (scarves).
+Things: `sbike` with `bike_(at,rot,rps)` and `pedal=rps` in the cast, `wire_`, `hat_(who)`, `breath_(who)`, `photo_(k)`, `valise`, `lorry_` (truck with firewood and lights), `rooster_`, `bflowers_`, `ray_` (light on its way to the earth), `lampstar_`, `chute_`; in `dark/kit.py`: `curtain_`, `alarm_`, `sundisc_`, `DMOON`, `COVUP` (blanket over the head).

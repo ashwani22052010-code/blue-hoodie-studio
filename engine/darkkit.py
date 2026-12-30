@@ -36,7 +36,7 @@ for k in set(PEOPLE)-_before:
     for a in [a for a,x in PEOPLE[k].items() if x is None]: del PEOPLE[k][a]
 COL.update(sbk='#3F6F86',sbs='#5A3A2A',sbw='#7A5636',sbw2='#9A7450',cop='#C8783A',vls='#8A4E2E',vls2='#5A301C',htp='#EE6A8A',htc='#FFF4F0',trk='#C8483A',trk2='#E8E2D4',logw='#8A5A34',loge='#E0B478',chu='#F0803C',chw='#FBF6EA',blf='#2A2430',bls='#3A3A34',ros='#E8E0D4',ros2='#C8683A',ros3='#D83A34',ros4='#F2B23C',ros5='#2F5A4A',pbk='#8A6A48',pbk2='#6A4A30',wir='#2A2630',snh='#F4F8FF')
 # ---------------------------------------------------------------- the bicycle without wheels (he sits over (0,0), looks to -y)
-BC=(0.,-1.15,1.28); BR=.42; SEATH=4.15; BAR=(.50,-2.22,5.02)
+BC=(0.,-1.05,1.78); BR=.40; SEATH=4.15; BAR=(.50,-2.22,5.02)
 def sbike():
     g=[box((.42,6.4,.34),(q*.95,-1.0,.17),'sbw',b=.06) for q in(-1,1)]+[box((2.5,.46,.30),(0,y,.42),'sbw2',b=.05) for y in(-3.7,1.5)]
     g+=[rod([(0,1.5,.5),(0,.55,2.9)],.13,'sbk'),rod([(0,-3.7,.5),(0,-2.75,4.6)],.13,'sbk'),rod([(0,.55,2.9),(0,BC[1],BC[2])],.12,'sbk'),rod([(0,BC[1],BC[2]),(0,-2.95,3.9)],.13,'sbk'),rod([(0,.55,2.95),(0,-2.88,4.2)],.12,'sbk'),rod([(0,1.5,.5),(0,BC[1],BC[2])],.08,'sbk')]
@@ -49,9 +49,9 @@ def pedphase(rps,u,D=1.): return (rps(u/max(.01,D)) if callable(rps) else rps*u)
 def bike_(at,r=0.,rps=1.1,z=0.):
     """rps: turns a second, or a function of q that gives the turns made so far"""
     def f(T,sh,u,q,t):
-        ph=pedphase(rps,u,sh['t1']-sh['t0']); B=Matrix.Translation((*at,z))@Matrix.Rotation(r,4,'Z'); P=T.P.t.put; P('sbike',B,1.); P('crank',B@Matrix.Translation(BC)@Matrix.Rotation(ph,4,'X'),1.); P('dynw',B@Matrix.Translation((0,-2.55,1.62))@Matrix.Rotation(ph*2.6,4,'X'),1.)
+        ph=pedphase(rps,u,sh['t1']-sh['t0']); B=Matrix.Translation((*at,z))@Matrix.Rotation(r,4,'Z'); P=T.P.t.put; P('sbike',B,1.); P('crank',B@Matrix.Translation(BC)@Matrix.Rotation(ph,4,'X'),1.); P('dynw',B@Matrix.Translation((0,-2.55,1.72))@Matrix.Rotation(ph*2.6,4,'X'),1.)
         for sd,a in((-1,ph+math.pi),(1,ph)): P('pedal_',B@Matrix.Translation((sd*.42,BC[1]+BR*C(a),BC[2]+BR*S(a))),1.)
-        A=lambda s: BC[1]+0*s; b=[(.17,BC[1]+.44*C(a),BC[2]+.44*S(a)) for a in np.linspace(math.pi/2,-math.pi/2,2)]+[(.17,-2.55+.20*C(a),1.62+.20*S(a)) for a in np.linspace(-math.pi/2,math.pi/2,2)]; live(T,'tape',[rod([b[0],b[3]],.03,'wir',.3,6),rod([b[1],b[2]],.03,'wir',.3,6)],B,1.)
+        A=lambda s: BC[1]+0*s; b=[(.17,BC[1]+.44*C(a),BC[2]+.44*S(a)) for a in np.linspace(math.pi/2,-math.pi/2,2)]+[(.17,-2.55+.20*C(a),1.72+.20*S(a)) for a in np.linspace(-math.pi/2,math.pi/2,2)]; live(T,'tape',[rod([b[0],b[3]],.03,'wir',.3,6),rod([b[1],b[2]],.03,'wir',.3,6)],B,1.)
     return f
 def wire_(P): return lambda T,sh,u,q,t: live(T,'tape',[(sweep(spl(P,40),.055,m=8),'wir',None,.5)],Matrix.Identity(4),1.) and None
 # ---------------------------------------------------------------- what is worn or carried
