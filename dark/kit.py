@@ -18,7 +18,7 @@ WIRE=wire_([(.9,-.9,.4),(.2,-1.5,.08),(-1.6,1.6,.08),(-2.7,5.4,.08),(-2.75,6.4,1
 def RI(who='ned',f='determined',rps=1.1,p=None,**k): return {who:P(BIKE,BROT,f,seat=SEATH,pedal=rps,p=A_(**{**RB,**(p or {})}),**k)}
 LV=lambda rps=1.1,photo=0.,*more:[bike_(BIKE,BROT,rps),photo_(photo),WIRE,*more]
 STILL=0.
-hatb=lambda who='boyw',**k:hat_(who,**{**dict(s=1.06,z=.46,y=.08,tilt=.16),**k})      # her hat on his head
+hatb=lambda who='boyw',**k:hat_(who,**{**dict(s=.98,z=.52,y=.06,tilt=.14),**k})      # her hat on his head
 hats=lambda who='sisw',**k:hat_(who,**{**dict(s=1.0,z=.40,y=.12,tilt=.22),**k})
 WD=dict(alone=1); LQ=(-4.2,7.4,7.35)
 door_in=lambda:(10.4,2.6)
@@ -69,3 +69,6 @@ COL.update(qln='#C8573A'); BUILD['quiltn']=lambda:[(blob((0,0,0),(1.55,1.45,.55)
 def J_(main,crowd_):
     """the people of the shot and a crowd behind them: nobody twice, nobody too near"""
     M=[(v['at'][0],v['at'][1]) for v in main.values()]; return {**{k:v for k,v in crowd_.items() if k not in main and all(math.dist(v['at'][:2],p)>3.3 for p in M)},**main}
+COVUP=lambda a,b:(lambda T,s,u,q,t:T.P.t.put('cover',M_((2.7+ramp(a,b,0.,3.9)(q),6.9,3.35+ramp(a,b,0.,.55)(q)),(0,0,0)),1.))      # the blanket over his head
+SIDE_=lambda k=1.,l=27,z=2.2,d=0.:KA((5.8+d,-2.6,z+.5),(5.4+d,-2.3,z+.3),(.8,.2,1.9*k),None,l)      # the pedals and the wheel, seen from the side
+DMOON=lambda T,s,u,q,t:[fx.puff(T,(45,-122,90),10.,'#2C3560',.8,3,0.) for i in range(3)] and None      # the moon without the sun: a hole among the stars

@@ -12,14 +12,14 @@ from farland import snowm,fir,smooth_,stat
 from blinkland import pic,ground
 from land import _add,_pick,_set,_bg
 S_,C_=math.sin,math.cos
-def stars(name,stops,emit=1.,n=1500,way=1.,seed=3,R=230,z1=170,cap=None):
+def stars(name,stops,emit=1.,n=1500,way=1.,seed=3,R=230,z1=330,cap=None):
     """a sky with thousands of stars and the milky way, no moon"""
     im=grad(stops,2400,900); a=np.asarray(im).astype('f4'); r=np.random.default_rng(seed)
     if way:
         y,x=np.mgrid[0:900,0:2400]; c=330+150*np.sin(x/2400*2*math.pi+.8); d=np.exp(-((y-c)/95.)**2); s=np.asarray(PI.fromarray((r.random((23,60))*255).astype('u1')).resize((2400,900),PI.BICUBIC),float)/255; s2=np.asarray(PI.fromarray((r.random((60,160))*255).astype('u1')).resize((2400,900),PI.BICUBIC),float)/255; k=(d*(.35+.9*s)*(.5+.8*s2)*way)[...,None]; a+=k*np.array([74,84,140.])
     im=PI.fromarray(np.clip(a,0,255).astype('u1')); d_=ImageDraw.Draw(im)
     for _ in range(n): x,y=r.integers(4,2396),int(900*r.random()**1.25*.93); q=r.choice((1.2,1.6,2.,2.6,3.6),p=(.34,.32,.2,.1,.04)); k=r.integers(150,256); c=((k,k,min(255,k+20)),(255,236,206),(200,220,255))[r.integers(0,3)]; d_.ellipse((x-q,y-q,x+q,y+q),fill=c)
-    A=np.asarray(im).astype('f4').copy(); m=200; f=np.linspace(0,1,m)[None,:,None]; A[:,2400-m:]=A[:,2400-m:]*(1-f)+A[:,:m][:,::-1]*f; return sky_ring(name,PI.fromarray(A.astype('u1')),emit,R,-10,z1,cap or '#%02x%02x%02x'%tuple(int(v) for v in stops[0][1]))
+    A=np.asarray(im).astype('f4').copy(); m=200; f=np.linspace(0,1,m)[None,:,None]; A[:,2400-m:]=A[:,2400-m:]*(1-f)+A[:,:m][:,::-1]*f; O=sky_ring(name,PI.fromarray(A.astype('u1')),emit,R,-10,z1,cap or '#%02x%02x%02x'%tuple(int(v) for v in stops[0][1])); O[-1].scale=(R/130,R/130,1); return O
 def snowed(W):
     """everything that looks up gets snow; W['snow'][i].default_value = how much"""
     sky={o for O in W.get('skies',{}).values() for o in O}; W['snow']=[]
@@ -76,7 +76,7 @@ def elm():
         if (abs(x+4)<3.4 and -3<y<8.) or (abs(x-6)<3.4 and y<-26) or (abs(x+3.6)<4 and y<-30): continue
         sphere('drft',1,sn,None,(x,y+r.uniform(-.4,.4),-.02),(r.uniform(1.8,4.6),k*r.uniform(.7,1.3),r.uniform(.22,.62)),18)
     W['skies']['star']=stars('elmst',[(0,(7,10,34)),(.6,(16,24,66)),(1,(40,54,108))],1.05,1500,.45); W['skies']['sdawn']=skydome('elmdw',[(0,(70,110,190)),(.45,(196,160,190)),(.8,(255,190,130)),(1,(255,232,170))],1.15,(255,224,206),12)
-    _lamp(W,'olp','POINT',(LW[0],LW[1]+5.0,LW[2]-1.),(0,0,0),0,(1,.74,.40),(.5,)); _lamp(W,'olp2','AREA',(LW[0],LW[1]+1.4,LW[2]),(-math.pi/2-.35,0,0),0,(1,.74,.40),(5.,4.)); W['wins']=warmwin('win_home')+warmwin('win_lane'); W['world_objs']=[o for o in D.objects if o.type in('MESH','CURVE')]; return snowed(W)
+    _lamp(W,'olp','POINT',(LW[0],LW[1]+5.0,LW[2]-1.),(0,0,0),0,(1,.74,.40),(.5,)); _lamp(W,'olp2','AREA',(LW[0],LW[1]+1.4,LW[2]),(math.pi/2-.40,0,0),0,(1,.74,.40),(5.,4.)); W['wins']=warmwin('win_home')+warmwin('win_lane'); W['world_objs']=[o for o in D.objects if o.type in('MESH','CURVE')]; return snowed(W)
 def _e(n,v,c=None):
     mt=D.materials.get(n)
     if mt: p=mt.node_tree.nodes['Principled BSDF']; p.inputs['Emission Strength'].default_value=v; c and p.inputs['Emission Color'].__setattr__('default_value',(*c,1))
@@ -183,7 +183,7 @@ def sunsp():
     W={}; im=np.zeros((1300,2400,3),'f4'); im[:]=(5,6,18); d=stars('spst',[(0,(5,6,20)),(1,(5,6,20))],1.,2600,1.6,14,R=900,z1=520); [setattr(o,'location',(0,0,-640)) for o in d]; [setattr(o,'scale',(1,1,2.5)) for o in d]; W['skies']=dict(on=d)
     n=1400; y,x=np.mgrid[1:-1:n*1j,-1:1:n*1j]; q=np.hypot(x,y); an=np.arctan2(y,x); r=np.random.default_rng(3); ns=np.asarray(PI.fromarray((r.random((36,36))*255).astype('u1')).resize((n,n),PI.BICUBIC),float)/255; n2=np.asarray(PI.fromarray((r.random((22,22))*255).astype('u1')).resize((n,n),PI.BICUBIC),float)/255
     def ball(on): 
-        ray=1+.11*np.sin(an*9+2*np.sin(an*3))+.05*np.sin(an*23); R0=.40; k=np.clip(1-q/R0,0,1); c=np.stack([np.full_like(q,255),186+34*ns+36*k,60+50*n2*ns+90*k],-1) if on else np.stack([52+34*ns*n2,30+20*ns,34+20*n2],-1); A=np.where((q<R0)[...,None],c,np.array([255,176,70.]) if on else np.array([90,40,40.])); al=np.where(q<R0,255,np.clip(1-(q-R0)/(.44*ray),0,1)**2.4*(215 if on else 26)); return PI.fromarray(np.dstack([np.clip(A,0,255),al]).astype('u1'),'RGBA')
+        ray=1+.11*np.sin(an*9+2*np.sin(an*3))+.05*np.sin(an*23); R0=.40; k=np.clip(1-q/R0,0,1); c=np.stack([np.full_like(q,255),186+34*ns+36*k,60+50*n2*ns+90*k],-1) if on else np.stack([64+26*k+70*np.clip(ns*n2*2.2-.9,0,1),50+22*k+14*ns,60+30*k+10*ns],-1); A=np.where((q<R0)[...,None],c,np.array([255,176,70.]) if on else np.array([150,90,80.])); al=np.where(q<R0,255,np.clip(1-(q-R0)/(.44*ray),0,1)**2.4*(215 if on else 60)); return PI.fromarray(np.dstack([np.clip(A,0,255),al]).astype('u1'),'RGBA')
     W['sun1']=pic('sps1',ball(1),(-95,300,14),330,330,1.7); W['sun0']=pic('sps0',ball(0),(-95,300,14),330,330,.8); e=dream.earthpic(900) if 'earthpic' in dream.__dict__ else None
     e=e.convert('RGBA') if e.mode!='RGBA' else e; W['earth']=pic('spe',e,(92,235,-4),46,46,1.1); sun(W,(.8,.3,-.2),3.); return _finish(W,(.05,.06,.14),.4)
 def l_sunsp(W,m): W['sun1'].hide_render=m=='off'; W['sun0'].hide_render=m!='off'; _pick(W,'on'); _e('spe',.42 if m=='off' else 1.1)

@@ -66,14 +66,16 @@ def hat_(who,s=1.,z=.42,y=.10,tilt=.20,fall=None):
         if k>=1 and fall: return
         T.P.t.put('bhat',headm(T.C[who])@Matrix.Translation((0,y,z+1.5*k*k))@Matrix.Rotation(-tilt,4,'X'),s)
     return f
-def breath_(*who,a=.40,s=1.,v=.42):
+def breath_(*who,a=.30,s=1.,v=.42):
     """breath that can be seen in the cold"""
     def f(T,sh,u,q,t):
         for i,w in enumerate(who):
             if w not in T.C or w not in sh['cast']: continue
             M=headm(T.C[w]); p0=M@Vector((0,-1.12,-.46)); d=(M.to_3x3()@Vector((0,-1,.10))).normalized(); k=(t*v+i*.37)%1
+            c_=toon.CAM[0]
+            if c_ and (Vector(c_)-p0).normalized().dot(d)>.72: continue      # straight into the lens it would only be a grey spot on the face
             if k<.62:
-                for j in range(4): h=k/.62-.07*j; h>0 and fx.puff(T,tuple(p0+d*(.25+1.5*h)+Vector((.10*S(j*2+t),0,.55*h*h))),(.14+.42*h)*s,'#EAF2FF',a*min(1,h*6)*(1-h)**1.2,j+i*5,t*.3+j)
+                for j in range(4): h=k/.62-.07*j; h>0 and fx.puff(T,tuple(p0+d*(.75+1.7*h)+Vector((.10*S(j*2+t),0,.55*h*h))),(.14+.42*h)*s,'#EAF2FF',a*min(1,h*6)*(1-h)**1.2,j+i*5,t*.3+j)
     return f
 def torch_(who='boyw',hand='R'):
     return None
@@ -117,7 +119,7 @@ def rooster_(at,z=0.,r=0.,s=1.,mad=1.):
         w=S(t*15)*mad; k=t*3.1; tr=.7*S(k)*mad; hy=.18*S(t*23)*mad; g=[(blob((.0,0,1.75),(.92,.62,.78),rot(0,-.18,0),24,32),'ros2',None,1.),(sweep(spl([(.55,0,2.0),(.92,tr*.2,2.65),(1.02,tr*.5+hy,3.25)],10),[.44,.40,.36,.33,.31,.30,.29,.28,.28,.28],m=18),'ros4',None,.9)]
         hd=np.array([1.08,tr*.55+hy,3.42]); R_=rot(0,0,tr*.9); P=lambda *p: hd+R_@np.array(p,float); g+=[(blob(hd,(.36,.33,.36),R_,18,24),'ros4',None,.9),(sweep(np.array([P(.28,0,-.02),P(.52,0,-.03),P(.76,0,-.08)]),[.15,.10,.01],m=10),'ros4' if 0 else 'loge',None,.6)]
         g+=[(sweep(np.array([P(.26,0,-.16-.06*max(0,w)),P(.62,0,-.24-.14*max(0,w))]),[.10,.02],m=8),'loge',None,.4)]+[(blob(P(-.22+.2*i,0,.38+.08*(i==1)),(.13,.07,.20),R_,10,14),'ros3',None,.6) for i in range(3)]+[(blob(P(.30,0,-.36),(.08,.09,.18),R_,10,12),'ros3',None,.5)]
-        for e in(-1,1): g+=[(blob(P(.14,e*.27,.08),(.15,.08,.17),R_,12,16),'white',None,.6),(blob(P(.20+.03*S(t*19+e),e*.33,.08+.05*C(t*17+e*2)),(.055,.04,.06),R_,8,10),'black',None,.0),(sheet(np.array([[(.35-1.1*a,e*(.60+.75*a*abs(w)+.02),1.95-.5*b+.9*a*max(0,w*1.)) for b in(0,.5,1)] for a in np.linspace(0,1,6)]),.08),'ros5',None,.9),rod([(.10,e*.26,1.1),(.14,e*.28,.10)],.055,'loge',.6),rod([(.14,e*.28,.08),(.48,e*.34,.05)],.045,'loge',.5),rod([(.14,e*.28,.08),(.42,e*.14,.05)],.045,'loge',.5)]
+        for e in(-1,1): g+=[(blob(P(.14,e*.27,.08),(.15,.08,.17),R_,12,16),'white',None,.6),(blob(P(.20+.03*S(t*19+e),e*.33,.08+.05*C(t*17+e*2)),(.055,.04,.06),R_,8,10),'black',None,.0),(blob((-.10,e*(.66+.30*max(0,w)),1.92+.42*max(0,w)),(.66,.11,.40),rot(e*(.15+1.0*max(0,w)),-.25,0),14,22),'ros2',None,.9),(blob((-.42,e*(.72+.42*max(0,w)),1.80+.55*max(0,w)),(.46,.09,.26),rot(e*(.15+1.0*max(0,w)),-.45,0),12,18),'ros5',None,.8),rod([(.10,e*.26,1.1),(.14,e*.28,.10)],.055,'loge',.6),rod([(.14,e*.28,.08),(.48,e*.34,.05)],.045,'loge',.5),rod([(.14,e*.28,.08),(.42,e*.14,.05)],.045,'loge',.5)]
         for i in range(6): a=.5+.26*i; g.append((sweep(spl([(-.70,.10*(i%3-1),1.95),(-1.15-.25*C(a),.16*(i%3-1),2.5+.5*S(a)),(-1.5-.55*C(a)*1.2,.22*(i%3-1),2.35+.75*S(a)-.1*i)],10),np.linspace(.13,.05,10),m=10),('ros5','ros3','ros2')[i%3],None,.7))
         live(T,'birdr',g,Matrix.Translation((*at,z+.35*max(0,w)*mad))@Matrix.Rotation(r+.35*S(t*2.3)*mad,4,'Z'),s)
     return f
