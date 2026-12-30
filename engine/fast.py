@@ -78,7 +78,7 @@ s/=float(K*K*S);o=vec4(mix(s*12.92,1.055*pow(max(s,vec3(1e-6)),vec3(1./2.4))-.05
 f4=lambda M: np.array(M,'f4').T.tobytes()
 airy_=lambda o:'light_' if o.data.name.startswith('anwisp') else o.data.name.rstrip('0123456789')      # 'light_': bands of light (speedkit.streak): no line, no shadow
 import re
-LIVE=re.compile(r'^(peng|pflap|pblink|plook|tig|kitten|cat\d|pup\d|parrot|gull|dogw|cow|bird|momhand|pilothand|finger|fish)'); DEAD=('wisp','tape','skid','scarf','belt')
+LIVE=re.compile(r'^(peng|pflap|pblink|plook|tig|kitten|cat\d|pup\d|parrot|gull|dogw|cow|bird|momhand|pilothand|finger|fish|moth|chum|whale|fsh)'); DEAD=('wisp','tape','skid','scarf','belt')
 def alive_(o):
     """people and animals: clean paint, no shadow on them (owner, 2026-12-29). Things keep their shadows"""
     n=o.parent.name if o.parent else ''
@@ -242,6 +242,15 @@ class Fast:
         return ro,([.02+max(0.,1-abs(q-Q[j])/(Q[1]-Q[0]))**1.5 if Q[0]<=q<=Q[-1] else .02+(1. if (j==0 and q<Q[0]) or (j==n-1 and q>Q[-1]) else 0) for j in ro[:2]] if n==3 else [1.,0.])
     skip=()
     def frame(R,s,t):
+        """lid=(a,b): eyelids that open for a seconds and close for b seconds (whoever teleports blinks, and we blink with him)"""
+        A=R.frame0(s,t); L=s.get('lid')
+        if not L: return A
+        a,b=L; k=1.
+        if a and t-s['t0']<a: k=min(k,((t-s['t0'])/a)**1.4)
+        if b and s['t1']-t<b+.045: k=min(k,max(0.,(s['t1']-t-.045)/b)**1.4)
+        if k>=1.: return A
+        h,w=A.shape[:2]; y,x=np.mgrid[-1:1:h*1j,-1:1:w*1j]; o=k*1.75*np.maximum(0,1-(x/1.42)**2)-np.abs(y+.05); m=np.clip(o/.07+.5,0,1)[...,None]; return np.clip(A.astype('f4')*m*(.55+.45*k)+np.array([10,8,26.])*(1-m),0,255).astype('u1')
+    def frame0(R,s,t):
         """ghost={'mother':how much of her is still here, 0..1 or f(q,t)}: people (and things) one can see through; glow= how much light is in them"""
         g=s.get('ghost')
         if not g: return R.frame1(s,t)
