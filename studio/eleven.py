@@ -2,7 +2,7 @@
 say(text, voice, ...) -> (mono 48 kHz, [(word, start, end)], credits). Tags such as [whispers] [excited] [pause] direct the voice (eleven_v4) and are left out of the words."""
 import json,re,base64,subprocess,time,urllib.request,urllib.error,numpy as np
 API='https://api.elevenlabs.io/v1/text-to-speech/'; MODEL='eleven_v4'
-VOICES=dict(brian='nPczCjzI2devNBz1zQrb',adam='pNInz6obpgDQGcFmaJgB',liam='TX3LPaxmHKxFdv7VOQHJ',callum='N2lVS1w4EtoT3dr4eOWO',will='bIHbv24MWmeRgasZHmpp',chris='iP95p4xoKVk53GoZ742B',george='JBFqnCBsd6RMkjVDRZzb',bill='pqHfZKP75CvOlQylNhV4',charlie='IKne3meq5aSn9XLyUdCD')
+VOICES=dict(channel='2sHDtJ9vNUL5hWA3s9kc',knox='fcIq3w0vHfdGR6gA3DHr',brian='nPczCjzI2devNBz1zQrb',adam='pNInz6obpgDQGcFmaJgB',liam='TX3LPaxmHKxFdv7VOQHJ',callum='N2lVS1w4EtoT3dr4eOWO',will='bIHbv24MWmeRgasZHmpp',chris='iP95p4xoKVk53GoZ742B',george='JBFqnCBsd6RMkjVDRZzb',bill='pqHfZKP75CvOlQylNhV4',charlie='IKne3meq5aSn9XLyUdCD')
 def words(al):
     out=[]; w=''; a=b=0; tag=0
     for c,s,e in zip(al['characters'],al['character_start_times_seconds'],al['character_end_times_seconds']):
