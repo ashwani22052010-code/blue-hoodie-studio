@@ -95,7 +95,7 @@ B('j01',('',I(home(KA((-9.0,-3.6,7.2),(-9.4,-2.8,7.4),(-11,1.2,9.1),None,40),{},
 B('j02',('',home(KA((-8.2,-2.6,8.4),(-8.5,-1.7,7.9),(-9.0,2.0,4.3),None,42),{},livefx=table_(moth=0),**JV)),
  ('Seven forty',home(KA((12,1.0,10.6),(13,3.0,11.0),(17.2,12,11.7),None,44),{},**JV)),
  ('And there she',home(KA((-8.0,-7.0,7.2),(-8.8,-6.0,7.0),(-12.2,4,6.2),None,34),{**SI('joy.5 hope.4'),**BO('surprise.5 relief.6',look='sister')},livefx=table_(),**JV)),
- ('Five years old',home(K('cu','sister',az=6,h=.1,move='push',lens=48,rel=0,amt=.4),SI('joy.7',look=(-9,-6,7)),livefx=[*table_(),lambda T,s,u,q,t:(lambda h,M:T.P.t.put('soupball',Matrix.Translation(h+M@Vector((.02,-1.06,-.12))),.30))(Vector(T.C['sister'].root.matrix_world@Vector(T.C['sister'].hc)),T.C['sister'].root.matrix_world.to_3x3()) ],**JV)),post=.8)
+ ('Five years old',home(K('cu','sister',az=6,h=.1,move='push',lens=48,rel=0,amt=.4),SI('joy.7',look=(-9,-6,7)),livefx=[*table_(),lambda T,s,u,q,t:T.P.t.put('soupball',T.C['sister'].head.o.matrix_world@Matrix.Translation((.0,-1.05,-.12)),.30)],**JV)),post=.8)
 B('j03',('',home(K('cu','sister',az=-6,h=.1,move='push',lens=46,rel=0,amt=.4),SI('hope.9 love.5',look=(-8,-5,8)),livefx=table_(),**JV)),post=.8)
 B('j04',('',home(K('cu','boy',az=-10,h=.0,move='push',lens=48,amt=.6),BO('through_tears',look=(-12.6,1.5,6.4)),livefx=table_(),**JV)),
  ('You really',home(KA((-10.0,-3.2,6.6),(-10.8,-1.4,6.4),(-13,4,6.2),None,42),SI('hope.7 joy.4',look=(-8.6,1,7)),livefx=table_(),ok='HIDE CUT',**JV)),post=.95)

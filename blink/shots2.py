@@ -9,7 +9,7 @@ B('d02',('',I(rail(KA((18,-22,4.6),(20,-20,4.8),(29,0,5.0),None,27),STUCK(),alon
  ('It never',rail(K('cu',OM,az=-26,h=.1,move='push',lens=44,amt=.6),STUCK('fear.9 loud',look=(-30,0,8),shake=1.2,p=A_(cp=.1,aL=(-.9,-1.3,5.6),aR=(.9,-1.3,5.6),kL='open',kR='open')),glows=[((26,-3,8),(1.,.85,.6),6.)],alone=1)),post=.2)
 B('d03',('',rail(KA((42,-10.5,4.4),(41,-10.0,4.6),(20,0,5.6),(22,0,5.8),24,roll=5),STUCK('fear.9 loud'),livefx=[express_(lambda q,t:-14+22*q,n=4)],alone=1)),
  ('Two',rail(K('mcu','boy',az=20,h=-.2,move='push',lens=40,amt=.8),boyat((24,-13),2.4,'brave.9',look=(30,0,5)),alone=1)),
- ('One',rail(K('xcu','boy',az=-10,h=.0,move='push',lens=60,amt=.8),boyat((24,-13),0,'brave.8 quiet',look=(24,-20,8)),alone=1)),
+ ('One',rail(K('xcu','boy',az=-10,h=.0,move='push',lens=60,amt=.35),boyat((24,-13),0,'brave.8 quiet',look=(24,-20,8)),alone=1)),
  ('Blink!',rail(KA((44,-15,4.2),(42,-14,4.4),(28,0,5.0),None,26),{**STUCK('surprise.8',p=A_(cp=.1,aL=(-.9,-1.3,5.6),aR=(-.2,-1.5,4.6))),'boy':P((32.4,-2.4),1.9,'effort.7 brave.5',z=.3,look=OM,p=A_(aL=(-1.0,-1.5,5.2),aR=(.6,-1.7,5.2),kL='grip',kR='grip'))},livefx=[express_(lambda q,t:-2+34*q,n=5),pop_('boy',.0,.4),gone_('boy',.55),gone_(OM,.55,mark=0),fx.dustcloud((30,-2,.4),.5,2.4,'#E4DCC8',18,2.)],alone=1)),post=.55)
 YB=(-6.,-7.); BE=lambda:[put('bench',(-6.,-6.6),.30,(0,0,0),1.25)]; BZ=.30
 PAIR=lambda f1='shut fear.4',f2='joy.5 pride.4',**k:{OM:P((-7.6,-7.0),.12,f1,seat=2.2,z=BZ,p=A_(aL=(-1.0,-1.0,3.8),aR=(1.05,-1.25,4.0),kL='flat',kR='flat')),'boy':P((-4.4,-7.0),-.12,f2,seat=2.2,z=BZ,look=OM,p=A_(aR=(1.05,-.95,3.9),kR='flat'),touch=[dict(hand='L',who=OM,at='hand',side=1,on=(0,1))],**k)}
@@ -92,6 +92,6 @@ B('f03',('',home(K('cu','boy',az=10,h=.0,move='push',lens=48,amt=.5),BO('plottin
 B('f04',('',home(K('cu','sister',az=8,h=.1,move='push',lens=46,rel=0),SI('hope.9 love.4'),livefx=table_(),**EV)),
  ('Next time',home(KA((-6.4,-7.4,7.2),(-6.8,-6.8,7.0),(-10.4,3.8,6.1),None,34),{**SI('sad.4 hope.3'),**BO('joy.7 brave.4',look=(-8,-5,9),beat=[(.4,dict(aL=(-1.5,-1.2,6.6),kL='open'))])},livefx=table_(),**EV)),
  ("Don't touch",home(KA((-5.0,-7.4,7.8),(-5.4,-6.6,7.6),(-9.6,3.0,5.8),None,33),{**SI('joy.4'),**BO('sly.5 joy.6',look='sister',p=A_(cp=.1,aL=(-1.1,-1.2,4.3),aR=(.95,-1.65,4.75),kR='point',dR=(.1,-.6,-.8)))},livefx=table_(),ok='HIDE CUT',**EV)),post=.7)
-B('f05',('',home(K('cu','boy',az=0,h=.0,move='push',lens=50,amt=.7),BO('dare',look=(-9,-9,9)),livefx=table_(),**EV)),
- ('What would',home(K('xcu','boy',az=0,h=.0,move='push',lens=60,amt=.9),BO('brave.4 quiet',look=(-9,-14,8.6),steady=1),livefx=table_(),**EV)),post=3.2)
+B('f05',('',home(K('cu','boy',az=0,h=.0,move='push',lens=50,amt=.45),BO('dare',look=(-9,-9,9)),livefx=table_(),**EV)),
+ ('What would',home(K('xcu','boy',az=0,h=.0,move='push',lens=60,amt=.30),BO('brave.4 quiet',look=(-9,-14,8.6),steady=1),livefx=table_(),**EV)),post=3.2)
 B('f06',('',O(home(K('xcu','boy',az=0,h=.0,move='still',lens=64),BO('closed',steady=1),livefx=table_(),**EV),.55)),post=.75)

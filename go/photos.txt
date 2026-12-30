@@ -1,5 +1,5 @@
 film=blink
-n=20
+n=1
 width=2560
-shots=
-run=5
+shots=88,155,156
+run=6

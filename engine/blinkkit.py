@@ -73,16 +73,20 @@ def ring_of_light(T,p,k,s=1.):
     for i in range(46): a,h,v=fx.H(i,1)*TAU,fx.H(i,2),fx.H(i,4); fx.ember(T,(p[0]+s*(1.3+2.6*e*h)*C(a),p[1]+s*(1.3+2.6*e*h)*S(a),p[2]+s*(9.*v+3.6*e*h)),(.13+.18*v)*s,('#FFFFFF','#8FE4FF','#5AB0FF')[i%3],1.-k)
     for i in range(8): a=i*TAU/8; fx.puff(T,(p[0]+s*(1.2+5*e)*C(a),p[1]+s*(1.2+5*e)*S(a),p[2]+.6),s*(1.+1.6*e),'#CFEFFF',.42*(1-k),i,i)
     T.glows.append(((p[0],p[1],p[2]+4.),(.35,.75,1.),9.*(1-k)*s))
+def _things(T,sh,who):      # what he holds goes with him
+    for n in [x[0] for x in (sh['cast'].get(who) or {}).get('hold',[])]:
+        for key,p in T.P.t.o.items():
+            if key[0]==n: p.o.hide_render=True
 def pop_(who,q0=.0,d=.55,s=1.):
     def f(T,sh,u,q,t):
         D=sh['t1']-sh['t0']; k=(q-q0)*D/d; c=T.C[who]
-        if k<0: c.vis(False); return
+        if k<0: c.vis(False); _things(T,sh,who); return
         ring_of_light(T,c.root.matrix_world.translation,k,s)
     return f
 def gone_(who,q0=.6,d=.5,s=1.,mark=1):
     def f(T,sh,u,q,t):
         D=sh['t1']-sh['t0']; k=(q-q0)*D/d; c=T.C[who]; p=c.root.matrix_world.translation.copy()
-        if k>=0: c.vis(False); mark and ring_of_light(T,p,k,s)
+        if k>=0: c.vis(False); _things(T,sh,who); mark and ring_of_light(T,p,k,s)
     return f
 def moth_(L=(-11.,1.2,8.6),r=1.5,s=1.,n=1,v=1.):
     """a moth that cannot leave the lamp"""
