@@ -135,3 +135,8 @@ Live: `F0(at,z,rot,f,dz=,roll=,pitch=)` **somebody who floats** · `tumble_([(th
 - **Speed**: `bolt_([points], q0, dur, who=, hide=)` somebody becomes a streak of light, `orbit_(…)` laps round something that moves, `wind_`, `sparks_`, `footfire_` burning shoes, `skid_`; `wake_`, `glow_` in `speed/kit.py`.
 - **The speed watch**: `on=['watch'], spd='s500'` or `[(q,'s500'),(q,'s20k')]` (names in `SPD`, any `(number, share of the dial)`); insert camera `WI()`, finger at the crown `TURN()` in `speed/shots.py`.
 - People: `run0`-`run4`, runners in coloured shirts.
+
+## Built for `blink` (2026-12-30)
+Places (`engine/blinkland.py`): `mars` (day, gold = the sun goes down blue), `rings` (Saturn), `astra` (the far planet), `seabed`, `homef` (`home` eight years later).
+People: `sisb` (the sister at 13), `sisk` (the sister in her socks), `mumo` / `dado` (the parents eight years older).
+Things (`engine/blinkkit.py`): `draw0-5` (a child's drawings), `drawback`, `dbox`, `crayon`, `slice`, `gflower`, `dtue` / `dwed`, `ycup`, `bcup`, `soupb`; live: `pop_`, `gone_`, `moth_`, `chum_` (small creature), `whale_`, `dome_` (glass bell), `steam_`, `fireflies_`, `bubbles_`, `fishes_`, `drawings_`.
