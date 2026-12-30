@@ -1,5 +1,5 @@
-film=speed
-n=3
+film=speed1
+n=4
 width=2560
-shots=8,11,41
-run=2
+shots=5,9,14,16,21,22,31,40,42,47,50
+run=3
