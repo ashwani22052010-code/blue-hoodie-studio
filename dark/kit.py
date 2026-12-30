@@ -72,3 +72,4 @@ def J_(main,crowd_):
 COVUP=lambda a,b:(lambda T,s,u,q,t:T.P.t.put('cover',M_((2.7+ramp(a,b,0.,3.9)(q),6.9,3.35+ramp(a,b,0.,.55)(q)),(0,0,0)),1.))      # the blanket over his head
 SIDE_=lambda k=1.,l=27,z=2.2,d=0.:KA((5.8+d,-2.6,z+.5),(5.4+d,-2.3,z+.3),(.8,.2,1.9*k),None,l)      # the pedals and the wheel, seen from the side
 COL.update(dmn='#1E2750'); DMOON=lambda T,s,u,q,t:live(T,'tape',[(blob((0,0,0),(1.,1.,1.),None,30,44),'dmn',None,.35)],Matrix.Translation((45,-122,90)),11.) and None      # the moon without the sun: a dark ball before the stars
+PARK=lambda n,x,y,r=0.,z=0.,s=1.:(lambda T,sh_,u,q,t:moving.put(T,n,x,y,r,0.,z,0,s)) # a vehicle that stands, with its wheels
