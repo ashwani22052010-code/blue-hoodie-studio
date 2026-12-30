@@ -1,5 +1,5 @@
-film=blink
-n=1
+film=dark
+n=20
 width=2560
-shots=88,155,156
-run=6
+shots=
+run=10

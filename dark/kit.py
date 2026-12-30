@@ -65,10 +65,10 @@ def roadxy(y): return darkland.roadx(y),darkland.hz(darkland.roadx(y),y)+.12
 from speedkit import sbus_
 BUILD['snh_']=lambda:[(blob((-.6,0,2.25),(2.6,2.0,.45),None,14,24),'snh',None,.8),(blob((4.2,0,.35),(1.4,1.9,.28),None,12,20),'snh',None,.6)]
 BUILD['stoolb']=lambda:[box((2.1,1.7,.24),(0,0,2.48),'sbw2',b=.06)]+[rod([(sx*.92,sy*.70,0),(sx*.74,sy*.55,2.4)],.11,'sbw') for sx in(-1,1) for sy in(-1,1)]+[rod([(-.84,sy*.6,1.1),(.84,sy*.6,1.1)],.07,'sbw') for sy in(-1,1)]
-COL.update(qln='#C8573A'); BUILD['quiltn']=lambda:[(blob((0,0,0),(1.55,1.45,.55),None,20,30),'qln',None,1.),(blob((.75,0,-1.25),(.75,1.35,1.35),None,18,26),'qln',None,1.)]
+COL.update(qln='#C8573A'); BUILD['quiltn']=lambda:[(blob((-.1,0,.05),(1.5,1.35,.34),None,20,30),'qln',None,1.),(blob((1.05,0,-.95),(.42,1.28,1.25),None,18,26),'qln',None,1.)]
 def J_(main,crowd_):
     """the people of the shot and a crowd behind them: nobody twice, nobody too near"""
     M=[(v['at'][0],v['at'][1]) for v in main.values()]; return {**{k:v for k,v in crowd_.items() if k not in main and all(math.dist(v['at'][:2],p)>3.3 for p in M)},**main}
 COVUP=lambda a,b:(lambda T,s,u,q,t:T.P.t.put('cover',M_((2.7+ramp(a,b,0.,3.9)(q),6.9,3.35+ramp(a,b,0.,.55)(q)),(0,0,0)),1.))      # the blanket over his head
 SIDE_=lambda k=1.,l=27,z=2.2,d=0.:KA((5.8+d,-2.6,z+.5),(5.4+d,-2.3,z+.3),(.8,.2,1.9*k),None,l)      # the pedals and the wheel, seen from the side
-DMOON=lambda T,s,u,q,t:[fx.puff(T,(45,-122,90),10.,'#2C3560',.8,3,0.) for i in range(3)] and None      # the moon without the sun: a hole among the stars
+COL.update(dmn='#1E2750'); DMOON=lambda T,s,u,q,t:live(T,'tape',[(blob((0,0,0),(1.,1.,1.),None,30,44),'dmn',None,.35)],Matrix.Translation((45,-122,90)),11.) and None      # the moon without the sun: a dark ball before the stars
