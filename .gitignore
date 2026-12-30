@@ -45,3 +45,7 @@ andev/photos/
 drop/audio/*_raw.wav
 drop/seg/
 drop/photos/
+speed1/seg/
+speed1/photos/
+speed2/seg/
+speed2/photos/

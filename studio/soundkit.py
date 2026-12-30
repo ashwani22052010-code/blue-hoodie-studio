@@ -1,5 +1,5 @@
 """Instruments (FluidR3), foley and mixing for any film. A film's sound.py does: from soundkit import *; writes notes and noises; finish(...)"""
-import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from narrator import narr; import film; from film import F,V,WHO,dur
+import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); TMP=f'/tmp/snd{os.getpid()}_'; from narrator import narr; import film; from film import F,V,WHO,dur
 import shots,numpy as np,soundfile as sf,mido,subprocess,math; from shots import SHOTS,MARK,END
 from scipy.signal import butter,sosfilt,fftconvolve
 os.chdir(F); START=0; SR=48000; NN=int((END+1)*SR); rng=np.random.default_rng(5); fin=lambda i:V[i]+dur(i)
@@ -25,7 +25,7 @@ def render(prs):
         if g==0: M+=[(t,mido.Message('note_on',channel=9,note=p,velocity=v)) for t,p,v in TAB]
         M.sort(key=lambda x:x[0]); tr=mido.MidiTrack(); m.tracks.append(tr); last=0
         for t,q in M: k=round(t*1920); tr.append(q.copy(time=k-last)); last=k
-        m.save('/tmp/m.mid'); subprocess.run(['fluidsynth','-ni','-g','.5','-r',str(SR),'-R','1','-C','0','-F','/tmp/m.wav','/usr/share/sounds/sf2/FluidR3_GM.sf2','/tmp/m.mid'],capture_output=True,check=True); x,_=sf.read('/tmp/m.wav'); n=min(NN,len(x)); y[:n]+=x[:n]
+        m.save(TMP+'m.mid'); subprocess.run(['fluidsynth','-ni','-g','.5','-r',str(SR),'-R','1','-C','0','-F',TMP+'m.wav','/usr/share/sounds/sf2/FluidR3_GM.sf2',TMP+'m.mid'],capture_output=True,check=True); x,_=sf.read(TMP+'m.wav'); n=min(NN,len(x)); y[:n]+=x[:n]
     return y
 # ------------------------------------------------ foley
 fx=np.zeros((NN,2),'f4'); amb=np.zeros((NN,2),'f4')
@@ -118,4 +118,4 @@ def finish(music,level=.034,spec={},gain={},curve=((0,1),),extraduck=(),voice0=N
     for i in extraduck: xd[int(max(0,V[i]-.06)*SR):int((fin(i)+.05)*SR)]=.45
     xd=fftconvolve(xd,np.ones(2400)/2400,'same')[:,None]; mix=vo+mus*xd+fxm*np.sqrt(xd)+am; e=int(END*SR); mix=mix[:e]; f=int(1.1*SR); mix[-f:]*=np.linspace(1,0,f)[:,None]**1.4
     R=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1); O=act>0; print('dB voice',R(vo[O]),'music under',R(mus[O]),'music alone',R(mus[~O]),'fx alone',R(fxm[~O]),'air',R(am))
-    sf.write('/tmp/film_pre.wav',mix*.7,SR,subtype='FLOAT'); subprocess.run('ffmpeg -y -loglevel error -i /tmp/film_pre.wav -af "acompressor=threshold=-19dB:ratio=2.2:attack=12:release=150,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=.70:level=disabled:attack=1:release=40" /tmp/film_mix.wav && ffmpeg -y -loglevel error -i /tmp/film_mix.wav -c:a aac -b:a 320k track.m4a',shell=True,check=True); print(subprocess.run('ffmpeg -hide_banner -i track.m4a -af ebur128=peak=true -f null - 2>&1 | tail -12 | grep -E "I: |Peak: |LRA: "',shell=True,capture_output=True,text=True).stdout)
+    sf.write(TMP+'film_pre.wav',mix*.7,SR,subtype='FLOAT'); subprocess.run('ffmpeg -y -loglevel error -i @film_pre.wav -af "acompressor=threshold=-19dB:ratio=2.2:attack=12:release=150,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=.70:level=disabled:attack=1:release=40" @film_mix.wav && ffmpeg -y -loglevel error -i @film_mix.wav -c:a aac -b:a 320k track.m4a'.replace('@',TMP),shell=True,check=True); print(subprocess.run('ffmpeg -hide_banner -i track.m4a -af ebur128=peak=true -f null - 2>&1 | tail -12 | grep -E "I: |Peak: |LRA: "',shell=True,capture_output=True,text=True).stdout)
