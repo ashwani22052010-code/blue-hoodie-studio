@@ -37,7 +37,7 @@ def mars():
         sphere('mrc',1,st,None,(x,y,MA(x,y)+q*.2),(q,q*.8,q*.66),12).__setattr__('rotation_euler',(r.random(),r.random(),r.random()*3))
     mesas(('#8A3A22','#B4583A','#D08058'),((-96,150,30,30),(-46,180,22,40),(66,172,34,52),(122,140,22,26),(14,196,18,22)),'mesm'); rover(11.5,3.5,MA(11.5,3.5),-2.5,1.05)
     W['skies']=dict(day=skydome('mad',[(0,(176,92,58)),(.55,(222,140,92)),(1,(248,196,148))],1.05,None,31,R=230,z1=150),gold=skydome('mag',[(0,(46,28,44)),(.55,(120,66,64)),(.86,(150,108,120)),(1,(110,160,214))],1.05,None,12,R=230,z1=150))
-    im=PI.new('RGBA',(700,700),(120,180,255,0)); a=np.zeros((700,700,4)); y,x=np.mgrid[-1:1:700j,-1:1:700j]; q=np.hypot(x,y); a[...,:3]=(120,190,255); a[...,3]=np.clip(1-q,0,1)**2.2*200; d=q<.13; a[d]=(236,248,255,255); W['blue']=pic('mabl',PI.fromarray(a.astype('u1'),'RGBA'),(-24,186,17),76,76,1.5)
+    im=PI.new('RGBA',(700,700),(120,180,255,0)); a=np.zeros((700,700,4)); y,x=np.mgrid[-1:1:700j,-1:1:700j]; q=np.hypot(x,y); a[...,:3]=(120,190,255); a[...,3]=np.clip(1-q,0,1)**2.2*200; d=q<.13; a[d]=(236,248,255,255); W['blue']=pic('mabl',PI.fromarray(a.astype('u1'),'RGBA'),(-58,184,36),110,110,1.7)
     sun(W,(.55,.42,-.55),5.6,(1.,.86,.72)); return _finish(W,(.92,.62,.46),.85)
 def l_mars(W,m):
     g=m=='gold'; _pick(W,'gold' if g else 'day'); W['blue'].hide_render=not g; _set(W,'sun',2.6 if g else 5.6,(.62,.78,1.) if g else (1.,.86,.72)); _bg(W,(.42,.40,.62) if g else (.92,.62,.46),.75 if g else .85)
@@ -81,7 +81,7 @@ def astra():
         if abs(x)<10 and -10<y<3: continue
         c=('#FFB45A','#7AF2E4','#FF8ADA')[i%3]; z=asz(x,y); tube('msh',[(x,y,z-.1),(x+.1,y,z+q*1.3)],.16*q,fl('#E8D8F8',.6)); revolve('msc',[(.001,.75*q),(.5*q,.62*q),(.9*q,.2*q),(.94*q,0),(.5*q,.06*q),(.001,.1*q)],M('mc'+c,flat,hx(c),.5,.8),None,24).location=(x+.1,y,z+q*1.1)
     [isle(*p) for p in((-44,78,34,1.9,1),(38,96,46,2.4,2),(4,120,30,1.5,3),(-78,120,56,2.2,4))]
-    W['skies']=dict(day=skydome('asd',[(0,(26,16,66)),(.45,(92,40,120)),(.78,(222,92,122)),(1,(255,178,120))],1.05,(250,150,190),17,R=230,z1=300,stars=False))
+    W['skies']=dict(day=skydome('asd',[(0,(26,16,66)),(.45,(92,40,120)),(.78,(222,92,122)),(1,(255,178,120))],1.05,(250,150,190),17,R=230,z1=300,stars=False,cap='#140a36'))
     n=1100; y,x=np.mgrid[1:-1:n*1j,-1:1:n*1j]; q=np.hypot(x,y); f=.5+.5*np.sin(y*22+3*np.sin(x*5+y*4))*.4; A=np.stack([np.full_like(q,255),np.clip(92+50*f+60*(1-q/.72),0,255),np.clip(60+26*f,0,255)],-1); al=np.where(q<.72,255,np.clip(1-(q-.72)/.28,0,1)**2*150); A=np.where((q<.72)[...,None],A,np.array([255,120,90.])); pic('assun',PI.fromarray(np.dstack([A,al]).astype('u1'),'RGBA'),(26,150,48),168,168,1.15)
     sun(W,(-.18,.72,-.46),3.2,(1.,.62,.50)); _lamp(W,'key','AREA',(-8,-26,22),(math.radians(52),0,math.radians(-14)),9000,(.86,.80,1.),(24,16)); return _finish(W,(.62,.46,.86),.85)
 def l_astra(W,m): _pick(W,'day')
@@ -101,5 +101,6 @@ def l_seabed(W,m): _pick(W,'day')
 # ================================================================ the living room, eight and a half years later
 _s=inspect.getsource(land.home)
 for a,b in (("'#E9C98C','#4F8F86'","'#C9D3E2','#7A86A8'"),("table(-11,1.2,6.4,4.0,3.9,w1,pt('#F6F0E2',.96,.85))","revolve('rtb',[(.001,0),(1.5,0),(1.4,.25),(.35,.5),(.30,3.5),(3.1,3.62),(3.2,3.75),(3.1,3.9),(.001,3.9)],pt('#EEF1F6',.94,.4),None,60).location=(-11,1.2,0)"),("'#5FA08F',.86,.45","'#8E96B4',.86,.45"),("'#6FB09E',.9,.45","'#A2AAC6',.9,.45"),("cu=pt('#E8A24A')","cu=pt('#6F86C4')"),("'#C8574A','#F0C05A'","'#6E7A94','#C9D3E2'"),("'#D9743A',.85,.5","'#5B6FB0',.85,.5"),("def home()","def homef()"),("[box('chk',(6.92,.42,.02),fl('#E2705A',.9),(-11,1.2+q*1.1,3.99),bev=0) for q in(-1.4,-.5,.5,1.4)]","0"),("'win','#E8734A'","'win','#8FA0C8'"),("'win','#C8503C'","'win','#7A8CBC'")): assert a in _s,a; _s=_s.replace(a,b)
+_i=_s.index("    revolve('frb'"); _j=_s.index('\n',_i); _s=_s[:_i]+_s[_j+1:]      # no bowl of fruit: there stands the bread
 exec(compile(_s,'homef','exec'),{**land.__dict__},globals())
 _add('mars',mars,l_mars,-.05,1); _add('rings',rings,l_rings,.0,1); _add('astra',astra,l_astra,.0,1); _add('seabed',seabed,l_seabed,.0,1); _add('homef',homef,land.l_home)

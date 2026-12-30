@@ -13,9 +13,10 @@ from mathutils import Matrix,Euler,Vector
 from PIL import Image as PIMG,ImageDraw as ID_
 S,C=math.sin,math.cos
 PEOPLE['sisb']=P_(b=dict(leg=.72,tor=.72,w=.80,d=.84,form='girl',aw=.84,lw=.84,hand=.88,shoe=.74,neck=1.05,nk=.24,hipw=.92),sc=1.29,top='#FBFBFD',cloth='tee',sleeve='short',overall='#FFC83B',pants='#FFC83B',legs='roll',roll='#FFDB82',shoe='#F05454',hair='sister',hairc='#FFFFFF',cols=dict(tie='#EE5A66',clip='#EE5A66'),lay=dict(ey=-.06,by=.30,my=-.52,cy=-.36,cx=.60,bl=.8,lash=1,brow=.85,ex=.375,er=1.24),fit=1)
+PEOPLE['sisk']=dict(PEOPLE['sister'],feet='flat',shoe='#F4F5FA',sole='#D5D9E6',lace='#F4F5FA')      # the sister in her socks
 PEOPLE['mumo']=dict(PEOPLE['mother'],hairc='#B9BABF',top='#B85A58',glass='thin',lay={**PEOPLE['mother']['lay'],'wr':1,'bl':.6})
 PEOPLE['dado']=dict(PEOPLE['father'],hairc='#C4C5CA',top='#6A7F66',lay={**PEOPLE['father']['lay'],'wr':1})
-COL.update(dpap='#FBF8EE',slb='#F6E2B8',slc='#B8743A',cry='#3A7FE0',cry2='#F2B23C',doml='#DDF2FF',card_='#C8A070',card2='#A8804E',gfl='#7AF2E4',gfl2='#FFF0A8',gfs='#3FA08A',mo1='#E8D8B8',mo2='#B89A70',chm='#FFB07A',chm2='#FFE0C0',chm3='#7AF2E4',wh1='#7A6AD8',wh2='#C8C0FF',wh3='#7AF2E4',fia='#FF9A3C',fib_='#4FC0E8',fic='#F2D050',fid='#E8607A',chr1='#FFFFFF')
+COL.update(sou2='#F08A3C',sou3='#FFC070',sou4='#5FAE4E',dpap='#FBF8EE',slb='#F6E2B8',slc='#B8743A',cry='#3A7FE0',cry2='#F2B23C',doml='#DDF2FF',card_='#C8A070',card2='#A8804E',gfl='#7AF2E4',gfl2='#FFF0A8',gfs='#3FA08A',mo1='#E8D8B8',mo2='#B89A70',chm='#FFB07A',chm2='#FFE0C0',chm3='#7AF2E4',wh1='#7A6AD8',wh2='#C8C0FF',wh3='#7AF2E4',fia='#FF9A3C',fib_='#4FC0E8',fic='#F2D050',fid='#E8607A',chr1='#FFFFFF')
 def _kid(k):
     """a child's drawing of one evening: the table, the lamp with the moth, the soup, a girl with two tails, a boy in blue whose eyes are half closed; k changes the hand a little"""
     r=np.random.default_rng(20+k); w,h=1200,860; im=PIMG.new('RGB',(w,h),(251,248,238)); d=ID_.Draw(im); j=lambda v=7: float(r.normal(0,v))
@@ -27,8 +28,10 @@ def _kid(k):
         ln([(x+a*C(t),y+b*S(t)) for t in np.linspace(0,6.4,26)],(40,30,80),7)
     [d.line((x,0,x-90+j(30),60+j(18)),fill=(200,214,240),width=8) for x in range(0,w+90,34)]
     d.rectangle((60,130,300,390),fill=(40,52,110)); ln([(60,130),(300,130),(300,390),(60,390),(60,130)],(120,70,40),12); ln([(180,130),(180,390)],(120,70,40),8); [d.regular_polygon((x,y,q),5,fill=(255,230,120)) for x,y,q in((120,190,14),(240,170,26),(230,320,12))]
-    ln([(600,0),(600,110)],(60,50,60),7); d.polygon([(500,190),(560,105),(640,105),(700,190)],fill=(230,120,60)); [ln([(600+130*C(a),205+90*S(a)),(600+190*C(a),205+150*S(a))],(250,210,90),8) for a in np.linspace(.2,2.94,8)]; ln([(690,235),(715,215),(705,245),(735,240)],(130,100,70),8)      # the moth
+    ln([(600,0),(600,110)],(60,50,60),7); d.polygon([(500,190),(560,105),(640,105),(700,190)],fill=(230,120,60)); [ln([(600+130*C(a),205+90*S(a)),(600+190*C(a),205+150*S(a))],(250,210,90),8) for a in np.linspace(.2,2.94,8)]; [d.ellipse((760+q*30-26,196,760+q*30+26,246),fill=(214,186,140),outline=(90,66,40),width=6) for q in(-1,1)]; [d.ellipse((760+q*22-17,236,760+q*22+17,272),fill=(214,186,140),outline=(90,66,40),width=6) for q in(-1,1)]; ln([(760,196),(760,270)],(90,66,40),9); [ln([(760,198),(760+q*20,170)],(90,66,40),5) for q in(-1,1)]      # the moth
     cx,cy=1060,170; blobc(cx,cy,78,78,(255,255,250)); ln([(cx,cy),(cx+66*S(7.7/12*6.283),cy-46*C(7.7/12*6.283))],(40,30,80),9); ln([(cx,cy),(cx+62*S(.7*6.283),cy-62*C(.7*6.283))],(40,30,80),6)
+    from places import FT
+    d.text((1056,292),'7:42',font=FT('kalam-latin-700',84),fill=(214,72,60),anchor='mm')
     d.polygon([(120,640),(1080,640),(1140,740),(60,740)],fill=(226,150,90)); ln([(120,640),(1080,640),(1140,740),(60,740),(120,640)],(110,64,36),10); [ln([(x,740),(x+j(),850)],(110,64,36),14) for x in(150,1050)]
     for x,c,b in((380,(255,205,70),0),(800,(40,100,235),1)):      # she and he
         [d.line((x-86+o,470+j(5),x-104+o+j(6),640),fill=c,width=12) for o in range(0,180,10)]; blobc(x,370,104,104,(255,255,255)); s_=1
@@ -58,8 +61,9 @@ def gflower():
     g=[(sweep(spl([(0,0,-.9),(.06,0,0),(0,0,.9)],12),.05,m=8),'gfs',None,.6)]
     for i in range(6): a=i*TAU/6; g.append((blob((.30*C(a),.30*S(a)*.8,1.05+.06*S(a*2)),(.27,.27,.13),rot(0,-.5*C(a),a),12,18),'gfl',None,.7))
     return g+[(blob((0,0,1.12),(.18,.18,.16),None,12,18),'gfl2',None,.6),(blob((.18,0,-.1),(.24,.08,.10),rot(0,.5,0),8,12),'gfs',None,.5)]
+BUILD.update(bcup=lambda:[lathe([(.02,-.42),(.30,-.42),(.34,-.36),(.38,.42),(.33,.42),(.29,-.30),(.02,-.32)],'cry',m=32),(sweep(spl([(.36,0,.24),(.62,0,.20),(.60,0,-.14),(.34,0,-.18)],14),.055,m=10,side=(0,1,0)),'cry',None,.7)])
 BUILD.update(**{'draw%d'%k:(lambda k:lambda:[page(3.0,2.15,'dr%d'%k,'dpap',.05,th=.02)])(k) for k in range(6)},drawback=lambda:[page(3.0,2.15,'drb','dpap',.05,th=.02)],dtue=lambda:[page(4.4,1.7,'dtu','dpap',0,th=.04)],dwed=lambda:[page(4.4,1.7,'dwe','dpap',0,th=.04)],dbox=dbox,slice=slice_,dbase=lambda:[lathe([(.02,-.10),(1.75,-.10),(1.80,-.02),(1.6,.03),(.02,.03)],'wood2',m=44)],gflower=gflower,crayon=lambda:[rod([(0,0,-.50),(0,0,.32)],.075,'cry',.9,14),rod([(0,0,.32),(0,0,.50)],.05,'cry',.6,12),rod([(0,0,-.2),(0,0,.1)],.080,'cry2',.4,14)],
-    ycup=lambda:[lathe([(.02,-.42),(.30,-.42),(.34,-.36),(.38,.42),(.33,.42),(.29,-.30),(.02,-.32)],'cry2',m=32),(sweep(spl([(.36,0,.24),(.62,0,.20),(.60,0,-.14),(.34,0,-.18)],14),.055,m=10,side=(0,1,0)),'cry2',None,.7)],soupb=lambda:[lathe([(.02,-.05),(.42,-.05),(.80,.26),(.96,.54),(.88,.54),(.74,.28),(.02,.10)],'white',m=44),disc((0,0,.42),.83,.05,'soup',.2),rod([(.5,-.2,.44),(1.25,-.5,1.0)],.055,'steel2',.6,8)])
+    ycup=lambda:[lathe([(.02,-.42),(.30,-.42),(.34,-.36),(.38,.42),(.33,.42),(.29,-.30),(.02,-.32)],'cry2',m=32),(sweep(spl([(.36,0,.24),(.62,0,.20),(.60,0,-.14),(.34,0,-.18)],14),.055,m=10,side=(0,1,0)),'cry2',None,.7)],soupb=lambda:[lathe([(.02,-.05),(.42,-.05),(.80,.26),(.96,.54),(.88,.54),(.74,.28),(.02,.10)],'white',m=44),disc((0,0,.55),.86,.05,'sou2',.2),(blob((-.2,.15,.58),(.12,.10,.03),None,8,12),'sou3',None,.0),(blob((.2,-.25,.58),(.10,.12,.03),None,8,12),'sou3',None,.0),(blob((.1,.35,.58),(.09,.07,.03),None,8,12),'sou4',None,.0),rod([(.5,-.2,.56),(1.25,-.5,1.0)],.055,'steel2',.6,8)])
 # ---------------------------------------------------------------- coming and going
 def ring_of_light(T,p,k,s=1.):
     """k 0..1: a ring that runs outwards over the ground, sparks that rise, a soft puff"""
@@ -84,9 +88,10 @@ def moth_(L=(-11.,1.2,8.6),r=1.5,s=1.,n=1,v=1.):
     """a moth that cannot leave the lamp"""
     def f(T,sh,u,q,t):
         for i in range(n):
-            a=t*v*3.1+i*2.; p=(L[0]+r*C(a)*(1+.3*S(t*5.3)),L[1]+r*.8*S(a*1.13),L[2]+.5*S(t*4.1+i)+.25*S(t*9.7)); fl=.95*S(t*42+i); g=[(blob((0,0,0),(.07,.24,.07),None,10,14),'mo2',None,.4)]
-            for q_ in(-1,1): x=np.linspace(0,1,6); y=np.linspace(-1,1,7); G=np.array([[(q_*u_*.50*C(fl),.06+w*.27*(.35+.65*u_)-.10*u_,u_*.50*S(fl)) for w in y] for u_ in x]); g.append((sheet(G,.015),'mo1',None,.45))
-            live(T,'moth',g,Matrix.Translation(p)@Matrix.Rotation(-a,4,'Z'),1.35*s)
+            a=t*v*3.1+i*2.; p=(L[0]+r*C(a)*(1+.3*S(t*5.3)),L[1]+r*.8*S(a*1.13),L[2]+.5*S(t*4.1+i)+.25*S(t*9.7)); fl=.15+.75*S(t*38+i); g=[(sweep(np.array([[0,-.16,0],[0,0,.0],[0,.22,-.04]]),[.05,.085,.03],m=10),'mo2',None,.5)]
+            for q_ in(-1,1):
+                M=rot(0,-q_*fl,0); g+=[(blob(M@np.array([q_*.24,-.05,0]),(.25,.17,.018),M@rot(0,0,-q_*.35),10,18),'mo1',None,.55),(blob(M@np.array([q_*.17,.15,0]),(.16,.13,.016),M@rot(0,0,q_*.5),10,16),'mo1',None,.5),(blob(M@np.array([q_*.27,-.05,.012]),(.07,.055,.012),M,8,12),'mo2',None,.0),(sweep(spl([(q_*.02,-.16,.03),(q_*.08,-.26,.08),(q_*.13,-.30,.13)],6),.012,m=5),'mo2',None,.0)]
+            live(T,'moth',g,Matrix.Translation(p)@Matrix.Rotation(-a+.6,4,'Z')@Matrix.Rotation(-.9,4,'X'),1.0*s)
     return f
 def chum_(at,z=0.,r=0.,s=1.,hop=1.,to=None,look=0.,cup=0.,happy=0.):
     """a small round creature with very big eyes and two lights on its head"""

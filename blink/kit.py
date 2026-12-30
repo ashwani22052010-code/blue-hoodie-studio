@@ -43,12 +43,13 @@ SS=(-13.,4.0); SB=(-9.,4.0); TB=(-11.,1.2); LAMP=(-11.,1.2,8.7); EV=dict(mood='l
 SI=lambda f='happy',**k:{'sister':P(SS,.0,f,seat=3.5,**{**dict(look='boy'),**k})}
 BO=lambda f='smile',**k:{'boy':P(SB,.0,f,seat=2.4,**{**dict(look='sister'),**k})}
 MU=lambda f='warm',**k:{'mother':P((-16.9,1.2),H2,f,**{**dict(look=(-11,1.2,6)),**k})}
-DA=lambda f='warm',**k:{'father':P((-5.0,1.0),-H2,f,**{**dict(look=(-11,1.2,6)),**k})}
+DA=lambda f='warm',**k:{'father':P((-16.4,6.4),H2-.55,f,**{**dict(look=(-11,1.2,6)),**k})}
 def table_(hot=1,bread=1,moth=1,his=1,draw=0):
     L=[put('soupb',(-13,2.0),4.02,(0,0,0),1.),put('ycup',(-11.75,2.35),4.45,(0,0,200))]+([put('soupb',(-9,2.0),4.02)] if his else [])+([put('slice',(-7.95,1.75),4.32,(-80,0,20),.85)] if bread else [])
     return L+([steam_((-13,2.0,4.6)),steam_((-9,2.0,4.6))] if hot else [])+([moth_(LAMP)] if moth else [])+([put('draw0',(-12.4,.65),4.12,(-88,0,0),.62)] if draw else [])
 TW=lambda l=26:KA((-6,-11,8),(-6.6,-9.8,7.7),(-11.4,3,5.7),None,l)      # the whole table
 # ---- his left wrist before his chest; who stands at A
+NL=dict(mood='lamp',alone=1,clock=(1,20))
 WR=A_(aL=(.25,-1.30,5.35),dL=(1,-.12,.10),rL=-1.75,eL=(-1,-.1,-.5),kL='relax',aR=(1.2,-.35,4.1))
 WC=lambda A,z=0.,l=62:KA((A[0]+.10,A[1]-6.3,5.95+z),(A[0]+.12,A[1]-5.7,5.85+z),(A[0]+.26,A[1]-1.7,5.12+z),None,l)
 CR=dict(hold=[('crayon','R','main',(0,0,0),1.1)])

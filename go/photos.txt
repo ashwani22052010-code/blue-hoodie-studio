@@ -1,5 +1,5 @@
-film=speed1
-n=1
+film=blink
+n=20
 width=2560
-shots=52
-run=4
+shots=
+run=5
