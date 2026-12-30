@@ -47,7 +47,7 @@ f07|[thrilled, building up] And then, two big headlights, coming down the hill. 
 f08|[in awe] In a world with no lights at all... you can see one small lamp, from forty miles away.
 g01|[soft, slow] It's almost morning, when there's one more knock. A very quiet one.
 g02|[gentle] A woman, with an old suitcase, and snow in her hair. She doesn't look at you. She looks at the lamp.
-g03|[tender, slowly] And your sister turns the photo around. It's a girl. Eleven years younger. With the same eyes.
+g03|[tender, slowly] And your sister turns the photo around. It's her. Eleven years younger. With the same eyes.
 g04|[quiet, sad] They had a fight, once. Go, he said. And don't come back. She went. And that same night... he put a lamp in the window.
 g05|[as a woman, voice breaking] I drove past that hill every single year, she says. I looked for my house. I could never find it. [whispers] There were so many lights.
 g06|[very soft, moved] Eleven years, it was on. And nobody could see it. [pause] It had to get this dark.
