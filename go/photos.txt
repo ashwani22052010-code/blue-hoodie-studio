@@ -1,5 +1,5 @@
 film=dark
-n=20
+n=1
 width=2560
-shots=
-run=10
+shots=6,20,114
+run=11
