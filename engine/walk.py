@@ -87,5 +87,7 @@ def seat(p,k,a,q,D):
     if st=='tuck': L,R_=(-w_*.8,-y*.45,fz),(w_*.8,-y*.55,fz)
     p.update(pz=go(p.get('pz',0),pz),fL=(L[0],L[1],go(0,L[2])),fR=(go(w_,R_[0]),go(-y,R_[1]),go(0,R_[2])),nL=(-.14,-1.,.55*f),nR=(.14,-1.,.55*f)); p['py']=p.get('py',0)-(1-f)*y*leg; p['cp']=p.get('cp',0)+.05*f+lean; p['hp']=p.get('hp',0)-lean*.7
     p['_sit']=f
+    if a.get('pedal'):      # the feet turn the pedals of darkkit.bike_
+        import darkkit as K_; ph=K_.pedphase(a['pedal'],q*D,D); k_=leg*sc; p.update(fL=(-.42,(K_.BC[1]+K_.BR*C(ph+math.pi)+.12)/k_,(K_.BC[2]+K_.BR*S(ph+math.pi))/k_),fR=(.42,(K_.BC[1]+K_.BR*C(ph)+.12)/k_,(K_.BC[2]+K_.BR*S(ph))/k_)); p['roll']=p.get('roll',0)+.035*S(ph)
     if not p.get('_arms'):
         for n,sg in(('L',-1),('R',1)): a0=p.get('a'+n) or (sg*1.27,-.26,3.87); p['a'+n]=tuple(go(u,v) for u,v in zip(a0,(sg*.50,-1.30*min(1,leg/.8),4.12+pz*.92))); p['d'+n]=(-sg*.35*f,-.3-.6*f,-1+.75*f)

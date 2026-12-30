@@ -6,7 +6,7 @@ from people import Person,PEOPLE,EXPR
 REST=dict(ek=None,ekL=None,ekR=None,mk=None,sk=0.,bags=0.,crease=0.,hatch=0.,band=0.,red=0.,puff=0.,drool=0.,gloom=0.,sweat=0.,lid=0.,low=0.,bl=0.,br=0.,ba=0.,bh=0.,mo=0.,mx=0.,my=0.,es=1.,ps=1.,oL=1.,oR=1.,bt=1.,blush=0.,tears=0.)      # a new face forgets the old one
 from things import Things,place,MX
 from places import EXPO,OUTDOOR,LIGHTS
-import wonder,doorway,waitkit,land,coast,dream,skyworld,farland,waitland,hearland,hearkit,dropland,dropkit,speedland,speedkit,blinkland,blinkkit
+import wonder,doorway,waitkit,land,coast,dream,skyworld,farland,waitland,hearland,hearkit,dropland,dropkit,speedland,speedkit,blinkland,blinkkit,darkland,darkkit
 import fx,life,extras,hands,grasp,solid,walk,moving,vehicles,wonder
 from acting import LOOPS,alive,tread,grown,yak
 import acting as acting_
