@@ -55,9 +55,10 @@ def _cal():
     x,y=60+(17%7)*87+26,210+(17//7)*106+26; d.ellipse((x-12,y-12,x+1,y+1),fill=(120,120,140)); d.ellipse((x-1,y-12,x+12,y+1),fill=(120,120,140)); d.polygon([(x-12,y-3),(x+12,y-3),(x,y+14)],fill=(120,120,140)); return im
 def _t12(big=0):
     im=PIMG.new('RGB',(520,640),(252,246,226)); d=ID_.Draw(im); F=lambda s:FN('kalam-latin-700.ttf',s); d.text((260,110),'No. 12',font=F(120),fill=(60,60,90),anchor='mm'); d.line((40,190,480,190),fill=(200,190,170),width=5); d.text((260,300),'for',font=F(80),fill=(60,60,90),anchor='mm'); d.text((260,430),'MOM',font=F(170),fill=(206,48,44),anchor='mm'); return im
-def _t12b(): 
-    im=PIMG.new('RGB',(520,640),(252,246,226)); d=ID_.Draw(im); F=lambda s:FN('kalam-latin-700.ttf',s); d.text((260,150),'No. 12',font=F(130),fill=(60,60,90),anchor='mm'); d.line((40,240,480,240),fill=(200,190,170),width=5); [d.line((60,330+i*70,60+r,330+i*70),fill=(150,150,170),width=9) for i,r in enumerate((380,300,340))]; return im
+def _t12b(n=12): 
+    im=PIMG.new('RGB',(520,640),(252,246,226)); d=ID_.Draw(im); F=lambda s:FN('kalam-latin-700.ttf',s); d.text((260,150),'No. %d'%n,font=F(130),fill=(60,60,90),anchor='mm'); d.line((40,240,480,240),fill=(200,190,170),width=5); [d.line((60,330+i*70,60+r,330+i*70),fill=(150,150,170),width=9) for i,r in enumerate((380,300,340))]; return im
 TEX.update(tvl0=lambda:_pil(_live(0)),tvl1=lambda:_pil(_live(2)),pwin=lambda:_pil(_pwin()),recp=lambda:_pil(_recipe()),calx=lambda:_pil(_cal()),tk12=lambda:_pil(_t12()),tk12b=lambda:_pil(_t12b()),helpx=lambda:_pil(_txt('HELP',900,560,(250,248,240),(200,40,40),300)),tenx=lambda:_pil(_txt('10',900,560,(250,248,240),(40,130,70),400)),psgn=lambda:_pil(_txt("BRUNO'S PIZZERIA",1800,300,(47,122,84),(255,246,224),180)),wsg=lambda:_pil(_wsg()),polt=lambda:_pil(_txt('POLICE',900,260,(244,246,250),(40,80,160),190)),beds=lambda:_pil(_txt('DREAM MATTRESSES',1700,300,(70,120,190),(255,255,255),165)),bankt=lambda:_pil(_txt('$',400,400,(232,220,180),(70,120,70),330)),fly_=lambda:_pil(_txt('FLYING PIZZA',1500,300,(246,240,222),(206,48,44),190)))
+TEX.update({'tkn%d'%i:(lambda i=i:_pil(_t12b(i))) for i in range(1,12)}); COL.update({'tkn%d'%i:'#FCF6E2' for i in range(1,12)})
 def _flm(i):
     im=PIMG.new('RGB',(1120,704),(250,240,214)); d=ID_.Draw(im); r=random.Random(6); [d.ellipse((x-s,y-s*.6,x+s,y+s*.6),fill=(254,248,230)) for x,y,s in [(r.uniform(0,1120),r.uniform(0,704),r.uniform(40,130)) for _ in range(40)]]; k=(196,120,70); F=FN('kalam-latin-700.ttf',88); W=16
     if i==0: d.rectangle((440,330,680,560),outline=k,width=W); d.line((410,340,560,210,710,340),fill=k,width=W); d.ellipse((400,40,720,300),outline=k,width=W); d.text((560,640),'2:00',font=F,fill=k,anchor='mm')
@@ -87,7 +88,7 @@ def pbox(): return [(np.array([[(x*(1+.0*z),y,z+(.10*S(x*3)+.08*C(y*4))*(z>.2)) 
 def pboxo(): return [box((3.4,3.4,.12),(0,0,.06),'box1',b=.03)]+[box((3.4,.12,.5),(0,s*1.7,.26),'box1',b=.03,ol=.6) for s in(-1,1)]+[box((.12,3.4,.5),(s*1.7,0,.26),'box1',b=.03,ol=.6) for s in(-1,1)]+[(np.asarray(k[0])@rot(R_(-68),0,0).T+np.array([0,1.75,.5]),*k[1:]) for k in[box((3.4,3.4,.12),(0,1.7,0),'box1',b=.03),(sweep(np.array([[0,1.7,.06],[0,1.7,.10]]),1.0,m=34,cap=(.01,.01)),'box2',None,.3)]]
 def tick12(): return [page(1.05,1.30,'tk12','tk12b',.05,(0,0,0),th=.02)]
 def tick12b(): return [page(1.05,1.30,'tk12b','tk12b',.05,(0,0,0),th=.02)]
-def tickr(): return [box((9.4,.16,.30),(0,0,0),'steel',b=.04)]+[page(.72,.94,'tk12b','tk12b',.06,(-4.3+i*.86,-.10,-.52),th=.02) for i in range(11)]
+def tickr(): return [box((9.4,.16,.30),(0,0,0),'steel',b=.04)]+[page(.72,.94,'tkn%d'%(i+1),'tk12b',.06,(-4.3+i*.86,-.10,-.52),th=.02) for i in range(11)]
 def recp(): return [page(2.1,2.9,'recp','recp',.04,(0,0,0),th=.03)]
 def cardh(): return [page(2.4,1.5,'helpx','helpx',0,(0,0,0),th=.05),rod([(0,.06,-.7),(0,.06,-2.0)],.05,'wood',.4)]
 def card10(): return [page(2.4,1.5,'tenx','tenx',0,(0,0,0),th=.05),rod([(0,.06,-.7),(0,.06,-2.0)],.05,'wood',.4)]
@@ -163,7 +164,12 @@ def keysx():
 def wsign(): return [page(4.4,3.4,'wsg','white',0,(0,0,0),th=.06)]
 def housex():
     """their house, seen from outside, with one lit window; 18 wide, face to -y"""
-    g=[box((18,13,13),(0,0,6.5),'hs1',b=.12,ol=1.3),(np.array([[(-9.9,-7.6,12.6),(-9.9,7.6,12.6)],[(-9.9,-7.6,13.1),(-9.9,7.6,13.1)],[(0,-7.6,20.)]*2,[(9.9,-7.6,13.1),(9.9,7.6,13.1)],[(9.9,-7.6,12.6),(9.9,7.6,12.6)]]),'hs2',None,1.2),box((2.,2.,4.),(5.,2,18.),'brk',b=.08),box((3.4,.3,6.8),(-5.4,-6.6,3.6),'hs4',b=.05),box((7.2,.3,5.4),(3.2,-6.6,5.6),'aww',b=.05),box((6.6,.34,4.8),(3.2,-6.62,5.6),'hs3',b=.03,ol=.5)]
+    sh=lambda P,h=.5: sheet(np.array(P,float),h); fr=lambda y,z,a=-10.,b=10.:[(a+(b-a)*k/6,y,z) for k in range(7)]
+    g=[box((18,13,13),(0,0,6.5),'hs1',b=.12,ol=1.3)]+[(sh([[(s*8.8,-6.4+12.8*k/6,12.9) for k in range(7)],[(s*8.8,(-6.4+12.8*k/6)*.04,18.7) for k in range(7)]],.3),'hs1',None,.9) for s in(-1,1)]
+    g+=[(sh([fr(s*8.0,12.1),fr(s*5.2,14.6),fr(s*2.6,17.0),fr(s*.02,19.3)],.6),'hs2',None,1.3) for s in(-1,1)]+[box((20.2,.7,.5),(0,-8.0,12.0),'aww',b=.08),box((2.2,2.2,4.6),(5.6,2.4,19.4),'brk',b=.08),box((2.7,2.7,.6),(5.6,2.4,21.8),'aww',b=.08)]
+    g+=[(sh([fr(-10.8,7.7,-9.6,-1.6),fr(-6.4,9.5,-9.6,-1.6)],.45),'hs2',None,1.1),box((8.2,4.6,.8),(-5.6,-8.7,.3),'wood',b=.08)]+[rod([(x,-10.4,.6),(x,-10.4,7.6)],.24,'white',.9) for x in(-9.2,-5.6,-2.0)]
+    g+=[box((3.4,.3,6.6),(-5.6,-6.6,3.9),'red',b=.06),box((1.8,.34,1.5),(-5.6,-6.66,5.6),'hs3',b=.04,ol=.5),(blob((-4.3,-6.85,3.8),(.2,.2,.2),None,8,12),'gold',None,.4),box((7.2,.3,5.4),(3.2,-6.6,5.6),'aww',b=.05),box((6.6,.34,4.8),(3.2,-6.62,5.6),'hs3',b=.03,ol=.5),box((7.4,1.1,.8),(3.2,-7.1,2.5),'hs4',b=.08)]+[(blob((.4+i*.8,-7.2,3.1),(.42,.42,.40),None,10,14),('red','gold','white')[i%3],None,.5) for i in range(8)]
+    for x in(-4.8,4.8): g+=[box((3.4,.3,3.2),(x,-6.6,10.6),'aww',b=.05),box((2.9,.34,2.7),(x,-6.62,10.6),'hs3',b=.03,ol=.5),box((.14,.36,2.7),(x,-6.66,10.6),'aww',b=.02,ol=0.),box((2.9,.36,.14),(x,-6.66,10.6),'aww',b=.02,ol=0.)]+[box((1.1,.24,3.3),(x+s*2.35,-6.62,10.6),'hs4',b=.05) for s in(-1,1)]
     r=random.Random(4); g+=[(blob((r.uniform(-8.6,8.6),r.uniform(-6,6),-.4-r.uniform(0,1.1)),(1.3*q,1.2*q,q),None,8,12),('ert','ert2')[i%2],None,.7) for i,q in enumerate([r.uniform(.5,1.2) for _ in range(22)])]+[rod([(x,y,0),(x,y,-l*.7),(x+.9,y,-l)],.30,'pip',.7,12) for x,y,l in((-5,-3,4.),(2,2,5.4),(6,-2,3.6))]; return g
 def kdoor():
     """the kitchen door, 4.8 wide and 10 high, with a round window; looks to -x; hinge side does not matter: it only breathes"""
