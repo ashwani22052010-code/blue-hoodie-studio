@@ -8,7 +8,7 @@ TAU=math.tau
 # new switches; the old faces of episode 1 do not know them and are not changed by them
 FACE.update(ek=None,ekL=None,ekR=None,mk=None,sk=0.,bags=0.,tears=0.,crease=0.,hatch=0.,band=0.,red=0.,lines=0.,puff=0.,nose=0.,bt=1.,drool=0.,shd=0.)
 # where things sit on each kind of head: eyes, brows, mouth, cheeks
-LAY=dict(ex=.365,ey=.03,by=.45,my=-.47,cx=.59,cy=-.24,er=1.,bg=None,wr=0,bl=0.,lash=0,brow=1.,smile=0)
+LAY=dict(ex=.365,ey=.03,by=.45,my=-.47,cx=.59,cy=-.24,er=1.,bg=None,wr=0,bl=0.,lash=0,brow=1.,smile=0,tooth=(1,1,1))
 INK=(.120,.030,.400)
 def pface(p,res=1024,lay=None):
     q=dict(FACE); q.update(ms=.5,mw=.28,blush=0.); q.update({k:v for k,v in p.items() if k in FACE}); P=type('P',(),q); Y=dict(LAY); Y.update(lay or {}); Y=type('L',(),Y)
@@ -124,7 +124,7 @@ def pface(p,res=1024,lay=None):
         poly=[(mx+ox+u*w,v) for u,v in zip(U,top)]+[(mx+ox+u*w,v) for u,v in zip(U[::-1],bot[::-1])]; path=lambda:(c.move_to(*poly[0]),[c.line_to(*v) for v in poly[1:]],c.close_path())
         path(); c.set_source_rgb(*fill); c.fill_preserve(); c.save(); c.clip(); lo,hi=bot.min(),top.max()
         if tong: el(mx+ox+.02*P.sk,lo+.015,w*.60*tong,(hi-lo)*.40); c.set_source_rgb(*TNG); c.fill();
-        if teeth: b=top-teeth*(1-.30*U*U); t=[(mx+ox+u*w,v+.1) for u,v in zip(U,top)]+[(mx+ox+u*w,v) for u,v in zip(U[::-1],b[::-1])]; c.move_to(*t[0]); [c.line_to(*v) for v in t[1:]]; c.close_path(); c.set_source_rgb(1,1,1); c.fill_preserve(); K(); c.set_line_width(.018); c.stroke()
+        if teeth: b=top-teeth*(1-.30*U*U); t=[(mx+ox+u*w,v+.1) for u,v in zip(U,top)]+[(mx+ox+u*w,v) for u,v in zip(U[::-1],b[::-1])]; c.move_to(*t[0]); [c.line_to(*v) for v in t[1:]]; c.close_path(); c.set_source_rgb(*Y.tooth); c.fill_preserve(); K(); c.set_line_width(.018); c.stroke()
         if mid is not None: K(); c.set_line_width(.020); c.move_to(mx+ox-w,mid[0]); [c.line_to(mx+ox+u*w,v) for u,v in zip(U,mid)]; c.stroke()
         c.restore(); path(); K(); c.set_line_width(lw); c.stroke()
     ar=np.sqrt(np.clip(1-U**2,0,1))
@@ -154,11 +154,11 @@ def pface(p,res=1024,lay=None):
     elif mk=='tremble':   # a smile that nearly breaks
         K(); line([(mx+u*w,v+.020*math.sin(u*15+P.t*11)) for u,v in zip(U,cen)],.036); line([(mx-.07,my-.17),(mx+.0,my-.155),(mx+.07,my-.17)],.018)
     elif mk=='bite':      # the upper teeth hold the lower lip
-        K(); line([(mx+u*w,v) for u,v in zip(U,cen)],.034); y0=float(np.interp(0,U,cen)); c.move_to(mx-.085,y0+.004); c.line_to(mx-.078,y0-.070); c.curve_to(mx-.03,y0-.085,mx+.03,y0-.085,mx+.078,y0-.070); c.line_to(mx+.085,y0+.004); c.close_path(); c.set_source_rgb(1,1,1); c.fill_preserve(); K(); c.set_line_width(.020); c.stroke(); line([(mx,y0),(mx,y0-.078)],.013); curve((mx-.13,y0-.125),(mx-.05,y0-.165),(mx+.05,y0-.165),(mx+.13,y0-.125),.022)
+        K(); line([(mx+u*w,v) for u,v in zip(U,cen)],.034); y0=float(np.interp(0,U,cen)); c.move_to(mx-.085,y0+.004); c.line_to(mx-.078,y0-.070); c.curve_to(mx-.03,y0-.085,mx+.03,y0-.085,mx+.078,y0-.070); c.line_to(mx+.085,y0+.004); c.close_path(); c.set_source_rgb(*Y.tooth); c.fill_preserve(); K(); c.set_line_width(.020); c.stroke(); line([(mx,y0),(mx,y0-.078)],.013); curve((mx-.13,y0-.125),(mx-.05,y0-.165),(mx+.05,y0-.165),(mx+.13,y0-.125),.022)
     elif mk=='snarl':     # one corner of the lip goes up
         q_=np.clip(U,0,1); top=cen+.075*q_*(1-q_)*4*.8+.012; bot=cen-.030*(1-U*U); shape(top,np.minimum(bot,top-.004),0,0,fill=(1,1,1)); K(.7); [line([(mx+u*w,np.interp(u,U,top)),(mx+u*w,np.interp(u,U,bot))],.012) for u in(.28,.55)]; curve((mx+w*.55,my+.20),(mx+w*.95,my+.17),(mx+w*1.1,my+.10),(mx+w*1.15,my+.03),.018)
     elif mk=='chatter':   # so cold that the teeth knock
-        z=.012*math.sin(P.t*46); zz=lambda y:[(mx+(i/8-.5)*2*w,y+(.022 if i%2 else -.022)) for i in range(9)]; a_,b_=zz(my+.055+z),zz(my-.065-z); c.move_to(*a_[0]); [c.line_to(*v) for v in a_[1:]+b_[::-1]]; c.close_path(); c.set_source_rgb(1,1,1); c.fill_preserve(); K(); c.set_line_width(.028); c.stroke(); line([(mx-w*.94,my),(mx+w*.94,my)],.016)
+        z=.012*math.sin(P.t*46); zz=lambda y:[(mx+(i/8-.5)*2*w,y+(.022 if i%2 else -.022)) for i in range(9)]; a_,b_=zz(my+.055+z),zz(my-.065-z); c.move_to(*a_[0]); [c.line_to(*v) for v in a_[1:]+b_[::-1]]; c.close_path(); c.set_source_rgb(*Y.tooth); c.fill_preserve(); K(); c.set_line_width(.028); c.stroke(); line([(mx-w*.94,my),(mx+w*.94,my)],.016)
     elif mk=='gulp':      # a dry mouth, a lump in the throat
         K(); line([(mx+u*w,my-.012*math.cos(u*3.1)) for u in U],.036); [curve((mx+sd*(w+.02),my+.045),(mx+sd*(w+.05),my+.015),(mx+sd*(w+.05),my-.015),(mx+sd*(w+.02),my-.045),.024) for sd in(-1,1)]; curve((mx-.05,my-.20),(mx-.02,my-.235),(mx+.03,my-.235),(mx+.06,my-.20),.018)
     elif mk=='wavy': K(); line([(mx+u*w,my+.03*math.sin(u*9.5)-.03*u*u) for u in U],.034)

@@ -399,7 +399,7 @@ class Person(Char):
             b_=h(col); wt=min(_s(col))>.85; sd_=(.74,.66,.88) if wt else mul(b_,(.56,.56,.70)); hi=tuple(min(1,x*1.45+.022) for x in b_); rim=STREAK.get(k,.35) if rim is None else rim; M[k]=toon.toon(f'{k}_{n}',b_,sd_,thr,.05,img=img,rim=0 if wt else rim,rimc=hi)
         M=c.M={}
         def tex(k,surf): im=image(f'{k}_{n}',8,8); return put_image(im,surf)
-        c.img=image('face_'+n,1024,1024); M['skin']=toon.toon('skin_'+n,h('#FCFAFF'),h('#D8CEEC'),-.30,.05); c.headm=toon.toon('head_'+n,h('#FFFDFF'),h('#E2D3F2'),-.34,.05,img=c.img,face=True)
+        c.img=image('face_'+n,1024,1024); sk_=o.get('skin'); M['skin']=toon.toon('skin_'+n,h(sk_ or '#FCFAFF'),h(sk_ or '#D8CEEC'),-.30,.05); c.headm=toon.toon('head_'+n,h(sk_ or '#FFFDFF'),h(sk_ or '#E2D3F2'),-.34,.05,img=c.img,face=True)      # skin= : somebody black with soot
         T=o['top']; tn('top',T,img=tex('body',body_tex(o['cloth'],_s(T),o)),thr=.04); tn('top2',T); sl=o.get('slc',T); tn('slv',sl,img=tex('slv',sleeve(o.get('slv','hood' if o['cloth']=='hoodie' else 'band'),_s(sl),o)),thr=.03); tn('string',o.get('string','#FFFFFF'),.6,-.2); pc=o.get('pants',T); tn('pants',pc,img=tex('leg',leg_tex(o.get('legt','plain'),_s(pc),o)),sh=.50,thr=.03); tn('pants2',pc,sh=.50); tn('white','#F1F1F5',.6,-.1); tn('roll',o.get('roll',pc))
         if o.get('jacket'): tn('jkt',o['jc'],img=tex('jkt',jacket_tex(o['jacket'],_s(o['jc']),o)),thr=.04); tn('jkt2',o['jc']); tn('zip','#B9BCC4',.6)
         if o.get('collar')=='rib': tn('ribc','#1BB16B',img=tex('ribc',_ribs(_s('#1BB16B'))))
