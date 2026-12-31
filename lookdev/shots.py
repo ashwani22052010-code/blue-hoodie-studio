@@ -123,3 +123,16 @@ B('a10',('',town(K('ws','mother',az=62,h=.1,move='follow',rel=0),dict(mother=go(
 B('a11',('',town(K('ws','tot',az=50,h=.1,move='follow',rel=0),dict(tot=go((-2.4,0),(2.4,0),'walk',f='happy')),alone=1)))
 WL=lambda d: B(None,('',town(KA((-d*.5,-17,3.3),(d*.5,-17,3.3),(-d*.5,0,3.3),(d*.5,0,3.3),30),{'tot':go((-d*.5-3.4,.2),(d*.5-3.4,.2),'walk',f='happy'),'boy':go((-d*.5,0),(d*.5,0),'walk',f='happy'),'mother':go((-d*.5+3.6,.3),(d*.5+3.6,.3),'walk',f='happy')},alone=1)),d=2.0)
 WL(8.6)      # three people walk side by side past the camera (a small film)
+# ---- d: Toast the dragon (film 'toast'): kitten, dog, cow, house; sitting, walking, flying
+from dragon import *
+DS=lambda c,t,l=36: KA(c,c,t,None,l)
+B('d1',('',den(DS((1.2,-10.4,4.4),(1.2,0,3.5),27),dict(boy=P((-1.7,-1.6),.55,'amazed',look=(3.0,-2.6,2.4))),livefx=[drg_('toast',(3.2,-2.4),-PI_/2-.35,s=.78,age=0,pose='sit',look='boy',f='happy')],**D)))
+B('d2',('',town(DS((0,-19,4.4),(0,0,4.3),32),dict(boy=P((-3.6,0),.3,'happy')),livefx=[drg_('toast',(2.4,.2),-PI_/2+.3,s=1.35,age=1,pose='sit',look='cam',f='happy',talk=0)],alone=1)))
+B('d3',('',town(DS((2,-30,6.4),(1.2,0,6.4),30),dict(boy=P((-6.2,-1),.3,'happy')),livefx=[drg_('toast',(3.2,1.),-PI_/2-.7,s=2.5,age=2,pose='stand',look='boy',f='love')],alone=1)))
+B('d4',('',town(DS((0,-34,7.),(0,0,11.),26),dict(boy=P((-4.4,-9),.2,'happy')),livefx=[drg_('toast',(1.5,4.),-PI_/2+.25,s=4.2,age=3,pose='sit',look='boy',f='happy')],alone=1)))
+B('d5',('',town(DS((-6,-28,3.4),(0,0,13.),28),{},livefx=[drg_('toast',(0,0),-.9,z=9.,s=2.4,age=2,pose='fly',f='happy',ph=lambda q:q*2.,look=None)],alone=1)))
+B('d6',('',den(DS((1.4,-9.5,3.4),(1.6,0,2.9),30),{},livefx=[drg_('toast',(1.6,-2.0),-PI_/2,s=.9,age=0,pose='sit',look='cam',f='sad')],**D)))
+from darkland import hz as hz_
+hill=sh('hill')
+B('d7',('',hill(DS((-7.,-34,8.2),(1.0,0,10.6),27),dict(boy=P((-5.4,-9),.75,'love.6 awe.4',look=(3,-3,15))),mood='lit',livefx=[drg_('toast',(4.5,1.),-PI_/2-.55,z=hz_(4.5,1.)-.2,s=4.0,age=2.6,pose='sit',look='boy',f='love')],alone=1)))
+B('d8',('',den(DS((1.2,-10.6,4.9),(1.2,0,4.7),20),dict(boy=P((-1.7,-1.6),.55,'amazed',look=(3.0,-2.6,2.4))),livefx=[drg_('toast',(3.0,-2.4),-PI_/2-.35,s=.95,age=0,pose='sit',look='boy',f='happy')],**D)))

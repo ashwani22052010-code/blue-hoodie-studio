@@ -78,7 +78,7 @@ s/=float(K*K*S);o=vec4(mix(s*12.92,1.055*pow(max(s,vec3(1e-6)),vec3(1./2.4))-.05
 f4=lambda M: np.array(M,'f4').T.tobytes()
 airy_=lambda o:'light_' if o.data.name.startswith('anwisp') else o.data.name.rstrip('0123456789')      # 'light_': bands of light (speedkit.streak): no line, no shadow
 import re
-LIVE=re.compile(r'^(peng|pflap|pblink|plook|tig|kitten|cat\d|pup\d|parrot|gull|dogw|cow|bird|momhand|pilothand|finger|fish|moth|chum|whale|fsh|bhat)'); DEAD=('wisp','tape','skid','scarf','belt')
+LIVE=re.compile(r'^(peng|pflap|pblink|plook|tig|kitten|cat\d|pup\d|parrot|gull|dogw|cow|bird|momhand|pilothand|finger|fish|moth|chum|whale|drg_|fsh|bhat)'); DEAD=('wisp','tape','skid','scarf','belt')
 def alive_(o):
     """people and animals: clean paint, no shadow on them (owner, 2026-12-29). Things keep their shadows"""
     n=o.parent.name if o.parent else ''
