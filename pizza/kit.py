@@ -7,7 +7,9 @@ from speedkit import sbus_,wind_; from pizzakit import *; from wonder import M_
 from toastkit import busm_,bolt_l,rainfall_,moon_,beamsearch_
 import cine
 for n,b in dict(pizzeria=(-15.3,15.3,-12.4,10.3,.7,12.7),gallery=(-19.4,19.4,-14.4,8.4,.7,15.4)).items(): cine.INSIDE[n]=b
-piz,gal,home,town,square,sky,above,abovn,incl,arena,zoo,elm,den,skyt=[sh(n) for n in('pizzeria','gallery','home','town','square','skytown','above','abovn','incloud','arena','zoo','elm','den','skytown')]
+cine.INSIDE['homeb']=cine.INSIDE['home']
+import dragonland
+piz,gal,home,town,square,sky,above,abovn,incl,arena,zoo,elm,den,skyt=[sh(n) for n in('pizzeria','gallery','home','town','square','skytown','above','abovn','incloud','arena','zoo','elm','den','skytown')]; home=sh('homeb')
 abovn=sh("abovn","night"); H2=PI_/2; TAU_=2*PI_; A_=lambda **k:dict(k,_arms=1); AL=dict(alone=1); live=toastkit.live
 put=lambda n,at,z=0.,e=(0,0,0),s=1.:(lambda T,sh_,u,q,t:T.P.t.put(n,M_((*(at(q) if callable(at) else at),z(q) if callable(z) else z),e(q) if callable(e) else e),s(q) if callable(s) else s))
 ramp=lambda a,b,x0=0.,x1=1.:(lambda q:x0+(x1-x0)*(lambda k:k*k*(3-2*k))(max(0.,min(1.,(q-a)/(b-a)))))
@@ -53,3 +55,11 @@ def _fan():
         a=(i-2)*.24; M=Matrix.Rotation(a,4,'Y')@Matrix.Translation((0,0,.75)); g,*r=box((.62,.05,.96),(0,0,0),'white',b=.05); g=np.asarray(g); h=np.asarray((M@Matrix.Translation((0,.03*i,0))).to_3x3()); out.append((g@h.T+np.array((M@Matrix.Translation((0,.03*i,0))).translation),*r))
     return out
 BUILD['fanc']=_fan
+
+DTOP=dough_((DM0[0],DM0[1]),DMR,DM0[2],0.,0.,seed=3,bulge=0,amp=.012,flat_=.94,key='dgh_dtop')
+def CRUSTS(T,s,u,q,t):
+    """brown spots on the smooth top"""
+    live(T,'tapecs',[(blob((DM0[0]+DMR*math.sin(a)*math.sin(b),DM0[1]+DMR*math.cos(a)*math.sin(b),DM0[2]+DMR*.94*math.cos(b)-.42*k),(2.3*k,1.9*k,.9*k),None,12,24),'crsg',None,.5) for a,b,k in((.75,.34,1.1),(.1,.42,1.3),(-.55,.38,1.0),(1.25,.52,1.4),(-1.0,.60,1.6))],Matrix.Identity(4),1.)
+def _feat(c): return [(pizzakit.sheet(np.array([[(w*.30*math.sin(PI_*min(1,k*1.05))**.7,-.06*math.sin(k*3),1.7*k-.1) for w in(-1,-.5,0,.5,1)] for k in np.linspace(0,1,11)]),.04),c,None,.9),rod([(0,-.05,-.5),(0,-.07,1.45)],.035,c,.3)]
+BUILD['featp']=lambda:_feat('ftb'); BUILD['featw']=lambda:_feat('white')
+COL['ftb']='#8FA6C8'

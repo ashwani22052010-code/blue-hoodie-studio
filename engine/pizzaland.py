@@ -53,3 +53,7 @@ def gallery():
     W['skies']=dict(day=outside('gas',town_img(False,((104,176,236),(214,234,246)),23),1.2,60,-12,36)); _lamp(W,'fill','AREA',(0,-4,H-.8),(0,0,0),2600,(1,.98,.94),(34,18)); _lamp(W,'sp','SPOT',(0,-2,H-1),(math.radians(44),0,0),1800,(1,.95,.84),(.9,)) if False else _lamp(W,'sp','AREA',(0,2.0,H-1.2),(math.radians(38),0,0),700,(1,.95,.84),(5,3)); return _finish(W,(.84,.86,.92),.5)
 def l_gallery(W,m): _pick(W,'day')
 _add('pizzeria',pizzeria,l_pizzeria); _add('gallery',gallery,l_gallery)
+# ---- the kitchen at home without the bowl of fruit: there the box with the pizza has to stand
+import inspect,land as _l
+_s=inspect.getsource(_l.home); _i=_s.index("    revolve('frb'"); _j=_s.index('\n',_i); _s=(_s[:_i]+_s[_j+1:]).replace('def home(','def homeb(',1)
+exec(compile(_s,'homeb','exec'),{**_l.__dict__},globals()); _add('homeb',homeb,_l.l_home)
