@@ -136,3 +136,14 @@ from darkland import hz as hz_
 hill=sh('hill')
 B('d7',('',hill(DS((-7.,-34,8.2),(1.0,0,10.6),27),dict(boy=P((-5.4,-9),.75,'love.6 awe.4',look=(3,-3,15))),mood='lit',livefx=[drg_('toast',(4.5,1.),-PI_/2-.55,z=hz_(4.5,1.)-.2,s=4.0,age=2.6,pose='sit',look='boy',f='love')],alone=1)))
 B('d8',('',den(DS((1.2,-10.6,4.9),(1.2,0,4.7),20),dict(boy=P((-1.7,-1.6),.55,'amazed',look=(3.0,-2.6,2.4))),livefx=[drg_('toast',(3.0,-2.4),-PI_/2-.35,s=.95,age=0,pose='sit',look='boy',f='happy')],**D)))
+from toastkit import *
+import toastkit as tk_
+bath=sh('bath'); TN=dict(alone=1)
+B('d9',('',town(DS((0,-26,5.0),(0,0,4.6),30),LN(('insp','insph','smile','smiles','goon0','goon1','vet','vets','bad'),3.0,'happy'),**TN)))
+B('d10',('',town(DS((0,-26,5.0),(0,0,4.6),30),LN(('prof','profs','boyn','sisn','boyso','soot0','soot3','mumc','guardl','inspp'),2.8,'surprise.9'),**TN)))
+B('d11',('',town(DS((0,-26,5.0),(0,0,4.6),30),LN(('swim0','swim1','swim2','swim3','swim4','swim5','swim6','swim7','swim8','swim9'),2.8,'happy'),**TN)))
+B('d12',('',town(DS((0,-26,6.0),(0,0,4.8),30),{},livefx=[drg_('toast',(-9.5,0),-PI_/2,s=1.,age=0,key='da',wear=[tk_.CAT],look='cam'),drg_('toast',(-5.6,0),-PI_/2,s=1.,age=0,key='db',wear=[tk_.SHELL],look='cam',f='shocked'),drg_('toast',(-.6,0),-PI_/2+.3,s=1.7,age=1.4,key='dc',wear=[tk_.GRAN],look='cam',f='love'),drg_('toast',(5.0,0),-PI_/2,s=1.5,age=1.4,key='dd',wear=[tk_.TIE,tk_.CAPB],look='cam'),drg_('toast',(10.,1),-PI_/2-.2,s=1.7,age=2.,key='de',wear=[tk_.XMAS],look='cam',f='happy',col=1)],**TN)))
+_th=['pram','brd0','brd1','cfood','ctrolley','tinheap','tstand','tstack','posterb','sniffer','gsocks','scaleo','nbook0','nbookc','oldph','bisc','toaster2','bowr','carrotb','phoned','jamcl','colb','stampn','xstar','teapot2','deskb']
+_put=lambda n,x,y,z,s=1.,r=0.:(lambda T,sh_,u,q,t:T.P.t.put(n,Matrix.Translation((x,y,z))@Matrix.Rotation(r,4,'Z'),s))
+B('d13',('',town(DS((0,-26,8.0),(0,0,5.6),30),{},livefx=[_put(n,-11+(i%9)*2.9,0-(i//9)*3.,.4 if i//9 else 7.6 if i<9 else 0,1.) if n in('brd0','brd1','cfood','scaleo','nbook0','nbookc','oldph','bisc','carrotb','phoned','gsocks','xstar','stampn','jamcl') else _put(n,-11+(i%9)*2.9,2.5-(i//9)*3.,0,.6) for i,n in enumerate(_th)],**TN)))
+B('d14',('',town(DS((0,-40,12.0),(0,0,6.6),30),{},livefx=[_put('cageb',-13,0,0,1.),_put('btruck',4,0,0,.9),_put('sofabn',16,-3,0,1.),_put('tvwall',-1,8,0,1.),tk_.egg_((12,-7),glow=1.)],**TN)))

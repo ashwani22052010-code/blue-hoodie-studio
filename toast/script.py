@@ -19,7 +19,7 @@ b06|[amused] And nothing made us breakfast.|One small flame along a slice of bre
 b12|[as the mother, from far away] What's burning?! [both, innocent] The sun!|Three heads look out from behind the kitchen table; the smallest one is smoking.
 b07|[reasonable] My sister said: we can't keep him. And I said the same!|They hold him from both sides and will not let go. She has already knitted a collar.
 b08|[as the mother, slowly] What... is that? [much too fast] A cat! [as the mother] It has WINGS! [much too fast] It's a FAST cat!|Paper ears, whiskers of drinking straws. He tries to say meow. The curtain burns.
-b10|[quick] The doctor said, he's a very healthy cat. [as a nervous doctor] Say... aaah? [too casual] And the doctor is fine.|A lamp, a tongue, a flash. The doctor, black as coal, only his eyes are white; the stethoscope drips.
+b10|[quick] The doctor said, he's a very healthy cat. [as a nervous doctor] Say... aaah? [too casual] And the doctor is fine.|A lamp, a tongue, a flash. The doctor, smoke all round him, ash on his nose, no eyebrows; the stethoscope drips.
 b09|[as the mother, tired] Fine. But he sleeps outside! [sweet] So he slept outside.|Night. The bed: brother, sister, dragon in the middle, all three snore. A smoke ring.
 c01|[quick, casual] He only grew a little.|The same door frame with pencil marks: kitten, dog, cow, then only a knee.
 c02|[fast] We gave him normal cat food.|One tin. A shopping trolley. A truck that tips.
@@ -29,7 +29,7 @@ c10|[warm, quick] And I never showed him how.|The boy on the roof with cardboard
 c11|[boasting] And he was never afraid of ANYTHING!|As big as a cow he hides behind the little sister. In front of her: the duck.
 c04|[fast, building up] He did not eat my homework! Or my desk! Or the school BUS!|Bite. Bite. The bell of the bus rings in his belly; the driver waves out between the teeth.
 c05|[amused] And my teacher noticed nothing. [as a confused teacher] You're... new here, aren't you?|Last row: a dragon in a school tie, knees at his ears, a very small pencil. The teacher's hair smokes.
-c12|[proud] And our class photo turned out really nice!|Twenty-five children and a teacher, black as coal, no eyebrows, big smiles. In the last row the tip of a wing.
+c12|[proud] And our class photo turned out really nice!|Twenty-five children and a teacher, ash on their noses, no eyebrows, hair on end, big smiles. In the last row the tip of a wing.
 c06|[cheerful] The swimming pool was only a LITTLE bit warm.|He jumps in. Forty people sit in soup up to their necks; the lifeguard throws in a carrot.
 c07|[as an angry neighbour, shouting] Something ate my CAR! [sweet] Maybe it was the wind.|Behind the fence somebody burps. A steering wheel rolls into the picture.
 c08|[quieter, simple] And one day, when nobody wanted to sit with me... nobody came.|Rain, a bus stop, the boy alone on the bench. Then it stops raining, only on him: a wing as big as a roof.
@@ -85,7 +85,7 @@ j03|[slow, tense] And it was very quiet. And my mother looked up, at forty tons 
 j04|[as the angry neighbour, shouting] What car? I never HAD a car! [as the confused teacher] And that's my best student!|One after the other steps forward: the neighbour with his steering wheel, the teacher with smoking hair, the lifeguard with a carrot.
 j05|[thrilled, building up] The whole street! EVERYBODY lied! [warm] It was the most beautiful thing I never saw.|They stand in one line in front of him, arms crossed: very small people before a very big dragon.
 j06|[as the dry old inspector] And I say... NO! DRAGON!|He is suddenly there, opens his notebook and stamps the words on Mister Smile's forehead.
-j07|[amused] And then somebody sneezed. [sweet] Maybe it was the wind.|One of the little ones. Mister Smile stands there in his underwear, black as coal, without eyebrows, without a smile.
+j07|[amused] And then somebody sneezed. [sweet] Maybe it was the wind.|One of the little ones. Mister Smile stands there in his underwear, smoking, without eyebrows, without a smile.
 k01|[warm] And the old man? He did not find anything on HIS window, either.|A small flat, a man of seventy in pyjamas. On the windowsill: one biscuit, burnt black. He puts his hand over his mouth. Outside something blue breathes.
 k02|[fast, very confident] So if anybody asks: you saw NOTHING! No egg, no wings, no dragon!|Every neighbour smiles and shakes his head. Out of every house hangs a different tail.
 k03|[playful, whispering] Write it in the comments: I saw nothing.|The bed flies past the moon, the two wave at us. The picture begins to smoke at one corner.

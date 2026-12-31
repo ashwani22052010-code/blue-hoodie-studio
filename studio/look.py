@@ -4,7 +4,8 @@ import film,shots; from ep import *; import fast,photos; from PIL import Image a
 def want(a):
     ids=[l['id'] for l in film.LINES]; o=[]
     for p in a.split(','):
-        if '-' in p: x,y=p.split('-'); o+=ids[ids.index(x):ids.index(y)+1]
+        if '-' in p and p.split('-')[0].isdigit(): o+=list(range(int(p.split('-')[0]),int(p.split('-')[1])+1))      # 39-82: shots by number
+        elif '-' in p: x,y=p.split('-'); o+=ids[ids.index(x):ids.index(y)+1]
         elif p.isdigit(): o.append(int(p))
         else: o.append(p)
     return [s for s in SHOTS if s['line'] in o or s['i'] in o]

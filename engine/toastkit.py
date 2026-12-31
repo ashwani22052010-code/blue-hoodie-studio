@@ -1,10 +1,11 @@
 """People and things of the film 'toast' (We NEVER had a dragon).
-People: insp (the old inspector: grey coat, hat, notebook), smile (Mister Smile: black suit, golden teeth), goon0-3 (his men), vet, vets (black with soot), swim0-11 (people in bathing things), guardl (lifeguard), bad (the neighbour whose car is gone), prof (the teacher), profs (sooty), boyn sisn (the two without eyebrows, sooty), boyp sisp (in pyjamas), smiles (Mister Smile after the sneeze), mumc (Mother in her coat).
+People: insp (the old inspector: grey coat, hat, notebook), smile (Mister Smile: black suit, golden teeth), goon0-3 (his men), vet, vets (ash on his face), swim0-11 (people in bathing things), guardl (lifeguard), bad (the neighbour whose car is gone), prof (the teacher), profs (sooty), boyn sisn (the two without eyebrows, sooty), boyp sisp (in pyjamas), smiles (Mister Smile after the sneeze), mumc (Mother in her coat).
 Things: pram, brd0 brd1 (a slice before and after), cfood, ctrolley, tinheap, tstand, tstack, cageb, posterb, btruck, sniffer, gsocks, scaleo, logt (a tree that is a stick), nbook, nbookc, oldph, bisc, toaster2, bowr, carrotb, phoned, tvwall, jamcl, colb (the collar), sofabn (the burnt sofa), deskb, xstar, teapot2, stampn.
 Live: egg_(at,...) , wears for the dragon: CAT SHELL GRAN XMAS TIE CAPB, cwings_(who) cardboard wings, flip_(...) the notebook runs through a thumb, sneeze_(from,to), bolt_l(...) lightning far away, inked_(who) the stamp on a forehead, rainfall_ (heavy rain with splashes), beamsearch_ (lamps that search)."""
 import math,random,numpy as np
 from things import *
-import things,fx,hands,animals,dragon
+import things,fx,hands,animals,dragon,toon
+from things import _pil
 from people import PEOPLE,sheet,spl
 from extras import add,lady,man,BLK,DBR,GRY,BRN
 from animals import live,sweep,Rm
@@ -25,13 +26,13 @@ add('insp',b=dict(leg=.72,tor=.82,neck=1.06,w=.92,d=.96,form='stout',hand=1.0,sh
 PEOPLE['insph']=dict(PEOPLE['insp'],hair='grandpa',hairc='#E4E2EA')      # without his hat
 PEOPLE['inspp']=dict(PEOPLE['insph'],top='#9DB4CC',pants='#9DB4CC',scarf=None,feet='flat',shoe='#F4F5FA')      # in pyjamas
 man('smile','#22222C','sweater','#22222C','side','#1A1A22',sc=1.36,w=.92,tache=None,collar='shirt',shirt='#F4F2EC',scarf='#B8283A',glove='#F4F4F8'); PEOPLE['smile']['lay']=E_(er=1.0,by=.38,my=-.52,brow=1.25,tooth=(1.,.80,.22),smile=.2)
-PEOPLE['smiles']=dict(PEOPLE['smile'],skin='#5A5460',top='#F0EDE6',cloth='undertee',pants='#E8506A',legs='short' if 0 else 'straight',scarf=None,glove=None,collar=None,hairc='#1A1A22',lay=dict(PEOPLE['smile']['lay'],brow=.02,tooth=(1,1,1)))
+PEOPLE['smiles']=dict(PEOPLE['smile'],top='#F0EDE6',cloth='undertee',pants='#E8506A',legs='short' if 0 else 'straight',scarf=None,glove=None,collar=None,hairc='#1A1A22',lay=dict(PEOPLE['smile']['lay'],brow=.02,tooth=(1,1,1),soot=3))
 for i in range(4): man('goon%d'%i,'#2E3038','sweater','#26272E',('cap','beanie','cap','side')[i],'#1E2028',sc=1.26+.04*(i%3),w=(1.04,.96,1.1,.92)[i],tache=(None,'walrus','handle',None)[i],glass='shades' if 0 else 'round' if i==3 else None,scarf='#4A4C58',cols=dict(strap='#C8A040',bill='#14151A')); PEOPLE['goon%d'%i]['glove']='#1E2028'
-man('vet','#F4F6F8','shirt','#5A7A8A','side',BRN,sc=1.22,collar='shirt',shirt='#BFE0E8',glass='round',tache='handle'); PEOPLE['vets']=dict(PEOPLE['vet'],skin='#4A4550',top='#5A5660',cloth='shirt',hair='tufts',hairc='#2A2630',lay=dict(PEOPLE['vet']['lay'],brow=.02))
+man('vet','#F4F6F8','shirt','#5A7A8A','side',BRN,sc=1.22,collar='shirt',shirt='#BFE0E8',glass='round',tache='handle'); PEOPLE['vets']=dict(PEOPLE['vet'],top='#C9C6CC',hair='tufts',hairc='#5A5048',lay=dict(PEOPLE['vet']['lay'],brow=.02,soot=5))
 man('bad','#C8783A','sweatervest','#4A4E5A','dad','#5A4030',sc=1.24,w=1.08,tache='walrus',collar='shirt',shirt='#F2EFE6',slc='#F2EFE6'); man('prof','#5A7A6A','sweatervest','#4A4440','side',GRY,sc=1.26,w=.90,collar='shirt',shirt='#F2EFE6',slc='#F2EFE6',glass='round',tache='handle')
-PEOPLE['profs']=dict(PEOPLE['prof'],skin='#4A4550',hair='tufts',hairc='#2A2630',lay=dict(PEOPLE['prof']['lay'],brow=.02))
-PEOPLE['boyn']=dict(PEOPLE['boy'],lay=dict(PEOPLE['boy'].get('lay',{}),brow=.02)); PEOPLE['sisn']=dict(PEOPLE['sister'],lay=dict(PEOPLE['sister'].get('lay',{}),brow=.02)); PEOPLE['boyso']=dict(PEOPLE['boy'],skin='#4A4550',lay=dict(PEOPLE['boy'].get('lay',{}),brow=.02))
-for i in range(6): n=('stu0','stu1','stu2','stu4','stu5','stu7')[i]; PEOPLE['soot%d'%i]=dict(PEOPLE[n],skin=('#4A4550','#57515C')[i%2],lay=dict(PEOPLE[n].get('lay',{}),brow=.02))
+PEOPLE['profs']=dict(PEOPLE['prof'],hair='tufts',hairc='#8A8890',lay=dict(PEOPLE['prof']['lay'],brow=.02,soot=7))
+PEOPLE['boyn']=dict(PEOPLE['boy'],lay=dict(PEOPLE['boy'].get('lay',{}),brow=.02)); PEOPLE['sisn']=dict(PEOPLE['sister'],lay=dict(PEOPLE['sister'].get('lay',{}),brow=.02)); PEOPLE['boyso']=dict(PEOPLE['boy'],lay=dict(PEOPLE['boy'].get('lay',{}),brow=.02,soot=9))
+for i in range(6): n=('stu0','stu1','stu2','stu4','stu5','stu7')[i]; PEOPLE['soot%d'%i]=dict(PEOPLE[n],lay=dict(PEOPLE[n].get('lay',{}),brow=.02,soot=11+i))
 PEOPLE['boyp']=dict(PEOPLE['boyk']) if 'boyk' in PEOPLE else dict(PEOPLE['boy']); PEOPLE['sisp']=dict(PEOPLE['sister'],feet='flat',shoe='#F4F5FA',sole='#D5D9E6',lace='#F4F5FA')
 PEOPLE['mumc']=dict(PEOPLE['mother'],scarf='#FFC83B',top='#7A5A8A')
 _sw=('#E2453C','#3F8FC8','#F2B23C','#4FA06A','#8E5AA8','#E77FA0')
@@ -79,7 +80,7 @@ def _txt(t,w,h,bg,fg,s,font='inter',box_=None):
     im=PIMG.new('RGB',(w,h),bg); d=ID_.Draw(im); box_ and d.rounded_rectangle((12,12,w-12,h-12),30,outline=box_,width=14); d.text((w/2,h/2),t,font=FN(font,s),fill=fg,anchor='mm'); return im
 TEX.update(phd=lambda:_pil(_phone()),pst=lambda:_pil(_poster()),oph=lambda:_pil(_old()),tgt=lambda:_pil(_txt('TOAST',640,420,(242,190,66),(120,62,20),170)),stand1=lambda:_pil(_txt('TOAST  $1',1400,300,(246,240,222),(196,60,40),210)),cat_=lambda:_pil(_txt('CAT FOOD',700,300,(240,168,60),(255,255,255),130)),ndr=lambda:_pil(_txt('NO DRAGON',900,300,(252,250,255),(190,28,40),142,box_=(190,28,40))),**{'nb%d'%i:(lambda i:lambda:_pil(_nb(i)))(i) for i in range(8)},**{'tv%d'%i:(lambda i:lambda:_pil(_tv(i)))(i) for i in range(6)})
 COL.update(phd='#202030',pst='#F6D678',oph='#E8DCC0',tgt='#F2BE42',stand1='#F6F0DE',cat_='#F0A83C',ndr='#FCFAFF',**{'nb%d'%i:'#F6F0DE' for i in range(8)},**{'tv%d'%i:'#30406A' for i in range(6)},
- egs='#FFE3B0',egs2='#F08A3C',egs3='#FFF4DC',shl='#FFEBC8',brw='#F8E6BE',brc='#C98A46',brt='#D9953F',brt2='#8E5524',prm='#4F8FA8',prm2='#F4EDE0',tinc='#C8CED6',ppr='#D8B07A',strw='#F4F4F8',strr='#E2453C',krch='#C8405A',krch2='#F6E6C8',glsg='#B98A3A',xg='#E2453C',xy='#FFD24A',xb='#4F9FE8',xw='#7AD07A',tieb='#2C4A8A',tiew='#F2C23C',cap_='#2C4A8A',cbw='#C99A66',cgi='#4A4E5A',cgi2='#2E3038',btk='#26272E',btk2='#3A3C46',brass='#D9A33A',snf='#5A6A7A',snf2='#E2453C',sokg='#7A8F5A',sokr='#B8443C',sclo='#F0803A',lgb='#8A5A36',lgl='#5FA04A',nbk='#2F3A4A',bscb='#3A2A22',bscb2='#5A3E2C',tst='#D9DEE6',tst2='#E2453C',bwr='#E2303C',crr='#F0822E',crg='#5FA04A',jmg='#DDF0F6',jml='#E2B23C',cldw='#FFFFFF',sfb='#4F7F86',sfb2='#2A2630',sfb3='#F2E2C0',mnn='#FFF6D8',gldt='#FFCF3A',tpt='#F4F0E6',tpt2='#4F8FC8',stp='#6A3E26',stp2='#B8283A',rnd='#CFE4F6')
+ egs='#FFE3B0',egs2='#F08A3C',egs3='#FFF4DC',shl='#FFEBC8',brw='#F8E6BE',brc='#C98A46',brt='#D9953F',brt2='#8E5524',prm='#4F8FA8',prm2='#F4EDE0',tinc='#C8CED6',ppr='#D8B07A',strw='#F4F4F8',strr='#E2453C',krch='#C8405A',krch2='#F6E6C8',glsg='#B98A3A',xg='#E2453C',xy='#FFD24A',xb='#4F9FE8',xw='#7AD07A',tieb='#2C4A8A',tiew='#F2C23C',cap_='#2C4A8A',cbw='#C99A66',cgi='#4A4E5A',cgi2='#2E3038',btk='#26272E',btk2='#3A3C46',brass='#D9A33A',snf='#5A6A7A',snf2='#E2453C',sokg='#7A8F5A',sokr='#B8443C',sclo='#F0803A',lgb='#8A5A36',lgl='#5FA04A',nbk='#2F3A4A',bscb='#3A2A22',bscb2='#5A3E2C',tst='#D9DEE6',tst2='#E2453C',bwr='#E2303C',crr='#F0822E',crg='#5FA04A',jmg='#DDF0F6',jml='#E2B23C',cldw='#FFFFFF',sfb='#4F7F86',sfb2='#2A2630',sfb3='#F2E2C0',mnn='#FFF6D8',gldt='#FFCF3A',tpt='#F4F0E6',tpt2='#4F8FC8',stp='#6A3E26',stp2='#B8283A',rnd='#CFE4F6',pnd='#5FB8D8',ylb='#F5BE2E',ins='#2A3048',seatb='#3E6E5A',hgr='#6DB24E')
 # ================================================================ things
 R_=math.radians
 def pram():
@@ -139,6 +140,31 @@ def bisc():
     a=np.linspace(0,TAU,41); return [(sweep(np.array([[0,-.11,0],[0,.11,0]]),.62,m=40,side=(1,0,0),cap=(.05,.05)),'bscb',None,1.)]+[(blob((.44*C(b),-.13,.44*S(b)),(.05,.03,.05),None,6,10),'bscb2',None,0.) for b in np.arange(8)*TAU/8]+[(blob((x,-.13,z),(.05,.03,.05),None,6,10),'bscb2',None,0.) for x,z in((0,0),(.2,.12),(-.2,-.1),(.05,-.24))]
 def toaster2(): return [box((2.3,1.2,1.5),(0,0,.85),'tst2',b=.26),box((2.1,.9,.14),(0,0,.1),'black',b=.04),box((1.7,.22,.06),(0,-.25,1.61),'black',b=.02,ol=.2),box((1.7,.22,.06),(0,.25,1.61),'black',b=.02,ol=.2),box((.16,.4,.2),(1.24,0,1.0),'black',b=.04,ol=.5)]
 def bowr(): return [(blob((s*1.0,0,.45),(1.0,.45,.55),Rm(0,s*.35),16,24),'bwr',None,1.) for s in(-1,1)]+[(blob((0,-.1,.35),(.34,.36,.34),None,14,20),'bwr',None,.8)]+[(sheet(np.array([[(s*(.1+.9*u)+w*.24,-.1-.2*u,.2-.9*u) for w in(-1,1)] for u in np.linspace(0,1,5)]),.05),'bwr',None,.7) for s in(-1,1)]
+def pondd():
+    a=np.linspace(0,TAU,41); r=random.Random(3); return [(sweep(np.array([[0,0,-.10],[0,0,.12]]),4.6,3.4,m=44,side=(1,0,0),cap=(.02,.02)),'pnd',None,.4)]+[(blob((4.7*C(b),3.5*S(b),.10),(r.uniform(.4,.75),r.uniform(.35,.6),r.uniform(.28,.42)),None,10,14),'stone',None,.8) for b in np.arange(22)*TAU/22]+[(sweep(np.array([[x,y,.13],[x,y,.17]]),.55,m=20,cap=(.02,.02)),'xw',None,.6) for x,y in((2.2,1.4),(-2.6,-1.0),(-1.6,1.7))]
+def maw():
+    """we look into an open mouth from the front (the side -y is open): teeth above and below, the tongue, a dark throat"""
+    g=[(blob((0,6.2,6.),(9.5,5.2,8.2),None,24,36),'mou',None,0.),(blob((0,1.6,1.1),(5.2,5.6,1.7),None,18,28),'tong',None,1.),(sweep(np.array([[0,-3.2,2.55],[0,5.,2.75]]),.10,m=8),'mou',None,0.)]
+    for i in range(9): x=-7.6+i*1.9; k=1.-.03*abs(i-4)**1.6; g+=[(sweep(np.array([[x,-1.8+.10*(i-4)**2,12.6],[x,-1.9+.10*(i-4)**2,10.6],[x,-1.7+.10*(i-4)**2,8.9+.12*abs(i-4)]]),[1.0*k,.72*k,.05],m=18),'scl',None,1.),(sweep(np.array([[x+.4,-2.2+.10*(i-4)**2,-.8],[x+.4,-2.3+.10*(i-4)**2,1.0],[x+.4,-2.1+.10*(i-4)**2,2.4]]),[.86*k,.62*k,.05],m=18),'scl',None,1.)]
+    g+=[(sweep(np.array([[-9.6+i*1.2,-2.4+.10*((i*1.2-9.6)/1.9)**2,12.9] for i in range(17)]),1.35,m=16),'dro',None,1.),(sweep(np.array([[-9.6+i*1.2,-2.9+.10*((i*1.2-9.6)/1.9)**2,-1.0] for i in range(17)]),1.35,m=16),'dro2',None,1.)]; return g
+def bwin():
+    """one window of the school bus seen from outside, 9 wide, with a dark inside; heads stand behind it (y 1..3)"""
+    g=[box((13.,.5,3.2),(0,0,-1.6),'ylb',b=.1),box((13.,.5,3.2),(0,0,6.6),'ylb',b=.1),box((2.,.5,5.4),(-5.6,0,2.5),'ylb',b=.1),box((2.,.5,5.4),(5.6,0,2.5),'ylb',b=.1),box((13.,.56,.5),(0,-.02,-1.3),'black',b=.04,ol=.4),box((9.4,.2,.28),(0,-.2,.12),'black',b=.04,ol=.4),box((9.4,.2,.28),(0,-.2,4.88),'black',b=.04,ol=.4),box((.28,.2,5.),(0,-.15,2.5),'black',b=.04,ol=.4),box((.28,.2,5.),(-4.7,-.2,2.5),'black',b=.04,ol=.4),box((.28,.2,5.),(4.7,-.2,2.5),'black',b=.04,ol=.4),box((13.,.3,9.),(0,6.,2.5),'ins',b=.1,ol=0.)]
+    return g+[box((9.2,1.6,3.),(0,3.8,.2),'seatb',b=.3)]
+def clawb():
+    """one finger of a very big paw, from the right; the tip of the claw at (0,0,0)"""
+    return [(sweep(np.array([[9.5,.4,-1.2],[6.8,.2,.2],[4.4,0,.75],[2.6,0,.45]]),[2.0,1.75,1.45,1.15],m=30,side=(0,1,0)),'dro',None,1.1),(sweep(np.array([[2.9,0,.40],[1.7,0,.42],[.7,0,.22],[0,0,-.02]]),[.86,.62,.30,.03],m=24,side=(0,1,0)),'drh',None,1.)]+[(sweep(np.array([[x,-1.5*.0-1.18-.10*i,1.0+.1*i],[x+.1,-.2,1.95+.18*i],[x+.2,.9,1.5+.2*i]]),[.03,.05,.03],m=6),'dro3',None,0.) for i,x in enumerate((4.2,5.2,6.3))]
+def hillc():
+    """a hill that breathes: grass, daisies, a little flag, a bench"""
+    r=random.Random(4); g=[(blob((0,0,-1.),(9.6,6.6,9.2),None,30,46),'hgr',None,1.)]
+    for i in range(64): a,b=r.uniform(.12,1.35),r.uniform(PI,TAU); x,y,z=9.6*C(a)*C(b),6.6*C(a)*S(b),-1.+9.2*S(a); g.append((blob((x,y,z),(.26,.26,.26),None,8,12),('scl','gldt','xg')[i%3],None,.4)) if i%2 else g.append((sweep(np.array([[x,y,z-.1],[x*1.03,y*1.03,z+.7]]),[.16,.02],m=6),'crg',None,.3))
+    return g+[rod([(1.2,-.6,8.0),(1.2,-.6,11.6)],.10,'white',.5),(sheet(np.array([[(1.3+2.2*u,-.6+.15*S(u*6),11.5-1.5*w*(1-.0*u)) for w in(0,.5,1)] for u in np.linspace(0,1,8)]),.05),'red',None,.7)]
+def castleb():
+    """a bouncy castle; his head stands above the gate"""
+    g=[(bx3((0,0,.9),(17.,11.,1.9),.6),'xy',None,1.)]; [g.append((sweep(np.array([[x,y,1.],[x,y,5.],[x,y,8.6]]),[1.35,1.25,1.3],m=24),('xg','xb')[i%2],None,1.)) for i,(x,y) in enumerate(((-7.4,-4.4),(7.4,-4.4),(-7.4,4.4),(7.4,4.4)))]
+    g+=[(sweep(np.array([[x,y,8.5],[x,y,10.],[x,y,11.4]]),[1.55,.9,.06],m=24),'gldt',None,.9) for x,y in((-7.4,-4.4),(7.4,-4.4),(-7.4,4.4),(7.4,4.4))]+[(sweep(np.array([[-6.4,4.6,z],[6.4,4.6,z]]),.95,m=18),('xw','xg','xy')[i],None,.9) for i,z in enumerate((2.4,4.2,6.))]+[(sweep(np.array([[s*7.4,-3.4,z],[s*7.4,3.4,z]]),.8,m=18,side=(1,0,0)),('xy','xw')[i],None,.9) for s in(-1,1) for i,z in enumerate((2.4,4.0))]; return g
+def sandw(): return _slice('brw','brc')+[(np.asarray(k[0])+[0,.34,0],*k[1:]) for k in _slice('brw','brc')]+[box((1.0,.14,.9),(0,.17,-.05),'xw',b=.03),box((.95,.12,.8),(.05,.17,.12),'xg',b=.03)]
+def gtable(): return [box((6.4,4.0,.3),(0,0,3.1),'white',b=.08),box((6.5,4.1,.9),(0,0,2.75),'scl',b=.10,ol=.7)]+[box((.32,.32,2.9),(a*2.8,b*1.6,1.45),'wood',b=.04) for a in(-1,1) for b in(-1,1)]
 def carrotb(): return [(sweep(np.array([[0,0,-2.0],[0,0,-1.2],[0,0,0],[0,0,.7],[0,0,.95]]),[.03,.24,.50,.52,.30],m=22),'crr',None,1.)]+[(sweep(np.array([[0,0,.9],[.3*C(a),.3*S(a),1.7],[.7*C(a),.7*S(a),2.3]]),[.09,.12,.03],m=8),'crg',None,.6) for a in np.arange(6)*TAU/6]
 def phoned(): return [box((1.02,.14,2.02),(0,0,0),'black',b=.12),page(.92,1.84,'phd','black',0,(0,-.085,0),th=.01)]
 def tvwall():
@@ -158,10 +184,10 @@ def deskb(): return [box((3.4,2.2,.2),(0,0,4.0),'wood',b=.05)]+[rod([(a*1.5,b*.9
 def teapot2(): return [(blob((0,0,.85),(1.05,1.0,.85),None,20,30),'tpt',None,1.),lathe([(.02,1.55),(.48,1.55),(.44,1.72),(.10,1.80),(.12,1.95),(.02,2.05)],'tpt',m=26),rod([(.9,0,.7),(1.5,0,1.0),(1.75,0,1.5)],.16,'tpt',.8,12),rod([(-.9,0,1.25),(-1.6,0,1.3),(-1.65,0,.7),(-.95,0,.5)],.11,'tpt',.8,10)]+[(blob((.35*C(a)-.0,-.93,.85+.35*S(a)),(.12,.10,.12),None,8,12),'tpt2',None,0.) for a in np.arange(5)*TAU/5]
 def stampn(): return [box((1.5,.9,.36),(0,0,.18),'stp',b=.06),rod([(0,0,.3),(0,0,1.0)],.16,'stp',.8,14),(blob((0,0,1.2),(.36,.36,.32),None,14,20),'stp',None,.9)]
 def xstar(): return [flat([(0,1.),(.24,.32),(.95,.31),(.38,-.12),(.59,-.81),(0,-.40),(-.59,-.81),(-.38,-.12),(-.95,.31),(-.24,.32)],.22,'gldt')]
-BUILD.update(pram=pram,brd0=lambda:_slice('brw','brc'),brd1=lambda:_slice('brt','brt2'),cfood=cfood,ctrolley=ctrolley,tinheap=tinheap,tstand=tstand,tstack=tstack,cageb=cageb,posterb=posterb,btruck=btruck,sniffer=sniffer,gsocks=gsocks,scaleo=scaleo,logt=logt,nbookc=nbookc,oldph=oldph,bisc=bisc,toaster2=toaster2,bowr=bowr,carrotb=carrotb,phoned=phoned,tvwall=tvwall,jamcl=jamcl,colb=colb,sofabn=sofabn,deskb=deskb,teapot2=teapot2,stampn=stampn,xstar=xstar,**{'nbook%d'%i:(lambda i:lambda:nbook(i))(i) for i in range(8)})
+BUILD.update(pram=pram,brd0=lambda:_slice('brw','brc'),brd1=lambda:_slice('brt','brt2'),cfood=cfood,ctrolley=ctrolley,tinheap=tinheap,tstand=tstand,tstack=tstack,cageb=cageb,posterb=posterb,btruck=btruck,sniffer=sniffer,gsocks=gsocks,scaleo=scaleo,logt=logt,nbookc=nbookc,oldph=oldph,bisc=bisc,toaster2=toaster2,bowr=bowr,carrotb=carrotb,phoned=phoned,tvwall=tvwall,jamcl=jamcl,colb=colb,sofabn=sofabn,bwin=bwin,gtable=gtable,clawb=clawb,hillc=hillc,castleb=castleb,sandw=sandw,pondd=pondd,maw=maw,deskb=deskb,teapot2=teapot2,stampn=stampn,xstar=xstar,**{'nbook%d'%i:(lambda i:lambda:nbook(i))(i) for i in range(8)})
 X_,Z_=(1,0,0),(0,0,1)
 for n in('brd0','brd1'): G(n,p=(.0,.15,-.46),n=(0,-1,0),th=(-1,0,0),z=-.50,d=.02)
-G('nbookc',p=(0,.13,-.4),n=(0,-1,0),th=(-1,0,0),z=-.50,d=.02); [G('nbook%d'%i,p=(-.6,.12,-.55),n=(0,-1,0),th=(-1,0,0),z=-.50,d=.02) for i in range(8)]
+G('nbookc',p=(0,.13,-.4),n=(0,-1,0),th=(-1,0,0),z=-.50,d=.02); G('sandw',p=(.0,.40,-.46),n=(0,-1,0),th=(-1,0,0),z=-.50,d=.02); [G('nbook%d'%i,p=(-.6,.12,-.55),n=(0,-1,0),th=(-1,0,0),z=-.50,d=.02) for i in range(8)]
 G('oldph',p=(-.7,.02,-.72),n=(0,-1,0),th=(0,-1,0) if 0 else (-1,0,0),z=-.52,d=.02); G('phoned',p=(0,.08,-.3),n=(0,-1,0),th=Z_,z=-.32); G('stampn',p=(0,0,1.2),n=(0,0,-1),th=(0,-1,0),z=-.35); G('carrotb',p=(-.45,0,.1),n=X_,th=Z_,z=-.32); G('jamcl',p=(-.66,0,.7),n=X_,th=Z_,z=-.32); G('jamcl','other',p=(.66,0,.7),n=(-1,0,0),th=Z_,z=-.32); G('bisc',p=(0,.12,-.45),n=(0,-1,0),th=(-1,0,0),z=-.50,d=.02); G('scaleo',p=(0,.05,-.4),n=(0,-1,0),th=(0,0,1),z=-.55); G('gsocks',p=(-.5,.36,1.3),n=(0,-1,0),th=Z_,z=-.33); G('cfood',p=(-.58,0,.45),n=X_,th=Z_,z=-.32)
 # ================================================================ what the dragon wears; every function gets (head frame, pieces, palette, places of the body)
 def CAT(h,g,P,i):
@@ -182,9 +208,13 @@ def XMAS(h,g,P,i):
     a=np.linspace(0,TAU,11); st=[(0.02,.0+(.46 if j%2==0 else .20)*S(x),1.28+(.46 if j%2==0 else .20)*C(x)) for j,x in enumerate(a)]; c=h.q((.02,0,1.28))[0]; h.g.append((np.array([[c]*11,[h.q((x+.10,y,z))[0] for x,y,z in st],[h.q((x-.10,y,z))[0] for x,y,z in st],[h.q((-.0,0,1.28))[0]]*11]),'gldt',None,.8))
 def TIE(h,g,P,i):
     m=i['NP'][2]; r=i['nr'][2]; d=i['NP'][3]-i['NP'][1]; d/=np.linalg.norm(d); g.append((sweep(np.array([m-d*.08,m,m+d*.08]),r*1.10,m=28,cap=(.15,.15)),'strw',None,.7)); f=np.array([1,0,0.]); g.append((blob(m+f*r*1.18-[0,0,.10],(.14,.18,.16),None,12,18),'tieb',None,.7)); g.append((sheet(np.array([[m+np.array([r*1.20+.10*u+.42*u*(1-u),y*w,-.18-1.15*u]) for y in(-1,0,1)] for u,w in((0,.10),(.35,.20),(.8,.28),(1.,.02))]),.05),'tieb',None,.8))
+def UNDIES(h,g,P,i):
+    h.b((-.06,0,.60),(.80,.84,.36),'strw',1.); h.b((-.06,0,.36),(.83,.87,.09),'strr',.7); [h.b((-.06+.62*C(a),.66*S(a),.70),(.09,.09,.09),'strr',0.) for a in(.2,1.1,2.0,3.2,4.3,5.4)]
+def CREAM(h,g,P,i):
+    r=random.Random(2); [h.b((.05+.55*C(a)*C(b),.62*S(b)*C(a),.12+.62*S(a)),(q,q,q*.8),'cldw',.5) for a,b,q in [(r.uniform(.2,1.4),r.uniform(0,TAU),r.uniform(.16,.34)) for _ in range(16)]]; h.b((.95,0,.02),(.16,.16,.13),'cldw',.4); h.b((.0,0,.98),(.13,.13,.13),'red',.6)
 def CAPB(h,g,P,i): h.b((-.06,0,.78),(.50,.52,.26),'cap_',.9); h.b((.40,0,.70),(.34,.36,.06),'cap_',.7); h.b((-.06,0,1.05),(.07,.07,.07),'tiew',.3)
 # ================================================================ alive
-def egg_(at,z=0.,s=1.,shake=0.,crack=0.,glow=1.,tilt=.12,hum=0.):
+def egg_(at,z=0.,s=1.,shake=0.,crack=0.,glow=1.,tilt=.12,hum=0.,legs=0.,yaw=0.):
     """the egg, as big as a washing machine; shake, crack: numbers or f(q)"""
     def f(T,sh,u,q,t):
         v=lambda a:a(q) if callable(a) else a; k=v(shake); x,y=(at(q)[:2] if callable(at) else at); zz=at(q)[2] if callable(at) and len(at(q))>2 else v(z); P=np.array([[0,0,h] for h in(0,.12,.5,1.1,1.9,2.7,3.3,3.62)]); g=[(sweep(P,[.35,.75,1.18,1.48,1.50,1.16,.66,.12],m=34),'egs',None,1.)]; r=random.Random(3)
@@ -192,7 +222,11 @@ def egg_(at,z=0.,s=1.,shake=0.,crack=0.,glow=1.,tilt=.12,hum=0.):
         c=v(crack)
         if c>0:
             n=int(3+c*11); L=[(1.52*C(a),1.52*S(a),2.15+.22*(1 if i%2 else -1)) for i,a in enumerate(np.linspace(-PI/2-1.3*c,-PI/2+1.3*c,n))]; g.append((sweep(np.array(L)*[.985,.985,1.],.04,m=6),'black',None,0.))
-        live(T,'drg_egg',g,Matrix.Translation((x+.05*k*S(t*47),y,zz+.10*k*abs(S(t*23))))@Matrix.Rotation(tilt*S(t*2.1)*(.4+hum)+.10*k*S(t*39),4,'Y'),s); glow and T.glows.append(((x,y,zz+1.8*s),(1.,.62,.28),(3.0+.5*S(t*3))*glow*s))
+        if legs:      # it has hatched below only: two feet and a tail run about under the egg
+            w=t*TAU*legs
+            for q_ in(-1,1): a=S(w+(q_>0)*PI); l=max(0,C(w+(q_>0)*PI)); g+=[(sweep(np.array([[0,q_*.55,.35],[.30*a+.10,q_*.58,-.45+.25*l],[.55*a,q_*.60,-1.0+.45*l]]),[.30,.24,.20],m=14),'dro',None,.9),(blob((.55*a+.22,q_*.60,-1.08+.45*l),(.42,.28,.18),None,12,18),'dro',None,.8)]+[(blob((.55*a+.55,q_*.60+.15*j,-1.12+.45*l),(.10,.07,.08),None,8,10),'drh',None,.3) for j in(-1,0,1)]
+            g+=[(sweep(np.array([[-1.1,0,.7],[-1.9,.2*S(w),.6],[-2.6,.45*S(w),1.0]]),[.26,.18,.06],m=14),'dro',None,.9),(blob((-2.75,.5*S(w),1.15),(.32,.08,.26),None,12,16),'dro3',None,.7)]; zz=zz+1.25*s+.18*abs(S(w))
+        live(T,'drg_egg',g,Matrix.Translation((x+.05*k*S(t*47),y,zz+.10*k*abs(S(t*23))))@Matrix.Rotation(yaw(q) if callable(yaw) else yaw,4,'Z')@Matrix.Rotation(tilt*S(t*2.1)*(.4+hum)+.10*k*S(t*39),4,'Y'),s); glow and T.glows.append(((x,y,zz+1.8*s),(1.,.62,.28),(3.0+.5*S(t*3))*glow*s))
     return f
 def cwings_(who,flap=0.):
     """wings of cardboard, tied to both arms"""
@@ -247,13 +281,23 @@ def rainfall_(c=(0,0),r=26.,h=22.,n=420,v=1.9,wind=3.,skip=None,seed=1):
         for x,y,p,s in D:
             k=(t*v*s+p)%1; P=(c[0]+x+wind*(1-k)*-1,c[1]+y,h*(1-k))
             if skip and skip(*P): continue
+            if toon.CAM[0] is not None and math.dist(P,tuple(toon.CAM[0]))<7.: continue      # no drop right before the lens
             g.append((sweep(np.array([[P[0]-.05*wind*.4,P[1],P[2]+.95],[P[0],P[1],P[2]]]),[.012,.03],m=4),'rnd',None,0.))
         live(T,'wispr',[(np.concatenate([x[0] for x in g[i::1]][:1]),)+tuple(g[0][1:])] if 0 else g[:n],Matrix.Identity(4),1.) if 0 else [T.P.t.put('rdrop_',Matrix.Translation((x_[0][0,0,0],x_[0][0,0,1],x_[0][0,0,2]))@Matrix.Rotation(-.10*wind*.35,4,'Y'),1.) for x_ in g]
     return f
 BUILD['rdrop_']=lambda:[(sweep(np.array([[0,0,0],[0,0,-1.1]]),[.012,.032],m=5),'rnd',None,0.)]
+def busm_(f_,wh=1.):
+    """the school bus anywhere, tilted: f(q,t) -> (x,y,z,yaw,pitch,roll)"""
+    def f(T,sh,u,q,t):
+        x,y,z,a,b,c=f_(q,t); M=Matrix.Translation((x,y,z))@Matrix.Rotation(a,4,'Z')@Matrix.Rotation(b,4,'Y')@Matrix.Rotation(c,4,'X'); T.P.t.put('sbus',M,1.)
+        for wx in(9.8,-7.6):
+            for s in(-1,1): T.P.t.put('bwheel',M@Matrix.Translation((wx,s*3.25,1.62))@Matrix.Rotation(t*2*wh,4,'Y'),1.)
+        for s in(-1,1): P=M@Vector((13.2,s*2.0,2.9)); T.glows.append((tuple(P),(1.,.86,.55),2.4))
+    return f
 def moon_(P=(60,150,62),r=17.): return lambda T,s,u,q,t:(live(T,'tape',[(blob((0,0,0),(1.,1.,1.),None,34,50),'mnn',None,0.)],Matrix.Translation(P),r),T.glows.append((P,(1.,.94,.74),r*2.4))) and None
 def beamsearch_(L,a=.20,c=(1.,.93,.70),sp=.8):
     """lamps in hands: L=[(x,y,z,yaw,pitch,swing)]"""
     def f(T,sh,u,q,t):
         for i,(x,y,z,yw,pt,sw) in enumerate(L): w=yw+sw*S(t*sp+i*1.7); T.beams.append(dict(o=(x,y,z),d=(C(w)*C(pt),S(w)*C(pt),S(pt)),a=a,c=c,i=1.,fall=.02)); T.glows.append(((x,y,z),c,1.6))
     return f
+__all__=['CAT','SHELL','GRAN','XMAS','TIE','CAPB','UNDIES','CREAM','egg_','cwings_','flip_','sneeze_','bolt_l','inked_','rainfall_','moon_','busm_','beamsearch_','drg_','flame_','Flier']

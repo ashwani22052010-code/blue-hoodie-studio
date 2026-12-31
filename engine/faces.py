@@ -8,7 +8,7 @@ TAU=math.tau
 # new switches; the old faces of episode 1 do not know them and are not changed by them
 FACE.update(ek=None,ekL=None,ekR=None,mk=None,sk=0.,bags=0.,tears=0.,crease=0.,hatch=0.,band=0.,red=0.,lines=0.,puff=0.,nose=0.,bt=1.,drool=0.,shd=0.)
 # where things sit on each kind of head: eyes, brows, mouth, cheeks
-LAY=dict(ex=.365,ey=.03,by=.45,my=-.47,cx=.59,cy=-.24,er=1.,bg=None,wr=0,bl=0.,lash=0,brow=1.,smile=0,tooth=(1,1,1))
+LAY=dict(ex=.365,ey=.03,by=.45,my=-.47,cx=.59,cy=-.24,er=1.,bg=None,wr=0,bl=0.,lash=0,brow=1.,smile=0,tooth=(1,1,1),soot=0)
 INK=(.120,.030,.400)
 def pface(p,res=1024,lay=None):
     q=dict(FACE); q.update(ms=.5,mw=.28,blush=0.); q.update({k:v for k,v in p.items() if k in FACE}); P=type('P',(),q); Y=dict(LAY); Y.update(lay or {}); Y=type('L',(),Y)
@@ -18,6 +18,10 @@ def pface(p,res=1024,lay=None):
     def line(pts,w): c.set_line_width(w); c.move_to(*pts[0]); [c.line_to(*v) for v in pts[1:]]; c.stroke()
     def curve(p0,p1,p2,p3,w): c.set_line_width(w); c.move_to(*p0); c.curve_to(*p1,*p2,*p3); c.stroke()
     # ---- skin tones under everything
+    if Y.soot:      # ash on a face after a bang: soft grey smudges, the face stays white (never a dark face)
+        r_=np.random.default_rng(int(Y.soot))
+        for bx_,by_,s_ in((-.52,-.30,.20),(.60,-.10,.17),(.10,.62,.24),(-.30,.55,.13),(.34,-.72,.15),(-.70,.20,.12),(.52,.45,.12)):
+            for _ in range(5): x_,y_,q_=bx_+r_.uniform(-.10,.10),by_+r_.uniform(-.07,.07),s_*r_.uniform(.5,1.); c.set_source_rgba(.42,.41,.48,.34); el(x_,y_,q_*1.25,q_*.72); c.fill()
     if P.gloom>0:
         g=cairo.RadialGradient(0,0,0,0,0,1); g.add_color_stop_rgba(0,.45,.48,.78,.60*P.gloom); g.add_color_stop_rgba(.5,.45,.48,.78,.36*P.gloom); g.add_color_stop_rgba(1,.45,.48,.78,0); c.save(); c.translate(0,Y.ey+.14); c.scale(.85,.48); c.set_source(g); c.arc(0,0,1,0,TAU); c.fill(); c.restore()
     if P.red>0:
