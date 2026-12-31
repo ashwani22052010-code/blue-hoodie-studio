@@ -1,0 +1,140 @@
+CHECKED above
+CHECKED abovn
+CHECKED arena
+CHECKED elm
+CHECKED gallery
+CHECKED hill
+CHECKED homeb
+CHECKED incloud
+CHECKED pizzeria
+CHECKED river
+CHECKED skytown
+CHECKED square
+CHECKED town
+CHECKED zoo
+FAULT HIDDEN shot 81 e09 town: rob0 cannot be seen
+FAULT SOLID shot 118 f07 above: boyc: L wrist is 147 deep at 0.12
+FAULT SOLID shot 118 f07 above: boyc: L wrist is 148 deep at 0.37
+FAULT SOLID shot 118 f07 above: boyc: L wrist is 148 deep at 0.63
+FAULT SOLID shot 118 f07 above: boyc: L wrist is 148 deep at 0.9
+FAULT SOLID shot 161 i05 above: bruno: R fhead is 0.07 deep at 0.63
+FAULT SOLID shot 161 i05 above: bruno: R fhead is 0.08 deep at 0.9
+FAULT SOLID shot 180 i11 square: boyc: R bruno_ is 0.08 deep at 0.37
+FAULT SOLID shot 180 i11 square: bruno: L boyc_ is 0.08 deep at 0.37
+FAULT SOLID shot 19 b04 pizzeria: boyc: L wrist is 163 deep at 0.12
+FAULT SOLID shot 19 b04 pizzeria: boyc: L wrist is 163 deep at 0.37
+FAULT SOLID shot 19 b04 pizzeria: boyc: L wrist is 163 deep at 0.63
+FAULT SOLID shot 19 b04 pizzeria: boyc: L wrist is 164 deep at 0.9
+FAULT SOLID shot 5 a03 homeb: mother: L wall is 0.47 deep at 0.12
+FAULT SOLID shot 66 e02 pizzeria: boyc: L body is 0.22 deep at 0.37
+FAULT SOLID shot 66 e02 pizzeria: boyc: R body is 0.22 deep at 0.37
+FAULTS 0
+FAULTS 1
+FAULTS 2
+FAULTS 3
+FAULTS 4
+FRAME AWAY shot 11 b01 square: ['boyc'] [-0.39]
+FRAME AWAY shot 128 g02 homeb: ['boyc'] [-0.08]
+FRAME AWAY shot 135 h02 above: ['boyc'] [-0.33]
+FRAME AWAY shot 136 None above: ['boyc'] [-0.82]
+FRAME AWAY shot 137 None above: ['boyc'] [-0.22]
+FRAME AWAY shot 138 None above: ['boyc'] [-0.41]
+FRAME AWAY shot 139 h08 above: ['boyc'] [0.09]
+FRAME AWAY shot 146 None above: ['boyc'] [-0.85]
+FRAME AWAY shot 164 i06 pizzeria: ['boyc'] [-0.87]
+FRAME AWAY shot 169 i07 town: ['boyc'] [-0.4]
+FRAME AWAY shot 170 i07 town: ['boyc'] [-0.09]
+FRAME AWAY shot 181 None town: ['boyc'] [-0.42]
+FRAME AWAY shot 192 j03 town: ['boy'] [-0.9]
+FRAME AWAY shot 196 j05 homeb: ['mother', 'boyc'] [-0.83, -0.32]
+FRAME AWAY shot 197 j05 homeb: ['mother'] [-0.96]
+FRAME AWAY shot 211 k05 town: ['momd'] [0.06]
+FRAME AWAY shot 219 k06 town: ['boyc'] [-0.46]
+FRAME AWAY shot 23 None pizzeria: ['boyc'] [-0.84]
+FRAME AWAY shot 27 b07 pizzeria: ['boyc'] [-0.4]
+FRAME AWAY shot 3 a02 pizzeria: ['boyc', 'bruno'] [-0.54, -0.87]
+FRAME AWAY shot 32 b09 pizzeria: ['healt'] [-0.1]
+FRAME AWAY shot 35 c01 pizzeria: ['boyc'] [-0.73]
+FRAME AWAY shot 37 c02 pizzeria: ['boyc'] [-0.18]
+FRAME AWAY shot 38 c02 square: ['momd'] [-0.99]
+FRAME AWAY shot 63 e01 pizzeria: ['boyc'] [-0.89]
+FRAME AWAY shot 65 e01 pizzeria: ['boyc'] [-0.09]
+FRAME AWAY shot 66 e02 pizzeria: ['boyc'] [-0.42]
+FRAME AWAY shot 83 e10 gallery: ['groom', 'lass', 'mayor', 'aunty2'] [-0.57, -0.81, -0.73, -0.56]
+FRAME AWAY shot 86 e08 pizzeria: ['boyc'] [-0.66]
+FRAME AWAY shot 96 f02 pizzeria: ['boyc'] [-0.12]
+FRAME CUT shot 0 a01 skytown: boyc head [0.76, 0.55, 0.34] in the picture
+FRAME CUT shot 128 g02 homeb: boyc head [0.03, 0.01, 0.0] in the picture
+FRAME CUT shot 134 h01 pizzeria: bruno head [0.59, 0.59, 0.53] in the picture
+FRAME CUT shot 161 i05 above: boyc head [0.34, 0.32, 0.34] in the picture
+FRAME CUT shot 169 i07 town: boyc head [0.0, 0.0, 0.71] in the picture
+FRAME CUT shot 17 b03 pizzeria: bruno head [0.46, 0.38, 0.33] in the picture
+FRAME CUT shot 185 j01 homeb: mother head [0.28, 0.19, 0.12] in the picture
+FRAME CUT shot 189 j02 homeb: boyc head [0.11, 0.06, 0.02] in the picture
+FRAME CUT shot 202 k02 homeb: mother head [0.13, 0.09, 0.06] in the picture
+FRAME CUT shot 204 k03 town: boyc head [0.25, 0.38, 0.0] in the picture
+FRAME CUT shot 205 k03 square: bride head [1.0, 0.0, 0.0] in the picture
+FRAME CUT shot 214 k05 town: lass head [0.0, 0.0, 0.34] in the picture
+FRAME CUT shot 214 k05 town: stu2 head [0.0, 0.0, 1.0] in the picture
+FRAME CUT shot 222 l01 homeb: mother head [0.4, 0.31, 0.21] in the picture
+FRAME CUT shot 225 l02 homeb: mother head [0.44, 0.35, 0.26] in the picture
+FRAME CUT shot 27 b07 pizzeria: boyc head [0.8, 0.7, 0.59] in the picture
+FRAME CUT shot 46 c04 pizzeria: arth head [0.66, 0.51, 0.38] in the picture
+FRAME CUT shot 67 e02 above: boyc head [0.45, 0.52, 0.58] in the picture
+FRAME CUT shot 8 a04 homeb: mother head [0.81, 0.64, 0.44] in the picture
+FRAME HIDE shot 0 a01 skytown: boyc face seen [0.26, 0.04, 0.0]
+FRAME HIDE shot 1 a01 above: boyc face seen [0.36, 0.45, 0.52]
+FRAME HIDE shot 11 b01 square: boyc face seen [0.43, 0.44, 0.0]
+FRAME HIDE shot 118 f07 above: boyc face seen [0.38, 0.38, 0.37]
+FRAME HIDE shot 135 h02 above: boyc face seen [0.54, 0.54, 0.58]
+FRAME HIDE shot 136 None above: boyc face seen [0.29, 0.26, 0.64]
+FRAME HIDE shot 137 None above: boyc face seen [0.52, 0.51, 0.45]
+FRAME HIDE shot 141 h08 above: boyc face seen [0.55, 0.52, 0.54]
+FRAME HIDE shot 166 None skytown: boyc face seen [0.47, 0.46, 0.48]
+FRAME HIDE shot 170 i07 town: boyc face seen [0.47, 0.44, 0.44]
+FRAME HIDE shot 196 j05 homeb: mother face seen [0.44, 0.45, 0.48]
+FRAME HIDE shot 2 a02 pizzeria: boyc face seen [0.51, 0.49, 0.8]
+FRAME HIDE shot 209 k04 elm: momd face seen [0.6, 0.58, 0.57]
+FRAME HIDE shot 213 k05 town: grandpa face seen [0.05, 0.1, 0.45]
+FRAME HIDE shot 213 k05 town: lass face seen [0.01, 0.0, 0.04]
+FRAME HIDE shot 213 k05 town: uncle2 face seen [0.17, 0.18, 0.0]
+FRAME HIDE shot 214 k05 town: momd face seen [0.98, 0.6, 0.48]
+FRAME HIDE shot 22 None pizzeria: bruno face seen [0.13, 0.46, 0.99]
+FRAME HIDE shot 3 a02 pizzeria: bruno face seen [0.51, 0.55, 0.57]
+FRAME HIDE shot 32 b09 pizzeria: healt face seen [0.02, 0.06, 0.07]
+FRAME HIDE shot 41 None pizzeria: marg face seen [0.0, 0.0, 0.0]
+FRAME HIDE shot 52 c08 pizzeria: boyc face seen [0.57, 0.57, 0.58]
+FRAME HIDE shot 65 e01 pizzeria: boyc face seen [0.58, 0.57, 0.56]
+FRAME HIDE shot 67 e02 above: boyc face seen [0.0, 0.0, 0.0]
+FRAME HIDE shot 70 e03 above: boyc face seen [0.46, 0.42, 0.47]
+FRAME HIDE shot 81 e09 town: rob0 face seen [0.0, 0.0, 0.0]
+FRAME HIDE shot 82 e09 square: rob1 face seen [0.48, 0.49, 0.53]
+FRAME HIDE shot 85 e07 town: grandpa face seen [0.04, 0.24, 0.13]
+FRAME HIDE shot 85 e07 town: lass face seen [0.07, 0.13, 0.3]
+FRAME HIDE shot 85 e07 town: uncle2 face seen [0.2, 0.01, 0.0]
+FRAME NONE shot 200 k01 homeb: nobody is seen
+FRAME NONE shot 67 e02 above: nobody is seen
+FRAME NONE shot 81 e09 town: nobody is seen
+FRAME WALL shot 111 f05 pizzeria: 0.71
+FRAME WALL shot 113 f06 pizzeria: 0.93
+FRAME WALL shot 114 f06 pizzeria: 0.93
+FRAME WALL shot 115 f06 pizzeria: 0.94
+FRAME WALL shot 116 f06 pizzeria: 1.00
+FRAME WALL shot 118 f07 above: 0.57
+FRAME WALL shot 132 g03 homeb: 0.53
+FRAME WALL shot 153 None above: 0.57
+FRAME WALL shot 169 i07 town: 0.67
+FRAME WALL shot 170 i07 town: 0.53
+FRAME WALL shot 171 i07 town: 0.89
+FRAME WALL shot 217 k07 town: 0.55
+FRAME WALL shot 44 c07 square: 0.92
+FRAME WALL shot 87 e08 pizzeria: 0.84
+FRAMES 23 notes 12
+FRAMES 23 notes 15
+FRAMES 23 notes 4
+FRAMES 23 notes 6
+FRAMES 24 notes 25
+FRAMES 24 notes 5
+FRAMES 24 notes 7
+FRAMES 24 notes 8
+FRAMES 24 notes 9
