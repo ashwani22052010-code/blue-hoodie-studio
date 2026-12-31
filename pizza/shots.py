@@ -16,7 +16,7 @@ BP=lambda at,k=1.,r=0.:(lambda T,s,u,q,t:T.P.t.put('bpack',M_((at(q) if callable
 SMC=lambda x,y,z=8.8,s=.5:fx.smoke((x,y,z),s,'#6A6672',8,4.,.3,.5)
 PG=lambda who='boyc',**k:(lambda T,s,u,q,t:(lambda M:animals.bird_('pigeon1',(M.translation.x,M.translation.y),k.get('r',BR),z=M.translation.z,s=1.0,look=k.get('look','cam'),f='calm')(T,s,u,q,t))(darkkit.headm(T.C[who])@Matrix.Translation((0,.05,1.18))))
 DOORB=(14.6,-8.2)
-B('a03',('',home(CM((-1.6,-6.8,6.6),(-2.4,-6.4,6.6),(-7.4,3.2,6.6),None,30),MOM((-7.2,3.0),lambda:0,'love') if False else MOM((-7.2,3.0),.55,'love.6 joy.5',look=(12,-8,7),beat=[(.4,dict(hl=.12))]),livefx=[TVF(0,lambda q:0)],**KT)),
+B('a03',('',home(CM((-1.6,-6.8,6.6),(-2.4,-6.4,6.6),(-7.4,3.2,6.6),None,30),MOM((-7.2,3.0),lambda:0,'love') if False else MOM((-6.3,2.6),.55,'love.6 joy.5',look=(12,-8,7),beat=[(.4,dict(hl=.12))]),livefx=[TVF(0,lambda q:0)],**KT)),
  ('Fine!',home(CM((3.4,-9.4,5.4),(4.6,-9.2,5.6),(14.2,-8.4,5.6),None,31),dict(boyc=P(DOORB,-H2,'joy.7 fear.7 sweat',look=(-7,3,7),p=A_(aL=(-1.3,-1.1,5.4),aR=(1.3,-1.1,5.4),**OP))),livefx=[CAPH(),PG(r=PI_),SMC(14.6,-8.2,10.),BP((17.6,-6.6),1.)],**KT)),post=0.91)
 B('a04',('',home(K('cu','boyc',az=10,h=.0,move='push',lens=46),dict(boyc=P((6.0,-3.0),-.2,'sly.8 fear.3',look='cam')),livefx=[CAPH(),PG()],**KT)),
  ('And she will',home(CM((-1.8,-6.6,6.4),(-1.8,-5.4,6.4),(-1.8,8,5.6),None,26),{**MOM((-6.8,1.6),.9,'think.5 love.3',look=(4,-6,6)),'boyc':W((6.4,2.6),(-1.6,7.2),'fear.8','run',stop=1)},livefx=[CAPH(),TVF(0)],**KT)),
@@ -101,7 +101,7 @@ B('e01',('',piz(CM((-2.4,-6.4,7.4),(-1.4,-5.6,7.6),(3.4,3.4,8.4),None,32),dict(b
  ('A PIZZA',above(CM((-15,-13,9.),(-14.4,-12,9.4),(-5.4,12,13.4),None,25),BRH(HB,'anger.9 loud',look=(-6,8,30)),livefx=[HB.fx],alone=1)),
  ('LATE',piz(CM((-9.0,-10.8,3.0),(-9.2,-10.2,3.2),(-15.0,-5.5,6.0),None,26),dict(boyc=P((-13.4,-5.0),-H2+.25,'fear.7 surprise.4',look=(-17,-6,-6),p=A_(cp=.3,aL=(-1.2,-.8,5.4),aR=(1.2,-.8,5.4),**OP))),**PZ('sky',(13,11),CAPH()))),post=0.71)
 DRB=(-13.2,-5.4)
-B('e02',('',piz(CM((-5.4,-10.0,6.4),(-6.4,-9.4,6.4),(-15.4,-5.2,6.2),None,28),dict(boyc=W((-9.4,-5.4),DRB,'pride.6 brave.4','walk',stop=1,look=(-20,-5,5),hold=[('pbox','LR',('main','other'),(0,0,0),.92)])),**PZ('sky',(13,12),CAPH()))),
+B('e02',('',piz(CM((-5.4,-10.0,6.4),(-6.4,-9.4,6.4),(-15.4,-5.2,6.2),None,28),dict(boyc=W((-9.4,-5.4),DRB,'pride.6 brave.4','walk',stop=1,look=(-20,-5,5),p=A_(aL=(-.75,-1.95,4.5),aR=(.75,-1.95,4.5)),hold=[('pbox','LR',('main','other'),(0,0,0),.92)])),**PZ('sky',(13,12),CAPH()))),
  (.55,above(CM((-18.5,-2.,20.5),(-17.5,-1.6,21.6),(-4.6,12.0,17.4),None,27),dict(boyc=dict(at=(0,0),rot=-.0,b='stand',k=[],f='surprise.9',noblob=1,stiff=1.,look=(-6,0,-30),hold=[('pbox','LR',('main','other'),(0,0,0),.92)],p=A_(cp=.25),**{'in':HB.on(-6.,-8.1,1.0)})),livefx=[CAPH(),HB.fx],alone=1)),post=0.51)
 B(None,('',piz(CM((-4.4,-9.8,7.0),(-4.9,-9.0,7.0),(-11.3,-2.4,6.4),None,27),dict(boyc=P((-12.6,-4.6),.55,'think.8',look=(-9.6,-1,5),beat=[(.3,dict(ht=.5)),(.62,dict(f='sly.9 joy.5',ht=0.))])),**PZ('sky',(13,13),CAPH(),pige_((-9.6,-.6),-1.0,4.05,1.7,look='boyc'),put('napk',(-10.8,-1.6),5.0,(0,0,-20),1.1)))),
  (.56,piz(CM((-5.4,-7.6,7.4),(-6.0,-6.8,7.2),(-9.6,-.5,5.8),None,30),{},**PZ('sky',(13,14),put('npkp',(-10.4,-.8),lambda q:4.05,lambda q:(0,0,40*q),lambda q:.25+.35*ramp(.1,.5)(q)),pige_((-8.4,-.4),-2.2,4.05,1.7,look=(-10.4,-.8,6),f='proud')))),d=4.2)
