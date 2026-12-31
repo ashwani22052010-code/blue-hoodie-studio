@@ -41,7 +41,7 @@ def room(X0,X1,Y0,Y1,H,up,low=None,dado=4.6,floor=None,holes=(),trim='#EADFC8',c
             for q in(a,b): bx('fr',q-.18,q+.18,z0,z1+.18,tr,th+.3,bev=.04)
             bx('fr',a-.18,b+.18,z1-.05,z1+.31,tr,th+.34,bev=.04)
             if k=='win':
-                bx('sl',a-.4,b+.4,z0-.2,z0+.05,tr,th+1.0,s_*.35,bev=.05); [bx('mu',q-.09,q+.09,z0,z1,tr,.22) for q in np.linspace(a,b,max(2,int(w/2.6)+1)+1)[1:-1]]; bx('mu',a,b,z0+(z1-z0)*.68-.08,z0+(z1-z0)*.68+.08,tr,.22)
+                bx('sl',a-.4,b+.4,z0-.2,z0+.05,tr,th+1.0,s_*.35,bev=.05); [bx('mu',q-.09,q+.09,z0,z1,tr,.22) for q in np.linspace(a,b,max(2,int(w/2.6)+1)+1)[1:-1]]; bx('mu',a,b,z0+(z1-z0)*.68-.08,z0+(z1-z0)*.68+.08,tr,.18)      # a little thinner than the upright: two faces in one plane give a black square
                 if cu:
                     cm=pt(cu,.8,.85); z=z1+.7; tube('rod',[(a-1.5,c0+s_*.75,z),(b+1.5,c0+s_*.75,z)] if hz else [(c0+s_*.75,a-1.5,z),(c0+s_*.75,b+1.5,z)],.08,wd('#6A3F1E','#7E5030'))
                     for qa,qb in((a-1.5,a+.15),(b-.15,b+1.5)):

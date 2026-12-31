@@ -18,9 +18,10 @@ B('a04',('',hill(KA((2,-14,13),(1,-6,12),(-6,140,-30),None,25),{},mood='lit',alo
  ('it will be up',lampr(K('cu','boyw',az=12,h=.0,move='push',lens=44,k=1.35,dz=.35),RI('boyw','effort.6 fear.5'),mood='orange',livefx=LV(1.1,0.,hatb(),breath_('boyw')),clock=(6,40),**WD)),post=.6)
 # ================================================================ b: yesterday
 DY=dict(clock=(7,0),alone=1)
+def UNDER(f,y=.45,z=3.3): d=BEDB(f); d['boyk']['p']={**d['boyk']['p'],'aL':(-.95,y,z),'aR':(.95,y,z),'dL':(0,0,-1),'dR':(0,0,-1),'kL':'fist','kR':'fist'}; return d      # both arms under the blanket, so that it can be pulled over his head
 B('b01',('',dend(KA((-7.2,-5.8,9.4),(-5.8,-5.0,8.6),(3.4,6.8,3.6),None,25),BEDB('asleep'),livefx=[COV,curtain_(1.)],**DY)),
  ('Yesterday, the sun',dend(KA((5.4,-1.8,8.0),(6.0,-.6,7.6),(7.6,6.9,4.0),None,40),BEDB('pain.6 tired.5',beat=[(.5,dict(f='anger.5 tired.6'))]),livefx=[COV,curtain_(1.)],**DY)),
- ('Five more',dend(K('ms',(4.6,6.9,4.),az=-14,h=2.6,move='push',lens=34),BEDB('tired.8 anger.3',beat=[(.2,dict(aL=(-1.1,-.3,3.7),aR=(1.1,-.3,3.7),kL='relax',kR='relax'))]),livefx=[COVUP(.30,.62),curtain_(1.)],**DY)),post=.35)
+ ('Five more',dend(K('ms',(4.6,6.9,4.),az=-14,h=2.6,move='push',lens=34),UNDER('tired.8 anger.3'),livefx=[COVUP(.30,.62),curtain_(1.)],**DY)),post=.35)
 SW=W((-14,-12.6),(-4,-12.8),'tired.8 anger.3',look=(6,-14,8),p=A_(aR=(1.0,-1.1,8.0),kR='flat',aL=(-1.2,-.3,4.0)))
 B('b02',('',elm(KA((4.6,-14.6,5.0),(5.4,-14.4,5.0),(-6,-12.7,6.2),None,34),dict(boy=dict(SW),coat4=None) if 0 else dict(boy=dict(SW)),mood='day',livefx=[sundisc_((-96,-20,62),9.)],alone=1)),
  ('Too bright',elm(K('mcu','boy',az=8,h=-.3,move='push',lens=42),dict(boy=P((-4,-5),.1,'pain.5 anger.4',look=(-2,-30,14),p=A_(aR=(.55,-1.35,8.3),kR='flat',dR=(-1,-.2,.1),aL=(-1.2,-.3,4.0)))),mood='day',alone=1)),
@@ -144,7 +145,7 @@ CH=lambda f='joy.9 loud':dict(P((0,0),0,f,p=A_(aL=(-1.3,-.8,7.9),aR=(1.3,-.8,7.9
 def cheer(L,to,f='joy.9 loud'): return {k:{**CH(f),'at':p,'rot':yaw(p,to),'look':(*to,6.)} for k,p in L}
 B('f07',('',hill(KA((-8,-34,6.0),(-7,-34.6,6.0),(7.4,-6,4.4),None,28),{},mood='dark',livefx=[lorry_(lambda q,t:(roadxy(2-24*q)[0],2-24*q,roadxy(2-24*q)[1],-H2-.1),beam=1.),FLK((2,-16),260)],alone=1)),
  ('The truck',elm(KA((22,-13.6,3.6),(20,-13.4,3.8),(4,-17,4.6),None,25),cheer((('fisha',(-4.6,-25.0)),('coat3',(3.2,-26.4)),('nurse',(-.8,-26.2)),('wee4',(6.6,-24.6))),(4,-16)),mood='dark',livefx=[lorry_(lambda q,t:(-14+17*ramp(0,.7)(q),-15.6,.0,.0)),FLK((4,-18),220)],alone=1)),
- ('The firewood',elm(KA((-14.5,-18.6,5.0),(-13.6,-18.8,5.2),(3,-21.6,5.6),None,25),cheer((('grump',(-1.6,-21.4)),('coat1',(-3.6,-25.4)),('wee1',(-4.8,-20.4)),('busman',(1.8,-24.6)),('wee6',(-5.8,-23.0)),('coat6',(2.4,-20.6)),('wee3',(-1.6,-24.2))),(-14,-19)),mood='dark',livefx=[lorry_(12.6,-15.6,PI_),FLK((0,-18),220)],alone=1)),post=.4)
+ ('The firewood',elm(KA((-14.5,-18.6,5.0),(-13.6,-18.8,5.2),(3,-21.6,5.6),None,25),cheer((('grump',(-1.6,-21.4)),('coat1',(-3.6,-25.4)),('wee1',(-4.8,-19.5)),('busman',(1.8,-24.6)),('wee6',(-5.8,-24.0)),('coat6',(2.4,-20.6)),('wee3',(-1.6,-24.2))),(-14,-19)),mood='dark',livefx=[lorry_(12.6,-15.6,PI_),FLK((0,-18),220)],alone=1)),post=.4)
 B('f08',('',hill(KA((-3,-30,8),(-2,-26,11),(-6,140,-28),None,24),dict(boyw=None) if 0 else {},mood='dark',livefx=[lampstar_(s=1.15),FLK((0,-6),160)],alone=1)),
  ('you can see one',hill(KA((-3,-4,11),(-5,26,-1),(-6,146,-30),None,34),{},mood='dark',livefx=[lampstar_(s=1.15)],alone=1)),post=.6)
 # ================================================================ g: the last knock
@@ -200,5 +201,5 @@ B('h08',('',hill(KA((-1,-16,12),(-2,-2,9),(-6,146,-30),None,30),{},mood='dark',l
 B('h09',('',dend(KA((-7.2,-5.8,9.4),(-5.8,-5.0,8.6),(3.4,6.8,3.6),None,25),BEDB('asleep'),livefx=[COV,curtain_(1.)],**DY)),
  ('The sun is in',dend(KA((5.4,-1.8,8.0),(6.0,-.6,7.6),(7.6,6.9,4.0),None,40),BEDB('pain.5 tired.4',beat=[(.5,dict(f='content'))]),livefx=[COV,curtain_(1.)],**DY)),
  ('And you smile',dend(KA((6.4,.2,8.4),(6.7,1.0,8.0),(7.75,6.9,4.1),None,44),BEDB('love.7 joy.5',look=(-6,2,9)),livefx=[COV,curtain_(1.)],**DY)),post=.5)
-B('h10',('',dend(K('ms',(4.6,6.9,4.),az=-14,h=2.6,move='push',lens=34),BEDB('sleepy',beat=[(.12,dict(aL=(-1.1,-.3,3.7),aR=(1.1,-.3,3.7),kL='relax',kR='relax'))]),livefx=[COVUP(.22,.5),curtain_(1.)],**DY)),post=1.3)
+B('h10',('',dend(K('ms',(4.6,6.9,4.),az=-14,h=2.6,move='push',lens=34),UNDER('sleepy'),livefx=[COVUP(.22,.5),curtain_(1.)],**DY)),post=1.3)
 START=0; END=T[0]; KEY=set(); HITS=[]
