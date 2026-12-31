@@ -139,9 +139,9 @@ def pface(p,res=1024,lay=None):
     elif mk=='wail':      # bell shape, corners down, a strip of teeth
         m=max(.45,P.mo); top=my+.15*m-.05*np.abs(U)**3; k=np.clip(1-np.abs(U)**5,0,1); bot=my-.02-.20*m*k+.02*np.cos(U*3); top=np.where(np.abs(U)>.60,top-(np.abs(U)-.60)*.42*m,top); shape(top+.0,np.minimum(bot,top-.004),.055,1.0)
     elif mk=='grin':      # closed teeth, smiling
-        top=cen+ar**.75*.02; bot=cen-ar**.72*(.235*max(.55,P.mo or .8)); shape(top,bot,0,0,fill=(1,1,1),mid=(top+bot)/2+.012*U)
+        top=cen+ar**.75*.02; bot=cen-ar**.72*(.235*max(.55,P.mo or .8)); shape(top,bot,0,0,fill=Y.tooth,mid=(top+bot)/2+.012*U)
     elif mk=='gnash':     # clenched teeth
-        k=np.clip(1-np.abs(U)**6,0,1); top=my+.085*k+.018*np.sin(U*4)+P.sk*.10*U; bot=my-.105*k+.018*np.sin(U*4+.6)+P.sk*.10*U; shape(top,bot,0,0,fill=(1,1,1),mid=(top+bot)/2+.010*np.sin(U*7)); K(.8); [line([(mx+u*w,my+.05+P.sk*.1*u),(mx+u*w*1.01,my-.055+P.sk*.1*u)],.012) for u in(-.78,.80)]
+        k=np.clip(1-np.abs(U)**6,0,1); top=my+.085*k+.018*np.sin(U*4)+P.sk*.10*U; bot=my-.105*k+.018*np.sin(U*4+.6)+P.sk*.10*U; shape(top,bot,0,0,fill=Y.tooth,mid=(top+bot)/2+.010*np.sin(U*7)); K(.8); [line([(mx+u*w,my+.05+P.sk*.1*u),(mx+u*w*1.01,my-.055+P.sk*.1*u)],.012) for u in(-.78,.80)]
     elif mk=='sad':       # small, open, drooping
         top=my+.085*ar**.8-.03*U*U; bot=my-.045*ar**.5-.035*U*U+.030*(1-U*U); shape(top,np.minimum(bot,top-.003),0,.95)
     elif mk=='pout':
@@ -153,7 +153,7 @@ def pface(p,res=1024,lay=None):
         else:
             K(); line([(mx+u*w,v) for u,v in zip(U,cen)],.034); e=1 if P.sk>=0 else -1; tx,ty=mx+e*w*.60,cen[int(n*(.5+.30*e))]; c.move_to(tx-.075,ty+.005); c.curve_to(tx-.085,ty-.13,tx+.085,ty-.14,tx+.080,ty+.015); c.close_path(); c.set_source_rgb(*TNG); c.fill_preserve(); K(); c.set_line_width(.028); c.stroke()
     elif mk=='grit':      # teeth together, wide: a laugh out of fear, a pain that is held back
-        k=np.clip(1-np.abs(U)**5,0,1); b_=my+P.ms*.10*(U**2-.4)+P.sk*.09*U; top=b_+.075*k; bot=b_-.095*k; shape(top,bot,0,0,fill=(1,1,1),mid=(top+bot)/2); K(.75); [line([(mx+u*w,np.interp(u,U,top)-.012),(mx+u*w,np.interp(u,U,bot)+.012)],.012) for u in(-.72,-.44,-.15,.15,.44,.72)]
+        k=np.clip(1-np.abs(U)**5,0,1); b_=my+P.ms*.10*(U**2-.4)+P.sk*.09*U; top=b_+.075*k; bot=b_-.095*k; shape(top,bot,0,0,fill=Y.tooth,mid=(top+bot)/2); K(.75); [line([(mx+u*w,np.interp(u,U,top)-.012),(mx+u*w,np.interp(u,U,bot)+.012)],.012) for u in(-.72,-.44,-.15,.15,.44,.72)]
         for sd in(-1,1): e_=np.interp(sd,U,b_); curve((mx+sd*(w+.03),e_+.06),(mx+sd*(w+.055),e_+.02),(mx+sd*(w+.055),e_-.03),(mx+sd*(w+.03),e_-.06),.022)
     elif mk=='tremble':   # a smile that nearly breaks
         K(); line([(mx+u*w,v+.020*math.sin(u*15+P.t*11)) for u,v in zip(U,cen)],.036); line([(mx-.07,my-.17),(mx+.0,my-.155),(mx+.07,my-.17)],.018)

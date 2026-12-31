@@ -268,10 +268,10 @@ def inked_(who,q0=0.,e=0.):
     def f(T,sh,u,q,t):
         if q<q0: return
         c=T.C[who]; M=headm(c); n=9; S_=np.array([[(1.03*S(a),-1.03*C(a),.52+.17*v) for a in np.linspace(-.62,.62,n)] for v in(-1,1)]); uv=np.zeros((2,n,2)); uv[...,0]=np.linspace(0,1,n)[None]; uv[1,:,1]=1.
-        T.P.t.put('nd_f',M@Matrix.Rotation(-.16,4,'X'),1.)
+        T.P.t.put('nd_f',M@Matrix.Rotation(.10,4,'X'),1.)
     return f
 def _ndf():
-    x=np.linspace(-.60,.60,17); z=np.linspace(.36,.76,7); X,Z=np.meshgrid(x,z); Y=-np.sqrt(np.maximum(.01,1.05**2-X**2-(Z*.92)**2))-.02; Q=np.stack([X,Y,Z],-1); return [(sheet(Q[:,::-1],.015),'ndr',suv(np.clip(X/1.2+.5,.004,.996)[:,::-1],np.clip((Z-.36)/.40,.004,.996),flip=False,inner=(.02,.02)),0.)]
+    x=np.linspace(-.60,.60,17); z=np.linspace(.40,.80,7); X,Z=np.meshgrid(x,z); Y=-np.sqrt(np.maximum(.01,1.05**2-X**2-(Z*.92)**2))-.02; Q=np.stack([X,Y,Z],-1); return [(sheet(Q[:,::-1],.015),'ndr',suv(np.clip(X/1.2+.5,.004,.996)[:,::-1],np.clip((Z-.40)/.40,.004,.996),flip=False,inner=(.02,.02)),0.)]
 BUILD['nd_f']=_ndf
 def rainfall_(c=(0,0),r=26.,h=22.,n=420,v=1.9,wind=3.,skip=None,seed=1):
     """heavy rain; skip(x,y,z) -> True where it does not rain (under a wing)"""

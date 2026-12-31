@@ -147,3 +147,5 @@ _th=['pram','brd0','brd1','cfood','ctrolley','tinheap','tstand','tstack','poster
 _put=lambda n,x,y,z,s=1.,r=0.:(lambda T,sh_,u,q,t:T.P.t.put(n,Matrix.Translation((x,y,z))@Matrix.Rotation(r,4,'Z'),s))
 B('d13',('',town(DS((0,-26,8.0),(0,0,5.6),30),{},livefx=[_put(n,-11+(i%9)*2.9,0-(i//9)*3.,.4 if i//9 else 7.6 if i<9 else 0,1.) if n in('brd0','brd1','cfood','scaleo','nbook0','nbookc','oldph','bisc','carrotb','phoned','gsocks','xstar','stampn','jamcl') else _put(n,-11+(i%9)*2.9,2.5-(i//9)*3.,0,.6) for i,n in enumerate(_th)],**TN)))
 B('d14',('',town(DS((0,-40,12.0),(0,0,6.6),30),{},livefx=[_put('cageb',-13,0,0,1.),_put('btruck',4,0,0,.9),_put('sofabn',16,-3,0,1.),_put('tvwall',-1,8,0,1.),tk_.egg_((12,-7),glow=1.)],**TN)))
+_nh=PEOPLE['lampboy']
+B('d15',('',town(KA((.6,-21,5.2),(.6,-21,5.2),(.6,0,6.0),None,34),dict(lampboy=P((-2.6,-1.4),.1,'joy.8 love.3',look='cam')),livefx=[drg_('biscuit_',(3.0,2.2),-PI_/2-.12,s=2.3,age=1.8,pose='sit',look='cam',f='happy',key='drg_bp')],alone=1)))

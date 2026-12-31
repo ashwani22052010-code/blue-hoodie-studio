@@ -11,7 +11,7 @@ def want(a):
     return [s for s in SHOTS if s['line'] in o or s['i'] in o]
 def one(st,L,qs):
     pass
-    E=Ep(SHOTS,V,film.F+'/audio'); E.C=CAMS; Stage.qs=lambda T,s:[.5]; T=Stage(E,st); os.makedirs(photos.OUT,exist_ok=True); os.makedirs(OUT+'/st',exist_ok=True); W=int(os.environ['WIDTH'])
+    E=Ep(L,V,film.F+'/audio'); E.C=CAMS; Stage.qs=lambda T,s:[.5]; T=Stage(E,st); os.makedirs(photos.OUT,exist_ok=True); os.makedirs(OUT+'/st',exist_ok=True); W=int(os.environ['WIDTH'])
     for s in L:
         for j,x in enumerate(T.qs(s)):
             p=photos.name(st,s['su'],s['mood'],j)
