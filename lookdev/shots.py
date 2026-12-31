@@ -149,3 +149,12 @@ B('d13',('',town(DS((0,-26,8.0),(0,0,5.6),30),{},livefx=[_put(n,-11+(i%9)*2.9,0-
 B('d14',('',town(DS((0,-40,12.0),(0,0,6.6),30),{},livefx=[_put('cageb',-13,0,0,1.),_put('btruck',4,0,0,.9),_put('sofabn',16,-3,0,1.),_put('tvwall',-1,8,0,1.),tk_.egg_((12,-7),glow=1.)],**TN)))
 _nh=PEOPLE['lampboy']
 B('d15',('',town(KA((.6,-21,5.2),(.6,-21,5.2),(.6,0,6.0),None,34),dict(lampboy=P((-2.6,-1.4),.1,'joy.8 love.3',look='cam')),livefx=[drg_('biscuit_',(3.0,2.2),-PI_/2-.12,s=2.3,age=1.8,pose='sit',look='cam',f='happy',key='drg_bp')],alone=1)))
+# ---- the pictures for YouTube
+elm,above=sh('elm'),sh('above'); PIH=PI_/2
+_wh=dict(p=dict(aL=(-1.5,-1.15,5.7),aR=(1.5,-1.15,5.7),kL='open',kR='open',_arms=1))
+B('d16',('',elm(KA((0,-24.6,7.4),(0,-24.6,7.4),(.2,0,9.4),None,27),dict(boy=P((-5.4,-12.6),.16,'nervous_laugh',look='cam',**_wh),sister=P((5.0,-13.6),-.22,'joy.8',look='cam')),mood='day',livefx=[drg_('toast',(.6,2.),-PIH,s=4.1,age=2.3,pose='sit',look='cam',f='shocked',lid=.02,hc=(1.55,-.35,2.75),wing=.7,key='drg_th',col=1)],alone=1)))
+from pizzakit import Shop; import darkkit
+_ov=dict(at=(0,0),rot=0.,b='stand',k=[],f='fear.9 loud',noblob=1,stiff=1.,p=dict(aL=(-.55,-.25,9.0),aR=(.55,-.25,9.0),kL='fist',kR='fist',fL=(-.5,.3,.7),fR=(.5,-.3,.9),_arms=1))
+_sh=Shop([(13,34,20.)],1.,yaw=-.12,tilt=.10,key='sth',sway=0.)
+_cap=lambda T,s,u,q,t:T.P.t.put('capx',darkkit.headm(T.C['boyc'])@Matrix.Translation((0,-.02,.62))@Matrix.Rotation(-PIH,4,'Z'),1.06)
+B('d17',('',above(KA((0,-24,14.),(0,-24,14.),(1.5,6,22.),None,26),dict(boyc=P((-4.6,-13.0),.42,'fear.9 loud',z=13.4,noblob=1,look='cam',hold=[('pbox','LR',('main','other'),(0,0,0),.92)],p=dict(aL=(-.75,-1.75,4.3),aR=(.75,-1.75,4.3),fL=(-.6,.6,1.0),fR=(.6,.9,.8),cp=-.05,pitch=-.35,roll=.2,_arms=1)),bruno=dict(_ov,**{'in':_sh.on(-6.,-8.6,-14.6)})),mood='day',livefx=[_sh.fx,_cap],alone=1)))

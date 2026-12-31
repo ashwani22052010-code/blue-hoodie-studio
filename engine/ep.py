@@ -169,7 +169,7 @@ class Ep:
     def cam(e,s,q,t=0):
         c=s['cam']; k=e.C.get(s['i'])
         if k:   # the director's move: a curve, the point looked at, and the lens, never quite at rest
-            f=.55*q+.45*ez(q) if k.get('e','s')=='s' else q; a,m,b=map(Vector,k['p']); m=m*2-(a+b)/2; f_=max(0,min(1,f)); return a*(1-f_)**2+m*2*f_*(1-f_)+b*f_*f_,Vector(k['t'][0]).lerp(Vector(k['t'][1]),f_),k['l'][0]+(k['l'][1]-k['l'][0])*f_,dict(fs=k['fs'])
+            f=.55*q+.45*ez(q) if k.get('e','s')=='s' else q; a,m,b=map(Vector,k['p']); m=m*2-(a+b)/2; f_=max(0,min(1,f)); return a*(1-f_)**2+m*2*f_*(1-f_)+b*f_*f_,Vector(k['t'][0]).lerp(Vector(k['t'][1]),f_),k['l'][0]+(k['l'][1]-k['l'][0])*f_,dict(fs=k['fs'],roll=k.get('roll',0))
         if c[0]=='abs':
             _,l0,l1,t0,t1,lens,*o=c; o=o[0] if o else {}; f=ez(q,o.get('e','s')); L=lambda a,b:Vector(a).lerp(Vector(b),f); return L(l0,l1),L(t0,t1),lens,o
         if c[0]=='pov':   # over your own hands, at the letter

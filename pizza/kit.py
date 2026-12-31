@@ -43,3 +43,13 @@ things.TEX['phbs']=lambda:things._pil(_phb()); COL['phbs']='#20242E'
 def _phb():
     from PIL import Image as I,ImageDraw as D; F=toastkit.FN; im=I.new('RGB',(420,840),(28,32,48)); d=D.Draw(im); d.ellipse((130,120,290,280),fill=(250,246,240)); d.ellipse((170,170,190,196),fill=(30,20,60)); d.ellipse((230,170,250,196),fill=(30,20,60)); d.rounded_rectangle((160,206,260,240),16,fill=(40,30,40)); d.text((210,360),'BOSS',font=F('inter',92),fill=(255,255,255),anchor='mm'); d.text((210,440),'47 missed calls',font=F('inter',38),fill=(255,150,140),anchor='mm'); d.ellipse((60,640,170,750),fill=(220,50,50)); d.ellipse((250,640,360,750),fill=(60,180,90)); return im
 BUILD['phonek']=lambda:[box((1.02,.14,2.02),(0,0,0),'black',b=.12),things.page(.92,1.84,'phbs','black',0,(0,-.085,0),th=.01)]
+COL.setdefault('crsg','#D9963F'); COL.setdefault('crsd','#B8742C')
+BUILD['dghd']=lambda:[blob((0,0,0),(1.55,1.55,.13),None,12,40)+('dgh',None,1.) if False else (blob((0,0,0),(1.55,1.55,.13),None,12,40),'dgh',None,1.),(blob((0,0,.02),(1.2,1.2,.13),None,12,40),'dgh',None,.0)]
+BUILD['crstp']=lambda:[(blob((0,0,0),(.62,.42,.30),None,14,22),'crsg',None,.9),(blob((-.12,-.1,.10),(.36,.26,.24),None,12,18),'crsd',None,0.)]
+BUILD['soupp']=lambda:[(blob((0,0,.12),(1.05,1.05,.20),None,14,36),'white',None,.9),(blob((0,0,.24),(.78,.78,.10),None,10,32),'red',None,.6)]
+def _fan():
+    out=[]
+    for i in range(5):
+        a=(i-2)*.24; M=Matrix.Rotation(a,4,'Y')@Matrix.Translation((0,0,.75)); g,*r=box((.62,.05,.96),(0,0,0),'white',b=.05); g=np.asarray(g); h=np.asarray((M@Matrix.Translation((0,.03*i,0))).to_3x3()); out.append((g@h.T+np.array((M@Matrix.Translation((0,.03*i,0))).translation),*r))
+    return out
+BUILD['fanc']=_fan
