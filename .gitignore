@@ -51,3 +51,6 @@ speed2/seg/
 speed2/photos/
 blink/seg/
 blink/photos/
+# test clips and photographs of any film stay here: a clip in the repository replaces the real one when the film is joined
+*/seg/
+*/photos/
