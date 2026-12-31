@@ -9,6 +9,7 @@ if what=='check': print('OK',len(L),'lines',len(FULL),'characters, about',round(
 if what=='say':      # long films in parts (PARTS of say.py: first letters of the line ids); a part that is there is never paid for again
     os.makedirs('audio',exist_ok=True)
     for f,G in GR:
+        if len(sys.argv)>3 and not f.endswith('_'+sys.argv[3]): continue      # say <voice> a : only this part (the opening, so that the owner can hear it first)
         if os.path.exists(f+'.mp3'): print('already spoken',f); continue
         x,w,c=eleven.say(FT(G),sys.argv[2],keep=f); print('SAID',f,round(len(x)/48000,1),'s',c,'credits',len(w),'words',flush=True)
 import subprocess; A={}; tot=0; RT=[]
@@ -42,4 +43,4 @@ def cut(f,L):
         o[:240]*=np.linspace(0,1,240); o[-480:]*=np.linspace(1,0,480); act=np.abs(o)>.02; o=o/np.sqrt((o[act]**2).mean())*.12; sf.write(f"audio/{l['id']}.wav",np.clip(o,-1,1),48000,subtype='PCM_16')
         kk=np.array(keep); kp=np.where(kk>=0)[0]; t=lambda s: round(float(kp[min(len(kp)-1,int(np.searchsorted(kk[kp],s*100)))])/100/TM,2); A[l['id']]=[[round(max(0,t(p)-getattr(say,'LEAD',{}).get(l['id'],{}).get(n_,0)),2),t(q)] for n_,(_,p,q) in enumerate(r)]; tot+=len(o)/48000; print(l['id'],round(len(o)/48000,2),'s gap before',round((ix[0]-a)/100,2))
 if what=='cut':
-    [cut(*g) for g in GR]; json.dump(A,open('words.json','w')); print('CUT',round(tot,1),'s',' '.join(f'{a}:{b}:{c}' for a,b,c in RT))
+    [cut(*g) for g in GR if len(sys.argv)<3 or g[0].endswith('_'+sys.argv[2])]; json.dump(A,open('words.json','w')); print('CUT',round(tot,1),'s',' '.join(f'{a}:{b}:{c}' for a,b,c in RT))
