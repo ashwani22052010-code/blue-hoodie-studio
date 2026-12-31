@@ -63,3 +63,4 @@ def CRUSTS(T,s,u,q,t):
 def _feat(c): return [(pizzakit.sheet(np.array([[(w*.30*math.sin(PI_*min(1,k*1.05))**.7,-.06*math.sin(k*3),1.7*k-.1) for w in(-1,-.5,0,.5,1)] for k in np.linspace(0,1,11)]),.04),c,None,.9),rod([(0,-.05,-.5),(0,-.07,1.45)],.035,c,.3)]
 BUILD['featp']=lambda:_feat('ftb'); BUILD['featw']=lambda:_feat('white')
 COL['ftb']='#8FA6C8'
+hands.G('peel','front',p=(0,-.15,-1.6),n=(0,1,0),th=(0,0,1),z=-.33)
