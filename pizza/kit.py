@@ -37,3 +37,9 @@ def FORKS(**k): return dict(hold=[('forkb','L','main',(0,0,0),1.2),('forkb','R',
 DM0=(0.,22.,6.); DMR=24.
 DMP=lambda th,x=0.,o=0.:(x,DM0[1]-(DMR+o)*math.cos(th)*math.cos(math.asin(min(1,abs(x)/DMR))),DM0[2]+(DMR+o)*.94*math.sin(th))
 DOME=dough_((DM0[0],DM0[1]),DMR,DM0[2],0.,1.,seed=3,bulge=12,amp=.035,flat_=.94,key='dgh_dome')
+from things import COL,BUILD,rod,blob,box,sweep
+BUILD['stoolr']=lambda:[box((2.3,2.1,.25),(0,0,2.45),'wood',b=.08),box((2.3,.2,2.6),(0,1.0,3.9),'wood',b=.08)]+[rod([(sx*.95,sy*.85,0),(sx*.85,sy*.75,2.4)],.11,'wood2') for sx in(-1,1) for sy in(-1,1)]
+things.TEX['phbs']=lambda:things._pil(_phb()); COL['phbs']='#20242E'
+def _phb():
+    from PIL import Image as I,ImageDraw as D; F=toastkit.FN; im=I.new('RGB',(420,840),(28,32,48)); d=D.Draw(im); d.ellipse((130,120,290,280),fill=(250,246,240)); d.ellipse((170,170,190,196),fill=(30,20,60)); d.ellipse((230,170,250,196),fill=(30,20,60)); d.rounded_rectangle((160,206,260,240),16,fill=(40,30,40)); d.text((210,360),'BOSS',font=F('inter',92),fill=(255,255,255),anchor='mm'); d.text((210,440),'47 missed calls',font=F('inter',38),fill=(255,150,140),anchor='mm'); d.ellipse((60,640,170,750),fill=(220,50,50)); d.ellipse((250,640,360,750),fill=(60,180,90)); return im
+BUILD['phonek']=lambda:[box((1.02,.14,2.02),(0,0,0),'black',b=.12),things.page(.92,1.84,'phbs','black',0,(0,-.085,0),th=.01)]

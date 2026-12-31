@@ -15,7 +15,7 @@ def sky_ring(name,im,emit,R=135,z0=-10,z1=95,cap=None):
     for i in range(n):
         a0,a1=i/n*math.tau,(i+1)/n*math.tau; o=quad(name+'%d'%i,[(R*math.cos(a1),R*math.sin(a1),z0),(R*math.cos(a0),R*math.sin(a0),z0),(R*math.cos(a0),R*math.sin(a0),z1),(R*math.cos(a1),R*math.sin(a1),z1)],sm); o.visible_shadow=False; o.visible_diffuse=False; O.append(o)
         for l in o.data.uv_layers[0].data: l.uv=(-(i+1-l.uv[0])/n*2,l.uv[1])
-    tp=N(name+'top'); tp.set(Base_Color=(0,0,0,1),Specular_IOR_Level=0,Emission_Color=(*lin(cap),1),Emission_Strength=emit); o=quad(name+'t',[(-150,-150,z1-1),(150,-150,z1-1),(150,150,z1-1),(-150,150,z1-1)],tp.m); o.visible_shadow=o.visible_diffuse=False; return O+[o]
+    tp=N(name+'top'); tp.set(Base_Color=(0,0,0,1),Specular_IOR_Level=0,Emission_Color=(*lin(cap),1),Emission_Strength=emit); c=max(150,R*1.03); o=quad(name+'t',[(-c,-c,z1-1),(c,-c,z1-1),(c,c,z1-1),(-c,c,z1-1)],tp.m); o.visible_shadow=o.visible_diffuse=False; return O+[o]
 def grad(stops,w=2400,h=900):
     y=np.linspace(0,1,h); c=np.stack([np.interp(y,[s[0] for s in stops],[s[1][i] for s in stops]) for i in range(3)],1); return PI.fromarray((c[:,None]*np.ones((1,w,1))).astype('u1'))
 def clouds(im,col,seed=4,y0=200,n=6,s0=1.):
