@@ -134,6 +134,8 @@ def musea():
     [box('shs',(1.8,.3,10.4),w1,(X1-1.1,9.4+q*4.6,5.2),bev=.05) for q in(-1,1)]; box('shb',(.2,9.,10.4),pt('#7FA39A'),(X1-.2,9.4,5.2),bev=0); box('shq',(.3,8.6,1.7),w1,(X1-1.9,9.4,11.2),bev=.06); face_quad('shz',(X1-2.07,9.4,11.2),8.2,1.4,'W',board('GIFT SHOP',8.2,1.4,(142,42,52),(252,236,190),'latin',.74))
     box('shc',(2.6,7.6,4.0),w1,(29.5,1.2+7.,2.0),bev=.07); box('shd',(3.1,8.1,.32),wd('#8A5228','#B87A42','Y',.25),(29.5,8.2,4.14),bev=.1)
     for q,a in((-1,.95),(1,-.95)): o=box('mdr',(.5,5.4,16.6),worn('bronz','#5A4A34','#8A6A3A',.55,.8,.35),(X0-1.9,-2.+q*7.4,8.4),bev=.06); o.rotation_euler=(0,0,q*.72)
+    # the square before the doors, both sides: without it a high camera saw white nothing through the door
+    for x in(-103,103): ground('gmu%d'%(x>0),'#242A3A','#2E3548',130,200,x,0,-.14)
     W['skies']=dict(night=places.sky_ring('mus1',_moonsky(),1.0,140,-30,110,'#0E1838'),day=places.sky_ring('mus2',clouds(grad([(0,(70,140,226)),(.7,(176,214,246)),(1,(246,246,246))],2400,1000),(255,255,255),7,320,6,1.3),1.3,140,-30,110,'#4A8CE0'))
     _lamp(W,'sun','SUN',(0,0,60),Vector((.10,.16,-.60)).to_track_quat('-Z','Y').to_euler(),5.6,(.62,.76,1.)); _lamp(W,'fill','AREA',(0,-4,H-2),(0,0,0),1500,(.46,.60,1.),(50,26)); _lamp(W,'key','AREA',(-4,-17,26),(math.radians(52),0,0),2400,(.62,.74,1.),(26,8)); _lamp(W,'w1','POINT',(30.,8.,9.),(0,0,0),500,(1,.74,.40),(1.,)); _lamp(W,'w2','AREA',(0,18.,GZ-1.4),(0,0,0),520,(1,.72,.42),(56,3)); _lamp(W,'dl','AREA',(X0+1.,-2.,9.),(0,math.radians(-90),0),900,(.60,.72,1.),(9,14)); return _finish(W,(.20,.28,.52),.55)
 def _moonsky():

@@ -354,9 +354,11 @@ new('dstc','#F3F0EA','velvet',.5)
 def dustw(h,g,P,inf):
     for i,(x,y,z,s) in enumerate(((1.66,.0,.10,.22),(1.60,.16,.02,.18),(1.60,-.17,.05,.19),(1.52,.02,.26,.15),(1.56,-.06,-.08,.16))): h.b((x,y,z),(s*.5,s,s*.8),'dstc',.0,None,12,18)
 def DUSTF(who):
-    def f(T,sh_,u,q,t): g=T.C[who].grip(1).translation; T.P.t.put('dustb',T_(g.x-.05,g.y-.25,g.z+.62),.62); [fx.puff(T,(g.x+.25*S(i*2.1+t),g.y-.3,g.z+.6-.9*((t*.35+i*.23)%1)),.16,'#F6F3EC',.7*(1-((t*.35+i*.23)%1)),i) for i in range(5)]
+    def f(T,sh_,u,q,t):
+        c=T.C[who]; me=c.hand[1].o.data; V=np.empty(len(me.vertices)*3,'f4'); me.vertices.foreach_get('co',V); M=np.array(c.root.matrix_world@c.hand[1].o.matrix_basis); V=V.reshape(-1,3)@M[:3,:3].T+M[:3,3]; g=Vector(V[V[:,2]>V[:,2].max()-.05].mean(0))
+        [fx.puff(T,(g.x+x,g.y-.12,g.z+z+.02*S(t*3+x*9)),r,'#F3EEE2',.95,20+i) for i,(x,z,r) in enumerate(((0,.06,.17),(-.13,.0,.12),(.13,.01,.13),(.03,.17,.11)))]; [fx.puff(T,(g.x+.25*S(i*2.1+t),g.y-.1,g.z+.1-.9*((t*.35+i*.23)%1)),.15,'#F6F3EC',.7*(1-((t*.35+i*.23)%1)),i) for i in range(5)]
     return f
-BUILD['dustb']=lambda:[bl((0,0,0),(.17,.15,.17),'dstc',.3,10,16)]
+BUILD['dustb']=lambda:[bl(p,(r,r*.9,r*.85),'dstc',.3,12,20) for p,r in(((0,0,.02),.15),((-.12,.02,-.02),.10),((.12,-.02,-.01),.11))]
 def shadew(h,g,P,inf):
     h.w([(.60,-.62,.50),(.74,-.36,.50),(.78,0,.48),(.74,.36,.50),(.60,.62,.50)],.05,'blk2',.3,m=8)
     for q in(-1,1): h.b((.60,q*.40,.44),(.10,.31,.27),'blk2',.8,None,14,24); h.b((.69,q*.30,.52),(.03,.08,.06),'glsx',.0,None,8,12)
@@ -408,7 +410,7 @@ def DOORS(a,z=4.92):
     return f
 def _mir(): return [(np.asarray(a[0])[:,::-1]*np.array([-1,1,1]),*a[1:]) for a in dinokit.mleaf()]
 BUILD['mleafr']=_mir
-BUILD['matx']=lambda:[bb((0,0,.05),(5.6,3.0,.10),'mud',.04,.8)]+[bb((0,-1.2+.24*i,.11),(5.2,.10,.05),('dwd2','mud')[i%2],.01,.1) for i in range(11)]
+COL.update(coir='#B9854A',coir2='#7A2E2A'); BUILD['matx']=lambda:[bb((0,0,.06),(6.0,3.3,.12),'coir2',.05,.8),bb((0,0,.14),(5.3,2.6,.10),'coir',.04,.6)]
 # ---- j, k, l
 import farland
 BUILD['rampx']=lambda:[bb((0,y,0),(10.4,1.55,.22),'dwd',.05,.7,R_(0,-math.atan2(3.0,9.6),0)) for y in np.linspace(-3.2,3.2,5)]+[bb((-3.8+1.9*i,0,-1.15+.62*i+.17),(.22,7.6,.14),'dwd2',.03,.4,R_(0,-math.atan2(3.0,9.6),0)) for i in range(5)]
