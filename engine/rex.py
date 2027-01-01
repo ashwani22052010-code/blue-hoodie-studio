@@ -156,6 +156,9 @@ def rexg(P,pose='stand',ph=0.,A=None):
         h.b((-.30,q*.565,.06),(.06,.03,.10),'rxe',.2,None,10,14); h.b((-.30,q*.585,.06),(.03,.02,.055),'rxn',0.,None,8,12)      # the ear of a lizard: a small hole
         for i in range(3): h.b((-.46-.06*i,q*(.38-.06*i),.42-.18*i),(.055,.05,.045),'rxd',.25,None,8,12)
     for f_ in P.get('wear',()): f_(h,g,P,dict(BP=BP,r=r_,hc=hc,pose=pose))
+    ro=P.get('roll',0.)
+    if ro:
+        zc=z0+.1 if pose not in('sit','beg','lie','sleep') else 1.0; lf=1.05-zc+.25*abs(S(ro)); M_=np.array([[1,0,0],[0,C(ro),-S(ro)],[0,S(ro),C(ro)]]); f_=lambda G:(np.asarray(G)-[0,0,zc])@M_.T+[0,0,zc+lf*min(1,abs(S(ro/2))*1.5)]; g=[(f_(a[0]),*a[1:]) for a in g]; h.g=[(f_(a[0]),*a[1:]) for a in h.g]
     INF[P.get('key_','rex')]=(h,J(.95*mz+.20,.14),j); INF[P.get('key_','rex'),'b']=(BP,r_)
     return g+h.g
 RNK={'sit':(1.5,4.9),'beg':(1.5,4.9),'lie':(2.5,2.6),'sleep':(3.,.7),'bow':(3.,2.2),'*':(2.7,5.0)}; RNP={'sit':(1.3,3.8),'beg':(1.3,3.8),'lie':(2.5,1.9),'sleep':(3.,.7),'bow':(3.,1.2),'*':(2.5,3.2)}
@@ -163,10 +166,10 @@ _mk,_mp=act('rex',rexg,RNK),act('rex',rexg,RNP)
 def jaws(key):
     """matrix of the middle of his bite"""
     return INF.get(key)
-def rex_(who='rex',at=(0,0),r=0.,age=1.,key=None,col=1,tong=0.,bite=(),wear=(),wagbig=0,**kw):
+def rex_(who='rex',at=(0,0),r=0.,age=1.,key=None,col=1,tong=0.,bite=(),wear=(),wagbig=0,roll=0.,**kw):
     k=key or f'rex_{int(age*10)}'; PAL[k]=dict(PAL['rex'],age=age,col=col,wear=tuple(wear),tong=0.,key_=k,wagbig=wagbig); f=(_mk if age>.5 else _mp)(k,at,r,**kw)
     def g(T,sh,u,q,t):
-        PAL[k]['tong']=tong(q) if callable(tong) else tong; f(T,sh,u,q,t)
+        PAL[k]['tong']=tong(q) if callable(tong) else tong; PAL[k]['roll']=roll(q) if callable(roll) else roll; f(T,sh,u,q,t)
         if k in T.P.t.at and bite:
             M,s=T.P.t.at[k]; h,m,j=INF[k]
             for b in (bite(q) if callable(bite) else bite): n,sc,d,e=(*b,(0,0,0),(0,0,0))[:4] if len(b)<4 else b; p=h.q([(m[0]+d[0],d[1],m[2]+d[2])])[0]; W=M@Matrix.Diagonal((s,s,s,1))@Matrix.Translation(Vector(p))@Matrix([[*r_,0] for r_ in h.R]+[[0,0,0,1]]); l_=W.to_translation(); T.P.t.put(n,Matrix.Translation(l_)@M.to_3x3().to_4x4()@Matrix([[*r_,0] for r_ in h.R]+[[0,0,0,1]])@Matrix.Rotation(e[2],4,'Z')@Matrix.Rotation(e[1],4,'Y')@Matrix.Rotation(e[0],4,'X'),sc)

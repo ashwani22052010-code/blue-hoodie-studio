@@ -6,7 +6,7 @@ from things import _pil,bx3
 from vehicles import ring3,bolt,panel,loaf
 from toon import sweep as sw0
 from mats import *
-from PIL import Image as PI_,ImageDraw,ImageFilter
+from PIL import Image as PImg,ImageDraw,ImageFilter
 import sets
 S,C,PI=math.sin,math.cos,math.pi
 F_=lambda s:sets.FT('latin',s)
@@ -46,7 +46,7 @@ def doghouse(sign=True):
     if sign: g+=[bb((D/2+.16,0,3.62),(.12,1.70,.66),'dwd3',.05,.6),lpic(1.52,.52,'dhn',(D/2+.235,0,3.62),R_(0,0,PI/2),.01)]+[bl((D/2+.235,s*.74,3.62),(.03,.045,.045),'stm',.1,6,10) for s in(-1,1)]
     return g
 def _dhn():
-    a=tiles.get('wood')[:360,:1024,2::-1].astype(float)/255; im=PI_.fromarray((np.clip(a*2*np.array([.82,.63,.40]),0,1)*255).astype('u1')); d=ImageDraw.Draw(im); f=F_(300); w=d.textlength('REX',font=f); d.text((512-w/2+6,-2),'REX',font=f,fill=(250,214,150)); d.text((512-w/2,-10),'REX',font=f,fill=(84,42,18)); return im
+    a=tiles.get('wood')[:360,:1024,2::-1].astype(float)/255; im=PImg.fromarray((np.clip(a*2*np.array([.82,.63,.40]),0,1)*255).astype('u1')); d=ImageDraw.Draw(im); f=F_(300); w=d.textlength('REX',font=f); d.text((512-w/2+6,-2),'REX',font=f,fill=(250,214,150)); d.text((512-w/2,-10),'REX',font=f,fill=(84,42,18)); return im
 def bowlx(food=True):
     g=[lathe([(.02,0),(1.12,0),(1.20,.05),(1.12,.20),(.98,.58),(.96,.66),(.90,.68),(.86,.62),(.84,.30),(.02,.24)],'bwl',m=48,ol=.9),ring3((0,0,.66),.93,.055,'z',44,'bwl2',.4,8),ring3((0,0,.05),1.17,.05,'z',44,'rubber',.4,8)]
     for q in(0,): g.append((np.stack([np.stack([-np.cos(a_)*rr,-np.sin(a_)*0-np.sqrt(np.maximum(0,rr**2-(np.cos(a_)*rr)**2)),np.full(15,z)],1) for z,rr in((.16,1.155),(.56,1.005)) for a_ in(np.linspace(1.15,PI-1.15,15),)]),'bwl',None,0.)) if 0 else None
@@ -137,19 +137,19 @@ def bitten(g,x0,zc,R,dep,up=1,teeth=.16,yk=0.):
         G=np.array(a[0],float); z=G[...,2]; y=G[...,1]; e=x0-dep*np.sqrt(np.maximum(0,1-((z-zc)/R)**2)); e=np.where(z<zc-R if up else z>zc+R,99.,e)+teeth*(np.abs(np.sin(z*3.3+y*1.9))-.3); o.append((np.stack([np.minimum(G[...,0],e),y,z],-1),*a[1:])) if (G[...,0]<e+.0).any() else None
     return o
 def _form(n,st=0,w=760,h=1040):
-    im=PI_.new('RGB',(w,h),(250,245,230)); d=ImageDraw.Draw(im); ink=(52,42,74); f=F_(74); t='DOG LICENSE'; d.rectangle((0,0,w,118),fill=(47,107,102)); d.text((w/2-d.textlength(t,font=f)/2,8),t,font=f,fill=(252,240,205)); g=F_(42)
+    im=PImg.new('RGB',(w,h),(250,245,230)); d=ImageDraw.Draw(im); ink=(52,42,74); f=F_(74); t='DOG LICENSE'; d.rectangle((0,0,w,118),fill=(47,107,102)); d.text((w/2-d.textlength(t,font=f)/2,8),t,font=f,fill=(252,240,205)); g=F_(42)
     for i,q in enumerate(('NAME','WHERE FROM','BREED','FOOD','TRICKS','BITES?','OTHER DOGS','SHOTS','SLEEPS WHERE','FAMILY')):
         y=150+i*76; d.text((74,y),q,font=g,fill=ink); d.line((350,y+54,w-130,y+54),fill=(170,160,170),width=3); d.rectangle((w-104,y+2,w-50,y+56),outline=ink,width=6)
         if i<n: d.line((w-98,y+26,w-80,y+50),fill=(210,48,44),width=11); d.line((w-80,y+50,w-38,y-14),fill=(210,48,44),width=11); a=('Rexington','a shop','Labrador...','dog food','ALL','never!','they look up','done','dog house','LOTS')[i]; d.text((360,y+2),a,font=F_(38),fill=(44,84,170))
     d.rectangle((6,6,w-7,h-7),outline=ink,width=6)
-    if st: s=PI_.new('RGBA',(620,300),(0,0,0,0)); e=ImageDraw.Draw(s); e.rounded_rectangle((10,10,610,290),34,outline=(206,38,36,235),width=20); q=F_(230); e.text((310-e.textlength('DOG',font=q)/2,2),'DOG',font=q,fill=(206,38,36,235)); s=s.rotate(14,expand=True,resample=PI_.BICUBIC); im.paste(s,(70,520),s)
+    if st: s=PImg.new('RGBA',(620,300),(0,0,0,0)); e=ImageDraw.Draw(s); e.rounded_rectangle((10,10,610,290),34,outline=(206,38,36,235),width=20); q=F_(230); e.text((310-e.textlength('DOG',font=q)/2,2),'DOG',font=q,fill=(206,38,36,235)); s=s.rotate(14,expand=True,resample=PImg.BICUBIC); im.paste(s,(70,520),s)
     return im
 for i_ in range(11): TEX['fm%d'%i_]=(lambda i_:lambda:_pil(_form(i_)))(i_); COL['fm%d'%i_]='#FFFFFF'; BUILD['form%d'%i_]=(lambda i_:lambda:[lpic(1.9,2.6,'fm%d'%i_,(0,0,0),None,.02)])(i_)
 TEX['fmd']=lambda:_pil(_form(10,1)); COL['fmd']='#FFFFFF'; BUILD['formd']=lambda:[lpic(1.9,2.6,'fmd',(0,0,0),None,.02)]
 def clipb(k='fm10'): return lambda:[bb((0,.05,-.05),(2.15,.09,2.95),'dwd2',.03,.7),lpic(1.9,2.6,k,(0,-.02,-.12),None,.02),bb((0,-.05,1.26),(.95,.12,.28),'steel',.04,.5),ring3((0,-.05,1.46),.12,.03,'y',16,'steel',.3)]
 BUILD.update({'clip%d'%i:clipb('fm%d'%i) for i in(0,8,9,10)},clipd=clipb('fmd'))
 def _dial(w=900):
-    im=PI_.new('RGB',(w,w),(250,246,234)); d=ImageDraw.Draw(im); ink=(38,32,54); f=F_(112)
+    im=PImg.new('RGB',(w,w),(250,246,234)); d=ImageDraw.Draw(im); ink=(38,32,54); f=F_(112)
     for i in range(60): a=i/60*TAU; L=64 if i%5==0 else 26; d.line((450+418*S(a),450-418*C(a),450+(418-L)*S(a),450-(418-L)*C(a)),fill=ink,width=16 if i%5==0 else 6)
     [d.text((450+292*S(i/12*TAU)-d.textlength(str(i),font=f)/2,450-292*C(i/12*TAU)-92),str(i),font=f,fill=ink) for i in range(1,13)]; d.text((450-d.textlength('CLOSES AT FIVE',font=F_(44))/2,560),'CLOSES AT FIVE',font=F_(44),fill=(196,48,42)); return im
 TEX['dialx']=lambda:_pil(_dial()); COL['dialx']='#FFFFFF'
@@ -164,7 +164,7 @@ def clock_(at,h=16,m=50,s=0,k=1.15,face=0.,tick=1):
         ss=(s(q,t) if callable(s) else s+t); ss=math.floor(ss)+min(1.,(ss%1)*7)-1 if tick else ss; mm=(m(q) if callable(m) else m)+ss/60; hh=h+mm/60; M=Mx.Translation(at)@Mx.Rotation(face,4,'Z'); put=T.P.t.put; put('clockb',M,k); R=lambda a,y:M@Mx.Translation((0,y*k,0))@Mx.Rotation(a,4,'Y'); put('hndh',R(hh/12*TAU,-.13),k); put('hndm',R(mm/60*TAU,-.155),k); put('hnds',R(ss/60*TAU,-.18),k)
     return f
 def _clabel():
-    im=PI_.new('RGB',(2048,700),(206,52,46)); d=ImageDraw.Draw(im); d.rectangle((0,0,2048,70),fill=(246,200,70)); d.rectangle((0,630,2048,700),fill=(246,200,70)); f=F_(250); g=F_(96)
+    im=PImg.new('RGB',(2048,700),(206,52,46)); d=ImageDraw.Draw(im); d.rectangle((0,0,2048,70),fill=(246,200,70)); d.rectangle((0,630,2048,700),fill=(246,200,70)); f=F_(250); g=F_(96)
     for x in(512,1536): d.text((x-d.textlength('DOG FOOD',font=f)/2*.80,140),'DOG FOOD',font=F_(200),fill=(255,246,220)); d.text((x-d.textlength('for 1 normal dog',font=g)/2,430),'for 1 normal dog',font=g,fill=(255,224,130)); 
     return im
 TEX['clab']=lambda:_pil(_clabel()); COL['clab']='#FFFFFF'
@@ -220,7 +220,7 @@ def mailvan(bite=True):
     return g
 from vehicles import tyre2
 def _mailt():
-    im=PI_.new('RGB',(780,450),(47,98,176)); d=ImageDraw.Draw(im); d.rounded_rectangle((30,120,330,330),20,fill=(252,248,238)); d.line((34,128,180,240,326,128),fill=(210,59,52),width=18,joint='curve'); f=F_(190); d.text((368,104),'MAIL',font=f,fill=(252,248,238)); return im
+    im=PImg.new('RGB',(780,450),(47,98,176)); d=ImageDraw.Draw(im); d.rounded_rectangle((30,120,330,330),20,fill=(252,248,238)); d.line((34,128,180,240,326,128),fill=(210,59,52),width=18,joint='curve'); f=F_(190); d.text((368,104),'MAIL',font=f,fill=(252,248,238)); return im
 TEX['mailt']=lambda:_pil(_mailt()); COL['mailt']='#FFFFFF'
 def dresser(open_=1):
     """a chest of drawers, 5 wide, 5.4 high, front to -y; the second drawer is full of socks"""
@@ -239,9 +239,9 @@ def rockb(n=11):
     g=[lathe([(.02,2.5),(1.25,2.5),(1.55,3.5),(1.45,3.5),(1.15,2.62),(.02,2.62)],'wik',m=40,ol=.9)]+[(sweep(np.array([((1.30+.075*i+.03*S(a*12+PI*(i%2)))*C(a),(1.30+.075*i+.03*S(a*12+PI*(i%2)))*S(a),2.62+.25*i) for a in np.linspace(0,TAU,61)]),.085,m=7,cap=(0,0)),('wik','wik2')[i%2],None,.25) for i in range(4)]+[ring3((0,0,3.55),1.55,.12,'z',44,'wik2',.6),bb((0,0,2.38),(3.0,3.0,.2),'dwd',.06,.7)]+[rod([(x*1.2,y*1.2,0),(x*1.1,y*1.1,2.3)],.11,'dwd2') for x in(-1,1) for y in(-1,1)]+[bb((0,0,.8),(2.3,.14,.14),'dwd2',.03,.4),bb((0,0,.8),(.14,2.3,.14),'dwd2',.03,.4)]
     r=random.Random(1)
     for i in range(n): a=i*2.4; q=.95*math.sqrt((i+.3)/n); s=.42+.10*r.random(); g.append(bl((q*C(a),q*S(a),3.62+.30*(1-q)),(s,s*.9,s*.85),('egs','dhs2','ivo2')[i%3] if i else 'dhs',.6,14,20,R_(r.uniform(-.5,.5),r.uniform(-.5,.5),0)))
-    g+=[rod([(-1.3,-1.3,2.4),(-1.3,-1.45,5.4)],.06,'dwd2'),bb((-.3,-1.52,5.2),(2.3,.10,1.3),'dwd3',.04,.7),lpic(2.1,1.1,'rksg',(-.3,-1.58,5.2),None,.01)]; return g
+    g+=[rod([(-.8,1.3,2.4),(-.8,1.45,6.3)],.06,'dwd2'),rod([(.8,1.3,2.4),(.8,1.45,6.3)],.06,'dwd2'),bb((0,1.35,6.1),(2.9,.10,1.6),'dwd3',.04,.7),lpic(2.65,1.38,'rksg',(0,1.28,6.1),None,.01)]; return g
 def _rk():
-    im=PI_.new('RGB',(840,440),(250,240,206)); d=ImageDraw.Draw(im); f=F_(200); d.text((420-d.textlength('ROCKS',font=f)/2,-10),'ROCKS',font=f,fill=(60,44,70)); g=F_(140); d.text((110,220),'$5',font=g,fill=(60,44,70)); d.line((90,330,300,290),fill=(206,40,38),width=18); d.text((380,206),'HALF\nPRICE!' if 0 else '½ PRICE' if 0 else '$2.50',font=F_(150),fill=(206,40,38)); return im
+    im=PImg.new('RGB',(840,440),(250,240,206)); d=ImageDraw.Draw(im); f=F_(200); d.text((420-d.textlength('ROCKS',font=f)/2,-10),'ROCKS',font=f,fill=(60,44,70)); g=F_(140); d.text((110,220),'$5',font=g,fill=(60,44,70)); d.line((90,330,300,290),fill=(206,40,38),width=18); d.text((380,206),'HALF\nPRICE!' if 0 else '½ PRICE' if 0 else '$2.50',font=F_(150),fill=(206,40,38)); return im
 TEX['rksg']=lambda:_pil(_rk()); COL['rksg']='#FFFFFF'
 def mailb():
     """a letter box on its post, torn out with a lump of earth, and a piece of fence still on it"""
@@ -296,7 +296,7 @@ def cagetr():
     return g
 def cagedr(): return [bb((0,y,7.5),(.30,.30,15.),'cgb',.08,.8) for y in np.linspace(-4.3,4.3,7)]+[bb((0,0,z),(.36,9.0,.5),'cgb',.06,.9) for z in(.3,7.5,14.7)]+[bb((-.24,1.6,7.5),(.35,1.3,1.5),'gldm',.1,.9),ring3((-.24,1.6,8.5),.45,.12,'x',20,'steel',.5),bl((-.44,1.6,7.4),(.05,.14,.14),'blk2',.1)]
 def _sgn(t,w,h,bg,fg,s=.7):
-    im=PI_.new('RGB',(w,h),bg); d=ImageDraw.Draw(im); f=F_(int(h*s)); 
+    im=PImg.new('RGB',(w,h),bg); d=ImageDraw.Draw(im); f=F_(int(h*s)); 
     while d.textlength(t,font=f)>w*.92: f=F_(f.size-4)
     b=d.textbbox((0,0),t,font=f); d.text((w/2-(b[0]+b[2])/2,h/2-(b[1]+b[3])/2),t,font=f,fill=fg); d.rectangle((6,6,w-7,h-7),outline=fg,width=8); return im
 def sgn(k,t,w,h,bg,fg,s=.7): TEX[k]=lambda:_pil(_sgn(t,w,h,bg,fg,s)); COL[k]='#FFFFFF'
@@ -360,9 +360,9 @@ def earsw(h,g,P,inf):
     for q in(-1,1): P_=[[(-.10+.30*v*(.55+.9*u-.75*u*u),q*(.58+.26*u+.10*S(u*3)),.74-1.05*u*u-.05*abs(v)) for v in(-1,-.45,.45,1)] for u in np.linspace(0,1,9)]; h.g.append((sheet(np.array([[h.q(x)[0] for x in rw] for rw in P_]),.12*h.k),'mfur',None,.9)); h.b((-.10,q*.56,.70),(.12,.12,.12),'mfur2',.5)
 def sockw(h,g,P,inf):
     """wear: a striped sock over the head"""
-    Q=[(.05,0,.62),(-.06,0,.88),(-.30,0,1.18),(-.66,0,1.30),(-.98,0,1.14)]; h.w(Q,[.42,.36,.27,.22,.17],'mvr',.8,[.40,.34,.25,.20,.16],22)
+    Q=[(.16,0,.60),(.08,0,.96),(-.02,.20,1.34),(-.08,.62,1.52),(-.10,1.05,1.30)]; h.w(Q,[.42,.36,.27,.22,.17],'mvr',.8,[.40,.34,.25,.20,.16],22)
     for i,(a,b) in enumerate(((.18,.24),(.42,.48),(.66,.72),(.90,.97))): S_=np.asarray(spl(Q,41)); k=int(a*40),int(b*40)+1; p=S_[k[0]:k[1]+1]; rr=np.interp(np.linspace(a,b,len(p)),np.linspace(0,1,5),[.43,.37,.28,.23,.18]); h.w(p,rr*1.02,'ctn',.0,rr*.97,22)
-    h.w([(.07,0,.58),(.03,0,.68)],[.45,.44],'ctn',.5,[.43,.42],22)
+    h.w([(.18,0,.56),(.14,0,.70)],[.47,.45],'ctn',.5,[.44,.42],22)
 def capw(h,g,P,inf): h.b((0,0,.62),(.56,.54,.34),'mvb',.9,None,16,26); h.w([(.35,-.42,.60),(.72,-.25,.56),(.82,0,.55),(.72,.25,.56),(.35,.42,.60)],[.10,.18,.20,.18,.10],'blk2',.5,[.035]*5,12); h.b((.50,0,.76),(.05,.13,.12),'gldm',.3)
 def rosette(t='#'): return [(np.stack([np.stack([rr*(1+.06*np.cos(a*22))*np.cos(a),np.full(88,y),rr*(1+.06*np.cos(a*22))*np.sin(a)],1) for rr,y in((.004,-.02),(.45,-.06),(.74,.0),(.74,.05),(.004,.05)) for a in(np.linspace(0,TAU,88,endpoint=False),)]),'rbn',None,.8),(sweep(np.array([[0,-.05,0],[0,-.14,0]]),.44,m=34,side=(1,0,0),cap=(.1,.1)),'gldm',None,.5),lpic(.44,.56,'pd1',(0,-.17,0),None,.005)]+[(sheet(np.array([[(q*(.12+.20*u)+d*.17,.02+.03*S(u*5),-.55-1.15*u) for d in(-1,0,1)] for u in np.linspace(0,1,7)]),.03),'rbn',None,.6) for q in(-1,1)]
 def torchx(): return [lathe([(.02,-.42),(.12,-.42),(.13,-.38),(.12,.30),(.20,.46),(.22,.62),(.02,.60)],'vcd',m=24,ol=.6),lathe([(.02,.60),(.19,.62),(.10,.66),(.02,.67)],'lit',m=20,ol=.2),bb((0,-.13,.05),(.07,.04,.16),'mvr',.02,.2)]+[ring3((0,0,-.30+.10*i),.125,.012,'z',20,'steel',.05,5) for i in range(5)]
@@ -374,12 +374,42 @@ def tbrush(): return [(sweep(np.array([(0,0,-1.2),(0,0,-.3),(0,.03,.5),(0,0,1.1)
 def licx():
     return [bb((0,0,0),(1.9,.05,1.2),'paperw',.03,.7),lpic(1.8,1.1,'lcc',(0,-.035,0),None,.005)]
 def _lcc():
-    im=PI_.new('RGB',(900,550),(206,232,236)); d=ImageDraw.Draw(im); ink=(40,50,80); d.rectangle((0,0,900,110),fill=(47,107,102)); d.text((40,0),'DOG LICENSE',font=F_(84),fill=(252,240,205)); d.rectangle((40,150,330,500),fill=(246,240,220),outline=ink,width=7); d.ellipse((90,210,290,420),fill=(125,178,74),outline=ink,width=7); d.ellipse((120,330,330,440),fill=(125,178,74),outline=ink,width=7); d.ellipse((130,235,190,305),fill=(255,255,255),outline=ink,width=5); d.ellipse((155,255,182,292),fill=ink); d.line((150,400,318,400),fill=ink,width=5); [d.polygon([(165+i*28,402),(178+i*28,402),(171+i*28,424)],fill=(255,255,255),outline=ink) for i in range(6)]; [d.text((370,y),t,font=F_(62),fill=ink) for t,y in(('REX',140),('Labrador',230),('(mostly)',300))]; s=PI_.new('RGBA',(360,180),(0,0,0,0)); e=ImageDraw.Draw(s); e.rounded_rectangle((6,6,354,174),20,outline=(206,38,36,255),width=13); e.text((180-e.textlength('DOG',font=F_(134))/2,-2),'DOG',font=F_(134),fill=(206,38,36,255)); s=s.rotate(12,expand=True); im.paste(s,(500,350),s); return im
+    im=PImg.new('RGB',(900,550),(206,232,236)); d=ImageDraw.Draw(im); ink=(40,50,80); d.rectangle((0,0,900,110),fill=(47,107,102)); d.text((40,0),'DOG LICENSE',font=F_(84),fill=(252,240,205)); d.rectangle((40,150,330,500),fill=(246,240,220),outline=ink,width=7); d.ellipse((90,210,290,420),fill=(125,178,74),outline=ink,width=7); d.ellipse((120,330,330,440),fill=(125,178,74),outline=ink,width=7); d.ellipse((130,235,190,305),fill=(255,255,255),outline=ink,width=5); d.ellipse((155,255,182,292),fill=ink); d.line((150,400,318,400),fill=ink,width=5); [d.polygon([(165+i*28,402),(178+i*28,402),(171+i*28,424)],fill=(255,255,255),outline=ink) for i in range(6)]; [d.text((370,y),t,font=F_(62),fill=ink) for t,y in(('REX',140),('Labrador',230),('(mostly)',300))]; s=PImg.new('RGBA',(360,180),(0,0,0,0)); e=ImageDraw.Draw(s); e.rounded_rectangle((6,6,354,174),20,outline=(206,38,36,255),width=13); e.text((180-e.textlength('DOG',font=F_(134))/2,-2),'DOG',font=F_(134),fill=(206,38,36,255)); s=s.rotate(12,expand=True); im.paste(s,(500,350),s); return im
 TEX['lcc']=lambda:_pil(_lcc()); COL['lcc']='#FFFFFF'
 def signx(k,w=4.4,h=2.9): return lambda:[rod([(q*w*.36,.1,0),(q*w*.36,.1,5.4)],.11,'gldm',.5) for q in(-1,1)]+[bb((0,0,4.6),(w+.3,.16,h+.3),'gldm',.06,.9),lpic(w,h,k,(0,-.10,4.6),None,.01)]+[lathe([(.02,0),(.55,0),(.5,.14),(.12,.26),(.02,.26)],'gldm',(q*w*.36,.1,0),24,.5) for q in(-1,1)]
 def _dal():
-    im=PI_.new('RGB',(1100,720),(142,42,52)); d=ImageDraw.Draw(im); g=(252,232,178); d.rectangle((18,18,1081,701),outline=(222,180,92),width=10); [d.text((550-d.textlength(t,font=F_(s))/2,y),t,font=F_(s),fill=g) for t,s,y in(('DOGS',210,20),('ALLOWED',180,220),('every night after ten',78,480))]
+    im=PImg.new('RGB',(1100,720),(142,42,52)); d=ImageDraw.Draw(im); g=(252,232,178); d.rectangle((18,18,1081,701),outline=(222,180,92),width=10); [d.text((550-d.textlength(t,font=F_(s))/2,y),t,font=F_(s),fill=g) for t,s,y in(('DOGS',210,20),('ALLOWED',180,220),('every night after ten',78,480))]
     for x in(150,950): d.ellipse((x-40,350,x+40,420),fill=g); [d.ellipse((x+a-16,b-18,x+a+16,b+18),fill=g) for a,b in((-52,348),(-20,326),(20,326),(52,348))]
     return im
 TEX['dal']=lambda:_pil(_dal()); COL['dal']='#FFFFFF'
 BUILD.update(thtree=thtree,cagetr=cagetr,cagedr=cagedr,podium=podium,brush1=lambda:brushx('brs1'),brush2=lambda:brushx('brs2'),washgate=washgate,vasey=vasey,pedst=pedst,knight=knight,mammoth=mammoth,mleaf=mleaf,tlight0=lambda:tlight(0),tlight1=lambda:tlight(1),bedx=bedx,rosette=rosette,torchx=torchx,mugx=mugx,needlex=needlex,tbrush=tbrush,licx=licx,dalsign=signx('dal')); BUILD.update({'shard%d'%i:(lambda i:lambda:shard(i))(i) for i in range(7)})
+
+# ================================================================ the people
+from extras import man,lady,add,PEOPLE,BLK,BRN,DBR,GRY
+WHT='#ECECF0'; _before=set(PEOPLE)
+lady('clerk','#6E5A9A','#3A3A4A',None,'grandma','#DCDCE2',.90,'round',1.17); PEOPLE['clerk']['lay']=dict(PEOPLE['clerk']['lay'],brow=1.1,wr=2)
+man('bone','#B98F52','shirt','#5A4A3A','tufts',WHT,sc=1.28,w=.90,tache='handle',collar='shirt',shirt='#B98F52',glass='round',scarf='#8E2A34'); man('boney','#B98F52','shirt','#5A4A3A','side',DBR,sc=1.26,w=.88,collar='shirt',shirt='#B98F52',scarf='#8E2A34'); man('bonem','#B98F52','shirt','#5A4A3A','side','#7A6A60',sc=1.27,w=.90,tache='walrus',collar='shirt',shirt='#B98F52',glass='round',scarf='#8E2A34')
+man('ngd','#2F4274','shirt','#26304E','cap','#2A3A66',sc=1.25,w=1.04,tache='walrus',collar='shirt',shirt='#2F4274',cols=dict(strap='#E0B040',bill='#1D2748')); PEOPLE['ngd']['tachec']=WHT
+man('mailm','#6FA3DC','shirt','#2C3C66','cap','#2F62B0',sc=1.22,w=.90,collar='shirt',shirt='#6FA3DC',cols=dict(strap='#F2C23C',bill='#234A8A'))
+man('burg','#2E3038','sweater','#26272E','beanie','#1E2028',sc=1.20,w=1.0,tache=None,scarf='#4A4C58'); PEOPLE['burg']['glove']='#1E2028'
+man('judge','#8E3A5A','sweatervest','#3A3A4A','side',GRY,sc=1.24,w=1.0,tache='walrus',collar='shirt',shirt='#F4F2EC',slc='#F4F2EC'); man('teaman','#C8783A','sweatervest','#4A4E5A','dad','#8A8890',sc=1.18,w=.96,tache='walrus',collar='shirt',shirt='#F2EFE6',slc='#F2EFE6',glass='round'); man('docx','#F4F6F8','shirt','#5A7A8A','curly',BRN,sc=1.20,collar='shirt',shirt='#CFE6EA'); man('flatn','#4F8F6A','sweatervest','#5A4E46','dad',GRY,sc=1.22,w=1.04,tache='handle',collar='shirt',shirt='#F2EFE6',slc='#F2EFE6')
+PEOPLE['fatherg']=dict(PEOPLE['father'],glass='round'); PEOPLE['boyp']=dict(PEOPLE['boy'],feet='flat',shoe='#F4F5FA',sole='#D5D9E6',lace='#F4F5FA')
+for i in range(6): man('tour%d'%i,('#F2B23C','#E2506A','#4FA06A','#3F8FC8','#F08A3C','#8E5AA8')[i],'tee','#D8C8A4',(None,'cap','short','dad','curly','beanie')[i] or 'short',(BLK,'#E2506A',BRN,GRY,DBR,'#8E5AA8')[i],sc=1.14+.03*(i%4),w=(.9,1.06,.94,1.0,.88,.96)[i],tache=(None,'walrus',None,'handle',None,None)[i],glass=('shades' if 0 else None,None,'round',None,None,'round')[i])
+from people import close_fit
+_n={k:PEOPLE[k] for k in set(PEOPLE)-_before}; close_fit(_n); PEOPLE.update(_n)
+for k in _n:
+    if PEOPLE[k].get('tachec',0) is None: PEOPLE[k].pop('tachec')
+# ---- the dogs of the park; TANK is the smallest dog in the world
+from animals import PAL,dog_
+PAL['tank']=dict(c='tnk',l='bis2',e='tnk2',m='bis2',col='coll',ear='point',lid=.0,s=.50,hs=1.5,leg=.66,tail=.9); COL.update(tnk='#E0A466',tnk2='#9A6236')
+
+def slamp():
+    """a street lamp of iron: foot with four bolts, rings, a bent arm, the glass"""
+    return [lathe([(.02,0),(.80,0),(.82,.14),(.62,.30),(.44,.9),(.34,1.1),(.30,1.5),(.02,1.5)],'tlg',m=30,ol=.8),rod([(0,0,1.4),(0,0,12.2)],.17,'tlg',.8,14)]+[ring3((0,0,z),.21,.05,'z',22,'tlg',.4) for z in(1.6,4.,11.6)]+[tb([(0,0,12.1),(0,-.15,13.2),(0,-1.1,14.1),(0,-2.3,14.0)],.14,'tlg',.8,12),lathe([(.02,.45),(.30,.42),(.75,.02),(.80,-.10),(.02,-.10)],'tlg',(0,-2.3,13.5),28,.8),bl((0,-2.3,13.28),(.56,.56,.34),'lampy',.5)]+[bolt((.62*C(a),.62*S(a),.24),.07,'steel') for a in(.8,2.4,3.9,5.5)]
+BUILD['lampy_']=slamp
+def tapem_(who='bone',txt=1):
+    """a yellow tape between his two hands; it always wants to roll itself up again"""
+    def f(T,sh_,u,q,t):
+        from toastkit import live; c=T.C[who]; A_,B_=[np.array((c.grip(i)).translation) for i in(0,1)]; d=B_-A_; n=np.array([0,0,1.]); P_=[A_+d*v-np.array([0,0,.35*4*v*(1-v)*(.6+.4*S(t*3))]) for v in np.linspace(-.02,1.04,17)]; G=np.array([[p+n*z for z in(-.15,-.05,.05,.15)] for p in P_]); from mathutils import Matrix as Mx
+        live(T,'tapeyy',[(sheet(G,.03),'ylw',None,.5)]+[(sweep(np.array([P_[i]+n*.0+np.array([0,-.03,-.13]),P_[i]+np.array([0,-.03,.02 if i%2 else -.05])]),.018,m=5),'blk2',None,0.) for i in range(1,16)]+[(sweep(np.array([A_+np.array([0,-.14,0]),A_+np.array([0,.14,0])]),.30,m=24,side=(1,0,0),cap=(.1,.1)),'mvr',None,.6)],Mx.Identity(4),1.)
+    return f
