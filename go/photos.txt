@@ -1,5 +1,5 @@
 film=dino
-n=8
+n=1
 width=2560
-shots=3,48,104,105,184,189,202,203
-run=dino3
+shots=26
+run=dino4
