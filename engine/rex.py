@@ -38,6 +38,7 @@ def _skin(W=1024,H_=2048,nu=34,nv=70,seed=3,belly=(.150,.185),stripes=15,v0=.0,v
     return Image.fromarray((np.clip(im,0,1)*255).astype('u1'))
 def _nose():
     e,w,t=_cells(1024,512,30,15,12,.5); y,x=np.mgrid[0:512,0:1024]; u,v=x/1024,y/512; d=np.hypot((np.abs(u-.75+(u<.25))*2.6),(v-.50)*1.5); k=ss(.03,.30,e); a=ss(.16,.50,d); b=_h(COL['rxs'])*(1.03-.16*ss(.62,.95,v))[...,None]; im=b*(1-a[...,None]*(1-(.80+.24*k)[...,None])); p=(t[w]>.72)&(e>.34)&(d<.5); im=np.where(p[...,None],im*.86,im); return Image.fromarray((np.clip(im,0,1)*255).astype('u1'))
+_up=lambda im:_pil(im.transpose(Image.FLIP_TOP_BOTTOM))      # v=0 is the lower edge of a picture
 def _tag():
     im=Image.new('RGB',(512,512),(228,178,74)); d=ImageDraw.Draw(im); r=np.random.default_rng(1)
     for _ in range(260): x,y=r.uniform(0,512,2); l=r.uniform(8,60); a=r.normal(0,.3); c=int(r.uniform(-16,18)); d.line((x,y,x+l*math.cos(a),y+l*math.sin(a)),fill=(228+c,178+c,74+c),width=1)
@@ -48,7 +49,7 @@ def _coll():
     for y in(34,222):
         for x in range(0,2048,36): d.line((x,y+2,x+22,y+2),fill=(110,18,18),width=9); d.line((x,y,x+22,y),fill=(250,226,178),width=6)
     d.rectangle((0,0,2048,10),fill=(128,22,20)); d.rectangle((0,246,2048,256),fill=(128,22,20)); return im
-COL['rxp']='#FFFFFF'; TEX.update(rxp=lambda:_pil(_nose()),rexb=lambda:_pil(_skin()),rxl=lambda:_pil(_skin(512,1024,22,30,5,None,6,.1,.9,dark=.75,fade=lambda im,u,v,e,t:im*(1-.0*v)[...,None]*(1-ss(.62,1.,v)*.34)[...,None])),rxh=lambda:_pil(_skin(1024,1024,38,34,7,None,0,fade=_face)),rxj=lambda:_pil(_skin(768,768,28,22,8,(.20,.27),0)),colz=lambda:_pil(_tag()),colx2=lambda:_pil(_coll()))
+COL['rxp']='#FFFFFF'; TEX.update(rxp=lambda:_up(_nose()),rexb=lambda:_pil(_skin()),rxl=lambda:_up(_skin(512,1024,22,30,5,None,6,.1,.9,dark=.75,fade=lambda im,u,v,e,t:im*(1-.0*v)[...,None]*(1-ss(.62,1.,v)*.34)[...,None])),rxh=lambda:_up(_skin(1024,1024,38,34,7,None,0,fade=_face)),rxj=lambda:_pil(_skin(768,768,28,22,8,(.20,.27),0)),colz=lambda:_pil(_tag()),colx2=lambda:_pil(_coll()))
 def _face(im,u,v,e,t):
     """the head: two dark bands over the skull, a light cheek, freckles on the muzzle; v 0 back of the head .. 1 snout"""
     up=np.where(u>.5,1-u,u); d=_h(COL['rxd']); b=_h(COL['rxb'])

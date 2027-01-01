@@ -20,7 +20,8 @@ def elm(c,*a,**k):
         def g(p,t,l):
             if p[1]>=-32.6: return p,l
             f=(-32.6-t[1])/(p[1]-t[1]); return tuple(t[i]+(p[i]-t[i])*f for i in range(3)),max(15.,l*f)
-        (p0,l0),(p1,l1)=g(p0,t0,l0),g(p1,t1,l1); c=dict(c,fix=(p0,p1,t0,t1,l0,l1,m))
+        (p0,l0),(p1,l1)=g(p0,t0,l0),g(p1,t1,l1); w=lambda p:(max(-12.5,min(11.5,p[0])),*p[1:]) if p[1]<-21.5 else p      # two big trees on the south side, x=-18.5 and 17
+        p0,p1=w(p0),w(p1); c=dict(c,fix=(p0,p1,t0,t1,l0,l1,m))
     return elm0(c,*a,**k)
 H2=PI_/2; A_=lambda **k:dict(k,_arms=1); AL=dict(alone=1); live=toastkit.live; BR=-H2
 put=lambda n,at,z=0.,e=(0,0,0),s=1.:(lambda T,sh_,u,q,t:T.P.t.put(n,M_((*(at(q) if callable(at) else at),z(q) if callable(z) else z),e(q) if callable(e) else e),s(q) if callable(s) else s))
@@ -31,7 +32,12 @@ AH=A_(aL=(-1.7,-.3,3.9),aR=(1.7,-.3,3.9),kL='fist',kR='fist'); FACEP=A_(aL=(-.95
 PT=lambda x=.7,z=6.6,**k:A_(aR=(x,-1.75,z),kR='point',aL=(-1.1,-.4,4.0),**k); CHST=A_(aL=(-.35,-1.2,5.3),aR=(.35,-1.2,5.3),kL='flat',kR='flat')
 JP=lambda ph=0.:[(.08+ph,.2,dict(pz=.55,fL=(-.45,0,.6),fR=(.45,0,.6))),(.40+ph,.2,dict(pz=.55,fL=(-.45,0,.6),fR=(.45,0,.6))),(.72+ph,.2,dict(pz=.55,fL=(-.45,0,.6),fR=(.45,0,.6)))]
 def jump(at,rot,f='joy.9 loud',ph=0.,**k): return P(at,rot,f,**{**dict(p=UPA,k=JP(ph)),**k})
-def RX(at=(0,0),r=BR,s=2.6,**k): return rex_('rex',at,r,s=s,**k)
+BS=2.5; BZ=.42*BS      # the ball: a football for a boy
+MB=('ballx',BS,(.40,0,.03),(0,0,20))      # in his mouth
+def RX(at=(0,0),r=BR,s=2.6,**k):
+    b=k.get('bite')
+    if b and 'jaw' not in k: k['jaw']=(lambda q:.40*any(x[0]=='ballx' for x in b(q))) if callable(b) else .40*(b[0][0]=='ballx')
+    return rex_('rex',at,r,s=s,**k)
 class Rig:
     """something that carries a person: mat(q,t) -> matrix; 'in':(Rig(...),(x,y,z))"""
     afloat=1
@@ -51,7 +57,8 @@ def BOY(f='joy.8 fear.3',w='boy',at=BO,rot=H2,**k): return {w:P(at,rot,f,**{**di
 def CLK(f='doubt.5 calm',at=CL,rot=-H2,**k): return {'clerk':P(at,rot,f,**{**dict(look='boy',p=A_(aL=(-.55,-1.5,5.0),aR=(.55,-1.55,5.0),kL='flat',kR='grip'),hold=[('pen','R','main',(0,0,0),.8)]),**k})}
 def PRF(f='pride.7 sly.3',at=PRO,rot=.9,**k): return {'bone':P(at,rot,f,**{**dict(look='boy'),**k})}
 TWO=lambda l=24,a=0.,z=6.9:CM((3.4-a,-11.9,z),(3.6-a,-11.3,z-.1),(3.6,-1.5,6.3),None,l)                                    # both at the counter from the south
-CUB=lambda **k:K('mcu','boy',az=-26,h=.1,move='push',lens=42,**k); CUC=lambda **k:K('mcu','clerk',az=24,h=.1,move='push',lens=42,**k)
+CUB=lambda **k:K('mcu','boy',az=-26,h=.1,move='push',lens=42,**k); CUC=lambda **k:K('mcu','clerk',az=24,h=.1,move='push',lens=42,**k); CUL=lambda **k:K('cu','clerk',az=-16,h=-.5,move='push',lens=42,**k); FRMC=lambda:CM((3.2,-4.7,8.7),(3.5,-3.6,8.0),(4.1,-1.5,4.9),None,42); CLW=dict(p=A_(cp=.10,aL=(-.95,-2.3,5.1),aR=(.75,-2.2,5.3),kL='flat',kR='grip'),beat=[(.25,dict(aR=(.55,-2.25,5.25))),(.5,dict(aR=(.85,-2.15,5.3)))])
+FRW=lambda s=3.7,z=8.3,**k:RX((-4.2,11.2+4.35*s),BR,s,**{**dict(key='rxf',pose='stand',z=z-5.05*s),**k})      # his face fills the window of the office
 # ---- our house (elm): garden y -4..8, gate x -4..-1, door (-2.5,11), street y -12..-28, pavement y -12..-6
 GAR=dict(mood='day',alone=1); NGT=dict(mood='night',alone=1); GLD=dict(mood='gold',alone=1)
 HATK=.46
@@ -168,7 +175,7 @@ BUILD['hook']=lambda:[rod([(0,0,1.1),(0,0,30)],.07,'iron2',.4,8),bb((0,0,1.5),(.
 def CANUP(at,s=2.6,z0=15.,q1=.62):
     """the crane brings his dinner"""
     def f(T,sh_,u,q,t):
-        k=min(1.,q/q1); z=z0*(1-k*k); z=z if q<q1 else max(0,.5*S((q-q1)*26))*(1-q)*1.2; sw=.05*S(t*2.4)*(1-k); T.P.t.put('canx',T_(at[0]+sw*6,at[1],z)@RZ(.35)@RY(sw),s); T.P.t.put('hook',T_(at[0]+sw*6,at[1],max(z,0)+4.15*s+(0 if q<q1 else 7*(q-q1))),1.5)
+        k=min(1.,q/q1); z=z0*(1-k*k); z=z if q<q1 else max(0,.5*S((q-q1)*26))*(1-q)*1.2; sw=.05*S(t*2.4)*(1-k); T.P.t.put('canx',T_(at[0]+sw*6,at[1],z)@RZ(-.62)@RY(sw),s); T.P.t.put('hook',T_(at[0]+sw*6,at[1],max(z,0)+4.15*s+(0 if q<q1 else 7*(q-q1))),1.5)
         for a in range(4): A0=np.array((at[0]+sw*6+1.45*s*C(a*PI/2+.6),at[1]+1.45*s*S(a*PI/2+.6),z+3.95*s)); B0=np.array((at[0]+sw*6,at[1],z+4.35*s)); q<q1 and live(T,'taperp',[(sweep(np.array([A0,(A0+B0)/2,B0]),.06,m=6),'iron2',None,.3)],Matrix.Identity(4),1.)
     return f
 TB=(-11.,1.2)
@@ -291,7 +298,7 @@ def MAILS(x0,x1,y=-16.,n=9):
 def TORCHB(who,to=None):
     """his torch: the thing in his hand, its light"""
     def f(T,sh_,u,q,t):
-        g=T.C[who].grip(1).translation; M=T.C[who].root.matrix_world; r=math.atan2(M[1][0],M[0][0])-PI/2; d=Vector((C(r),S(r),-.12)) if to is None else (Vector(to)-g).normalized(); T.P.t.put('torchx',T_(*g)@d.to_track_quat('Z','Y').to_matrix().to_4x4(),1.25); p=g+d*1.2; T.glows.append((tuple(p),(1.,.92,.66),1.7)); e=g+d*7.; T.glows.append((tuple(e),(1.,.90,.62),4.2+.3*S(t*9)))
+        g=T.C[who].grip(1).translation; M=T.C[who].root.matrix_world; r=math.atan2(M[1][0],M[0][0])-PI/2; d=Vector((C(r),S(r),-.12)) if to is None else (Vector(to)-g).normalized(); T.P.t.put('torchx',T_(*g)@d.to_track_quat('Z','Y').to_matrix().to_4x4(),1.25); p=g+d*1.2; T.glows.append((tuple(p),(1.,.92,.66),.8)); e=g+d*7.; T.glows.append((tuple(e),(1.,.90,.62),2.0+.15*S(t*9)))
     return f
 def MUGH(who,i=1): return HELD(who,'mugx',i,None,1.05,(0,-.28,-.30))
 # ---- g, h, i
@@ -332,7 +339,7 @@ def plastw(h,g,P,inf):
     for a in (-.5,.5): h.w([(.62-.24,-.475,.18-.20*a*2),(.62,-.50,.18),(.62+.24,-.475,.18+.20*a*2)],[.075,.08,.075],'pink',.35,[.02,.025,.02],10)
 def TOOTHH(who,s=1.35):
     """the tooth, held like a baby"""
-    def f(T,sh_,u,q,t): a,b=T.C[who].grip(0).translation,T.C[who].grip(1).translation; M=BM(T,who); m=(a+b)/2; T.P.t.put('toothx',T_(m.x,m.y,m.z)@M.to_3x3().to_4x4()@T_(0,-.10,-.1)@RY(-.42+.03*S(t*5))@T_(-.1,0,-1.75*s),s)
+    def f(T,sh_,u,q,t): a,b=T.C[who].grip(0).translation,T.C[who].grip(1).translation; M=BM(T,who); m=(a+b)/2; T.P.t.put('toothx',T_(m.x,m.y,m.z)@M.to_3x3().to_4x4()@T_(.55,-.25,-.55)@RY(-.30+.03*S(t*5))@T_(-.1,0,-1.75*s),s)
     return f
 def WINDP(n=18):
     """all the paper of the office flies to the window"""
@@ -363,7 +370,7 @@ def _bouq():
     g=[(sweep(np.array([(0,0,-.95),(0,0,-.2),(0,0,.35)]),[.10,.34,.62],m=18,cap=(.05,.05)),'pink',None,.7)]; r=random.Random(2)
     for i in range(13):
         a=i*2.4; q=.52*math.sqrt((i+.4)/13); c=np.array([q*C(a),q*S(a),.62+.34*(1-q)]); k=('mvr','ylw','white')[i%3]; g+=[tb([c-[0,0,.05],(c[0]*.5,c[1]*.5,-.1)],.03,'grn3',.1,5)]+[bl(c+np.array([.12*C(b),.12*S(b),0]),(.09,.09,.05),k,.25,7,10) for b in np.arange(5)*TAU/5]+[bl(c+[0,0,.05],(.06,.06,.05),'ylw' if k!='ylw' else 'dwd2',.1,7,10)]
-    return g+bowx_ and g+dinokit.bowx_((0,-.34,-.25),.35,'mvr')
+    return g+dinokit.bowx_((0,-.34,-.25),.35,'mvr')
 BUILD['bouq']=_bouq
 # a real bicycle: the rider sits as on the one in the film 'dark' (front to -y)
 BC_,BR_,SEATH_,BAR_=darkkit.BC,darkkit.BR,darkkit.SEATH,darkkit.BAR; YF,YR,WR=-3.85,1.75,1.52
@@ -415,20 +422,20 @@ def CAGE_(at,a=0.,fly=None):
 def CLIPH(who,n='clip9',i=0,s=.78):
     def f(T,sh_,u,q,t): g=T.C[who].grip(i).translation; M=BM(T,who); T.P.t.put(n,T_(*g)@M.to_3x3().to_4x4()@T_(.55,-.35,.55)@RX_(-.55)@RZ(.12),s)
     return f
-def BALLH(who,s=1.55):
+def BALLH(who,s=BS):
     def f(T,sh_,u,q,t): a,b=T.C[who].grip(0).translation,T.C[who].grip(1).translation; m=(a+b)/2; M=BM(T,who); o=M.to_3x3()@Vector((0,-.25,.28)); T.P.t.put('ballx',T_(*(m+o))@RZ(.4),s)
     return f
-def BALLUP(who,q0,p,s=1.55):
+def BALLUP(who,q0,p,s=BS):
     h=BALLH(who,s); return lambda T,sh_,u,q,t:T.P.t.put('ballx',T_(*p)@RZ(.35),s) if q<q0 else h(T,sh_,u,q,t)
-def BALLFLY(a,b,q0,q1,s=1.55,h=7.):
+def BALLFLY(a,b,q0,q1,s=BS,h=7.):
     """a throw: up in an arc, then two bounces"""
     def f(T,sh_,u,q,t):
         if q<q0: return
         k=(q-q0)/(q1-q0)*1.25; k1=min(1.,k); x=a[0]+(b[0]-a[0])*k1; y=a[1]+(b[1]-a[1])*k1; z=a[2]+(b[2]-a[2])*k1+4*h*k1*(1-k1)
-        T.P.t.put('ballx',T_(x,y,max(.66,z))@RY(-t*11)@RX_(t*7),s)
+        T.P.t.put('ballx',T_(x,y,max(BZ,z))@RY(-t*11)@RX_(t*7),s)
     return f
-def ROLLB(a,b,s=1.55):
-    def f(T,sh_,u,q,t): d=math.dist(a,b)*q; r=math.atan2(b[1]-a[1],b[0]-a[0]); T.P.t.put('ballx',T_(a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q,.66+.8*abs(S(q*9))*(1-q))@RZ(r)@RY(d/.66),s)
+def ROLLB(a,b,s=BS):
+    def f(T,sh_,u,q,t): d=math.dist(a,b)*q; r=math.atan2(b[1]-a[1],b[0]-a[0]); T.P.t.put('ballx',T_(a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q,BZ+.8*abs(S(q*9))*(1-q))@RZ(r)@RY(d/BZ),s)
     return [f]
 def VASE(at,q0,mode=0):
     """a vase on its pedestal: it rocks; at q0 it goes"""
@@ -459,11 +466,11 @@ BUILD['lanth']=lambda:[lathe([(.02,-.62),(.34,-.62),(.36,-.50),(.28,-.42),(.02,-
 def LANT(who,i=1):
     def f(T,sh_,u,q,t): g=T.C[who].grip(i).translation; T.P.t.put('lanth',T_(g.x,g.y-.1,g.z-.86)@RY(.08*S(t*3)),1.15); T.glows.append(((g.x,g.y-.4,g.z-.9),(1.,.76,.38),3.0+.15*S(t*13)))
     return f
-def OUTB(p,q0,s=1.55):
+def OUTB(p,q0,s=BS):
     """out of his mouth on the floor of the cage, rolls to the edge"""
     def f(T,sh_,u,q,t):
         if q<q0: return
-        k=min(1.,(q-q0)/.22); k2=max(0.,(q-q0-.22)/(1-q0-.22)); z=p[2]+(3.84-p[2])*k*k; x=p[0]-1.2*k-3.4*k2*(2-k2)*.9; T.P.t.put('ballx',T_(x,p[1],max(3.84,z)+.5*abs(S(k2*7))*(1-k2)*(k>=1))@RY(-6*k2),s)
+        k=min(1.,(q-q0)/.22); k2=max(0.,(q-q0-.22)/(1-q0-.22)); z=p[2]+(3.1+BZ-p[2])*k*k; x=p[0]-1.2*k-3.4*k2*(2-k2)*.9; T.P.t.put('ballx',T_(x,p[1],max(3.1+BZ,z)+.5*abs(S(k2*7))*(1-k2)*(k>=1))@RY(-6*k2),s)
     return f
 def DIG(at,n):
     """thirty years in the sand: 0 only the top of the head, 1 half of her, 2 all of her, between poles"""
@@ -492,8 +499,54 @@ def SPECFLY(a,b,q0):
         if q<q0: return
         k=min(1.,(q-q0)/(1-q0)/.85); T.P.t.put('specx',T_(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k+4*3.2*k*(1-k))@RZ(1.2*k)@RX_(9*k*(1-k)*2),1.5)
     return f
-def ROLLBACK_(a,b,q0,q1,s=1.55):
+def ROLLBACK_(a,b,q0,q1,s=BS):
     """nobody touches it. It trembles, then it rolls, all alone"""
     def f(T,sh_,u,q,t):
-        k=ramp(q0,q1)(q); d=math.dist(a[:2],b[:2])*k; r=math.atan2(b[1]-a[1],b[0]-a[0]); z=a[2]+(b[2]-a[2])*(ramp(.35,.55)(k) if abs(a[2]-b[2])>.1 else k); tr=.03*S(t*23)*(q0*.45<q<q0); T.P.t.put('ballx',T_(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,z)@RZ(r)@RY(d/.66+tr*2)@RZ(.35),s)
+        k=ramp(q0,q1)(q); d=math.dist(a[:2],b[:2])*k; r=math.atan2(b[1]-a[1],b[0]-a[0]); z=a[2]+(b[2]-a[2])*(ramp(.35,.55)(k) if abs(a[2]-b[2])>.1 else k); tr=.03*S(t*23)*(q0*.45<q<q0); T.P.t.put('ballx',T_(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,z)@RZ(r)@RY(d/BZ+tr*2)@RZ(.35),s)
     return f
+
+# ---- the sketches without words
+def TREEUP(at,s=1.35):
+    """he put the tree back. The other way up"""
+    return lambda T,sh_,u,q,t:T.P.t.put('thtree',T_(at[0],at[1],9.2*s+.25*S(t*1.7)*0)@RZ(PI)@RX_(PI)@T_(0,0,0),s)
+BUILD['sneakb']=lambda:[(sweep(np.array([(-.62,0,.10),(-.1,0,.16),(.35,0,.12),(.72,0,.06)]),[.24,.27,.27,.20],[.20,.24,.19,.13],20,side=(0,1,0)),'mvb',None,.8),bb((.05,0,-.10),(1.55,.56,.16),'white',.07,.6),(sweep(np.array([(-.45,0,.25),(-.42,0,.52)]),[.24,.25],m=20,side=(0,1,0),cap=(.05,.05)),'mvb',None,.6)]+[tb([(.0+.14*i,-.16,.36-.03*i),(.05+.14*i,0,.41-.03*i),(.0+.14*i,.16,.36-.03*i)],.03,'white',.2,6) for i in range(4)]
+def SPRAY(c,q0,q1,n=70,seed=4):
+    """water and soap in all directions"""
+    R=random.Random(seed); D=[(R.uniform(0,TAU),R.uniform(-.3,1.1),R.random(),R.uniform(.5,1.3)) for _ in range(n)]
+    def f(T,sh_,u,q,t):
+        if not q0<q<q1+.12: return
+        for i,(a,e,p,v) in enumerate(D):
+            k=(t*2.6*v+p)%1; r=11*k*v; T.fx.append((3. if 0 else 0.,(c[0]+r*C(a)*C(e),c[1]+r*S(a)*C(e)*.8,c[2]+r*S(e)-6*k*k),.16+.22*v,(.82,.94,1.,.85*(1-k)),i*1.7,0.))
+    return f
+def DRIP(L):
+    def f(T,sh_,u,q,t):
+        for i in range(16): x,y=L[i%len(L)]; k=(t*1.5+i*.37)%1; fx.puff(T,(x+.9*S(i*4.1),y-.3,6.4*(1-k*k)),.10,'#CDEBFA',.9,i)
+    return f
+def FOAMHAT(who):
+    def f(T,sh_,u,q,t): H_=darkkit.headm(T.C[who]); T.P.t.put('foamh',H_@T_(0,0,.72),.9)
+    return f
+BUILD['foamh']=lambda:[bl((.34*C(a)*q,.34*S(a)*q,.10+.20*(1-q)+.05*S(a*3)),(.30,.30,.26),'brs3',.5,12,18) for a,q in [(i*2.4,math.sqrt(i/9)*1.5) for i in range(10)]]
+BUILD['wheelx']=lambda:dinokit.ring3 and [ring3((0,0,0),.95,.10,'y',40,'blk2',.8,10)]+[tb([(.86*C(a),0,.86*S(a)),(.3*C(a),.08,.3*S(a)),(0,.12,0)],.07,'chrome',.4,8) for a in(-PI/2,PI/6,5*PI/6)]+[bl((0,.10,0),(.24,.10,.24),'blk2',.5,12,20)]
+def WHEELH(who):
+    """all that is left of the truck"""
+    def f(T,sh_,u,q,t): a,b=T.C[who].grip(0).translation,T.C[who].grip(1).translation; m=(a+b)/2; M=BM(T,who); T.P.t.put('wheelx',T_(m.x,m.y,m.z)@M.to_3x3().to_4x4()@RX_(-.5)@RY(.25*S(t*2.2)),.78)
+    return f
+from extras import man as _man
+_man('icem','#F4F6F8','shirt','#E98AA8','cap','#F4F6F8',sc=1.21,w=.98,collar='shirt',shirt='#F4F6F8',tache='handle',cols=dict(strap='#E8607A',bill='#E8607A'),apron=dict(col='#F6A8C0',drop=1.1)); animals_pe=dinokit.PEOPLE; animals_pe['icem'].update({'tachec':'#4A3226'}); _ic={'icem':animals_pe['icem']}; dinokit.close_fit(_ic); animals_pe.update(_ic)
+def LEASHT(x0,x1,y=-14.4):
+    """TANK has the lead in his teeth"""
+    return leash_(lambda q,t:(x0+(x1-x0)*q+1.5,y-.1,1.75),lambda q,t:(x0+(x1-x0)*q-6.3,-14.6,10.0),.10)
+def SACKH(who):
+    def f(T,sh_,u,q,t): g=T.C[who].grip(1).translation; M=BM(T,who); o=M.to_3x3()@Vector((.1,1.0,-.9)); T.P.t.put('sackx',T_(g.x+o.x,g.y+o.y,g.z-2.6+.06*S(t*7)),1.)
+    return f
+new('sckc','#B08A5A','canvas'); BUILD['sackx']=lambda:[(sweep(np.array([(0,0,.1),(0,0,.7),(.05,0,1.5),(.05,0,2.1),(0,0,2.45)]),[.85,1.10,.95,.42,.20],m=26),'sckc',None,1.),(sweep(np.array([(0,0,2.4),(.06,0,2.75),(.02,0,2.95)]),[.18,.36,.30],m=18,cap=(.05,.05)),'sckc',None,.6),ring3((0,0,2.42),.22,.05,'z',20,'dwd2',.3)]
+def bushw(h,g,P,inf):
+    """disguise: a tree. He thinks of nothing else"""
+    R=random.Random(6)
+    for c,r_ in(((-.05,0,1.05),.62),((.20,.45,.95),.45),((.10,-.48,.98),.46),((-.42,.10,.90),.44)):
+        h.b(c,(r_,r_,r_*.85),('lfa','lfb')[R.random()<.5],.7,None,16,24)
+        for i in range(12): a,z=R.uniform(0,TAU),R.uniform(-.2,1.); q=math.sqrt(1-min(1,z*z)); p=(c[0]+r_*q*C(a),c[1]+r_*q*S(a),c[2]+r_*.85*z); h.b(p,(.13,.09,.05),('lfb','lfc')[i%2],.25,Rm(a,z),7,10)
+    BP,rr=inf['BP'],inf['r']
+    for q in(-1,1):
+        p=BP[45]; a=np.array([p[0]+.35,q*.95,p[2]-.55]); b=a+np.array([.35,q*.55,1.5]); g.append(tb([a+[-.05,0,-.5],a,(a+b)/2+[.1,0,0],b],[.10,.09,.07,.03],'brk1',.6,8)); [g.append(bl(b+np.array([.3*S(i*2.1),.3*C(i*2.1),.25*((i%3)-1)]),(.34,.34,.28),('lfa','lfb')[i%2],.6,12,18)) for i in range(5)]
+from animals import Rm

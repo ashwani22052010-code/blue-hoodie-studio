@@ -165,7 +165,7 @@ def clock_(at,h=16,m=50,s=0,k=1.15,face=0.,tick=1):
     return f
 def _clabel():
     im=PImg.new('RGB',(2048,700),(206,52,46)); d=ImageDraw.Draw(im); d.rectangle((0,0,2048,70),fill=(246,200,70)); d.rectangle((0,630,2048,700),fill=(246,200,70)); f=F_(250); g=F_(96)
-    for x in(512,1536): d.text((x-d.textlength('DOG FOOD',font=f)/2*.80,140),'DOG FOOD',font=F_(200),fill=(255,246,220)); d.text((x-d.textlength('for 1 normal dog',font=g)/2,430),'for 1 normal dog',font=g,fill=(255,224,130)); 
+    for x in(512,1536): [d.text((x-d.textlength(w,font=F_(215))/2,y),w,font=F_(215),fill=(255,246,220)) for w,y in(('DOG',52),('FOOD',248))]; d.text((x-d.textlength('for 1 normal dog',font=F_(66))/2,512),'for 1 normal dog',font=F_(66),fill=(255,224,130)); 
     return im
 TEX['clab']=lambda:_pil(_clabel()); COL['clab']='#FFFFFF'
 def canx(open_=False):
@@ -394,7 +394,7 @@ man('mailm','#6FA3DC','shirt','#2C3C66','cap','#2F62B0',sc=1.22,w=.90,collar='sh
 man('burg','#2E3038','sweater','#26272E','beanie','#1E2028',sc=1.20,w=1.0,tache=None,scarf='#4A4C58'); PEOPLE['burg']['glove']='#1E2028'
 man('judge','#8E3A5A','sweatervest','#3A3A4A','side',GRY,sc=1.24,w=1.0,tache='walrus',collar='shirt',shirt='#F4F2EC',slc='#F4F2EC'); man('teaman','#C8783A','sweatervest','#4A4E5A','dad','#8A8890',sc=1.18,w=.96,tache='walrus',collar='shirt',shirt='#F2EFE6',slc='#F2EFE6',glass='round'); man('docx','#F4F6F8','shirt','#5A7A8A','curly',BRN,sc=1.20,collar='shirt',shirt='#CFE6EA'); man('flatn','#4F8F6A','sweatervest','#5A4E46','dad',GRY,sc=1.22,w=1.04,tache='handle',collar='shirt',shirt='#F2EFE6',slc='#F2EFE6')
 PEOPLE['fatherg']=dict(PEOPLE['father'],glass='round'); PEOPLE['boyp']=dict(PEOPLE['boy'],feet='flat',shoe='#F4F5FA',sole='#D5D9E6',lace='#F4F5FA')
-for i in range(6): man('tour%d'%i,('#F2B23C','#E2506A','#4FA06A','#3F8FC8','#F08A3C','#8E5AA8')[i],'tee','#D8C8A4',(None,'cap','short','dad','curly','beanie')[i] or 'short',(BLK,'#E2506A',BRN,GRY,DBR,'#8E5AA8')[i],sc=1.14+.03*(i%4),w=(.9,1.06,.94,1.0,.88,.96)[i],tache=(None,'walrus',None,'handle',None,None)[i],glass=('shades' if 0 else None,None,'round',None,None,'round')[i])
+for i in range(6): man('tour%d'%i,('#F2B23C','#E2506A','#4FA06A','#3F8FC8','#F08A3C','#8E5AA8')[i],'tee','#D8C8A4',(None,'cap','short','dad','curly','beanie')[i] or 'short',(BLK,'#E2506A',BRN,GRY,DBR,'#8E5AA8')[i],sc=1.14+.03*(i%4),w=(.9,1.06,.94,1.0,.88,.96)[i],tache=(None,'walrus',None,'handle',None,None)[i],glass=(None,None,'round',None,None,'round')[i],cols=dict(strap='#F4F2EC',bill='#B8344E'))
 from people import close_fit
 _n={k:PEOPLE[k] for k in set(PEOPLE)-_before}; close_fit(_n); PEOPLE.update(_n)
 for k in _n:
