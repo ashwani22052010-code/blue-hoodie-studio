@@ -9,12 +9,15 @@ CM=lambda p0,t0,l=30:KA(p0,p0,t0,None,l)
 from mats import *
 from rex import *
 from dinokit import *
+import dinoland,cine
+cine.INSIDE.update(licence=(-16.3,16.3,-12.3,9.3,.7,13.4),musea=(-35,35,-19,21,.7,35))
+lic,mus,front,ring_=[sh(n) for n in('licence','musea','musfront','ring')]
 A=lambda *a,**k:B(None,('',town(*a,alone=1,**k)),d=1.)
-A(CM((5,-13,6.4),(0,-1.,3.0),34),{},livefx=[put('doghouse',(-1.5,-1.4),0,(0,0,-50)),put('bowlx',(2.6,-5.)),put('ballx',(4.6,-4.6),.42)])
-B(None,('',sh('gallery')(CM((1,-14.4,7.4),(0,2,6.2),22),{},livefx=[put('mbase',(0,1)),put('mother',(0,1),.48)],alone=1)),d=1.)
-A(CM((6.,-7,6.),(5.6,-1.4,4.2),40),{},livefx=[put('mbase',(-1.2,0),-6),put('mother',(-1.2,0),-6.)])
-A(CM((0,-7,3.4),(0,-2.,.9),40),{},livefx=[put('stampx',(-1.6,-2.6),.9,(0,0,20)),put('padx',(-.0,-2.)),put('bellx',(1.8,-2.6)),put('toothx',(2.9,-.9),.2,(0,0,30)),put('eggx',(-3.3,-1.)),put('eggc',(-5.6,-1.4))])
-A(CM((4.6,-8.5,5.4),(1.8,-2.4,4.7),44),{},livefx=[rex_('rex',(-.6,-1.4),-.75,s=1.,key='rexh',jaw=.25,tong=1,f='happy')])
-A(CM((8,-13,5.4),(0,-1.4,2.6),30),{},livefx=[rex_('rex',(1.2,-1.4),-.8,s=1.,pose='sit',f='happy',tong=1),lambda T,s,u,q,t:moving.put(T,'car5',-6.5,3.4,-.25,0,0.,0,1.)])
-A(CM((2.4,-19,6.4),(.2,-1.2,3.1),30),{},livefx=[put('doghouse',(-6.2,-.6),0,(0,0,-62)),put("bowlx",(-2.2,-4.0)),put("ballx",(5.0,-4.0),.42),rex_('rex',(1.6,-1.2),-.95,s=1.12,pose='sit',f='happy',tong=1,key='rexA'),rex_('rex',(7.6,-2.2),-2.2,s=.62,age=0,f='happy',key='rexB')])
+S1=lambda pl,cam,d=1.,**k:B(None,('',pl(cam,{},alone=1,**k)),d=d)
+S1(lic,CM((-1.5,-12.1,7.4),(1.0,6,6.4),21))
+S1(lic,CM((-12,-9.,8.),(9,2,5.6),26))
+S1(mus,CM((6,-18.6,8.),(-2,6,13.),17),mood='night')
+S1(mus,CM((22,-12,5.),(6,4,15.),24),mood='night')
+S1(front,CM((0,-30,8.),(0,12,14.),22),mood='night')
+S1(ring_,CM((-20,-22,11.),(3,12,5.),24))
 START=0; END=T[0]; KEY=set(); HITS=[]
