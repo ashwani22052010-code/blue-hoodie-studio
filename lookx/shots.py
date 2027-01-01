@@ -15,13 +15,9 @@ lic,mus,front,ring_=[sh(n) for n in('licence','musea','musfront','ring')]
 A=lambda *a,**k:B(None,('',town(*a,alone=1,**k)),d=1.)
 S1=lambda pl,cam,d=1.,**k:B(None,('',pl(cam,{},alone=1,**k)),d=d)
 # ---- pictures
-def MARKS(T,s,u,q,t):
-    for x in range(-20,24,4):
-        for y in range(-20,12,4): T.P.t.put('ballx',M_((x,y,.5),(0,0,0)),1.2 if x%20==0 or y%20==0 else .6)
-S1(elm,CM((0,-30,26.),(0,0,2.),24),mood='day',livefx=[MARKS])
-S1(elm,CM((0,-24,6.),(0,6,7.),24),mood='day',livefx=[put('doghouse',(6,2),0,(0,0,-70)),rex_('rex',(-6,2),-.6,s=2.6,key='r1')])
-S1(home,CM((0,-14,10.),(0,2,5.),18),livefx=[MARKS])
-S1(town,CM((0,-20,16.),(0,4,2.),22),livefx=[MARKS])
-S1(sh('cape'),CM((0,-34,16.),(0,0,2.),22),livefx=[MARKS])
-S1(sh('den','star'),CM((-7,-11.5,8.),(3,2,4.),20),livefx=[MARKS])
+# the picture for YouTube (dino/thumb.py)
+from cine import P
+A2=lambda **k:dict(k,_arms=1)
+S1(elm,CM((0,-24.6,6.4),(.3,0,8.4),27),mood='day',livefx=[rex_('rex',(7.6,5.4),-H2-.34,s=4.0,pose='lie',look=(-7.5,-24,8.4),f='happy',tong=.62,jaw=.42,wear=[earsw],key='rt1',wagbig=1)])
+SHOTS[-1]['cast']=dict(boy=P((-5.3,-12.8),.22,'nervous_laugh',look='cam',noblob=1,p=A2(aR=(1.65,-.9,6.2),kR='open',aL=(-1.5,-.9,6.2),kL='open')))
 START=0; END=T[0]; KEY=set(); HITS=[]

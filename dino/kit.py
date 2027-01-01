@@ -95,6 +95,7 @@ def flashes_(L,per=.16,seed=1):
 TK=lambda at,r=0.,**k:dog_('tank',at,r,**k)
 def shake_(T,a,t): return a*S(t*61),a*S(t*53+1)
 TAPEM=dinokit.tapem_('bone')
+MK={}; mk=lambda n:MK.__setitem__(n,len(SHOTS))      # names for the silent scenes (sound.py)
 NTE=dict(clock=(23,0),alone=1)
 from things import COL,BUILD,rod,blob,box,sweep
 
