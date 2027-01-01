@@ -7,6 +7,11 @@ from toon import _s
 import toon
 R=math.radians; I3=np.eye(3)
 def T_(name,col,sh=.55,thr=.0,img=None,rim=.5): h=lin(col); return toon.toon('th_'+name,h,mul(h,(sh*.88,sh*.92,sh*1.08)),thr,.05,img=img,rim=rim,rimc=tuple(min(1,x*1.5+.1) for x in h))
+# materials (tiles.py): key -> (tile, size of a tile, relief, gloss 0..1, strength of the shine, wear of the edges, 1 = grain upwards)
+MATS={}
+def mats(s,**k):
+    """mats('wood',wood=(3.,.05,.3,.15,.5),…) or mats('steel',*keys): gives colours their material"""
+    for a,v in k.items(): MATS[a]=(s,*v)
 COL=dict(wood='#C98B4E',wood2='#9A5F2E',steel='#A9ACB5',iron='#55565E',black='#26262C',white='#F4F4F7',cream='#F1E7CF',red='#D9383A',teal='#128A8A',teal2='#4FA9A6',orange='#C9773A',lav='#B19CD9',lav2='#8E77BC',pie='#E0A458',crust='#C98238',soup='#D8803C',egg='#F0C060',glass='#BFE3F2',blue='#6FB4DC',paper='#E9E9EC',book='#8A4B22',pages='#F6EFDC',tan='#D9BD94',pink='#F0A9A9',brown='#A9713F',brown2='#E0B98C',green='#5FA557',green2='#3F9C92',chair='#C27A46',chair2='#A5602F',purple='#8D70A3',grip='#3A3A42',tomato='#D9482E',kraft='#CDA36C',lens='#2B2B31',gold='#E0B24A',grey='#8C8E97',cane='#8C532B',yellow='#F6CF5A')
 rod=lambda P,r,k,ol=.8,m=10,side=(1,0,0): (sweep(spl(P,max(4,len(P)*5)) if len(P)>2 else np.linspace(P[0],P[1],4),r,m=m,side=side),k,None,ol)
 box=lambda s,c,k,M=I3,b=.08,ex=6.,ol=1.: (_box(s,M,np.array(c,float),b,ex),k,None,ol)
@@ -288,7 +293,7 @@ class Things:
     """builds a thing the first time it is asked for"""
     def __init__(t): t.at={}; t.o={}; t.mk={}; t.i={}
     def mat(t,k):
-        if k not in t.mk: im=put_image(image('thx_'+k,8,8),TEX[k]()) if k in TEX else None; t.mk[k]=T_(k,COL[k],img=im)
+        if k not in t.mk: im=put_image(image('thx_'+k,8,8),TEX[k]()) if k in TEX else None; t.mk[k]=T_(k,COL[k],img=im); k in MATS and toon.PAR['th_'+k].__setitem__('map',MATS[k] if len(MATS[k])==7 else (*MATS[k],*(.6,.5,.25,.5,0)[len(MATS[k])-2:]))
         return t.mk[k]
     def get(t,name,copy=0):
         key=(name,copy)

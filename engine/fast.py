@@ -10,8 +10,8 @@ from mathutils import Matrix,Vector,Euler
 from scipy.ndimage import minimum_filter,gaussian_filter
 SRGB8=0x8C43
 VS='''#version 330
-uniform mat4 VP,M;uniform mat3 NM;in vec3 p;in vec3 n;in vec2 uv;out vec3 W,N,O;out vec2 U;
-void main(){vec4 w=M*vec4(p,1);W=w.xyz;N=NM*n;O=p;U=uv;gl_Position=VP*w;}'''
+uniform mat4 VP,M;uniform mat3 NM;in vec3 p;in vec3 n;in vec2 uv;out vec3 W,N,O,B;out vec2 U;
+void main(){vec4 w=M*vec4(p,1);W=w.xyz;N=NM*n;O=p;U=uv;B=n;gl_Position=VP*w;}'''
 LIN='vec3 lin(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}\n'
 SUNF='''uniform sampler2D SW,SP;uniform mat4 LW,LP;uniform float sun;
 float pcf(sampler2D m,vec3 q,float r,float b){if(any(lessThan(q.xy,vec2(.002)))||any(greaterThan(q.xy,vec2(.998)))||q.z>.999)return 1.;float s=0.;vec2 px=r/vec2(textureSize(m,0));
@@ -21,12 +21,31 @@ for(int i=0;i<32;i++){float a=float(i)*2.39996,r=sqrt((float(i)+.5)/32.);s+=step
 vec3 inl(mat4 L,vec3 w){vec4 q=L*vec4(w,1);return q.xyz*.5+.5;}
 '''
 FS_='''#version 330
-in vec3 W,N,O;in vec2 U;out vec4 o;uniform vec3 base,shade,hi,tint,L,cam;uniform vec2 ts;uniform float streak,skin,neg,clean;uniform sampler2D tex;uniform vec3 sunv;const float FS=1.35;
+in vec3 W,N,O,B;in vec2 U;out vec4 o;uniform vec3 base,shade,hi,tint,L,cam;uniform sampler2D mt;uniform vec4 mp;uniform vec3 mq;uniform vec2 ts;uniform float streak,skin,neg,clean;uniform sampler2D tex;uniform vec3 sunv;const float FS=1.35;
 '''+LIN+SUNF+'''uniform vec3 dim;
+#ifdef MAP
+vec4 tile(vec3 b){b=abs(b);b=pow(b/max(max(b.x,b.y),b.z),vec3(8));b/=b.x+b.y+b.z;vec3 P=O*mp.x;vec2 a=P.yz,c=P.xz,d=P.xy;if(mq.z>.5){a=a.yx;c=c.yx;d=d.yx;}
+return texture(mt,a)*b.x+texture(mt,c+.37)*b.y+texture(mt,d+.71)*b.z;}
+#endif
 void main(){vec3 n=normalize(N);if(gl_FrontFacing==(neg>.5))n=-n;vec3 v=normalize(cam-W);
+#ifdef MAP
+vec4 mm=tile(normalize(B));vec3 n0=n;
+if(clean<.5){vec3 px=dFdx(W),py=dFdy(W),r1=cross(py,n),r2=cross(n,px);float h=mm.a*mp.y,det=dot(px,r1);vec3 g=sign(det)*(dFdx(h)*r1+dFdy(h)*r2);n=normalize(abs(det)*n-clamp(g,-abs(det)*.9,abs(det)*.9));}
+float cu=length(fwidth(n0))/max(length(fwidth(W)),1e-5);
+#endif
 // the light people are drawn with: from the side of the lamp, but always a little from the camera, so that every face is bright and the shadow is a clean crescent
 vec3 sd=L-v*dot(L,v);sd=normalize(sd+v*1e-3);vec3 K=normalize(v*.80+sd*.62);float d=dot(n,K),aa=max(fwidth(d)*1.2,.006);
 vec3 c;
+
+#ifdef MAP
+vec3 bm=base*2.*pow(mm.rgb,vec3(1.35))*1.27;      // half grey leaves the colour as it is
+if(clean>.5)c=bm;
+else{float q=smoothstep(-.10,.80,d);float up=n.z*.5+.5;c=bm*mix(vec3(.40,.38,.50),vec3(1.06,1.04,1.0),q);c*=mix(vec3(.84,.80,.82),vec3(1.06,1.07,1.10),up);
+c*=mix(.70,1.04,smoothstep(.10,.60,mm.a));                                                   // dirt in the hollows
+float ed=smoothstep(2.2,9.,cu)*mq.y*smoothstep(.25,.75,mm.a+.15);c=mix(c,min(c*1.45+.05,vec3(1)),ed*.75*q);      // worn, lit edges
+vec3 H=normalize(K+v);float e=mix(10.,140.,mp.z);float sp=pow(max(dot(n,H),0.),e)*mp.w*(.35+.65*smoothstep(.3,.7,mm.a));c+=sp*mix(vec3(1),base*1.6,step(.75,mp.w)*.5);
+float fr=pow(1.-max(dot(n,v),0.),4.);c+=fr*mp.w*.22*mix(vec3(.55,.50,.46),vec3(.75,.86,1.),up);}
+#else
 if(clean>.5)c=base;      // the pure colour of the cloth, the skin, the fur: no shadow, no band of light
 else if(skin>.5){float ws=max(aa,ts.y-.05),m0=ts.y>.3?.40:.10;c=mix(shade,base,smoothstep(m0-ws,m0+ws*(ts.y>.3?.95:1.15),d));      // a hand from close: soft, as if painted
 c=mix(c,c*vec3(.93,.80,.95),smoothstep(.15,-.95,dot(n,normalize(sd+vec3(0,0,.6))))*.55*step(.10,d));}
@@ -35,6 +54,7 @@ else{float q=smoothstep(.30-aa-ts.y*.25,.30+aa+ts.y*.25,d);c=mix(shade,base,q);c
 vec3 S=normalize(v*.86+sd*.50);float b=dot(n,S);float w=smoothstep(.945-aa,.945+aa,b);c=mix(c,hi,w*streak*q);
 #endif
 }
+#endif
 #ifdef TEX
 vec4 t;
 #ifdef FACE
@@ -118,8 +138,8 @@ class Fast:
         if dof: R.df.use(); R.gt.use(0); R.it.use(1); p=R.nr; p['t'],p['a'],p['r']=0,1,lines.WIDE*R.h*1.3; R.nv.render(moderngl.TRIANGLES,vertices=3)
         ik=np.array(toon.INK[:3]); R.out.use(); R.it.use(0); R.ip['t']=0; R.ip['ink']=tuple(np.where(ik<=.0031308,ik*12.92,1.055*np.maximum(ik,1e-6)**(1/2.4)-.055)); c.enable(moderngl.BLEND); c.blend_func=(moderngl.SRC_ALPHA,moderngl.ONE_MINUS_SRC_ALPHA); R.iv.render(moderngl.TRIANGLES,vertices=3); c.disable(moderngl.BLEND)
     def prog(R,p):
-        k=(p['rim']>0,p['img'] is not None,p['face'])
-        if k not in R.pg: d=''.join(f'#define {n}\n' for n,on in zip(('RIM','TEX','FACE'),k) if on); R.pg[k]=R.c.program(vertex_shader=VS,fragment_shader=FS_.replace('#version 330\n','#version 330\n'+d))
+        k=(p['rim']>0,p['img'] is not None,p['face'],p.get('map') is not None)
+        if k not in R.pg: d=''.join(f'#define {n}\n' for n,on in zip(('RIM','TEX','FACE','MAP'),k) if on); R.pg[k]=R.c.program(vertex_shader=VS,fragment_shader=FS_.replace('#version 330\n','#version 330\n'+d))
         return R.pg[k]
     def pic(R,key):
         a,v=toon.RAW[key]; o=R.tx.get(key)
@@ -132,6 +152,11 @@ class Fast:
             for l in range(1,L+1): h2,w2=a.shape[0]//2*2,a.shape[1]//2*2; b=a[:h2,:w2].astype('u2'); b=b[::2]+b[1::2]; a=((b[:,::2]+b[:,1::2]+2)>>2).astype('u1'); t.write(a.tobytes(),level=l)
             o=R.tx[key]=(t,v)
         return o[0]
+    def tile(R,k):
+        """a material (tiles.py) as a texture that repeats"""
+        if ('tile',k) not in R.tx:
+            import tiles; key='tile_'+k; toon.RAW[key]=(tiles.get(k),1); t=R.pic(key); t.repeat_x=t.repeat_y=True; R.tx[('tile',k)]=t
+        return R.tx[('tile',k)]
     def mesh(R,o):
         """vertices once, pictures' coordinates split only where they differ, triangles sorted by paint"""
         m=o.data; g=R.me.get(m.name)
@@ -307,9 +332,10 @@ class Fast:
                     else:
                         q=toon.PAR[name]; p=R.prog(q)
                         if 'VPset' not in p.extra if p.extra else True: R.view(p,vp,cam); R.lit(p); p.extra={'VPset':1}
-                        p['base'],p['shade'],p['tint'],p['L'],p['skin']=q['base'],q['shade'],toon.NOWL[1],toon.NOWL[0],float(q['skin']); 'ts' in p and p.__setitem__('ts',(q['thr'],q['soft'])); p['neg']=float(neg); 'clean' in p and p.__setitem__('clean',float(al))
-                        if q['rim']>0: p['streak'],p['hi']=q['rim'],q['rimc']
+                        [p.__setitem__(k_,v_) for k_,v_ in (('base',q['base']),('shade',q['shade']),('tint',toon.NOWL[1]),('L',toon.NOWL[0]),('skin',float(q['skin']))) if k_ in p]; 'ts' in p and p.__setitem__('ts',(q['thr'],q['soft'])); p['neg']=float(neg); 'clean' in p and p.__setitem__('clean',float(al))
+                        if q['rim']>0: [p.__setitem__(k_,v_) for k_,v_ in (('streak',q['rim']),('hi',q['rimc'])) if k_ in p]
                         if q['img']: R.pic(q['img']).use(0); p['tex']=0
+                        if q.get('map'): R.tile(q['map'][0]).use(6); p['mt']=6; p['mp']=(1/q['map'][1],q['map'][2],q['map'][3],q['map'][4]); 'mq' in p and p.__setitem__('mq',(0.,q['map'][5],q['map'][6]))
                         p['NM'].write(nm)
                     p['M'].write(m); R.va(g,p).render(vertices=k,first=a)
             c.disable(moderngl.CULL_FACE); c.front_face='ccw'
