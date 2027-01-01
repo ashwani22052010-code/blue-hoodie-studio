@@ -294,7 +294,7 @@ def cagetr():
     for x in(-11.4,-8.6,10.6):
         for q in(-1,1): g+=move(tyre2(1.42,.95),None,(x,q*3.75,1.42)); g+=[(sweep(np.array([(x+1.7*C(a),q*3.9,1.42+1.7*S(a)) for a in np.linspace(.15,PI-.15,11)]),.09,.62,8,side=(0,1,0)),'iron2',None,.5)] if x<0 else []
     return g
-def cagedr(): return [bb((0,y,7.5),(.30,.30,15.),'cgb',.08,.8) for y in np.linspace(-4.3,4.3,7)]+[bb((0,0,z),(.36,9.0,.5),'cgb',.06,.9) for z in(.3,4.4,14.7)]+[bb((-.24,1.6,4.3),(.35,1.3,1.5),'gldm',.1,.9),ring3((-.24,1.6,5.3),.45,.12,'x',20,'steel',.5),bl((-.44,1.6,4.2),(.05,.14,.14),'blk2',.1)]
+def cagedr(): return [bb((0,y,7.5),(.30,.30,15.),'cgb',.08,.8) for y in np.linspace(-4.3,4.3,6)]+[bb((0,0,z),(.36,9.0,.5),'cgb',.06,.9) for z in(.3,4.4,14.7)]+[bb((-.24,1.6,4.3),(.35,1.3,1.5),'gldm',.1,.9),ring3((-.24,1.6,5.3),.45,.12,'x',20,'steel',.5),bl((-.44,1.6,4.2),(.05,.14,.14),'blk2',.1)]
 def _sgn(t,w,h,bg,fg,s=.7):
     im=PImg.new('RGB',(w,h),bg); d=ImageDraw.Draw(im); f=F_(int(h*s)); 
     while d.textlength(t,font=f)>w*.92: f=F_(f.size-4)

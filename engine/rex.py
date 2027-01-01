@@ -74,6 +74,14 @@ def foot(g,T,q,pit=0.,sp=1.,k=1.):
         c=B_+np.array([0,0,-.01]); g.append((sweep(np.array([c+d*.02,c+d*.17*k+np.array([0,0,.03*k]),c+d*.33*k-np.array([0,0,.085*k])]),np.array([.082,.062,.008])*k,m=10,side=(0,1,0)),'rxc',None,.5))
     b=T+np.array([-.26,-q*.10,.16])*k; g.append((sweep(np.array([b,b+np.array([-.14,-q*.02,-.06])*k,b+np.array([-.22,-q*.02,-.15])*k]),np.array([.07,.05,.008])*k,m=8),'rxc',None,.4))
 INF={}
+def reye(h,c,r,q,A,psi):
+    """his eye sits at the side of the head: the iris stands between straight ahead and the camera (psi: where the camera is, seen from the head), so that it is never empty"""
+    dx,ry,rz=r; x,y,z=c; gy,gz=A['gy'],A['gz']; l=min(1.,max(.02,A['lid'])); ps=max(0.,min(1.9,(psi-A['yaw'])*q)); f=q*(.55*.60+.50*ps)+gy*.38; f=max(-.5,min(1.45,f*q))*q; u=np.array([C(f)*dx,S(f)*ry]); zz=gz*rz*.30
+    h.b(c,r,'scl',.6); h.b((x+u[0]*.42,y+u[1]*.42,z+zz),(dx*.69,ry*.69,rz*.74),'iri',.05,None,16,26); e=.80-2.02*l
+    for k,(a,o,s) in enumerate(((.20,.32,.21),(-.30,-.26,.11))):
+        b=f+a*(1 if ps>.5 else -1)*q*.9; vis=gz*.30+o<e; v=1.07 if vis else .5; h.b((x+C(b)*dx*v,y+S(b)*ry*v,z+zz+o*rz),(dx*s*1.1,ry*s,rz*s),'scl',0.,None,8,12)
+    if l>=.27: h.b((x+dx*.10,y,z+rz*(1.02-.98*l)),(dx*1.22,ry*1.16,rz*(.16+1.04*l)),'rxs',.55)
+    if l>.8: cx=x+dx*1.34; h.w([(cx-dx*.35,y-ry*.95,z+rz*.02),(cx,y-ry*.45,z-rz*.30),(cx+dx*.03,y,z-rz*.40),(cx,y+ry*.45,z-rz*.30),(cx-dx*.35,y+ry*.95,z+rz*.02)],.022,'nos',.0,m=6); h.w([(x+dx*.9,y+q*ry*.9,z-rz*.06),(x+dx*.1,y+q*ry*1.20,z-rz*.16),(x-dx*.8,y+q*ry*1.0,z-rz*.02)],.022,'nos',.0,m=6)
 def rexg(P,pose='stand',ph=0.,A=None):
     A={**dict(jaw=0,yaw=0,pit=0,tilt=0,lid=.05,gy=0,gz=0,brow=0,slope=0,wag=0,br=0,flap=0,bob=0),**(A or {})}; ag=P.get('age',1.); mx=lambda a,b:a+(b-a)*ag; g=[]; w=ph*TAU; br=.022*A['br']; fat=mx(1.16,1.); lg=mx(.60,1.); tl=mx(.50,1.); nk=mx(.55,1.); hs=mx(1.42,1.16)
     mv=pose in('walk','run'); z0=2.72*lg+.06; bob=(.07*abs(C(w)) if pose=='walk' else .30*max(0,S(2*w+.6)) if pose=='run' else .02*A['br']); lean=.12 if pose=='run' else 0.
@@ -151,7 +159,7 @@ def rexg(P,pose='stand',ph=0.,A=None):
     for q in(-1,1):
         h.b((X(1.34)+.285*mz**.5,q*.175,.225),(.085,.095,.075),'rxs2',.5); h.b((X(1.34)+.345*mz**.5,q*.185,.235),(.045,.052,.038),'rxn',0.,None,8,12)
         for i in range(3): h.b((X(.74+.17*i),q*(.19+.02*i),tp(.74+.17*i)-.025),(.060,.055,.040),'rxd',.25,None,8,12)
-        ez=mx(.44,.46); er=mx(1.20,1.); h.eye(.36,q*mx(.395,.40),ez,(.20*er,.245*er,.315*er),A,'rxs'); A['lid']<.27 and h.g.pop(-2)
+        ez=mx(.44,.46); er=mx(1.20,1.); reye(h,(.36,q*mx(.395,.40),ez),(.20*er,.245*er,.315*er),q,A,P.get('psi',0.))
         s_=A['slope']; zb=ez+.345*er+.08*A['brow']; h.w([(.06,q*.56,zb-.13+.10*s_),(.30,q*.47,zb+.02+.02*s_),(.56,q*.27,zb-.03-.16*min(s_,0)*-1+.10*max(s_,0))],[.07,.095,.045],'rxd',.55,[.05,.070,.035],12)
         h.b((.62,q*wd_(.62)*.97,-.02),(.10,.04,.065),'drk',0.)
         h.b((-.30,q*.565,.06),(.06,.03,.10),'rxe',.2,None,10,14); h.b((-.30,q*.585,.06),(.03,.02,.055),'rxn',0.,None,8,12)      # the ear of a lizard: a small hole
@@ -169,7 +177,15 @@ def jaws(key):
     return INF.get(key)
 def rex_(who='rex',at=(0,0),r=0.,age=1.,key=None,col=1,tong=0.,bite=(),wear=(),wagbig=0,roll=0.,**kw):
     k=key or f'rex_{int(age*10)}'; D_=PAL[k]=dict(PAL['rex'],age=age,col=col,wear=tuple(wear),tong=0.,key_=k,wagbig=wagbig); f=(_mk if age>.5 else _mp)(k,at,r,**kw)
+    def psi_(q,t):
+        import toon
+        cam=toon.CAM[0]
+        if cam is None: return 0.
+        p=at(q) if callable(at) else at; rr=r(q) if callable(r) else r; to=kw.get('to')
+        if to: a=p; p=(p[0]+(to[0]-p[0])*q,p[1]+(to[1]-p[1])*q); rr=math.atan2(to[1]-a[1],to[0]-a[0]) if rr in(0.,0,None) else rr
+        k_=kw.get('s',1.)*2.; x,y=p[0]+k_*C(rr or 0.),p[1]+k_*S(rr or 0.); return ((math.atan2(float(cam[1])-y,float(cam[0])-x)-(rr or 0.)+PI)%(2*PI))-PI
     def g(T,sh,u,q,t):
+        D_['psi']=psi_(q,t)
         D_['tong']=tong(q) if callable(tong) else tong; D_['roll']=roll(q) if callable(roll) else roll; f(T,sh,u,q,t)
         if k in T.P.t.at and bite:
             M,s=T.P.t.at[k]; h,m,j=INF[k]

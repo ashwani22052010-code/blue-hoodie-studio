@@ -15,9 +15,8 @@ lic,mus,front,ring_=[sh(n) for n in('licence','musea','musfront','ring')]
 A=lambda *a,**k:B(None,('',town(*a,alone=1,**k)),d=1.)
 S1=lambda pl,cam,d=1.,**k:B(None,('',pl(cam,{},alone=1,**k)),d=d)
 # ---- pictures
-# the picture for YouTube (dino/thumb.py)
-from cine import P
-A2=lambda **k:dict(k,_arms=1)
-S1(elm,CM((0,-24.6,6.4),(.3,0,8.4),27),mood='day',livefx=[rex_('rex',(7.6,5.4),-H2-.34,s=4.0,pose='lie',look=(-7.5,-24,8.4),f='happy',tong=.62,jaw=.42,wear=[earsw],key='rt1',wagbig=1)])
-SHOTS[-1]['cast']=dict(boy=P((-5.3,-12.8),.22,'nervous_laugh',look='cam',noblob=1,p=A2(aR=(1.65,-.9,6.2),kR='open',aL=(-1.5,-.9,6.2),kL='open')))
+A3=lambda r,**k:S1(ring_,CM((0,-15,6.0),(0,-2,5.2),36),livefx=[rex_('rex',(-2.58*C(r)*1.0,-2-2.58*S(r)),r,s=1.,f='happy',key='e%d'%int(r*100),**k)])
+import math; C,S=math.cos,math.sin
+A3(-1.571); A3(-.9); A3(-.35); A3(0.); A3(0.,look=(40,-2,5)); A3(-1.2,look='cam')
+A3(3.14); A3(-2.3); A3(-.9,lid=.5); A3(-.5,lid=1.); A3(.6); A3(-.9,look=(3,-30,-6))
 START=0; END=T[0]; KEY=set(); HITS=[]

@@ -1,3 +1,4 @@
+import os
 from toon import *
 from rigbase import box, revolve, tube, sphere, N, reset, mesh, grid_faces, Vector
 from PIL import Image as PI, ImageDraw, ImageFont
@@ -15,7 +16,7 @@ def woodp(name,c1,c2,ax='X',rough=.38):
     oi=m.n('ObjectInfo'); mu=m.n('Math',operation='MULTIPLY'); m.l(oi.outputs['Random'],mu.inputs[0]); mu.inputs[1].default_value=30; cb=m.n('CombineXYZ'); [m.l(mu.outputs[0],cb.inputs[i]) for i in(0,1,2)]; m.l(cb.outputs[0],mp.inputs['Location'])
     n=m.n('TexNoise',_Scale=1.1,_Detail=4.,_Roughness=.55,_Distortion=1.4); m.l(mp.outputs[0],n.inputs[0]); m.l(m.ramp(n.outputs[0],[(.30,c1),(.48,c2),(.55,tuple(a*.5+b*.5 for a,b in zip(c1,c2))),(.70,c2)]),m.p.inputs['Base Color']); m.set(Roughness=rough); return m.m
 def picture(name,im,emit=0,rough=.7):
-    p=ROOT+f'/tex/{name}.png'; im.save(p); m=N(name); t=m.n('TexImage'); t.image=D.images.load(p); uv=m.n('UVMap'); m.l(uv.outputs[0],t.inputs[0]); m.l(t.outputs[0],m.p.inputs['Base Color']); m.set(Roughness=rough)
+    p=ROOT+f'/tex/{name}.png'; q_=f'{p}.{os.getpid()}.png'; im.save(q_); os.replace(q_,p); m=N(name); t=m.n('TexImage'); t.image=D.images.load(p); uv=m.n('UVMap'); m.l(uv.outputs[0],t.inputs[0]); m.l(t.outputs[0],m.p.inputs['Base Color']); m.set(Roughness=rough)
     if emit: m.l(t.outputs[0],m.p.inputs['Emission Color']); m.set(Emission_Strength=emit)
     return m.m
 def quad(name,pts,mat):

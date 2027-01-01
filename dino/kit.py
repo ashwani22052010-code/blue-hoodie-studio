@@ -320,7 +320,7 @@ def hoopw(h,g,P,inf):
     """the hoop is round his belly now"""
     BP=inf['BP']; i=30; c=BP[i]; t_=BP[i+1]-BP[i-1]; t_/=np.linalg.norm(t_); r=inf['r'][i]*1.25; u=np.array([0,1.,0]); v=np.cross(t_,u); a=np.linspace(0,TAU,41)
     for k in range(20): b=a[2*k:2*k+3]; g.append((sweep(np.array([c+u*r*C(x)+v*r*S(x) for x in b]),.13,m=10,side=tuple(t_)),('mvr','pdw')[k%2],None,.5))
-def HOOPW(hx,y,r=3.6,z=6.6):
+def HOOPW(hx,y,r=4.5,z=8.4):
     """a striped hoop on a stand; when he comes through it goes with him"""
     def f(T,sh_,u,q,t):
         x=-.6; k=hx(q)+4.0; on=k>x
