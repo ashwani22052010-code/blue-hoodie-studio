@@ -20,7 +20,7 @@ def elm(c,*a,**k):
         def g(p,t,l):
             if p[1]>=-32.6: return p,l
             f=(-32.6-t[1])/(p[1]-t[1]); return tuple(t[i]+(p[i]-t[i])*f for i in range(3)),max(15.,l*f)
-        (p0,l0),(p1,l1)=g(p0,t0,l0),g(p1,t1,l1); w=lambda p:(max(-12.5,min(11.5,p[0])),*p[1:]) if p[1]<-21.5 else p      # two big trees on the south side, x=-18.5 and 17
+        (p0,l0),(p1,l1)=g(p0,t0,l0),g(p1,t1,l1); w=lambda p:(max(-12.5,min(9.,p[0])),*p[1:]) if p[1]<-21.5 else p      # two big trees on the south side, x=-18.5 and 17
         p0,p1=w(p0),w(p1); c=dict(c,fix=(p0,p1,t0,t1,l0,l1,m))
     return elm0(c,*a,**k)
 H2=PI_/2; A_=lambda **k:dict(k,_arms=1); AL=dict(alone=1); live=toastkit.live; BR=-H2
@@ -58,7 +58,7 @@ def CLK(f='doubt.5 calm',at=CL,rot=-H2,**k): return {'clerk':P(at,rot,f,**{**dic
 def PRF(f='pride.7 sly.3',at=PRO,rot=.9,**k): return {'bone':P(at,rot,f,**{**dict(look='boy'),**k})}
 TWO=lambda l=24,a=0.,z=6.9:CM((3.4-a,-11.9,z),(3.6-a,-11.3,z-.1),(3.6,-1.5,6.3),None,l)                                    # both at the counter from the south
 CUB=lambda **k:K('mcu','boy',az=-26,h=.1,move='push',lens=42,**k); CUC=lambda **k:K('mcu','clerk',az=24,h=.1,move='push',lens=42,**k); CUL=lambda **k:K('cu','clerk',az=-16,h=-.5,move='push',lens=42,**k); FRMC=lambda:CM((3.2,-4.7,8.7),(3.5,-3.6,8.0),(4.1,-1.5,4.9),None,42); CLW=dict(p=A_(cp=.10,aL=(-.95,-2.3,5.1),aR=(.75,-2.2,5.3),kL='flat',kR='grip'),beat=[(.25,dict(aR=(.55,-2.25,5.25))),(.5,dict(aR=(.85,-2.15,5.3)))])
-FRW=lambda s=3.7,z=8.3,**k:RX((-4.2,11.2+4.35*s),BR,s,**{**dict(key='rxf',pose='stand',z=z-5.05*s),**k})      # his face fills the window of the office
+FRW=lambda s=6.2,z=8.4,**k:RX((-4.2,11.2+4.35*s),BR,s,**{**dict(key='rxf',pose='stand',z=z-5.05*s),**k})      # his face fills the window of the office
 # ---- our house (elm): garden y -4..8, gate x -4..-1, door (-2.5,11), street y -12..-28, pavement y -12..-6
 GAR=dict(mood='day',alone=1); NGT=dict(mood='night',alone=1); GLD=dict(mood='gold',alone=1)
 HATK=.46
@@ -517,14 +517,14 @@ def SPRAY(c,q0,q1,n=70,seed=4):
     def f(T,sh_,u,q,t):
         if not q0<q<q1+.12: return
         for i,(a,e,p,v) in enumerate(D):
-            k=(t*2.6*v+p)%1; r=11*k*v; T.fx.append((3. if 0 else 0.,(c[0]+r*C(a)*C(e),c[1]+r*S(a)*C(e)*.8,c[2]+r*S(e)-6*k*k),.16+.22*v,(.82,.94,1.,.85*(1-k)),i*1.7,0.))
+            k=(t*2.6*v+p)%1; r=11*k*v; T.fx.append((3. if 0 else 0.,(c[0]+r*C(a)*C(e),c[1]+r*S(a)*C(e)*.8,c[2]+r*S(e)-6*k*k),.30+.40*v,(.82,.94,1.,.95*(1-k)),i*1.7,0.))
     return f
 def DRIP(L):
     def f(T,sh_,u,q,t):
         for i in range(16): x,y=L[i%len(L)]; k=(t*1.5+i*.37)%1; fx.puff(T,(x+.9*S(i*4.1),y-.3,6.4*(1-k*k)),.10,'#CDEBFA',.9,i)
     return f
 def FOAMHAT(who):
-    def f(T,sh_,u,q,t): H_=darkkit.headm(T.C[who]); T.P.t.put('foamh',H_@T_(0,0,.72),.9)
+    def f(T,sh_,u,q,t): H_=darkkit.headm(T.C[who]); T.P.t.put('foamh',H_@T_(0,0,1.02),1.35)
     return f
 BUILD['foamh']=lambda:[bl((.34*C(a)*q,.34*S(a)*q,.10+.20*(1-q)+.05*S(a*3)),(.30,.30,.26),'brs3',.5,12,18) for a,q in [(i*2.4,math.sqrt(i/9)*1.5) for i in range(10)]]
 BUILD['wheelx']=lambda:dinokit.ring3 and [ring3((0,0,0),.95,.10,'y',40,'blk2',.8,10)]+[tb([(.86*C(a),0,.86*S(a)),(.3*C(a),.08,.3*S(a)),(0,.12,0)],.07,'chrome',.4,8) for a in(-PI/2,PI/6,5*PI/6)]+[bl((0,.10,0),(.24,.10,.24),'blk2',.5,12,20)]
@@ -551,3 +551,5 @@ def bushw(h,g,P,inf):
     for q in(-1,1):
         p=BP[45]; a=np.array([p[0]+.35,q*.95,p[2]-.55]); b=a+np.array([.35,q*.55,1.5]); g.append(tb([a+[-.05,0,-.5],a,(a+b)/2+[.1,0,0],b],[.10,.09,.07,.03],'brk1',.6,8)); [g.append(bl(b+np.array([.3*S(i*2.1),.3*C(i*2.1),.25*((i%3)-1)]),(.34,.34,.28),('lfa','lfb')[i%2],.6,12,18)) for i in range(5)]
 from animals import Rm
+
+BUILD['stoolr']=lambda:[bb((0,0,2.45),(2.3,2.1,.25),'dwd',.08,.9)]+[bb((0,-.84+.42*i,2.60),(2.2,.36,.08),'dwd3',.03,.3) for i in range(5)]+[rod([(sx*.95,sy*.85,0),(sx*.85,sy*.75,2.4)],.12,'dwd2',.6) for sx in(-1,1) for sy in(-1,1)]+[rod([(-.9,sy*.8,1.1),(.9,sy*.8,1.1)],.07,'dwd2',.5) for sy in(-1,1)]

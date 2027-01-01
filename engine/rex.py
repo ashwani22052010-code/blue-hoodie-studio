@@ -168,9 +168,9 @@ def jaws(key):
     """matrix of the middle of his bite"""
     return INF.get(key)
 def rex_(who='rex',at=(0,0),r=0.,age=1.,key=None,col=1,tong=0.,bite=(),wear=(),wagbig=0,roll=0.,**kw):
-    k=key or f'rex_{int(age*10)}'; PAL[k]=dict(PAL['rex'],age=age,col=col,wear=tuple(wear),tong=0.,key_=k,wagbig=wagbig); f=(_mk if age>.5 else _mp)(k,at,r,**kw)
+    k=key or f'rex_{int(age*10)}'; D_=PAL[k]=dict(PAL['rex'],age=age,col=col,wear=tuple(wear),tong=0.,key_=k,wagbig=wagbig); f=(_mk if age>.5 else _mp)(k,at,r,**kw)
     def g(T,sh,u,q,t):
-        PAL[k]['tong']=tong(q) if callable(tong) else tong; PAL[k]['roll']=roll(q) if callable(roll) else roll; f(T,sh,u,q,t)
+        D_['tong']=tong(q) if callable(tong) else tong; D_['roll']=roll(q) if callable(roll) else roll; f(T,sh,u,q,t)
         if k in T.P.t.at and bite:
             M,s=T.P.t.at[k]; h,m,j=INF[k]
             for b in (bite(q) if callable(bite) else bite): n,sc,d,e=(*b,(0,0,0),(0,0,0))[:4] if len(b)<4 else b; p=h.q([(m[0]+d[0],d[1],m[2]+d[2])])[0]; W=M@Matrix.Diagonal((s,s,s,1))@Matrix.Translation(Vector(p))@Matrix([[*r_,0] for r_ in h.R]+[[0,0,0,1]]); l_=W.to_translation(); T.P.t.put(n,Matrix.Translation(l_)@M.to_3x3().to_4x4()@Matrix([[*r_,0] for r_ in h.R]+[[0,0,0,1]])@Matrix.Rotation(e[2],4,'Z')@Matrix.Rotation(e[1],4,'Y')@Matrix.Rotation(e[0],4,'X'),sc)

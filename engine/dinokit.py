@@ -161,7 +161,7 @@ def clock_(at,h=16,m=50,s=0,k=1.15,face=0.,tick=1):
     """h:m:s (numbers, s may be f(q,t)); the second hand jumps"""
     from mathutils import Matrix as Mx
     def f(T,sh,u,q,t):
-        ss=(s(q,t) if callable(s) else s+t); ss=math.floor(ss)+min(1.,(ss%1)*7)-1 if tick else ss; mm=(m(q) if callable(m) else m)+ss/60; hh=h+mm/60; M=Mx.Translation(at)@Mx.Rotation(face,4,'Z'); put=T.P.t.put; put('clockb',M,k); R=lambda a,y:M@Mx.Translation((0,y*k,0))@Mx.Rotation(a,4,'Y'); put('hndh',R(hh/12*TAU,-.13),k); put('hndm',R(mm/60*TAU,-.155),k); put('hnds',R(ss/60*TAU,-.18),k)
+        ss=(s(q,t) if callable(s) else s+u); ss=math.floor(ss)+min(1.,(ss%1)*7)-1 if tick else ss; mm=(m(q) if callable(m) else m)+ss/60; hh=h+mm/60; M=Mx.Translation(at)@Mx.Rotation(face,4,'Z'); put=T.P.t.put; put('clockb',M,k); R=lambda a,y:M@Mx.Translation((0,y*k,0))@Mx.Rotation(a,4,'Y'); put('hndh',R(hh/12*TAU,-.13),k); put('hndm',R(mm/60*TAU,-.155),k); put('hnds',R(ss/60*TAU,-.18),k)
     return f
 def _clabel():
     im=PImg.new('RGB',(2048,700),(206,52,46)); d=ImageDraw.Draw(im); d.rectangle((0,0,2048,70),fill=(246,200,70)); d.rectangle((0,630,2048,700),fill=(246,200,70)); f=F_(250); g=F_(96)
@@ -282,7 +282,7 @@ def cagetr():
     """the truck of the museum with the big cage, 30 long, front to +x; the floor of the cage at z=3, inside x -14..5, y -4.4..4.4, 15 high; the back is a door of its own (cagedr)"""
     B_=lambda c,s,k,b=.06,ol=.7:(bx3(c,s,b),k,None,ol); g=[B_((-4.5,0,2.55),(20.6,9.4,.9),'cgb',.08,1.),B_((-4.5,0,3.08),(20.2,9.0,.16),'dwd2',.03,.4),B_((-1,0,1.85),(27,2.6,.6),'iron2',.06,.7)]+[B_((-4.5,q*4.72,2.55),(20.6,.10,.42),'cgy',.02,.4) for q in(-1,1)]+[B_((-13.9+1.35*i,q*4.79,2.55),(.62,.05,.40),'blk2',.01,.0,) for i in range(15) for q in(-1,1)]
     H=15.; xs=np.linspace(-14.4,5.4,16)
-    for q in(-1,1): g+=[rod([(x,q*4.45,3.1),(x,q*4.45,3.1+H)],.15,'cgb',.8,12) for x in xs]+[B_((-4.5,q*4.45,3.1+z),(20.3,.36,.42),'cgb',.06,.8) for z in(.2,H/2,H)]+[bolt((x,q*4.66,3.1+z),.09,'steel') for x in xs[::3] for z in(.2,H/2,H)]
+    for q in(-1,1): g+=[rod([(x,q*4.45,3.1),(x,q*4.45,3.1+H)],.15,'cgb',.8,12) for x in xs]+[B_((-4.5,q*4.45,3.1+z),(20.3,.36,.42),'cgb',.06,.8) for z in(.2,4.4,H)]+[bolt((x,q*4.66,3.1+z),.09,'steel') for x in xs[::3] for z in(.2,4.4,H)]
     g+=[rod([(5.4,y,3.1),(5.4,y,3.1+H)],.15,'cgb',.8,12) for y in np.linspace(-4.45,4.45,8)]+[B_((5.4,0,3.1+z),(.36,9.2,.42),'cgb',.06,.8) for z in(.2,H/2,H)]+[rod([(x,-4.45,3.1+H),(x,4.45,3.1+H)],.13,'cgb',.7,10) for x in xs]+[B_((-14.4,0,3.1+H),(.36,9.2,.42),'cgb',.06,.8)]
     g+=[B_((-1.,-4.72,3.1+H*.5+2.3),(9.4,.14,2.9),'pdw',.05,.8),lpic(9.0,2.5,'cgsg',(-1.,-4.81,3.1+H*.5+2.3),None,.01)]
     # the cab
@@ -294,7 +294,7 @@ def cagetr():
     for x in(-11.4,-8.6,10.6):
         for q in(-1,1): g+=move(tyre2(1.42,.95),None,(x,q*3.75,1.42)); g+=[(sweep(np.array([(x+1.7*C(a),q*3.9,1.42+1.7*S(a)) for a in np.linspace(.15,PI-.15,11)]),.09,.62,8,side=(0,1,0)),'iron2',None,.5)] if x<0 else []
     return g
-def cagedr(): return [bb((0,y,7.5),(.30,.30,15.),'cgb',.08,.8) for y in np.linspace(-4.3,4.3,7)]+[bb((0,0,z),(.36,9.0,.5),'cgb',.06,.9) for z in(.3,7.5,14.7)]+[bb((-.24,1.6,7.5),(.35,1.3,1.5),'gldm',.1,.9),ring3((-.24,1.6,8.5),.45,.12,'x',20,'steel',.5),bl((-.44,1.6,7.4),(.05,.14,.14),'blk2',.1)]
+def cagedr(): return [bb((0,y,7.5),(.30,.30,15.),'cgb',.08,.8) for y in np.linspace(-4.3,4.3,7)]+[bb((0,0,z),(.36,9.0,.5),'cgb',.06,.9) for z in(.3,4.4,14.7)]+[bb((-.24,1.6,4.3),(.35,1.3,1.5),'gldm',.1,.9),ring3((-.24,1.6,5.3),.45,.12,'x',20,'steel',.5),bl((-.44,1.6,4.2),(.05,.14,.14),'blk2',.1)]
 def _sgn(t,w,h,bg,fg,s=.7):
     im=PImg.new('RGB',(w,h),bg); d=ImageDraw.Draw(im); f=F_(int(h*s)); 
     while d.textlength(t,font=f)>w*.92: f=F_(f.size-4)
@@ -379,7 +379,7 @@ TEX['lcc']=lambda:_pil(_lcc()); COL['lcc']='#FFFFFF'
 def signx(k,w=4.4,h=2.9): return lambda:[rod([(q*w*.36,.1,0),(q*w*.36,.1,5.4)],.11,'gldm',.5) for q in(-1,1)]+[bb((0,0,4.6),(w+.3,.16,h+.3),'gldm',.06,.9),lpic(w,h,k,(0,-.10,4.6),None,.01)]+[lathe([(.02,0),(.55,0),(.5,.14),(.12,.26),(.02,.26)],'gldm',(q*w*.36,.1,0),24,.5) for q in(-1,1)]
 def _dal():
     im=PImg.new('RGB',(1100,720),(142,42,52)); d=ImageDraw.Draw(im); g=(252,232,178); d.rectangle((18,18,1081,701),outline=(222,180,92),width=10); [d.text((550-d.textlength(t,font=F_(s))/2,y),t,font=F_(s),fill=g) for t,s,y in(('DOGS',210,20),('ALLOWED',180,220),('every night after ten',78,480))]
-    for x in(150,950): d.ellipse((x-40,350,x+40,420),fill=g); [d.ellipse((x+a-16,b-18,x+a+16,b+18),fill=g) for a,b in((-52,348),(-20,326),(20,326),(52,348))]
+    for x in(110,990): d.ellipse((x-34,90,x+34,150),fill=g); [d.ellipse((x+a-13,b-15,x+a+13,b+15),fill=g) for a,b in((-44,88),(-17,70),(17,70),(44,88))]
     return im
 TEX['dal']=lambda:_pil(_dal()); COL['dal']='#FFFFFF'
 BUILD.update(thtree=thtree,cagetr=cagetr,cagedr=cagedr,podium=podium,brush1=lambda:brushx('brs1'),brush2=lambda:brushx('brs2'),washgate=washgate,vasey=vasey,pedst=pedst,knight=knight,mammoth=mammoth,mleaf=mleaf,tlight0=lambda:tlight(0),tlight1=lambda:tlight(1),bedx=bedx,rosette=rosette,torchx=torchx,mugx=mugx,needlex=needlex,tbrush=tbrush,licx=licx,dalsign=signx('dal')); BUILD.update({'shard%d'%i:(lambda i:lambda:shard(i))(i) for i in range(7)})
@@ -389,7 +389,7 @@ from extras import man,lady,add,PEOPLE,BLK,BRN,DBR,GRY
 WHT='#ECECF0'; _before=set(PEOPLE)
 lady('clerk','#6E5A9A','#3A3A4A',None,'grandma','#DCDCE2',.90,'round',1.17); PEOPLE['clerk']['lay']=dict(PEOPLE['clerk']['lay'],brow=1.1,wr=2)
 man('bone','#B98F52','shirt','#5A4A3A','tufts',WHT,sc=1.28,w=.90,tache='handle',collar='shirt',shirt='#B98F52',glass='round',scarf='#8E2A34'); man('boney','#B98F52','shirt','#5A4A3A','side',DBR,sc=1.26,w=.88,collar='shirt',shirt='#B98F52',scarf='#8E2A34'); man('bonem','#B98F52','shirt','#5A4A3A','side','#7A6A60',sc=1.27,w=.90,tache='walrus',collar='shirt',shirt='#B98F52',glass='round',scarf='#8E2A34')
-man('ngd','#2F4274','shirt','#26304E','cap','#2A3A66',sc=1.25,w=1.04,tache='walrus',collar='shirt',shirt='#2F4274',cols=dict(strap='#E0B040',bill='#1D2748')); PEOPLE['ngd']['tachec']=WHT
+man('ngd','#2F4274','shirt','#26304E','flatcap','#2A3A66',sc=1.25,w=1.04,tache='walrus',collar='shirt',shirt='#2F4274',cols=dict(bill='#1D2748',lock='#ECECF0')); PEOPLE['ngd']['tachec']=WHT
 man('mailm','#6FA3DC','shirt','#2C3C66','cap','#2F62B0',sc=1.22,w=.90,collar='shirt',shirt='#6FA3DC',cols=dict(strap='#F2C23C',bill='#234A8A'))
 man('burg','#2E3038','sweater','#26272E','beanie','#1E2028',sc=1.20,w=1.0,tache=None,scarf='#4A4C58'); PEOPLE['burg']['glove']='#1E2028'
 man('judge','#8E3A5A','sweatervest','#3A3A4A','side',GRY,sc=1.24,w=1.0,tache='walrus',collar='shirt',shirt='#F4F2EC',slc='#F4F2EC'); man('teaman','#C8783A','sweatervest','#4A4E5A','dad','#8A8890',sc=1.18,w=.96,tache='walrus',collar='shirt',shirt='#F2EFE6',slc='#F2EFE6',glass='round'); man('docx','#F4F6F8','shirt','#5A7A8A','curly',BRN,sc=1.20,collar='shirt',shirt='#CFE6EA'); man('flatn','#4F8F6A','sweatervest','#5A4E46','dad',GRY,sc=1.22,w=1.04,tache='handle',collar='shirt',shirt='#F2EFE6',slc='#F2EFE6')

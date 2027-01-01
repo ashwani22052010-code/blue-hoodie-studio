@@ -1,4 +1,4 @@
 film=dino
 shots=
-q=.5
-run=2
+q=.2,.85
+run=3

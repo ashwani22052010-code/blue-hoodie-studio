@@ -200,3 +200,9 @@ def ring():
     W['skies']=dict(day=skydome('rgs1',[(0,(70,150,236)),(.7,(178,220,250)),(1,(248,250,252))],1.1,(255,255,255)),gold=skydome('rgs2',[(0,(96,110,200)),(.6,(250,180,120)),(1,(255,226,170))],1.05,(255,226,200))); sun(W,(.42,.50,-.62),5.0,(1,.90,.72)); return _finish(W,(.62,.74,.96),.95)
 def l_ring(W,m): g=m=='gold'; _pick(W,'gold' if g else 'day'); _set(W,'sun',4.2 if g else 5.0,(1,.66,.40) if g else (1,.90,.72)); _bg(W,(.80,.64,.74) if g else (.62,.74,.96),.9)
 _add('licence',licence,l_licence); _add('musea',musea,l_musea,None,0,(-.20,-.35,.80)); _add('musfront',musfront,l_musfront,None,1,(-.42,-.50,.60)); _add('ring',ring,l_ring,-.05,1)
+
+# ---- the town square without the tree and the lamp in the south-west: there the truck with the cage has to stand
+import inspect,dropland as _d
+_s=inspect.getsource(_d.square)
+for a,b in (("(-19,16),(19,16),(-20,-20),(20,-20)","(-19,16),(19,16),(20,-20)"),("(-24,4),(24,4),(-12,-24),(12,-24)","(-24,4),(24,4),(12,-24)"),("def square(","def squareb(")): assert a in _s,a; _s=_s.replace(a,b,1)
+exec(compile(_s,'squareb','exec'),{**_d.__dict__},globals()); _add('squareb',squareb,places.SETS['square'][1],places.EXPO.get('square'),1,places.LIGHTS.get('square'))
