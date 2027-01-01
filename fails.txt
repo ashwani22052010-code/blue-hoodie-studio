@@ -1,0 +1,26 @@
+DONE 0 s
+DONE 101 s
+DONE 146 s
+DONE 152 s
+DONE 230 s
+DONE 32 s
+DONE 34 s
+DONE 35 s
+DONE 38 s
+DONE 49 s
+DONE 65 s
+DONE 89 s
+DONE 92 s
+JOBS [('dune', 0, 1)]
+JOBS [('elm', 0, 3)]
+JOBS [('elm', 1, 3)]
+JOBS [('elm', 2, 3)]
+JOBS [('licence', 0, 1)]
+JOBS [('musea', 0, 1)]
+JOBS [('musfront', 0, 1)]
+JOBS [('ring', 0, 1)]
+JOBS [('squareb', 0, 2)]
+JOBS [('squareb', 1, 2)]
+JOBS [('town', 0, 1)]
+JOBS [('townn', 0, 1)]
+JOBS []
