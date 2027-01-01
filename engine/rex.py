@@ -84,28 +84,36 @@ def reye(h,c,r,q,A,psi):
     if l>.8: cx=x+dx*1.34; h.w([(cx-dx*.35,y-ry*.95,z+rz*.02),(cx,y-ry*.45,z-rz*.30),(cx+dx*.03,y,z-rz*.40),(cx,y+ry*.45,z-rz*.30),(cx-dx*.35,y+ry*.95,z+rz*.02)],.022,'nos',.0,m=6); h.w([(x+dx*.9,y+q*ry*.9,z-rz*.06),(x+dx*.1,y+q*ry*1.20,z-rz*.16),(x-dx*.8,y+q*ry*1.0,z-rz*.02)],.022,'nos',.0,m=6)
 def rexg(P,pose='stand',ph=0.,A=None):
     A={**dict(jaw=0,yaw=0,pit=0,tilt=0,lid=.05,gy=0,gz=0,brow=0,slope=0,wag=0,br=0,flap=0,bob=0),**(A or {})}; ag=P.get('age',1.); mx=lambda a,b:a+(b-a)*ag; g=[]; w=ph*TAU; br=.022*A['br']; fat=mx(1.16,1.); lg=mx(.60,1.); tl=mx(.50,1.); nk=mx(.55,1.); hs=mx(1.42,1.16)
-    mv=pose in('walk','run'); z0=2.72*lg+.06; bob=(.07*abs(C(w)) if pose=='walk' else .30*max(0,S(2*w+.6)) if pose=='run' else .02*A['br']); lean=.12 if pose=='run' else 0.
-    if pose in('sit','beg'):
-        k=mx(.86,1.); T_=[(-3.6*tl,.95,.20),(-2.75*tl,.55,.26),(-1.85*tl,.12,.46)]; B=[(-1.0,0,.92*k),(-.36,0,1.34*k),(.16,0,2.16*k),(.48,0,3.02*k)]; N=[(.72,0,(3.02+.62*nk)*k),(.92,0,(3.02+1.20*nk)*k)]; r=[.05,.17,.34,.66,.98*fat,1.0*fat,.76*fat,.54,.47]; sh=(.66,.62,2.72*k); hc=np.array([1.24,0,(3.02+1.55*nk)*k+.10])
-        F=[dict(h=(-.28,q*.66,1.14*k),k=(.86,q*.98,1.34*k),a=(.34,q*1.00,.60*k),t=(.80,q*1.00,.20)) for q in(-1,1)]
-    elif pose in('lie','sleep'):
-        up=pose=='lie'; T_=[(-4.2*tl,1.7,.14),(-3.5*tl,.95,.20),(-2.5*tl,.25,.34)] if up else [(-1.5*tl,2.9,.14),(-2.9*tl,2.2,.20),(-2.9*tl,.8,.34)]; B=[(-1.35,0,.66),(-.40,0,.98),(.55,0,1.0),(1.35,0,1.02 if up else .84)]; N=[(1.85,0,1.02+.60*nk),(2.10,0,1.02+1.15*nk)] if up else [(1.95,0,.66),(2.45,.05,.60)]; r=[.05,.17,.34,.62,.94*fat,.96*fat,.76*fat,.54,.47]; sh=(1.50,.62,.72); hc=np.array([2.45,0,1.02+1.50*nk]) if up else np.array([2.95,.05,.64]); br*=2.4 if not up else 1
-        F=[dict(h=(-.25,q*.72,.92),k=(.86,q*1.10,.92),a=(-.10,q*1.16,.36),t=(.52,q*1.16,.18)) for q in(-1,1)]
-    elif pose=='bow':
-        T_=[(-2.6*tl,0,z0+2.3),(-2.5*tl,0,z0+1.35),(-1.95*tl,0,z0+.55)]; B=[(-1.05,0,z0+.10),(-.25,0,z0-.06),(.65,0,z0-.62*lg),(1.5,0,z0-1.25*lg)]; N=[(2.15,0,z0-1.22*lg),(2.55,0,z0-.92*lg)]; r=[.05,.17,.34,.62,.94*fat,.94*fat,.74*fat,.53,.47]; sh=(1.65,.60,z0-1.55*lg); hc=np.array([2.95,0,z0-.62*lg])
-        F=[dict(h=(-.15,q*.58,z0-.16),t=(.05,q*.74,.20)) for q in(-1,1)]
-    else:
-        z=z0+bob; T_=[(-4.9*tl,0,z+.62),(-3.85*tl,0,z+.22),(-2.75*tl,0,z-.02)]; B=[(-1.55*mx(.78,1),0,z-.06),(-.35,0,z+.02),(.58,0,z+.20),(1.28,0,z+.66)]; hb=.10*S(2*w+.8) if mv else 0.; N=[(1.72+.10*nk+lean*2,0,z+.66+.62*nk),(1.98+.16*nk+lean*4+hb,0,z+.66+1.22*nk-lean*2)]; r=[.05,.18,.36,.60,.93*fat,.97*fat,.76*fat,.54,.47]; sh=(1.34,.60,z+.34); hc=np.array([2.40+.18*nk+lean*5+hb,0,z+.66+1.60*nk-lean*2.5]); F=[]
-        for i,q in enumerate((-1,1)):
-            p=w+(0 if i==0 else PI); hp=(-.12,q*.56,z-.10); pit=0.
-            if mv:
-                st=.58 if pose=='walk' else .40; cyc=2.3 if pose=='walk' else 4.6; L=cyc*st; u=(p/TAU)%1.
-                if u<st: x=L/2-L*u/st; zf=0.; pit=ss(.65,1.,u/st)*.9
-                else: v=(u-st)/(1-st); x=-L/2+L*v; zf=(.55 if pose=='walk' else .95)*S(PI*v)*lg; pit=.9*(1-v)**2-.35*S(PI*v)
-                t=(.10+x,q*(.60 if pose=='walk' else .52),.20+zf+.10*pit)
-            elif pose=='leg' and q==1: t=(-.55,q*1.75,z-.85); pit=.3
-            else: t=(.14+(.10 if q>0 else -.10),q*.66,.20)
-            F.append(dict(h=hp,t=t,pit=pit))
+    def skel(pose,br):
+        mv=pose in('walk','run'); z0=2.72*lg+.06; bob=(.07*abs(C(w)) if pose=='walk' else .30*max(0,S(2*w+.6)) if pose=='run' else .02*A['br']); lean=.12 if pose=='run' else 0.
+        if pose in('sit','beg'):
+            k=mx(.86,1.); T_=[(-3.6*tl,.95,.20),(-2.75*tl,.55,.26),(-1.85*tl,.12,.46)]; B=[(-1.0,0,.92*k),(-.36,0,1.34*k),(.16,0,2.16*k),(.48,0,3.02*k)]; N=[(.72,0,(3.02+.62*nk)*k),(.92,0,(3.02+1.20*nk)*k)]; r=[.05,.17,.34,.66,.98*fat,1.0*fat,.76*fat,.54,.47]; sh=(.66,.62,2.72*k); hc=np.array([1.24,0,(3.02+1.55*nk)*k+.10])
+            F=[dict(h=(-.28,q*.66,1.14*k),k=(.86,q*.98,1.34*k),a=(.34,q*1.00,.60*k),t=(.80,q*1.00,.20)) for q in(-1,1)]
+        elif pose in('lie','sleep'):
+            up=pose=='lie'; T_=[(-4.2*tl,1.7,.14),(-3.5*tl,.95,.20),(-2.5*tl,.25,.34)] if up else [(-1.5*tl,2.9,.14),(-2.9*tl,2.2,.20),(-2.9*tl,.8,.34)]; B=[(-1.35,0,.66),(-.40,0,.98),(.55,0,1.0),(1.35,0,1.02 if up else .84)]; N=[(1.85,0,1.02+.60*nk),(2.10,0,1.02+1.15*nk)] if up else [(1.95,0,.66),(2.45,.05,.60)]; r=[.05,.17,.34,.62,.94*fat,.96*fat,.76*fat,.54,.47]; sh=(1.50,.62,.72); hc=np.array([2.45,0,1.02+1.50*nk]) if up else np.array([2.95,.05,.64]); br*=2.4 if not up else 1
+            F=[dict(h=(-.25,q*.72,.92),k=(.86,q*1.10,.92),a=(-.10,q*1.16,.36),t=(.52,q*1.16,.18)) for q in(-1,1)]
+        elif pose=='bow':
+            T_=[(-2.6*tl,0,z0+2.3),(-2.5*tl,0,z0+1.35),(-1.95*tl,0,z0+.55)]; B=[(-1.05,0,z0+.10),(-.25,0,z0-.06),(.65,0,z0-.62*lg),(1.5,0,z0-1.25*lg)]; N=[(2.15,0,z0-1.22*lg),(2.55,0,z0-.92*lg)]; r=[.05,.17,.34,.62,.94*fat,.94*fat,.74*fat,.53,.47]; sh=(1.65,.60,z0-1.55*lg); hc=np.array([2.95,0,z0-.62*lg])
+            F=[dict(h=(-.15,q*.58,z0-.16),t=(.05,q*.74,.20)) for q in(-1,1)]
+        else:
+            z=z0+bob; T_=[(-4.9*tl,0,z+.62),(-3.85*tl,0,z+.22),(-2.75*tl,0,z-.02)]; B=[(-1.55*mx(.78,1),0,z-.06),(-.35,0,z+.02),(.58,0,z+.20),(1.28,0,z+.66)]; hb=.10*S(2*w+.8) if mv else 0.; N=[(1.72+.10*nk+lean*2,0,z+.66+.62*nk),(1.98+.16*nk+lean*4+hb,0,z+.66+1.22*nk-lean*2)]; r=[.05,.18,.36,.60,.93*fat,.97*fat,.76*fat,.54,.47]; sh=(1.34,.60,z+.34); hc=np.array([2.40+.18*nk+lean*5+hb,0,z+.66+1.60*nk-lean*2.5]); F=[]
+            for i,q in enumerate((-1,1)):
+                p=w+(0 if i==0 else PI); hp=(-.12,q*.56,z-.10); pit=0.
+                if mv:
+                    st=.58 if pose=='walk' else .40; cyc=2.3 if pose=='walk' else 4.6; L=cyc*st; u=(p/TAU)%1.
+                    if u<st: x=L/2-L*u/st; zf=0.; pit=ss(.65,1.,u/st)*.9
+                    else: v=(u-st)/(1-st); x=-L/2+L*v; zf=(.55 if pose=='walk' else .95)*S(PI*v)*lg; pit=.9*(1-v)**2-.35*S(PI*v)
+                    t=(.10+x,q*(.60 if pose=='walk' else .52),.20+zf+.10*pit)
+                elif pose=='leg' and q==1: t=(-.55,q*1.75,z-.85); pit=.3
+                else: t=(.14+(.10 if q>0 else -.10),q*.66,.20)
+                F.append(dict(h=hp,t=t,pit=pit))
+        return pose in('walk','run'),z0,lean,T_,B,N,r,sh,hc,F,br
+    mv,z0,lean,T_,B,N,r,sh,hc,F,br=skel(pose,br)
+    if P.get('mix') and P['mix'][0]!=pose:      # on the way from one pose to the next: every joint in between (without it he lay down within one picture)
+        m0=skel(P['mix'][0],.022*A['br']); v=P['mix'][1]; v=v*v*(3-2*v); mm=lambda a,b:np.asarray(a,float)+(np.asarray(b,float)-np.asarray(a,float))*v
+        def full(f): h_,t=np.array(f['h'],float),np.array(f['t'],float); pt_=f.get('pit',0.); a=np.array(f['a'],float) if 'a' in f else t+np.array([-.42*C(pt_*.7)-.05,0,.60*lg+.34*S(max(0,pt_))*lg]); k=np.array(f['k'],float) if 'k' in f else ik2(h_,a,1.22*lg,1.10*lg); return dict(h=h_,k=k,a=a,t=t,pit=pt_)
+        T_=[tuple(mm(a,b)) for a,b in zip(m0[3],T_)]; B=[tuple(mm(a,b)) for a,b in zip(m0[4],B)]; N=[tuple(mm(a,b)) for a,b in zip(m0[5],N)]; r=list(mm(m0[6],r)); sh=tuple(mm(m0[7],sh)); hc=mm(m0[8],hc); z0=m0[1]+(z0-m0[1])*v
+        F=[dict(h=mm(a['h'],b['h']),k=mm(a['k'],b['k']),a=mm(a['a'],b['a']),t=mm(a['t'],b['t']),pit=a['pit']+(b['pit']-a['pit'])*v) for a,b in zip(map(full,m0[9]),map(full,F))]
     tw=A['wag']; am=.20 if not P.get('wagbig') else .34
     for i,p in enumerate(T_): f=(1,.62,.26)[i]; T_[i]=(p[0],p[1]+(S(tw-(2-i)*.0-f*1.1)*am*3.0*f if pose not in('sleep',) else .05*f*S(tw)),p[2]+.05*f*S(tw*.5+1))
     hc=hc+np.array([0,.16*nk*S(A['yaw']),.10*S(A['pit'])]); N[1]=(N[1][0],.10*S(A['yaw']),N[1][2]); pts=T_+B+N+[tuple(np.array([hc[0]-.20,hc[1],hc[2]-.05]))]; r=[*r,.40]; rb=np.array(r)+np.array([0,0,0,.3,1,1.2,1,.2,0,0])*br; r2=rb*np.array([1,1,1.04,1.08,1.05,1.05,1.05,1.02,1.,1.])
@@ -186,6 +194,10 @@ def rex_(who='rex',at=(0,0),r=0.,age=1.,key=None,col=1,tong=0.,bite=(),wear=(),w
         k_=kw.get('s',1.)*2.; x,y=p[0]+k_*C(rr or 0.),p[1]+k_*S(rr or 0.); return ((math.atan2(float(cam[1])-y,float(cam[0])-x)-(rr or 0.)+PI)%(2*PI))-PI
     def g(T,sh,u,q,t):
         D_['psi']=psi_(q,t)
+        ps=kw.get('pose'); D_['mix']=None
+        if isinstance(ps,list):
+            dq=.36/max(.4,sh['t1']-sh['t0']); w=[i for i in range(1,len(ps)) if ps[i][0]-dq/2<=q<ps[i][0]+dq/2]
+            if w: i=w[-1]; v=(q-ps[i][0])/dq+.5; D_['mix']=(ps[i-1][1],v) if q>=ps[i][0] else (ps[i][1],1-v)
         D_['tong']=tong(q) if callable(tong) else tong; D_['roll']=roll(q) if callable(roll) else roll; f(T,sh,u,q,t)
         if k in T.P.t.at and bite:
             M,s=T.P.t.at[k]; h,m,j=INF[k]
