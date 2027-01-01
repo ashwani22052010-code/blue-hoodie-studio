@@ -138,11 +138,12 @@ def rain(area=(-22,22,-26,16),n=230,h=17,seed=1):
     return f
 COL.update(raind='#D4E6F6'); BUILD.update(drop_=lambda:[(sweep(np.array([[0,0,0],[0,0,1.5]]),[.028,.012],m=5),'raind',None,.02)],ring_=lambda:[(sweep(np.stack([np.sin(np.linspace(0,TAU,17))*.42,np.cos(np.linspace(0,TAU,17))*.42,np.zeros(17)+.03],1),.022,m=4,cap=(0,0)),'raind',None,.02)])
 COL.update(mote='#FFF3D0'); BUILD.update(mote_=lambda:[(blob((0,0,0),(.030,.030,.030),None,5,8),'mote',None,.0)],leafl=lambda:[(blob((0,0,0),(.20,.10,.02),None,6,10),'leaf2',None,.25)])
-def dust(c,n=16,r=5.):
-    """motes in the light of a room"""
-    import random; R_=random.Random(int(c[0]*7+c[1]*3)); D=[(R_.uniform(-r,r),R_.uniform(-r*.7,r*.4),R_.uniform(-2.4,3.4),R_.random()*6.28,R_.uniform(.5,1.2)) for _ in range(n)]
+def dust(c,n=16,r=5.,eye=None):
+    """motes in the light of a room; eye = the camera: none of them between it and the people (a speck on a face looks like dirt)"""
+    import random; R_=random.Random(int(c[0]*7+c[1]*3)); D=[(R_.uniform(-r,r),R_.uniform(-r*.7,r*.4),R_.uniform(-2.4,3.4),R_.random()*6.28,R_.uniform(.5,1.2)) for _ in range(n)]; ax=None
+    if eye is not None: dx,dy=c[0]-eye[0],c[1]-eye[1]; l_=math.hypot(dx,dy) or 1; ax=(dx/l_,dy/l_)
     def f(T,sh,u,q,t):
-        for x,y,z,p,s in D: k=math.sin(t*.9+p*3); k>-.4 and T.P.t.put('mote_',Matrix.Translation((c[0]+x+.5*math.sin(t*.23+p),c[1]+y+.4*math.cos(t*.19+p),c[2]+z+.35*math.sin(t*.31+p*2))),s*(.55+.45*k))
+        for x,y,z,p,s in D: k=math.sin(t*.9+p*3); k>-.4 and (ax is None or x*ax[0]+y*ax[1]>1.9) and T.P.t.put('mote_',Matrix.Translation((c[0]+x+.5*math.sin(t*.23+p),c[1]+y+.4*math.cos(t*.19+p),c[2]+z+.35*math.sin(t*.31+p*2))),s*(.55+.45*k))
     return f
 def leaves(c,n=7,r=12.,h=11.):
     """a few leaves come down"""

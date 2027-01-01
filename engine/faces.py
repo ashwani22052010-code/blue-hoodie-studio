@@ -191,7 +191,7 @@ def pface(p,res=1024,lay=None):
     if P.sweat>0:
         for i,(x,y,r) in enumerate(((.80,.36,.075),(-.86,.26,.06),(.90,-.06,.05),(-.70,.66,.05))):
             f=min(1,max(0,P.sweat*4-i));
-            if f>0: drop(c,x,y-.10*((P.t*.45+i*.31)%1),r*f,0)
+            if f>.35: drop(c,x,y-.10*((P.t*.45+i*.31)%1),r*f,0)
     return s
 def bead(c,x,y,r,al=1.,st=1.,tilt=0):
     """a real drop: see-through, dark towards the light, a bright caustic below, a small window of light"""

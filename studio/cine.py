@@ -70,7 +70,7 @@ def B(line,*cuts,pre=.14,post=.34,d=None):
                 P=Vector(cm['p'][0]).lerp(Vector(cm['p'][2]),g); T_=Vector(cm['t'][0]).lerp(Vector(cm['t'][1]),g); x,y,z,_=_E.root(s,k,g*(s['t1']-s['t0']),g); H=Vector((x,y,z+6.4*v_(s['cast'][k],k))); d=T_-P; f=max(0,min(1,(H-P).dot(d)/d.length_squared)); q_=P+d*f; near=(Vector((x,y))-Vector(q_[:2])).length
                 if (f<.94 and near<1.5+1.1*f and q_.z>z-1 and q_.z<z+9.5*v_(s['cast'][k],k)) or (Vector((x,y))-P.xy).length<3.2: s['cast'].pop(k); break
         T_=cm['t'][0]
-        if st in INSIDE and mood=='day' and cm['l'][0]<40: s['livefx']=list(s.get('livefx',[]))+[moving.dust(T_)]
+        if st in INSIDE and mood=='day' and cm['l'][0]<40: s['livefx']=list(s.get('livefx',[]))+[moving.dust(T_,eye=cm['p'][0])]
         if st in('yard','hamlet') and cm['l'][0]<34: s['livefx']=list(s.get('livefx',[]))+[moving.leaves(T_)]
         SHOTS.append(s)
     T[0]=Q(t0+L)
