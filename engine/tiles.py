@@ -27,6 +27,9 @@ g3=lambda z:np.repeat(np.asarray(z)[...,None],3,2); tint=lambda z,c:g3(z)*np.arr
 def paint():
     """painted metal or wood: nearly even, a few clouds, small chips, thin scratches"""
     a,b=noise(2.6,1,lo=2),noise(1.,2,lo=60); s=scratches(70,3); chip=S(2.2,2.7,noise(2.2,4,lo=14)); z=.50+.016*a+.010*b+.10*s; c=g3(z); c=c*(1-chip[...,None])+np.array([.36,.33,.31])*chip[...,None]; return put(c,.5+.05*b-.25*s-.35*chip)
+def gloss():
+    """lacquer: smooth, only the faintest clouds"""
+    a=noise(2.8,301,lo=1,hi=12); return put(g3(.50+.010*a),np.full((N,N),.5)+.02*noise(2.,302,lo=3,hi=40))
 def worn():
     """old paint: clouds, drops of rust, many scratches"""
     a=noise(2.4,11,lo=2); s=scratches(190,13,(.01,.10)); r=S(1.35,2.0,noise(2.3,14,lo=6)); d=S(.9,1.35,noise(2.3,14,lo=6))*(1-r); c=g3(.49+.035*a+.11*s-.06*d); rc=tint(.40+.05*noise(1.6,15,lo=20),(1.15,.66,.38)); c=c*(1-r[...,None])+rc*r[...,None]; return put(c,.55-.22*s-.30*r+.04*noise(1.2,16,lo=40))

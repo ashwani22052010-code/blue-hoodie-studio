@@ -14,10 +14,14 @@ cine.INSIDE.update(licence=(-16.3,16.3,-12.3,9.3,.7,13.4),musea=(-35,35,-19,21,.
 lic,mus,front,ring_=[sh(n) for n in('licence','musea','musfront','ring')]
 A=lambda *a,**k:B(None,('',town(*a,alone=1,**k)),d=1.)
 S1=lambda pl,cam,d=1.,**k:B(None,('',pl(cam,{},alone=1,**k)),d=d)
-S1(lic,CM((-1.5,-12.1,7.4),(1.0,6,6.4),21))
-S1(lic,CM((-12,-9.,8.),(9,2,5.6),26))
-S1(mus,CM((6,-18.6,8.),(-2,6,13.),17),mood='night')
-S1(mus,CM((22,-12,5.),(6,4,15.),24),mood='night')
-S1(front,CM((0,-30,8.),(0,12,14.),22),mood='night')
-S1(ring_,CM((-20,-22,11.),(3,12,5.),24))
+# ---- pictures
+def MARKS(T,s,u,q,t):
+    for x in range(-20,24,4):
+        for y in range(-20,12,4): T.P.t.put('ballx',M_((x,y,.5),(0,0,0)),1.2 if x%20==0 or y%20==0 else .6)
+S1(elm,CM((0,-30,26.),(0,0,2.),24),mood='day',livefx=[MARKS])
+S1(elm,CM((0,-24,6.),(0,6,7.),24),mood='day',livefx=[put('doghouse',(6,2),0,(0,0,-70)),rex_('rex',(-6,2),-.6,s=2.6,key='r1')])
+S1(home,CM((0,-14,10.),(0,2,5.),18),livefx=[MARKS])
+S1(town,CM((0,-20,16.),(0,4,2.),22),livefx=[MARKS])
+S1(sh('cape'),CM((0,-34,16.),(0,0,2.),22),livefx=[MARKS])
+S1(sh('den','star'),CM((-7,-11.5,8.),(3,2,4.),20),livefx=[MARKS])
 START=0; END=T[0]; KEY=set(); HITS=[]
